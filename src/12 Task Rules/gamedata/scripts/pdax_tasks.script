@@ -1,4 +1,4 @@
--- PDA Expanded 2.7.5 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 2.8.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
@@ -337,6 +337,17 @@ local function task_takes_items(obj)
 	return false
 end
 
+-- Immersive Tasks (ours, optional) covers bounties and location tasks: they stay at stage 0 until reported, so the stage
+-- says nothing about them. "on" = can be reported from the PDA at any time, "off" = only to the giver in person, nil = not covered.
+local function imt_mode(id)
+	return imt_core and imt_core.remote_mode and imt_core.remote_mode(id) or nil
+end
+
+-- A covered task the windows offer a Turn in button for, though it is not "ready"
+function is_remote_report(task)
+	return imt_mode(task.id) == "on"
+end
+
 function can_turn_in(task)
 	local id = task.id
 	local obj = task.obj
@@ -364,8 +375,12 @@ function can_turn_in(task)
 		end
 	end
 
+	local remote = imt_mode(id)
+	if remote == "off" then
+		return false, "imt_in_person"
+	end
 	local stage_complete = task_ini:r_float_ex(id, "stage_complete") or 254
-	if obj.stage ~= stage_complete then
+	if remote ~= "on" and obj.stage ~= stage_complete then
 		return false, string.format("stage %s ~= %s", tostring(obj.stage), stage_complete)
 	end
 
@@ -532,6 +547,8 @@ end
 
 -- The rules are checked again: the task could have changed since it was drawn. The engine picks up the forced status on its
 -- next task check and calls task_manager.task_callback, which runs on_complete (rewards, goodwill, removing fetched items).
+-- A task covered by Immersive Tasks is reported through it instead: the giver may refuse (too early, nothing is reported)
+-- and always answers. Returns done, answer ({ text, name, icon } of the giver, nil for other tasks).
 function turn_in(id)
 	local task = get_task(id)
 	if not task then
@@ -540,11 +557,22 @@ function turn_in(id)
 	end
 	local ok, reason = can_turn_in(task)
 	log_debug("turn_in: task %s | %s (%s)", id, ok, reason)
-	if ok then
-		task_manager.get_task_manager():set_task_completed(id)
-		turned_in_remotely[id] = true
+	if not ok then
+		return false
 	end
-	return ok
+	local answer
+	if imt_mode(id) == "on" then
+		local verdict
+		verdict, answer = imt_core.report_remote(id)
+		log_debug("turn_in: task %s | Immersive Tasks verdict %s", id, verdict)
+		if not verdict or verdict == "early" then
+			return false, answer
+		end
+	else
+		task_manager.get_task_manager():set_task_completed(id)
+	end
+	turned_in_remotely[id] = true
+	return true, answer
 end
 
 -- Same call as the vanilla cancel dialog: the engine fails the task with cancelled_by_actor, task_callback runs on_cancel

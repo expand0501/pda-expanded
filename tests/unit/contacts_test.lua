@@ -190,7 +190,13 @@ local function talk_setup(rules)
 			get_task = function(id) return not w.gone[id] and tasks[id] or nil end,
 			can_turn_in = function(t) return t.rule.finish == true, t.rule.reason or "ok" end,
 			can_cancel = function(t) return t.rule.cancel == true end,
-			turn_in = function(id) w.calls[#w.calls + 1] = "finish " .. id return true end,
+			-- rule.answer: a task Immersive Tasks covers; the giver answers, rule.refuse = he refuses
+			turn_in = function(id)
+				w.calls[#w.calls + 1] = "finish " .. id
+				local r = tasks[id].rule
+				if r.answer then return not r.refuse, { text = r.answer } end
+				return true
+			end,
 			cancel = function(id) w.calls[#w.calls + 1] = "cancel " .. id return true end,
 		},
 	})
@@ -218,6 +224,23 @@ T.test("finish: the task is completed at the NPC's line, with the task's own tex
 	T.eq(table.concat(w.calls, ","), "finish a")
 	T.eq(t.processing, "a")
 	T.eq(w.acts(t), "close")
+end)
+
+T.test("finish a task of Immersive Tasks: the giver answers in his own words", function()
+	local w = talk_setup({ a = { finish = true, answer = "paid" } })
+	local t = w.env.start("a", "finish", w.giver)
+	T.eq(w.log(t), "me st_ordered_task_query_finished|npc paid")
+	T.eq(t.processing, "a")
+	T.eq(w.acts(t), "close")
+end)
+
+T.test("finish a task of Immersive Tasks too early: the giver refuses, the task goes on", function()
+	local w = talk_setup({ a = { finish = true, answer = "too fast", refuse = true } })
+	local t = w.env.start("a", "finish", w.giver)
+	T.eq(w.log(t), "me st_ordered_task_query_finished|npc too fast")
+	T.eq(t.processing, nil)
+	T.eq(w.acts(t), "close")
+	T.eq(table.concat(w.calls, ","), "finish a")
 end)
 
 T.test("finish not possible remotely: invitation by kind and factions, nothing happens to the task", function()

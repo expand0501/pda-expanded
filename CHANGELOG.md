@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0
+
+Not tested in game (offline unit tests only).
+
+- Immersive Tasks: its bounties and "clear the location" tasks can be turned in from the PDA at any time (its MCM switch "Report jobs from the PDA", on by default). With Better Contacts the giver answers in the conversation, also when he refuses (too early); with Better Tasklist alone the answer comes as a message. Such tasks are never shown as "Ready", so the target's state stays secret. Without Immersive Tasks nothing changes.
+
 ## 2.7.5
 
 Tested in game (Expand, 2026-12-19).

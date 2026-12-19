@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 2.7.5 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 2.8.0 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -655,7 +655,12 @@ function pda_map_tasks_wnd:OnTurnIn(i)
 		return
 	end
 
-	if pdax_tasks.turn_in(id) then
+	-- The giver of a task Immersive Tasks covers answers with a message (no conversation here), also when he refuses
+	local done, answer = pdax_tasks.turn_in(id)
+	if answer and imt_core then
+		imt_core.announce(answer)
+	end
+	if done then
 		self.turning_in[id] = time_global()
 	end
 	-- Refresh now to show "turning in"; Update refreshes again once the engine has processed the task

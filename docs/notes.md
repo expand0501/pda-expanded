@@ -167,3 +167,16 @@ game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; 
 
 - Storyline compass: `tools/story_compass.py`; put it in again after a full rebuild (`docs/notes.md`, "Rebuild").
 
+
+## Remote report of Immersive Tasks (Expand, 2026-12-20; coded, not run in game)
+
+- Covered tasks (bounty, location) stay at stage 0 until reported, so the stage rule can't apply. `pdax_tasks.can_turn_in` asks
+  `imt_core.remote_mode(id)`: "on" (their MCM `imt/remote_report`, default on) = turn-in allowed from the first moment, the stage is not checked;
+  "off" = refused with reason `imt_in_person`; nil = not covered, the old rules. Giver dead, `pda_tier` and the other checks still apply.
+- `pdax_tasks.turn_in` reports through `imt_core.report_remote` (timer, truth check, lie rules are theirs; no target-PDA bonus) and returns
+  `done, answer` (`{ text, name, icon }`, the giver's own words). Too early = `false, answer`, nothing completed.
+- Contacts (`pdax_dialog.finish`) says the answer in the conversation, a refusal ends with "close". The tasklist without Contacts shows it with
+  `imt_core.announce`. Every giver is reachable from the PDA whatever the real distance (Expand).
+- Covered tasks are never "ready" (that would show the target's state); the Contacts button comes from `pdax_tasks.is_remote_report`, the tasklist's from `can_turn_in`.
+- The reward compensation (`compensation_percent`) applies as to any PDA turn-in (Expand: acceptable).
+- Tests: `tests/unit/remote_report_test.lua`, two cases in `contacts_test.lua`. Rules and API of the other side: Immersive Tasks `docs/notes.md`, section 12.
