@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.2
+
+- MCM: "Message portrait size" is now 1 (original size) by default; it was 2. A value you saved yourself is kept.
+- Installer: the option "Simplified Personal Adjustable Waypoints" is removed for now.
+
 ## 2.8.1
 
 - Installer: the "Redux × Meadow HD Map" option can always be chosen (with "HD Map" on). It no longer checks whether the mod Redux X Meadow is installed, so it is no longer greyed out for other builds of that mod.

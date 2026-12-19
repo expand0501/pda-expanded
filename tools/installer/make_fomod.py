@@ -62,11 +62,6 @@ PAGES = [
             'Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound.',
             'В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними.'),
           '50 Expanded Notification Sounds')])]),
-    (('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints: метки на карте'), {}, [('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints', ANY, [
-        o('pins', REC, None, ('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints (метки)'), (
-            'A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw".',
-            'Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw».'),
-          '65 Waypoint and Map Pins')])]),
     (('Map Zoom', 'Map Zoom: приближение карты'), {}, [('Map Zoom', 'Map Zoom', ANY, [
         o('zoom', REC, 'shot_map_zoom.jpg', ('Map Zoom', 'Map Zoom (приближение карты)'), (
             'Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 27 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.',
@@ -244,7 +239,9 @@ write('info.xml', '''<?xml version="1.0" encoding="UTF-8"?>
   <Author>Expand</Author>
   <Version>%s</Version>
 </fomod>''' % (NAME, VERSION))
-left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used
+# Parts kept in src but offered by no option (Expand, 2026-12-20: Simplified Personal Adjustable Waypoints, hidden for now).
+HIDDEN = {'65 Waypoint and Map Pins'}
+left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used - HIDDEN
 assert not left, 'folders no option installs: %s' % left
 pictures = {p for p in os.listdir(os.path.join(ROOT, 'src', 'fomod', 'images')) if p not in '\n'.join(out)}
 print('pages:', len(PAGES) + 1, 'unused pictures:', pictures or 'none')

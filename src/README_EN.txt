@@ -1,4 +1,4 @@
-PDA Expanded 2.8.1 by Expand
+PDA Expanded 2.8.2 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -13,9 +13,6 @@ One mod for the PDA. Pick the parts in the installer:
 - PDA Relations Redesign: a clearer Relations tab with faction patches, symbols or numbers.
 - PDA Notes: your own notes (Home key, Esc closes). The window has an opacity slider.
 - Expanded Notification Sounds: sound and volume of every PDA notification.
-- Simplified Personal Adjustable Waypoints (a lighter version of Personal Adjustable Waypoint by CatsPaw): set a waypoint and map pins by right-clicking the PDA map.
-  Removed from the original: HUD markers, hotkeys, cartography mode, map ping and the autotag reticle. Fair Fast Travel
-  cannot travel to new pins (quick pins already in your save still work).
 - Map Zoom: zoom the PDA map in closer, limit in MCM.
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds), or leave the maps alone. An extra
   checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
@@ -32,13 +29,12 @@ MO2: install the zip and put PDA Expanded below the taskboard mods, Fatal Error,
 To change the parts, install the mod again.
 Disable the mods it replaces: HD PDA Icons Overhaul, PDA My Tasks and its patches, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
-330- Personal Adjustable Waypoint (only if you pick Waypoint and Map Pins),
-PDA Relations Redesign, Waypoint and Map Pins, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, Fatal Error Patches and Improvements.
+PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, Fatal Error Patches and Improvements.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)
 One entry, PDA Expanded, with a page for every installed part: General (key that lowers the PDA, map zoom, pictures, frames), Better Tasklist, Better Contacts, Better Taskboard,
-Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds, Personal Adjustable Waypoint. Settings of the replaced mods are kept.
+Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds. Settings of the replaced mods are kept.
 Map zoom works after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
 Do not paste text into PDA Notes with Ctrl+V.
 
