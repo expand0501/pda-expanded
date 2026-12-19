@@ -59,7 +59,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
   only matters without it. Layout and colours **fixed**; no MCM. Marks: `tools/make_relations_marks.py`.
 - 65: **MCM** `pawsys/pawgen/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
-- Immersive Tasks (ours, optional; Expand, 2026-12-20; coded, not run in game): its covered tasks can be turned in from the PDA at any time
+- Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
 - 80 also wraps `pdax_tasks.can_turn_in` (low tier PDA: reason `pda_tier`; Contacts shows `st_pdax_ct_pda_tier`; Expand, 2026-12-19).
 - 80 is installed only with "Fatal Error: Yes": its `mac_mcm.script` is a full copy of Fatal Error 1.7.9.6's launcher
