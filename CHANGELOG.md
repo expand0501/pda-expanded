@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1
+
+- Installer: the "Redux × Meadow HD Map" option can always be chosen (with "HD Map" on). It no longer checks whether the mod Redux X Meadow is installed, so it is no longer greyed out for other builds of that mod.
+
 ## 2.8.0
 
 Not tested in game (offline unit tests only).

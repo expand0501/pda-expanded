@@ -13,8 +13,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Map zoom: **MCM** `hpio/map_zoom` 6-30 (27).
 - HD Map (Expand, 2026-12-19): only the sharp maps with clouds ship (`70 HD Map`; package HD-Map 0.3.1, copied by
   `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
-  Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; NotUsable unless the mod "Redux X Meadow" (not base GAMMA, not
-  the stock Meadow map) is active in MO2 (file dependency `zzzzz_for_level_add_redux.script`). Dropped: other resolutions, no clouds, "None".
+  Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
+  the stock Meadow map). Dropped: other resolutions, no clouds, "None".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".

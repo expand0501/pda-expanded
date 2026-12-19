@@ -1,4 +1,4 @@
-PDA Expanded 2.8.0 by Expand
+PDA Expanded 2.8.1 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -18,8 +18,8 @@ One mod for the PDA. Pick the parts in the installer:
   cannot travel to new pins (quick pins already in your save still work).
 - Map Zoom: zoom the PDA map in closer, limit in MCM.
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds), or leave the maps alone. An extra
-  checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map and only if
-  that mod is installed). Needs DirectX 10/11.
+  checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
+  if you use that mod). Needs DirectX 10/11.
 - HD PDA pictures: icons, task pictures, quest items, larger message portraits, NPC portraits fix.
 - The PDA notification "Item received" shows the icon of that item.
 - Patches for Fatal Error 1.7.9.6, and a glow fix that needs the mod Living Devices v1.6.

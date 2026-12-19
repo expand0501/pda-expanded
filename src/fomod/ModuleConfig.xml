@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 2.8.0 by Expand</moduleName>
+  <moduleName>PDA Expanded 2.8.1 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -212,13 +212,10 @@
       <optionalFileGroups order="Explicit">
         <group name="Redux × Meadow HD Map" type="SelectAny"><plugins order="Explicit">
           <plugin name="Redux × Meadow HD Map">
-            <description>The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Available only when that mod is installed and enabled in MO2; the mod is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
+            <description>The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
             <image path="fomod\images\meadow_en.jpg" />
             <conditionFlags><flag name="en_map_redux">on</flag></conditionFlags>
-            <typeDescriptor><dependencyType><defaultType name="NotUsable" /><patterns><pattern>
-              <dependencies operator="And"><fileDependency file="gamedata\scripts\zzzzz_for_level_add_redux.script" state="Active" /></dependencies>
-              <type name="Optional" />
-            </pattern></patterns></dependencyType></typeDescriptor>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -591,13 +588,10 @@
       <optionalFileGroups order="Explicit">
         <group name="Redux × Meadow HD Map" type="SelectAny"><plugins order="Explicit">
           <plugin name="Redux × Meadow HD Map">
-            <description>HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Доступна, только если этот мод установлен и включён в MO2; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
+            <description>HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
             <image path="fomod\images\meadow_ru.jpg" />
             <conditionFlags><flag name="ru_map_redux">on</flag></conditionFlags>
-            <typeDescriptor><dependencyType><defaultType name="NotUsable" /><patterns><pattern>
-              <dependencies operator="And"><fileDependency file="gamedata\scripts\zzzzz_for_level_add_redux.script" state="Active" /></dependencies>
-              <type name="Optional" />
-            </pattern></patterns></dependencyType></typeDescriptor>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>

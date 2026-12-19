@@ -12,8 +12,8 @@ ANY, ONE, MAX1, ALL = 'SelectAny', 'SelectExactlyOne', 'SelectAtMostOne', 'Selec
 REC, OPT, REQ = 'Recommended', 'Optional', 'Required'
 
 # option: key, default, picture, (en name, ru name), (en text, ru text), [(folder, priority)]
-def o(key, default, picture, name, text, *folders, needs_file=None):
-    return dict(key=key, default=default, picture=picture, name=name, text=text, needs_file=needs_file,
+def o(key, default, picture, name, text, *folders):
+    return dict(key=key, default=default, picture=picture, name=name, text=text,
                 folders=[f if isinstance(f, tuple) else (f, 0) for f in folders])
 
 # A FOMOD plugin has one picture only (MO2 shows no more), so each option has exactly one.
@@ -81,9 +81,9 @@ PAGES = [
     (('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), {'map': 1}, [
         ('Redux × Meadow HD Map', 'Redux × Meadow HD Map', ANY, [
             o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
-                'The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Available only when that mod is installed and enabled in MO2; the mod is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
-                'HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Доступна, только если этот мод установлен и включён в MO2; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.'),
-              ('71 HD Map Redux X Meadow', 1), needs_file='gamedata\\scripts\\zzzzz_for_level_add_redux.script')])]),
+                'The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
+                'HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.'),
+              ('71 HD Map Redux X Meadow', 1))])]),
     (('HD PDA pictures', 'HD картинки КПК'), {}, [
         ('Pictures', 'Картинки', ANY, [
             o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), (
@@ -165,13 +165,7 @@ def option(lang, opt, flag):
     if picture:
         w(6, '<image path="fomod\\images\\%s" />' % picture)
     w(6, '<conditionFlags><flag name="%s">%s</flag></conditionFlags>' % flag)
-    if opt['needs_file']:    # usable only while the file exists in the MO2 data (the mod is installed and enabled)
-        w(6, '<typeDescriptor><dependencyType><defaultType name="NotUsable" /><patterns><pattern>')
-        w(7, '<dependencies operator="And"><fileDependency file="%s" state="Active" /></dependencies>' % opt['needs_file'])
-        w(7, '<type name="%s" />' % opt['default'])
-        w(6, '</pattern></patterns></dependencyType></typeDescriptor>')
-    else:
-        w(6, '<typeDescriptor><type name="%s" /></typeDescriptor>' % opt['default'])
+    w(6, '<typeDescriptor><type name="%s" /></typeDescriptor>' % opt['default'])
     w(5, '</plugin>')
 
 def step(name, conditions, groups):
