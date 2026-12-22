@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 2.10.1 by Expand</moduleName>
+  <moduleName>PDA Expanded 2.11.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -161,7 +161,7 @@
       <optionalFileGroups order="Explicit">
         <group name="Map Zoom" type="SelectAny"><plugins order="Explicit">
           <plugin name="Map Zoom">
-            <description>Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 27 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.</description>
+            <description>Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 15 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.</description>
             <image path="fomod\images\shot_map_zoom.jpg" />
             <conditionFlags><flag name="en_zoom">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -537,7 +537,7 @@
       <optionalFileGroups order="Explicit">
         <group name="Map Zoom" type="SelectAny"><plugins order="Explicit">
           <plugin name="Map Zoom (приближение карты)">
-            <description>Карту КПК можно приближать намного сильнее. Предел настраивается в MCM на странице PDA Expanded: от 6 (как в игре) до 30, по умолчанию 27. Изменение действует после перезапуска игры. Заменяет Advanced map scale in the PDA.</description>
+            <description>Карту КПК можно приближать намного сильнее. Предел настраивается в MCM на странице PDA Expanded: от 6 (как в игре) до 30, по умолчанию 15. Изменение действует после перезапуска игры. Заменяет Advanced map scale in the PDA.</description>
             <image path="fomod\images\shot_map_zoom.jpg" />
             <conditionFlags><flag name="ru_zoom">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>

@@ -1,12 +1,11 @@
--- PDA Expanded 2.10.1 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
+-- PDA Expanded 2.11.0 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
 -- news_manager.relocate_item is wrapped: while it runs, the item's section is kept. The engine shows a news without delay
--- at once, inside give_game_news, so on_news_received of that call sees it. The game's picture stays as a dimmed
--- background and the item icon is drawn over it, fitted, as a direct child of the message so it fades with it.
+-- at once, inside give_game_news, so on_news_received of that call sees it. The game's picture is painted
+-- black (a plain background) and the item icon is drawn over it, fitted, as a direct child of the message so it fades with it.
 -- Dialog messages (give_talk_message2, while talking) are not PDA notifications and stay as they are. Fixed, no MCM;
 -- never per frame, no save data.
 
 local TAG = "[PDAX]"
-local DIM = 70         -- brightness of the game's picture behind the item (0-255)
 local PAD = .1         -- free margin around the item icon, part of the picture's size
 
 local pending = nil    -- section of the item whose news is being sent
@@ -72,8 +71,8 @@ local function item_icon(message, icon, sec)
 	st:SetStretchTexture(true)
 	st:SetWndPos(vector2():set(pos.x + (bw - dw) / 2, pos.y + (bh - dh) / 2))
 	st:SetWndSize(vector2():set(dw, dh))
-	-- only the alpha is replaced while the message fades, so the colour stays
-	icon:SetTextureColor(GetARGB(255, DIM, DIM, DIM))
+	-- only the alpha is replaced while the message fades, so the black stays
+	icon:SetTextureColor(GetARGB(255, 0, 0, 0))
 end
 
 -- The engine draws this picture in "cover" mode: cropped to the shape of its box, measured in UI units. Those are not square

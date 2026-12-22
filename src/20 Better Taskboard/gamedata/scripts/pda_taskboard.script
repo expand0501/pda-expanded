@@ -9,7 +9,7 @@ local tasks_details = {}
 local tasks_details_capture_next = false
 local currently_processed_npc_id = nil
 local ASYNC_DEFAULT_STEP_DELAY_MS = 30
-local ASYNC_DEFAULT_BUDGET_MS = 5
+local ASYNC_DEFAULT_BUDGET_MS = 3
 local ASYNC_DEFAULT_NPC_PER_TICK = 1
 local ASYNC_DEFAULT_TASKS_PER_TICK = 10
 

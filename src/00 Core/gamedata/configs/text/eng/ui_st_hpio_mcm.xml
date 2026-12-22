@@ -33,6 +33,12 @@
 	<string id="ui_mcm_hpio_message_header_above_desc">
 		<text>HUD PDA messages: the picture, time and header form a row on top, the message text starts below the picture and uses the full width. Off = the text stands to the right of the picture. Applies to new messages.</text>
 	</string>
+	<string id="ui_mcm_hpio_message_header_brightness">
+		<text>Message header brightness</text>
+	</string>
+	<string id="ui_mcm_hpio_message_header_brightness_desc">
+		<text>Brightness of the header in HUD PDA messages (sender, faction and location, or the title), in percent. Higher = easier to read; about 55 = the original game. Applies to new messages.</text>
+	</string>
 	<string id="ui_mcm_hpio_quest_pictures">
 		<text>Exact quest item pictures</text>
 	</string>

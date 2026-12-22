@@ -98,9 +98,11 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   location" opens the map) and "coming" (2.5.4).
 - The tasklist acts directly only in Warfare or with a PDA model without the tab. No cancel button for tasks that
   can't be cancelled.
-- **MCM** `pdax_contacts/nearby_radius` 20-300 m (68; Expand, 2026-12-17). **Fixed**: 7 days, list update 5 s while
+- **MCM** `pdax_contacts/nearby_radius` 20-300 m (150; Expand, 2026-12-22). **Fixed**: 7 days, list update 5 s while
   open (its checkbox is kept in `axr_options.ltx`, `pdax_contacts/refresh`).
 - Phrases: Expand rewrites them himself in a later version. Mockup: `reports/contacts-mockup` in the workspace.
+
+- `pdax_tasks.show_on_map` uses the tasklist's sub tab when `ui_pda_map_tasks.script` exists, else switches to the game's map tab.
 
 ## Sniper reticle
 
@@ -155,6 +157,12 @@ less grain and sharpness at 30% strength; worn roads, concrete and
   `build_hd_sets.py`, rejected at 100%), mip levels included. Another strength: example first (`example_strength.py`). Check:
   `check_mix.py`. Keep both packages in `reports/`. `check_hd_sets.py` and `compare_light.py` fit the 0.2.4 builder (git) only.
 
+## Installer pages
+
+- Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
+  Expanded Notification Sounds, Map Zoom, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+- Pages exist once per language; files install through conditions that check language + option, so a hidden page installs nothing.
+
 ## Installer pictures
 
 game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; one picture per option, a FOMOD plugin cannot show more) for tasklist, contacts, taskboard, sounds (MCM), statistic, relations, notes, zoom, Living Devices and the far-away portraits; the rest are drawn by `tools/installer/pictures.py`. Missing real shots: `docs/installer-screenshots.md`.
@@ -165,7 +173,7 @@ game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; 
 Moved from `CLAUDE.md` 2026-12-22, unchanged text.
 
 - **MCM** `hpio/` (every option except the HD pictures): switches `quest_pictures`,
-  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (off),
+  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (off), `message_header_brightness` 30-100 (85),
   `brightness` 60-220 (140), `crosshair_opacity` 20-100 (60). `00 Core` (`hpio_mcm`, strings) is always installed;
   the page lists only installed parts; without the core the parts stay off.
 - Profile `Claude Test` (2026-12-16): no file of ours replaces a winning file of another mod, apart from the merged ones
@@ -182,6 +190,13 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
   layout starts at letterica16, UI Rework's at arial_14 (so -1 changes nothing there). Below 1024 px screen height the first three are equal.
 - Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
   time and caption are centred on the portrait (**fixed**, gap 3 units).
+- Header brightness (`message_header_brightness`): percent of (255, 232, 219); the game's `ui_5` (135, 123, 116) is 53% of it.
+- Two-row header (Expand, 2026-12-22; `pdax_news_header.script`, **fixed**): time + location, then patch + faction + name. Only for captions
+  "name, faction" whose end is a known `st_dyn_news_comm_<faction>_6` text. The caption holds no sender object, so the location comes from wraps of
+  `dynamic_news_helper.GetCommunityDescription` (index 6, called with the sender) and `GetPointDescription`, kept by name: it is the place at writing time
+  (news wait in a queue). Unknown, or older than 5 minutes (real time, **fixed**) = time alone. If building the rows fails, the one-row header stays (one log line). The caption widget is hidden, not changed: Wearable Devices and the message history read its text.
+  Patches `ui_mm_faction_*`; traders (community `trader`) get the patch of `faction` in their squad's
+  section (Expand, 2026-12-22), none when it is unknown; zombied has none.
 - Disabled mod 449 (Dynamic Aspect Ratio Tweaks) scales the same list; not checked together.
 
 ## Picture decisions
@@ -217,6 +232,12 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Contacts: button `btn_advance` in the task row (four buttons fill 458 of 476); `pdax_debt_row` for the debt of a cancelled task, whose giver is
   listed while it is open (`e.debts`). Conversations: `pdax_dialog.start(id, "ask" / "pay", giver)`, `start_debt(debt, giver)`.
 - `pdax_tasks.pda_allowed()` = true; part 80 replaces it with its PDA model rule.
+
+### More pay (Expand, 2026-12-22; Immersive Tasks 1.4.0; not run in game)
+
+- After a turn-in `pdax_dialog.more_pay` adds the lines of `imt_bargain.options()` (acts "bargain", "threat"); `imt_bargain.try` answers. Rules,
+  words and settings are theirs. Only in Contacts, not when the tasklist turns in directly, and not with the unknown contact (its id 0 is the player).
+- `pdax_tasks.pay_item_compensation` pays through `imt_bargain.pay_uncounted`: money for items is no base for the extra pay.
 
 ## PDA Screen Shader
 

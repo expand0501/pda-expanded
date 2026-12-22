@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.11.0
+
+Not tested in game (offline unit tests only).
+
+- PDA notifications on the HUD: messages from a person have a header of two rows: time and the sender's location, then the faction patch, faction and name. Titles without a sender ("New task") keep their one row.
+- PDA notifications on the HUD: the header is brighter. MCM: new slider "Message header brightness" (General page, 30-100%, default 85; about 55 is the original game).
+- PDA notifications "Item received" and "Item lost": the game's picture (box with arrows) no longer shows behind the item's icon; the background is plain black.
+- Better Contacts, with Immersive Tasks 1.4.0: after a job is turned in you can bargain with the client or threaten him for more pay. The rules and MCM settings are in Immersive Tasks.
+- Better Taskboard: finding targets for bounty offers is much less work (it goes through the squads instead of every object id), for less stutter when the board refreshes. The rules for targets are the same.
+- New MCM defaults: map zoom 15 (was 27), reward compensation 50% (was 40%), Better Contacts "Nearby" radius 150 m (was 68 m), Better Taskboard "Work limit per step" 3 ms (was 6 ms: smoother, the list fills more slowly). Values already saved in MCM stay.
+
 ## 2.10.1
 
 Not tested in game (pictures only; no script changed since 2.10.0).

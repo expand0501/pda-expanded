@@ -9,7 +9,7 @@ config = {
 	debug_mode = false,
 	async_refresh = true,
 	async_step_delay_ms = 15,
-	async_budget_ms = 6,
+	async_budget_ms = 3,
 	async_npc_per_tick = 1,
 	async_tasks_per_tick = 10
 }

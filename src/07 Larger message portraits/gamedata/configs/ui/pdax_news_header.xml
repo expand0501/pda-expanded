@@ -1,0 +1,9 @@
+<w>
+	<!-- Two-row header of HUD PDA messages: pdax_news_header.script sets texts, font, colour, positions and sizes -->
+	<patch x="0" y="0" width="1" height="1" stretch="1">
+		<texture>ui_mm_faction_stalker</texture>
+	</patch>
+	<line x="0" y="0" width="1" height="1">
+		<text font="letterica16" color="ui_1"/>
+	</line>
+</w>

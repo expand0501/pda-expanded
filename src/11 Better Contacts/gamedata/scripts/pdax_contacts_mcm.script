@@ -1,5 +1,5 @@
--- PDA Expanded 2.10.1 by Expand: MCM page of Better Contacts
-NEARBY_RADIUS = 68		-- metres: the range of the game's PDA (device_pda)
+-- PDA Expanded 2.11.0 by Expand: MCM page of Better Contacts
+NEARBY_RADIUS = 150		-- metres; the game's own PDA (device_pda): 68
 
 function mcm_page()
 	return { id = "pdax_contacts", sh = true, gr = {

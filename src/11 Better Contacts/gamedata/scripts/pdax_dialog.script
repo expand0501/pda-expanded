@@ -1,11 +1,11 @@
--- PDA Expanded 2.10.1 by Expand: Contacts, the conversation about a task
+-- PDA Expanded 2.11.0 by Expand: Contacts, the conversation about a task
 -- A copy of the game's own finish and cancel dialogues (dialog_manager.dm_init_dynamic_task_completed_dialog and
 -- ..._cancel_dialog), which need the NPC to be near. Same texts, and the task is finished or cancelled at the same line.
 -- Tasks that can't be finished remotely get an invitation to come in person instead.
 --
 -- Conversation: { task_id (nil for a debt), title, ref (advance to pay back), giver, log = { { me, text } }, replies = { { text, act } }, closed, show_map, processing }
 
--- luacheck: globals imt_advance
+-- luacheck: globals imt_advance imt_bargain
 local tr = game.translate_string
 
 local function say(talk, me, text)
@@ -50,6 +50,18 @@ local function no_answer(talk, task, mode)
 	reply(talk, tr("st_pdax_ct_close"), "close")
 end
 
+-- Immersive Tasks (optional): the player can bargain or threaten for more pay; the words and rules are its own (imt_bargain).
+-- The engine processes the task later, so it is still in progress here. Not with the unknown contact: its id 0 is the player.
+local function more_pay(talk, task_id)
+	if talk.giver.id == 0 or not (imt_bargain and imt_bargain.options) then
+		return
+	end
+	imt_bargain.begin(task_id, talk.giver.id)
+	for _, option in ipairs(imt_bargain.options()) do
+		reply(talk, option.text, option.kind)
+	end
+end
+
 local function finish(talk, task)
 	say(talk, true, tr("st_ordered_task_query_finished"))
 	local ok, reason = pdax_tasks.can_turn_in(task)
@@ -72,6 +84,7 @@ local function finish(talk, task)
 			talk.processing = task.id
 			say(talk, false, answer and answer.text or text)
 			reply(talk, tr("dm_universal_actor_exit_thanks"), "close")
+			more_pay(talk, task.id)
 			return
 		elseif answer then
 			say(talk, false, answer.text)
@@ -204,6 +217,11 @@ function choose(talk, i)
 			_, text = imt_advance.pay(talk.ref)
 		end
 		say(talk, false, text)
+		reply(talk, tr("st_pdax_ct_close"), "close")
+		return
+	end
+	if r.act == "bargain" or r.act == "threat" then
+		say(talk, false, imt_bargain.try(r.act))
 		reply(talk, tr("st_pdax_ct_close"), "close")
 		return
 	end

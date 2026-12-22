@@ -1,4 +1,4 @@
--- PDA Expanded 2.10.1 by Expand: MCM page and settings
+-- PDA Expanded 2.11.0 by Expand: MCM page and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() and has no on_mcm_load of its own.
 
@@ -6,10 +6,11 @@ local defaults = {
 	lower_pda_key = DIK_keys.DIK_R,
 	lower_pda_key_alone = true,
 	sun_glare_fix = true,
-	map_zoom = 27,
+	map_zoom = 15,
 	portrait_scale = 1,
 	message_font_size = 0,
 	message_header_above = false,
+	message_header_brightness = 85,
 	quest_pictures = true,
 	offline_portraits = true,
 	frames = true,
@@ -52,6 +53,7 @@ local function general_page()
 		add(track("portrait_scale", 0.5, 3, 0.25, 1))
 		add(track("message_font_size", -1, 4, 1))
 		add(check("message_header_above"))
+		add(track("message_header_brightness", 30, 100, 5))
 	end
 	if zzz_quest_item_pictures then add(check("quest_pictures")) end
 	if trop_offline_portraits then add(check("offline_portraits")) end

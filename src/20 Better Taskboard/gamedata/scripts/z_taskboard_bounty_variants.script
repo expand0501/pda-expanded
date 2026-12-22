@@ -3,6 +3,7 @@
 -- selectable pool per task so the UI can switch targets before accepting.
 
 local MAX_VARIANTS = 3
+local EMPTY_MS = 5000	-- an offer without a target is not searched again for this long (real time); a refresh always searches
 
 local faction_list = {
 	"stalker",
@@ -41,6 +42,7 @@ local bounty_variants = {}
 local bounty_selected = {}
 local bounty_params = {}
 local bounty_owned_squads = {}
+local bounty_empty = {}	-- task id -> time_global() of the last search that found nobody
 
 local function visible_variant_limit()
 	local configured = pda_taskboard and pda_taskboard.config and tonumber(pda_taskboard.config.bounty_variant_count)
@@ -197,19 +199,25 @@ local function build_variants(task_id, p)
 	local additional_blacklist = selected_blacklist()
 	local sim = alife()
 
-	for id = 1, 65534 do
+	local function check(id)
 		local se_obj = sim:object(id)
-		if se_obj then
-			local relation = candidate_relation(id, se_obj, faction_lookup)
-			if relation and is_smart_valid(se_obj.group_id) then
-				local map = level_of(se_obj)
-				if map and not blacklisted_maps[map] and not (additional_blacklist and additional_blacklist[map]) then
-				if p[3] == "true" and not simulation_objects.is_on_the_nearby_level(sim:actor(), se_obj) then
-					other[relation][#other[relation] + 1] = id
-				else
-					valid[relation][#valid[relation] + 1] = id
-				end
-				end
+		local relation = se_obj and candidate_relation(id, se_obj, faction_lookup)
+		if not relation or not is_smart_valid(se_obj.group_id) then return end
+
+		local map = level_of(se_obj)
+		if not map or blacklisted_maps[map] or (additional_blacklist and additional_blacklist[map]) then return end
+
+		local far = p[3] == "true" and not simulation_objects.is_on_the_nearby_level(sim:actor(), se_obj)
+		local list = (far and other or valid)[relation]
+		list[#list + 1] = id
+	end
+
+	-- A target must be in a squad (candidate_relation), so the game's squad list holds them all: no scan of every object.
+	for squad_id in pairs(SIMBOARD.squads) do
+		local squad = sim:object(squad_id)
+		if squad and squad.squad_members then
+			for member in squad:squad_members() do
+				check(member.id)
 			end
 		end
 	end
@@ -225,6 +233,7 @@ local function build_variants(task_id, p)
 end
 
 local function variant_list(task_id, p)
+	local refresh = p ~= nil
 	if p then
 		bounty_params[task_id] = copy_params(p)
 	else
@@ -250,7 +259,11 @@ local function variant_list(task_id, p)
 		end
 	end
 
+	local now, empty_at = time_global(), bounty_empty[task_id]
+	if not refresh and empty_at and now - empty_at < EMPTY_MS then return {} end
+
 	list = build_variants(task_id, p)
+	bounty_empty[task_id] = #list == 0 and now or nil
 	bounty_variants[task_id] = list
 	bounty_selected[task_id] = 1
 	return list
@@ -409,6 +422,7 @@ function ClearTask(task_id)
 	bounty_variants[task_id] = nil
 	bounty_selected[task_id] = nil
 	bounty_params[task_id] = nil
+	bounty_empty[task_id] = nil
 	bounty_owned_squads[task_id] = nil
 end
 

@@ -5,12 +5,12 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 
 ## Decisions (Expand, 2026-12-16)
 
-- Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Map Zoom, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+- Installer page order, conditions, credits: `docs/notes.md`, "Installer pages". Part 65 is hidden from the installer since 2.8.2 (Expand, 2026-12-20):
+  sources stay in `src/65`, no option installs them. Always installed, no option: 03 and 07 (MCM sets them).
 - All authors gave permission for the merged parts (Expand, 2026-12-16), Catspaw (65) and DeadEnvoy (map ground, 70-71) included.
-- Reward: only tasks turned in from the PDA. **MCM** `pda_map_tasks/compensation_percent` (40); **fixed**: one message,
+- Reward: only tasks turned in from the PDA. **MCM** `pda_map_tasks/compensation_percent` (50); **fixed**: one message,
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
-- Map zoom: **MCM** `hpio/map_zoom` 6-30 (27).
+- Map zoom: **MCM** `hpio/map_zoom` 6-30 (15).
 - HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
   `tools/hdmap/import_maps.py`, never edit by hand. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
@@ -34,18 +34,16 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 100 Living Devices patch. Folder numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
-  after a version change; `tools/installer/pictures.py` draws the pictures. Pages exist once per language; files install
-  through conditions that check language + option, so a hidden page installs nothing.
+  after a version change; `tools/installer/pictures.py` draws the pictures.
 - 10: `ui_pda_map_tasks.script` is ours now (from PDA My Tasks2). Its `pda.set_active_subdialog` hook is added on
   `actor_on_first_update`: Fatal Error's own hook (on_game_load) doesn't call earlier ones for `eptTasks`.
 - Givers: `pdax_task_giver.script` remembers the NPC of the open dialog for tasks given without one (save key
   `pdax_task_givers`). Never write `task_giver_id` itself. **Fixed**, no MCM. Details: `docs/notes.md`, "Task givers".
 - 10 and 11 are separate installer options, both on, each works alone (Expand). 12 holds `pdax_tasks` (rules, map spots, `show_on_map`,
-  time texts), `pdax_task_giver`, the reward message and the Better Tasklist MCM page (also the rules for Contacts); 11 has its own page. 10 checks for `pdax_contacts.script` (without it its buttons act at once);
-  `pdax_tasks.show_on_map` uses the tasklist's sub tab when `ui_pda_map_tasks.script` exists, else switches to the game's map tab.
+  time texts), `pdax_task_giver`, the reward message and the Better Tasklist MCM page (also the rules for Contacts); 11 has its own page. 10 checks for `pdax_contacts.script` (without it its buttons act at once).
 - Contacts (11): `ui_pdax_contacts` (window, replaces `ui_pda_contacts_tab.get_ui`), `pdax_contacts` (people, save
   key `pdax_contacts`), `pdax_dialog` (conversation), `pdax_tasks`. Every remote finish and cancel goes through a
-  conversation there. **MCM** `pdax_contacts/nearby_radius` 20-300 m (68), `turn_in_item_tasks`. Phrases: edit
+  conversation there. **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit
   `tools/contacts/phrases.txt`, then run `make_lines.py`, never the XML. Suite: `pdaxct`. Rules, fixed values:
   `docs/notes.md`, "Contacts".
 - Reward hook: `news_manager.relocate_money` is swapped during the task callback, payments stay untouched, because Yellow Stash
@@ -74,8 +72,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Text fit (20): options are `pda_taskboard/text_fit_*`; `moved_from` in `taskboard_text_fit_mcm` brings old values over.
 - Notes icon: `tools/make_notes_icon.py`.
 - Item notifications (00, `pdax_news_items`; Expand): wraps `news_manager.relocate_item` ("in" and "out"; not while
-  talking) and draws the item's icon over the dimmed game picture in `on_news_received`. **Fixed**, no MCM.
-- HUD messages (07; not tested in game), **MCM** `hpio/message_font_size`, `message_header_above` (off): `docs/notes.md`, "HUD messages".
+  talking) and draws the item's icon in `on_news_received` over the game picture painted black (Expand, 2026-12-22; was dimmed). **Fixed**, no MCM.
+- HUD messages (07; not tested in game), **MCM** `hpio/message_font_size`, `message_header_above` (off), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
 - Tests: `tests/unit` (offline; run by `lua-test.ps1`).
 
 ### Pictures (01-09)
@@ -109,7 +107,8 @@ Generators: `tools/` (01, 09), `tools/quest-items/` (02), `tools/frames/` (04), 
 - PDA Screen Shader (2.10.0): not tested in game; no installer picture (needs a screenshot); author's name missing in the credits; confirm the permission before publishing.
 - In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. Older checks: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- `docs/reviews/`: 2026-12-17 (2.5.6) findings 4 and 7 open; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
+- `docs/reviews/`: 2026-12-22 (2.11.0) all fixed; 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
+- 2.11.0: not run in game; test list in its review.
 - MO2 live link `PDA Expanded - 10 Better Tasklist (Claude live)` needs links for 11 and 12 too.
 - Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Their MO2 live mods `PDA Notification Sounds` and
   `SoC style PDA statistic window (Claude live)` point at nothing: Expand removes them. GitHub repos unchanged.

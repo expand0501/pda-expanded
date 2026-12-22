@@ -40,6 +40,7 @@ shared.slaxml = T.load_script(DXML .. "slaxml", shared)
 local shift, ui_rework, above = 0, false, false
 shared.hpio_mcm = { get = function(key) 
 	if key == "message_header_above" then return above end
+	if key == "message_header_brightness" then return 100 end
 	return key == "message_font_size" and shift or 1
 end }
 shared.device = function() return { width = 1920, height = 1080 } end
@@ -48,6 +49,34 @@ local received
 shared.RegisterScriptCallback = function(name, f)
 	if name == "on_xml_read" then handler = f else received = f end
 end
+shared.GetARGB = function(_, r, g, b) return r .. "," .. g .. "," .. b end
+shared.IsStalker = function(obj) return obj.stalker end
+shared.get_object_community = function(obj) return obj.community end
+shared.get_object_squad = function(obj) return obj.squad and { section_name = function() return obj.squad end } end
+shared.ini_sys = { r_string_ex = function(_, section) return section == "doctor_squad" and "ecolog" or nil end }
+shared.game = { translate_string = function(id)
+	return ({ st_dyn_news_comm_ecolog_6 = "Ecologist", st_dyn_news_comm_zombied_6 = "Zombie",
+		st_dyn_news_comm_trader_6 = "Trader" })[id] or id
+end }
+shared.dynamic_news_helper = {
+	GetPointDescription = function(obj) return obj.place end,
+	GetCommunityDescription = function() return "Ecologist" end,
+}
+local made
+local clock, broken, log = 0, false, {}
+shared.time_global = function() return clock end
+shared.printf = function(fmt) log[#log + 1] = fmt end
+shared.CScriptXmlInit = function()
+	local function init(_, id)
+		local w = shared.new_widget(0, 0, 1, 1)
+		w.id = id
+		made[#made + 1] = w
+		return w
+	end
+	return { ParseFile = function() end, InitStatic = init, InitTextWnd = init }
+end
+shared.pdax_news_header = T.load_script("../../07 Larger message portraits/gamedata/scripts/pdax_news_header", shared)
+shared.pdax_news_header.on_game_start()
 local part = T.load_script("../../07 Larger message portraits/gamedata/scripts/modxml_zzz_pdamps_portrait", shared)
 part.on_xml_read()
 part.on_game_start()
@@ -115,8 +144,124 @@ local function widget(x, y, w, h)
 		GetWidth = function(s) return s.w end,
 		GetHeight = function(s) return s.h end,
 		AdjustHeightToText = function(s) s.h = 27 end,
+		GetText = function(s) return s.text or "" end,
+		SetText = function(s, text) s.text = text end,
+		SetTextColor = function(s, c) s.color = c end,
+		GetFont = function() return "font" end,
+		SetFont = function(s, f) s.font = f end,
+		SetEllipsis = function() end,
+		InitTexture = function(s, id) assert(not broken, "broken") s.texture = id end,
+		SetStretchTexture = function() end,
+		Show = function(s, on) s.hidden = not on end,
 	}
 end
+shared.new_widget = widget
+
+local function send(caption, icon_h)
+	made = {}
+	local w = { message = widget(0, 0, 994, 83), time = widget(46, 0, 25, 14), caption = widget(75, 0, 408, 14),
+		msg = widget(46, 20, 500, 60) }
+	w.caption.text = caption
+	received(w.message, w.time, w.caption, w.msg, widget(0, 0, 41, icon_h or 29))
+	return w
+end
+
+local function near(a, b) T.ok(math.abs(a - b) < 0.01, tostring(a) .. " ~= " .. tostring(b)) end
+
+local ROW2 = 27 * 1.4
+
+T.test("sender: time and location, then patch, faction and name; the caption keeps its text", function()
+	shift = 0
+	local npc = { stalker = true, place = "in Cordon,", character_name = function() return "Dr. Who, Jr" end }
+	T.eq(shared.dynamic_news_helper.GetCommunityDescription(npc, 6), "Ecologist")
+	local w = send("Dr. Who, Jr, Ecologist")
+	T.eq(#made, 3)
+	local place, patch, name = made[1], made[2], made[3]
+	T.eq(place.text, "In Cordon")
+	T.eq(place.x, 75)
+	T.eq(place.y, 0)
+	T.eq(place.color, "255,232,219")
+	T.eq(patch.texture, "ui_mm_faction_ecolog")
+	T.eq(patch.x, 46)
+	T.eq(patch.y, 28)
+	near(patch.w * 1920 / 1024, patch.h * 1080 / 768)
+	T.eq(name.text, "Ecologist, Dr. Who, Jr")
+	near(name.x, 46 + patch.w + 4)
+	T.eq(w.caption.hidden, true)
+	T.eq(w.caption.text, "Dr. Who, Jr, Ecologist")
+	near(w.msg.y, 28 + ROW2 + 3)
+	near(w.message.h, w.msg.y + 60 + 3)
+end)
+
+T.test("sender: unknown location, faction without a patch, header above", function()
+	above = true
+	local w = send("Vasya, Zombie", 100)
+	above = false
+	T.eq(#made, 1)
+	T.eq(made[1].text, "Zombie, Vasya")
+	T.eq(made[1].x, 46)
+	near(w.time.y, (100 - 55) / 2)
+	near(made[1].y, w.time.y + 28)
+	T.eq(w.msg.y, 103)
+end)
+
+T.test("a trader gets the patch of their squad's faction, none when it is unknown", function()
+	for _, case in ipairs({ { "doctor_squad", "ui_mm_faction_ecolog" }, { "other_squad" }, {} }) do
+		shared.dynamic_news_helper.GetCommunityDescription({ stalker = true, community = "trader", squad = case[1],
+			place = "in Bar", character_name = function() return "Doc" end }, 6)
+		send("Doc, Trader")
+		T.eq(#made, case[2] and 3 or 2)
+		T.eq(made[2].texture, case[2])
+		T.eq(made[#made].text, "Trader, Doc")
+	end
+end)
+
+T.test("no sender: one row as before, only brighter", function()
+	for _, caption in ipairs({ "New task", "Obituary, page 2", "" }) do
+		local w = send(caption)
+		T.eq(#made, 0)
+		T.eq(w.caption.hidden, nil)
+		T.eq(w.caption.color, "255,232,219")
+		T.eq(w.msg.y, 20)
+	end
+end)
+
+T.test("locations: Russian first letter, missing texts, monsters", function()
+	local function place_of(place, stalker)
+		shared.dynamic_news_helper.GetPointDescription({ stalker = stalker, place = place, character_name = function() return "Petr" end })
+		send("Petr, Zombie")
+		return made[2] and made[1].text
+	end
+	T.eq(place_of("\237\224 \202", true), "\205\224 \202")
+	T.eq(place_of("st_dyn_news_nil", true), nil)
+	T.eq(place_of("in Bar", false), nil)
+end)
+
+T.test("a location older than five minutes is unknown", function()
+	local npc = { stalker = true, place = "in Bar", character_name = function() return "Old" end }
+	shared.dynamic_news_helper.GetPointDescription(npc)
+	clock = 5 * 60 * 1000
+	send("Old, Zombie")
+	T.eq(made[1].text, "In Bar")
+	clock = clock + 1
+	send("Old, Zombie")
+	T.eq(#made, 1)
+	T.eq(made[1].text, "Zombie, Old")
+end)
+
+T.test("an error while the rows are built: the game's one row, one log line", function()
+	shared.dynamic_news_helper.GetPointDescription({ stalker = true, place = "in Bar", character_name = function() return "Eve" end })
+	broken, log = true, {}
+	for _ = 1, 2 do
+		local w = send("Eve, Ecologist")
+		T.eq(#made, 2)
+		for _, wnd in ipairs(made) do T.eq(wnd.hidden, true) end
+		T.eq(w.caption.hidden, false)
+		T.eq(w.msg.y, 20)
+	end
+	broken = false
+	T.eq(#log, 1)
+end)
 
 T.test("a caption taller than its row pushes the text down and the message grows", function()
 	for _, s in ipairs({ 0, 3 }) do

@@ -1,4 +1,4 @@
--- PDA Expanded 2.10.1 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 2.11.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
@@ -63,7 +63,7 @@ local turn_in_excluded_functors = {
 }
 
 local defaults = {
-	compensation_percent = 40,
+	compensation_percent = 50,
 	turn_in_item_tasks = false,
 }
 
@@ -144,7 +144,9 @@ local function pay_item_compensation(section_d)
 	local amount = math.floor(value * percent / 100)
 	log_debug("compensation: item %s | cost=%s | %s percent -> %s", section_d, value, percent, amount)
 	if amount > 0 then
-		dialogs.relocate_money(db.actor, amount, "in")
+		-- Immersive Tasks' bargaining counts the pay of a job, without items
+		local pay = imt_bargain and imt_bargain.pay_uncounted or dialogs.relocate_money
+		pay(db.actor, amount, "in")
 	end
 end
 
@@ -244,11 +246,6 @@ function collect_tasks()
 	return list
 end
 
--- Same check as the "I finished the task" dialog (axr_task_manager.get_first_finished_task):
--- the task is at its stage_complete stage, default 254
--- Same rules as the vanilla "I want to cancel the task" dialog (axr_task_manager ongoing_tasks),
--- without the "only at the task giver" restriction: can_cancel is not false and the task has not
--- reached its stage_complete (default 255). Storyline tasks are never cancelled from the PDA.
 -- Task conditions are done and it waits to be turned in: same check as the vanilla
 -- "I finished the task" dialog (stage == stage_complete, default 254). Spy tasks complete
 -- one stage earlier (as in Fair Autocomplete). Remote turn in restrictions don't apply here.
@@ -265,6 +262,9 @@ function is_task_ready(task)
 	return obj.stage ~= nil and obj.stage == stage_complete
 end
 
+-- Same rules as the vanilla "I want to cancel the task" dialog (axr_task_manager ongoing_tasks),
+-- without the "only at the task giver" restriction: can_cancel is not false and the task has not
+-- reached its stage_complete (default 255). Storyline tasks are never cancelled from the PDA.
 function can_cancel(task)
 	local id = task.id
 	local obj = task.obj
@@ -365,6 +365,8 @@ function pda_allowed()
 	return true
 end
 
+-- Same check as the "I finished the task" dialog (axr_task_manager.get_first_finished_task):
+-- the task is at its stage_complete stage, default 254
 function can_turn_in(task)
 	local id = task.id
 	local obj = task.obj

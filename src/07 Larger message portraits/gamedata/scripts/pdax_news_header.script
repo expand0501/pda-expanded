@@ -1,0 +1,171 @@
+-- PDA Expanded 2.11.0 by Expand: two-row header of HUD PDA messages from a person
+-- Row 1: time and the sender's location; row 2: faction patch, faction, name. Messages without a sender keep their one row.
+-- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
+-- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
+-- So it is where the sender was when the message was written. Unknown location = row 1 shows the time alone. A location
+-- older than PLACE_MS counts as unknown: some scripts build the caption themselves and would show an old one.
+-- The game's caption keeps its text and is only hidden: other mods and the message history read it.
+
+local TAG = "[HPIO]"
+local GAP = 1			-- between the rows
+local PATCH_GAP = 4		-- between the patch and the faction
+local PATCH_SCALE = 1.4		-- patch height / text height
+local PLACE_MS = 5 * 60 * 1000	-- real time; news wait in a queue for seconds
+
+-- "actor" is left out: its text is the loners' one. Zombied have no patch; traders get the one of their squad's faction.
+local FACTIONS = { "stalker", "bandit", "csky", "dolg", "freedom", "killer", "army", "ecolog", "monolith", "renegade", "greh",
+	"isg", "zombied", "trader" }
+local NO_PATCH = { zombied = true, trader = true }
+
+local places = {}	-- sender's name -> { text = location, time = time_global() }; one per NPC heard of since the last load
+local trader_faction = {}	-- trader's name -> faction of their squad
+local xml
+local logged = {}	-- message format -> true
+
+local function log_once(fmt, ...)
+	if logged[fmt] then return end
+	logged[fmt] = true
+	printf("! " .. TAG .. " " .. fmt, ...)
+end
+
+-- The location texts are parts of a sentence ("in Cordon, near the mill"): first letter in upper case (windows-1251).
+local function as_header(text)
+	text = text:gsub("[%s,]+$", "")
+	local b = text:byte()
+	if not b or text:find("st_dyn_", 1, true) then return nil end	-- a place without a text
+	if (b >= 97 and b <= 122) or b >= 224 then
+		b = b - 32
+	elseif b == 184 then
+		b = 168
+	end
+	return string.char(b) .. text:sub(2)
+end
+
+-- Traders are in the community "trader"; which faction they belong to stands only in their squad's section. The squad's
+-- player_id is no use: warfare sets it to "trader" too.
+local function squad_faction(obj)
+	local squad = get_object_squad(obj)
+	return squad and ini_sys:r_string_ex(squad:section_name(), "faction")
+end
+
+local function remember(obj, place)
+	if not (obj and IsStalker(obj)) then return end
+	local name = obj:character_name()
+	local text = type(place) == "string" and as_header(place)
+	places[name] = text and { text = text, time = time_global() } or nil
+	trader_faction[name] = get_object_community(obj) == "trader" and squad_faction(obj) or nil
+end
+
+local function install()
+	local helper = dynamic_news_helper
+	local point, community = helper and helper.GetPointDescription, helper and helper.GetCommunityDescription
+	if not (point and community) then
+		log_once("dynamic_news_helper has changed, messages show no sender location")
+		return
+	end
+	helper.GetPointDescription = function(obj, ...)
+		local place = point(obj, ...)
+		local ok, err = pcall(remember, obj, place)
+		if not ok then log_once("sender location failed: %s", tostring(err)) end
+		return place
+	end
+	-- index 6 = the faction text of a caption, asked for with the sender
+	helper.GetCommunityDescription = function(obj, index, ...)
+		if index == 6 then
+			local ok, err = pcall(function() remember(obj, point(obj)) end)
+			if not ok then log_once("sender location failed: %s", tostring(err)) end
+		end
+		return community(obj, index, ...)
+	end
+end
+
+local function place_of(name)
+	local place = places[name]
+	if place and time_global() - place.time <= PLACE_MS then return place.text end
+end
+
+-- "name, faction" -> name, faction text, community; nil for every other caption
+function split(caption)
+	local name, faction = (caption or ""):match("^(.+),%s*([^,]-)%s*$")
+	if not name or faction == "" then return nil end
+	for _, community in ipairs(FACTIONS) do
+		if game.translate_string("st_dyn_news_comm_" .. community .. "_6") == faction then
+			return name, faction, community
+		end
+	end
+end
+
+local function line(made, message, caption_text, text, x, color)
+	local wnd = xml:InitTextWnd("line", message)
+	made[#made + 1] = wnd
+	wnd:SetFont(caption_text:GetFont())
+	wnd:SetText(text)
+	wnd:SetTextColor(color)
+	wnd:SetEllipsis(true)
+	wnd:SetWndSize(vector2():set(math.max(1, message:GetWidth() - x), 1))
+	wnd:AdjustHeightToText()
+	return wnd
+end
+
+local function move(wnd, x, y)
+	wnd:SetWndPos(vector2():set(x, y))
+end
+
+-- made: receives every window that is created
+local function build_rows(made, message, time_text, caption_text, color)
+	local name, faction, community = split(caption_text:GetText())
+	if not name then return nil end
+	if not xml then
+		xml = CScriptXmlInit()
+		xml:ParseFile("pdax_news_header.xml")
+	end
+	time_text:AdjustHeightToText()
+	local left, row1 = time_text:GetWndPos().x, time_text:GetHeight()
+	local place, place_x = place_of(name), caption_text:GetWndPos().x
+	local place_wnd = place and line(made, message, caption_text, place, place_x, color)
+
+	if community == "trader" then community = trader_faction[name] or community end
+	local patch = not NO_PATCH[community] and community
+	caption_text:AdjustHeightToText()
+	local text_h = caption_text:GetHeight()
+	local row2, name_x, patch_wnd = text_h, left, nil
+	if patch then
+		local dev = device()
+		row2 = text_h * PATCH_SCALE
+		-- UI units are 1024x768 stretched to the screen: this width makes the patch square in pixels
+		local w = row2 * (dev.height * 1024) / (dev.width * 768)
+		patch_wnd = xml:InitStatic("patch", message)
+		made[#made + 1] = patch_wnd
+		patch_wnd:InitTexture("ui_mm_faction_" .. patch)
+		patch_wnd:SetStretchTexture(true)
+		patch_wnd:SetWndSize(vector2():set(w, row2))
+		name_x = left + w + PATCH_GAP
+	end
+	local name_wnd = line(made, message, caption_text, faction .. ", " .. name, name_x, color)
+	caption_text:Show(false)
+
+	return row1 + GAP + row2, function(y)
+		move(time_text, left, y)
+		if place_wnd then move(place_wnd, place_x, y) end
+		y = y + row1 + GAP
+		if patch_wnd then move(patch_wnd, left, y) end
+		move(name_wnd, name_x, y + (row2 - text_h) / 2)
+	end
+end
+
+-- Builds the two rows and hides the game's caption. Returns their height and a function that places them at a height;
+-- nil when the message has no sender or the rows failed (the game's one row stays).
+function build(message, time_text, caption_text, color)
+	local made = {}
+	local ok, height, place = pcall(build_rows, made, message, time_text, caption_text, color)
+	if ok then return height, place end
+	log_once("message header failed: %s", tostring(height))
+	for _, wnd in ipairs(made) do
+		wnd:Show(false)
+	end
+	caption_text:Show(true)
+end
+
+function on_game_start()
+	install()
+end

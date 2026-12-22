@@ -33,6 +33,12 @@
 	<string id="ui_mcm_hpio_message_header_above_desc">
 		<text>Сообщения КПК на экране: картинка, время и заголовок стоят в строке сверху, текст сообщения начинается под картинкой и занимает всю ширину. Выкл. = текст справа от картинки. Действует на новые сообщения.</text>
 	</string>
+	<string id="ui_mcm_hpio_message_header_brightness">
+		<text>Яркость заголовка сообщений</text>
+	</string>
+	<string id="ui_mcm_hpio_message_header_brightness_desc">
+		<text>Яркость заголовка в сообщениях КПК на экране (отправитель, группировка и место или название), в процентах. Больше = легче читать; около 55 = как в оригинальной игре. Действует на новые сообщения.</text>
+	</string>
 	<string id="ui_mcm_hpio_quest_pictures">
 		<text>Картинки нужных предметов</text>
 	</string>

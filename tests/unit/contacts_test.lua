@@ -203,6 +203,11 @@ local function talk_setup(rules)
 			take = function(id) w.calls[#w.calls + 1] = "take " .. id return true, "taken" end,
 			pay = function(ref) w.calls[#w.calls + 1] = "pay " .. ref return true, "returned" end,
 		},
+		imt_bargain = {
+			begin = function(id, giver) w.calls[#w.calls + 1] = "begin " .. id .. " " .. giver end,
+			options = function() return w.options or {} end,
+			try = function(kind) w.calls[#w.calls + 1] = "try " .. kind return "his answer" end,
+		},
 		pdax_contacts = { line = function(kind, faction) return kind .. ":" .. faction end },
 		pdax_tasks = {
 			get_task = function(id) return not w.gone[id] and tasks[id] or nil end,
@@ -240,9 +245,29 @@ T.test("finish: the task is completed at the NPC's line, with the task's own tex
 	local w = talk_setup({ a = { finish = true } })
 	local t = w.env.start("a", "finish", w.giver)
 	T.eq(w.log(t), "me st_ordered_task_query_finished|npc done_a")
-	T.eq(table.concat(w.calls, ","), "finish a")
+	T.eq(table.concat(w.calls, ","), "finish a,begin a 5")
 	T.eq(t.processing, "a")
 	T.eq(w.acts(t), "close")
+end)
+
+T.test("more pay: Immersive Tasks' lines after a finished task, one try, then the talk ends", function()
+	local w = talk_setup({ a = { finish = true } })
+	w.options = { { kind = "bargain", text = "more" }, { kind = "threat", text = "or else" } }
+	local t = w.env.start("a", "finish", w.giver)
+	T.eq(w.acts(t), "close,bargain,threat")
+	w.gone.a = true -- the engine has processed the task
+	w.env.choose(t, 3)
+	T.eq(w.log(t), "me st_ordered_task_query_finished|npc done_a|me or else|npc his answer")
+	T.eq(w.calls[#w.calls], "try threat")
+	T.eq(w.acts(t), "close")
+end)
+
+T.test("more pay: not from the unknown contact", function()
+	local w = talk_setup({ a = { finish = true } })
+	w.options = { { kind = "bargain", text = "more" } }
+	w.giver.id = 0
+	T.eq(w.acts(w.env.start("a", "finish", w.giver)), "close")
+	T.eq(table.concat(w.calls, ","), "finish a")
 end)
 
 T.test("finish a task of Immersive Tasks: the giver answers in his own words", function()
