@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_pda_screen_shader">
+		<text>PDA Screen Shader</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_title">
+		<text>PDA Screen Shader</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_credits">
+		<text>CRT lines and glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_enabled">
+		<text>Enable effect</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_enabled_desc">
+		<text>Turns all CRT and glass effects on or off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_pda">
+		<text>Apply to 3D PDA</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_pda_desc">
+		<text>Effects on the PDA in your hands, Fatal Error PDAs included.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_vektor">
+		<text>Apply to Vektor watch</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_vektor_desc">
+		<text>Effects on the watch screen. Off keeps the look of the watch's own mod.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_promin">
+		<text>Apply to Promin</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_promin_desc">
+		<text>Effects on the Promin screen. Off keeps the look of its own mod.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_crt_title">
+		<text>CRT screen</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_lines">
+		<text>Scanline density</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_lines_desc">
+		<text>How many lines cover the screen. Higher: smaller pixels and thinner lines. The pattern fades out by itself when the PDA is too small on screen.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_scanlines">
+		<text>Scanlines</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_scanlines_desc">
+		<text>Strength of the dark gaps between lines. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_mask">
+		<text>RGB pixel mask</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_mask_desc">
+		<text>Strength of the red, green and blue stripes of the tube. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_chroma">
+		<text>Color fringing</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_chroma_desc">
+		<text>Red and blue shift apart sideways, in screen lines. 3D PDA only. 0 = off, sharpest text.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glow">
+		<text>Phosphor glow</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glow_desc">
+		<text>Soft halo around bright pixels. 3D PDA only. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_vignette">
+		<text>Vignette</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_vignette_desc">
+		<text>Darker corners and edges of the screen. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_refresh">
+		<text>Refresh bar</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_refresh_desc">
+		<text>Brightness of the faint band that moves over the screen. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_flicker">
+		<text>Flicker</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_flicker_desc">
+		<text>Fast, slight change of brightness. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glass_title">
+		<text>Screen glass</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_roughness">
+		<text>Glass roughness</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_roughness_desc">
+		<text>Low: a small, sharp sun glint. High: matte glass with a wide, soft reflection.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_reflection">
+		<text>Sun and sky reflection</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_reflection_desc">
+		<text>Strength of the sun and sky mirrored on the glass. The glint shows when the sun is roughly behind you. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_frost">
+		<text>Matte haze</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_frost_desc">
+		<text>Milky haze of matte glass, with a slight blur on the 3D PDA. Stronger at an angle and in direct sun. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_occlusion">
+		<text>Shade detection</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_occlusion_desc">
+		<text>How the glass knows that the sun is blocked. Engine: whether you see the sun and how open the sky is. Engine + model light: also the light on the PDA itself.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_none">
+		<text>None</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_engine">
+		<text>Engine (sun and open sky)</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_both">
+		<text>Engine + model light</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_debug">
+		<text>Debug view</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_debug_desc">
+		<text>Test colors on the PDA screen. Visibility: red = sun, green = open sky, blue = light on the PDA. Glass only: the reflection alone. Angles: red = view angle, green = sun on the glass, blue = sun strength.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_off">
+		<text>Off</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_vis">
+		<text>Visibility</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_glass">
+		<text>Glass only</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_angle">
+		<text>Angles</text>
+	</string>
+</string_table>

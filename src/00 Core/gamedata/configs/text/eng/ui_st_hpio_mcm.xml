@@ -9,6 +9,12 @@
 	<string id="ui_mcm_hpio_title">
 		<text>PDA Expanded by Expand</text>
 	</string>
+	<string id="ui_mcm_hpio_sun_glare_fix">
+		<text>No sun glare through the PDA</text>
+	</string>
+	<string id="ui_mcm_hpio_sun_glare_fix_desc">
+		<text>When a raised 3D PDA covers the sun, the sun glare and lens flares fade out instead of shining through it. Off = the glare shines through as in the original game. Applies at once.</text>
+	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Message portrait size</text>
 	</string>

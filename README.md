@@ -17,6 +17,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **Map**: closer zoom (limit MCM configurable) and HD maps of all levels and the whole Zone (upscaled, with clouds; optional extra map for Redux × Meadow, choose it only with that mod) (DirectX 10/11). The HD maps have mip levels: the game option `texture_lod` of 2 or more loads them at half size or less.
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
 - A key lowers the raised 3D PDA so you can walk (R by default, MCM configurable).
+- PDA Screen Shader: CRT lines, glow and reflecting glass on the screen of the 3D PDA, Fatal Error PDAs included (DirectX 10/11).
 - Patches for Fatal Error 1.7.9.6 and Living Devices v1.6.
 
 All settings are in MCM under one entry, **PDA Expanded**, with a page for every installed part.

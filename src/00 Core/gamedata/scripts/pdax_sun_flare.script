@@ -1,0 +1,23 @@
+-- PDA Expanded by Expand: sends the MCM switch hpio/sun_glare_fix to pdax_sun_flare.ps
+-- Shader Bus lane "pdax_sun_flare": x = 1 switches the fix off. An unset lane reads 0, so without this script or
+-- without the Shader Bus the fix is on.
+
+local token
+
+local function apply()
+	if token then
+		shader_bus.set(token, hpio_mcm.get("sun_glare_fix") and 0 or 1, 0, 0, 0)
+	end
+end
+
+function on_game_start()
+	-- nil instead of a fatal error when another mod owns the lane
+	token = shader_bus and shader_bus.try_register("pdax_sun_flare", "PDA Expanded", "x = 1: sun glare fix off")
+	if not token then
+		printf("! [PDAX sun glare] %s: the MCM switch has no effect, the fix stays on",
+			shader_bus and "Shader Bus lane is taken" or "this engine has no Shader Bus")
+		return
+	end
+	RegisterScriptCallback("actor_on_first_update", apply)
+	RegisterScriptCallback("on_option_change", apply)
+end

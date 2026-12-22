@@ -6,15 +6,13 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Decisions (Expand, 2026-12-16)
 
 - Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Map Zoom, HD Map, Redux × Meadow HD Map, then HD pictures, the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+  Expanded Notification Sounds, Map Zoom, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
 - All authors gave permission for the merged parts (Expand, 2026-12-16), Catspaw (65) and DeadEnvoy (map ground, 70-71) included.
 - Reward: only tasks turned in from the PDA. **MCM** `pda_map_tasks/compensation_percent` (40); **fixed**: one message,
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
 - Map zoom: **MCM** `hpio/map_zoom` 6-30 (27).
-- HD Map (Expand, 2026-12-19): only the sharp maps with clouds ship (`70 HD Map`; package HD-Map 0.3.1, copied by
-  `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
-  Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
-  the stock Meadow map). Dropped: other resolutions, no clouds, "None".
+- HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
+  `tools/hdmap/import_maps.py`, never edit by hand. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
@@ -32,7 +30,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Parts (`src/<folder>/gamedata`)
 
 00 Core (always; `hpio_mcm`: the MCM entry and its General page; `pdax_pda`: lower key and the Relations button), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 20 Better Taskboard,
-30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 80-99 Fatal Error,
+30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 80-99 Fatal Error,
 100 Living Devices patch. Folder numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
@@ -58,6 +56,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
   only matters without it. Layout and colours **fixed**; no MCM. Marks: `tools/make_relations_marks.py`.
+- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`. Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
+- Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
 - 65: **MCM** `pawsys/pawgen/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
@@ -99,14 +99,15 @@ Generators: `tools/` (01, 09), `tools/quest-items/` (02), `tools/frames/` (04), 
 - Immersive Tasks (ours, optional): 10 shows `imt_core.task_info(task_id)` below the task's description.
 - Yellow Stash Chance (ours): wraps `task_manager.task_callback`, `dialogs.relocate_money`.
 - active-task-ui-enhancements-v0.3.0: `atue_counter.set_pos`, `atue_journal.DEFAULTS`.
-- fatal-error-1796test: `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
+- Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
+- fatal-error-1796test: `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.
 - UI Rework G.A.M.M.A. Style: message layout that 07 scales. Living Devices v1.6: replaced by 100.
 
 ## Open items
 
-- In game: Expand tested the 2.7.5 build (2026-12-19), covering everything up to it; suite `pdaxct` passed on 2.5.4.
-  Old per-version checks: `docs/history.md`, "Open in-game checks".
+- PDA Screen Shader (2.10.0): not tested in game; no installer picture (needs a screenshot); author's name missing in the credits; confirm the permission before publishing.
+- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. Older checks: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
 - `docs/reviews/`: 2026-12-17 (2.5.6) findings 4 and 7 open; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
 - MO2 live link `PDA Expanded - 10 Better Tasklist (Claude live)` needs links for 11 and 12 too.

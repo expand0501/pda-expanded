@@ -189,5 +189,6 @@
 		<texture id="ui_iconsTotal_storyline" x="1538" y="3190" width="252" height="143" />
 		<texture id="ui_iconsTotal_hide_from_surge" x="1538" y="3190" width="252" height="143" />
 		<texture id="ui_iconsTotal_locations" x="1538" y="3190" width="252" height="143" />
+		<texture id="ui_pda2_mtask_overlay" x="1538" y="3190" width="252" height="143" />
 	</file>
 </w>

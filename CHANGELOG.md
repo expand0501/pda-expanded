@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.10.0
+
+Not tested in game (shaders compiled offline against a stand-in for the game's `common.h`, unit tests).
+
+- New part, PDA Screen Shader: CRT lines, phosphor glow and glass with sun and sky reflections on the screen of the 3D PDA. Own page in the installer and in MCM; settings of the separate mod PDA Screen Shader are kept. Disable that mod.
+- PDA Screen Shader works on the Fatal Error PDAs, which have their own screen shaders, and keeps the glitches of each PDA. The separate mod had no effect there.
+- Fixed: the sun glare and lens flares shone through a raised 3D PDA that covers the sun. They now fade by the part of the sun that the PDA covers. MCM, General: "No sun glare through the PDA" (on).
+- Compared with the separate mod: the screen no longer takes part in the TAA jitter (it is masked out of TAA and could shake), every setting has a hint, Russian texts.
+- Better Contacts, with Immersive Tasks 1.2.0: ask a client for an advance (button "Advance" on the task) and pay it back ("Pay back"), also after the job was cancelled. Immersive Tasks' switch "Reports and advances from the PDA" and the PDA model rule of the Fatal Error part apply.
+- HD pictures: the game's tiny default task icon (`ui_pda2_mtask_overlay`) is our HD compass now, also in dialogs: the "Location" line of "Recover <trader>'s Shipment" showed the old one.
+
 ## 2.9.0
 
 Not tested in game (offline unit tests only).

@@ -1,0 +1,85 @@
+-- PDA Expanded 2.10.0 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[4], rows described in pss_common.h). Sun and sky come from
+-- the engine's own lanes. Script, lane and function names are those of the merged mod.
+-- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
+
+local TAG = "[PDAX screen]"
+local LANE = "pda_screen_shader"
+
+defaults = {
+	enabled = true,
+	use_pda = true,
+	use_vektor = true,
+	use_promin = true,
+	lines = 340,
+	scanlines = 0.32,
+	mask = 0.16,
+	chroma = 0.35,
+	glow = 0.12,
+	vignette = 0.25,
+	refresh = 0.04,
+	flicker = 0.012,
+	roughness = 0.35,
+	reflection = 3,
+	frost = 0.5,
+	occlusion = 1,
+	debug = 0,
+}
+
+-- devices of other mods -> their MCM switch, shown once the device is registered
+device_options = { vektor = "use_vektor", promin = "use_promin" }
+registered_devices = {}
+
+function register_device(name)
+	if not device_options[name] then
+		printf("! %s register_device: unknown device '%s'", TAG, tostring(name))
+		return false
+	end
+	registered_devices[name] = true
+	return true
+end
+
+local token, no_bus
+
+local function register()
+	if token then return true end
+	if no_bus then return false end
+	if shader_bus then
+		-- nil instead of a fatal error when another mod owns the lane
+		token = shader_bus.try_register(LANE, "PDA Expanded", "PDA Screen Shader: CRT and glass settings")
+	end
+	if token then return true end
+	no_bus = true
+	printf("! %s %s: MCM settings don't reach the shader, it uses its defaults", TAG,
+		shader_bus and "Shader Bus lane is taken" or "this engine has no Shader Bus")
+	return false
+end
+
+local function get(key)
+	local v = ui_mcm and ui_mcm.get("pdax/pda_screen_shader/" .. key)
+	if v == nil then return defaults[key] end
+	return v
+end
+
+local function apply()
+	if not register() then return end
+	local on = get("enabled")
+	local function switch(key)
+		return on and get(key) and 1 or 0
+	end
+	-- an unregistered device has no MCM switch
+	local function device(name)
+		return registered_devices[name] and switch(device_options[name]) or (on and 1 or 0)
+	end
+	shader_bus.set_array(token, 0, {
+		{ get("lines"), get("scanlines"), get("mask"), get("chroma") },
+		{ get("glow"), get("vignette"), get("refresh"), get("flicker") },
+		{ get("roughness"), get("reflection"), get("frost"), get("debug") },
+		{ switch("use_pda"), device("vektor"), device("promin"), get("occlusion") },
+	})
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", apply)
+	RegisterScriptCallback("on_option_change", apply)
+end

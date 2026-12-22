@@ -40,6 +40,7 @@ local function setup()
 			get_level_id = function() return "l01_escape" end,
 			collect_tasks = function() return w.tasks end,
 			is_task_ready = function(t) return t.is_ready end,
+			advance_debts = function() return w.debts or {} end,
 		},
 		RegisterScriptCallback = function(name, fn) w.callbacks[name] = fn end,
 	})
@@ -65,6 +66,16 @@ T.test("ready tasks first, then tasks, pinned, traders, the rest", function()
 	w.task("t1", 4, false)
 	w.task("t2", 5, true)
 	T.eq(w.names(), "Egor,Dima,Chief,Boris,Anna")
+end)
+
+T.test("an advance to pay back lists its giver among the tasks, also a stranger", function()
+	local w = setup()
+	w.add(1, "Anna", "sim_default_stalker_1")
+	w.debts = { { ref = 1, person = 1 }, { ref = 2, person = 99 } } -- 99 is gone
+	local list = w.env.build_list()
+	T.eq(#list, 1)
+	T.eq(list[1].debts[1].ref, 1)
+	T.eq(w.env.matches(list[1], "tasks"), true)
 end)
 
 T.test("a task given by a squad belongs to its commander", function()
@@ -185,6 +196,13 @@ local function talk_setup(rules)
 		get_actor_true_community = function() return "dolg" end,
 		task_manager = { task_ini = { r_string_ex = function(_, id, key) return key == "title" and "title_" .. id or nil end } },
 		axr_task_manager = { get_task_complete_text = function(id) return "done_" .. id end },
+		imt_advance = {
+			ask_line = function(id) return "ask " .. id end,
+			pay_line = function(ref) return "pay line " .. ref end,
+			offer_text = function() return w.offer ~= false, w.offer == false and "refused" or "offer" end,
+			take = function(id) w.calls[#w.calls + 1] = "take " .. id return true, "taken" end,
+			pay = function(ref) w.calls[#w.calls + 1] = "pay " .. ref return true, "returned" end,
+		},
 		pdax_contacts = { line = function(kind, faction) return kind .. ":" .. faction end },
 		pdax_tasks = {
 			get_task = function(id) return not w.gone[id] and tasks[id] or nil end,
@@ -197,6 +215,7 @@ local function talk_setup(rules)
 				if r.answer then return not r.refuse, { text = r.answer } end
 				return true
 			end,
+			pda_allowed = function() return not w.low_tier end,
 			cancel = function(id) w.calls[#w.calls + 1] = "cancel " .. id return true end,
 		},
 	})
@@ -309,6 +328,39 @@ T.test("a dead giver does not answer, the task can still be dropped", function()
 	w.env.choose(t, 1)
 	T.ok(t.closed)
 	T.eq(table.concat(w.calls, ","), "cancel a")
+end)
+
+T.test("advance: an offer, money only after the player agrees; a refusal ends the talk", function()
+	local w = talk_setup({ a = {} })
+	local t = w.env.start("a", "ask", w.giver)
+	T.eq(w.log(t), "me ask a|npc offer")
+	T.eq(w.acts(t), "advance_take,close")
+	T.eq(#w.calls, 0)
+	w.env.choose(t, 1)
+	T.eq(w.log(t), "me ask a|npc offer|me st_imt_adv_accept|npc taken")
+	T.eq(table.concat(w.calls, ","), "take a")
+	T.eq(w.acts(t), "close")
+	w = talk_setup({ a = {} })
+	w.offer = false
+	T.eq(w.acts(w.env.start("a", "ask", w.giver)), "close")
+	w = talk_setup({ a = {} })
+	w.low_tier = true
+	t = w.env.start("a", "ask", w.giver)
+	T.eq(w.log(t), "me ask a|npc st_pdax_ct_pda_tier")
+	T.eq(w.acts(t), "close")
+end)
+
+T.test("advance: paid back for a running task and for a cancelled one", function()
+	local w = talk_setup({ a = {} })
+	local t = w.env.start("a", "pay", w.giver)
+	T.eq(w.acts(t), "advance_pay,close")
+	w.env.choose(t, 1)
+	t = w.env.start_debt({ ref = 7, title = "Old job" }, w.giver)
+	T.eq(t.title, "Old job")
+	T.eq(#w.calls, 1)
+	w.env.choose(t, 1)
+	T.eq(table.concat(w.calls, ","), "pay a,pay 7")
+	T.eq(t.log[#t.log].text, "returned")
 end)
 
 T.test("a task that is gone starts no conversation", function()

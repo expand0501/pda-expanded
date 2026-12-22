@@ -1,0 +1,48 @@
+-- PDA Expanded 2.10.0 by Expand: PDA Screen Shader, MCM page
+
+local defaults = pda_screen_shader.defaults
+
+local function check(id)
+	return { id = id, type = "check", val = 1, def = defaults[id] }
+end
+
+local function track(id, min, max, step)
+	return { id = id, type = "track", val = 2, min = min, max = max, step = step, def = defaults[id] }
+end
+
+local function list(id, content)
+	return { id = id, type = "list", val = 2, def = defaults[id], content = content }
+end
+
+function mcm_page()
+	local gr = {
+		{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pda_screen_shader_title", size = { 512, 50 }, spacing = 20 },
+		{ id = "credits", type = "desc", text = "ui_mcm_pda_screen_shader_credits" },
+		check("enabled"),
+		check("use_pda"),
+	}
+	local function add(option)
+		gr[#gr + 1] = option
+	end
+	for _, name in ipairs({ "vektor", "promin" }) do
+		if pda_screen_shader.registered_devices[name] then
+			add(check(pda_screen_shader.device_options[name]))
+		end
+	end
+	add({ id = "crt_title", type = "title", text = "ui_mcm_pda_screen_shader_crt_title" })
+	add(track("lines", 120, 720, 10))
+	add(track("scanlines", 0, 1, 0.01))
+	add(track("mask", 0, 1, 0.01))
+	add(track("chroma", 0, 2, 0.05))
+	add(track("glow", 0, 0.5, 0.01))
+	add(track("vignette", 0, 1, 0.01))
+	add(track("refresh", 0, 0.2, 0.005))
+	add(track("flicker", 0, 0.05, 0.001))
+	add({ id = "glass_title", type = "title", text = "ui_mcm_pda_screen_shader_glass_title" })
+	add(track("roughness", 0.05, 1, 0.01))
+	add(track("reflection", 0, 3, 0.05))
+	add(track("frost", 0, 2, 0.05))
+	add(list("occlusion", { { 0, "pss_occl_none" }, { 1, "pss_occl_engine" }, { 2, "pss_occl_both" } }))
+	add(list("debug", { { 0, "pss_dbg_off" }, { 1, "pss_dbg_vis" }, { 2, "pss_dbg_glass" }, { 3, "pss_dbg_angle" } }))
+	return { id = "pda_screen_shader", sh = true, gr = gr }
+end

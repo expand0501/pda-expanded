@@ -54,6 +54,9 @@ local function install()
 			return can_turn_in(...)
 		end
 	end
+	if rules and type(rules.pda_allowed) == "function" then
+		rules.pda_allowed = expand_fe_pda_app_access.supported_pda -- advances of Immersive Tasks in Contacts
+	end
 	patched = true
 end
 

@@ -78,6 +78,18 @@
 	<string id="st_pdax_ct_show_target">
 		<text>Show target</text>
 	</string>
+	<string id="st_pdax_ct_advance_ask">
+		<text>Advance</text>
+	</string>
+	<string id="st_pdax_ct_advance_pay">
+		<text>Pay back</text>
+	</string>
+	<string id="st_pdax_ct_debt_state">
+		<text>Debt</text>
+	</string>
+	<string id="st_pdax_ct_debt_line">
+		<text>Job cancelled. To pay back: %s, until %s</text>
+	</string>
 	<string id="st_pdax_ct_role_trader">
 		<text>Trader</text>
 	</string>

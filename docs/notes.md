@@ -204,3 +204,40 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Covered tasks are never "ready" (that would show the target's state); the Contacts button comes from `pdax_tasks.is_remote_report`, the tasklist's from `can_turn_in`.
 - The reward compensation (`compensation_percent`) applies as to any PDA turn-in (Expand: acceptable).
 - Tests: `tests/unit/remote_report_test.lua`, two cases in `contacts_test.lua`. Rules and API of the other side: Immersive Tasks `docs/notes.md`, section 12.
+
+### Advance payment (Expand, 2026-12-22; Immersive Tasks 1.2.0; not run in game)
+
+- `pdax_tasks.advance_mode(task)` = "ask" / "pay" / nil and `advance_debts()` ask their script `imt_advance`; rules and words are theirs.
+- Contacts: button `btn_advance` in the task row (four buttons fill 458 of 476); `pdax_debt_row` for the debt of a cancelled task, whose giver is
+  listed while it is open (`e.debts`). Conversations: `pdax_dialog.start(id, "ask" / "pay", giver)`, `start_debt(debt, giver)`.
+- `pdax_tasks.pda_allowed()` = true; part 80 replaces it with its PDA model rule.
+
+## PDA Screen Shader
+
+- Merged from PDA Screen Shader 0.5. Fatal Error's PDA models name their own shaders `pda_overlay_0..5` (one per PDA: 0, 1 and Getac, 2, 3, black,
+  milspec and new), so replacing `pda_overlay` alone never reached them.
+- 89 ships those six with Fatal Error's thresholds and noise as defines; the code is in `pdax_pda_screen.h` (61). With the effect
+  switched off in MCM they look like Fatal Error's, except that rain drops bend the picture (Fatal Error computes that and drops it).
+- The `.s` files use the vertex shader `pda_overlay`: the glass needs its world position. `afterupscaling` exists in Quark only, not in
+  the baseline engine, so it is checked before the call; otherwise `distort`, as in Screen Space Shaders 23.
+- No `ssfx_taa_jitter` in the vertex shader (the separate mod had it): neither Screen Space Shaders 23 nor 24 jitters this screen, and the
+  pixel shader masks it out of TAA.
+- Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
+- Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
+
+## Sun glare behind the PDA
+
+- The engine draws lens flares and the glare last (`RenderFlares` in `phase_combine`), without a depth test, and checks the sun with a ray
+  that ignores the hands, so they covered the PDA. `effects_flare.s` + `pdax_sun_flare.ps` (00 Core, always) read the depth at 13 points
+  around the sun: nearer than 1 m = covered. **MCM** `hpio/sun_glare_fix` (on), sent by `pdax_sun_flare.script` through the Shader Bus (in the baseline engine too; without it the fix stays on); the distances are **fixed** in the shader. Works only while `pda_params.x` > 0 (display on).
+- Every Fatal Error PDA model has solid geometry behind its screen, so the depth is there although the screen itself writes none.
+- `effects_flare.s` replaces the copy of Anomaly 1.5.3 Shaders Fix (the game's own, unchanged). The first name in `shader:begin` is the vertex shader.
+- Not touched: `ogse_sunshafts_final.ps` (sun shafts of the sky around the PDA; Atmospherics and Lunar Permanence ship it).
+- Compiled offline with the game's headers, with and without Screen Space Shaders + Atmospherics, MSAA on and off. Not run in game.
+
+## HD Map choices
+
+- HD Map (Expand, 2026-12-19): only the sharp maps with clouds ship (`70 HD Map`; package HD-Map 0.3.1, copied by
+  `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
+  Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
+  the stock Meadow map). Dropped: other resolutions, no clouds, "None".

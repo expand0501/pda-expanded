@@ -78,6 +78,18 @@
 	<string id="st_pdax_ct_show_target">
 		<text>Показать цель</text>
 	</string>
+	<string id="st_pdax_ct_advance_ask">
+		<text>Аванс</text>
+	</string>
+	<string id="st_pdax_ct_advance_pay">
+		<text>Вернуть долг</text>
+	</string>
+	<string id="st_pdax_ct_debt_state">
+		<text>Долг</text>
+	</string>
+	<string id="st_pdax_ct_debt_line">
+		<text>Задание отменено. Вернуть: %s, до %s</text>
+	</string>
 	<string id="st_pdax_ct_role_trader">
 		<text>Торговец</text>
 	</string>

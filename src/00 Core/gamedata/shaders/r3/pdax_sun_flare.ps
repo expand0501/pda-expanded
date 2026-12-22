@@ -1,0 +1,68 @@
+// PDA Expanded: sun glare and lens flares (effects_flare.s). The engine draws them last, over the hands and the PDA, and
+// decides whether the sun is visible with a ray that knows nothing about the hands. So the glare shone through the PDA.
+// Here it fades by the part of the sun that a raised PDA (or the hand holding it) covers.
+
+#include "common.h"
+
+#define HUD_DEPTH_MIN	0.001	// the sky has no depth
+#define HUD_DEPTH_MAX	1.0		// metres: hands and PDA are nearer than this
+#define SUN_RADIUS		0.04	// checked circle around the sun, part of the screen height
+
+uniform float4 pda_params;		// x = display of the PDA: 0 = no PDA in hands or switched off, 1 = on
+
+#ifdef SHADER_BUS
+uniform float4 bus_pdax_sun_flare;	// x = 1: switched off in MCM (pdax_sun_flare.script)
+#define FIX_ON	(bus_pdax_sun_flare.x < 0.5)
+#else
+#define FIX_ON	true
+#endif
+
+static const float2 pdax_taps[13] =
+{
+	float2( 0.000,  0.000),
+	float2( 0.500,  0.000), float2( 0.250,  0.433), float2(-0.250,  0.433),
+	float2(-0.500,  0.000), float2(-0.250, -0.433), float2( 0.250, -0.433),
+	float2( 0.866,  0.500), float2( 0.000,  1.000), float2(-0.866,  0.500),
+	float2(-0.866, -0.500), float2( 0.000, -1.000), float2( 0.866, -0.500)
+};
+
+// part of the sun not covered by the hands and the PDA, 0..1
+float pdax_sun_visible()
+{
+	float4 sun = mul(m_VP, float4(eye_position - L_sun_dir_w.xyz * 1000.0, 1.0));
+	if (sun.w <= 0.0)
+		return 1.0;
+
+	float2 size;
+#ifdef USE_MSAA
+	float samples;
+	s_position.GetDimensions(size.x, size.y, samples);
+#else
+	s_position.GetDimensions(size.x, size.y);
+#endif
+	float2 center = (sun.xy / sun.w * float2(0.5, -0.5) + 0.5) * size;
+
+	float covered = 0.0;
+	[unroll]
+	for (int i = 0; i < 13; i++)
+	{
+		int2 px = int2(floor(center + pdax_taps[i] * SUN_RADIUS * size.y));
+		// outside the screen Load returns 0 = not covered
+#ifdef USE_MSAA
+		float z = s_position.Load(px, 0).z;
+#else
+		float z = s_position.Load(int3(px, 0)).z;
+#endif
+		covered += (z > HUD_DEPTH_MIN && z < HUD_DEPTH_MAX) ? 1.0 : 0.0;
+	}
+	return 1.0 - covered / 13.0;
+}
+
+float4 main(p_TL I) : SV_Target
+{
+	float4 color = s_base.Sample(smp_base, I.Tex0) * I.Color;	// all that the game's own stub_default.ps does
+	[branch]
+	if (FIX_ON && pda_params.x > 0.0)
+		color.a *= lerp(1.0, pdax_sun_visible(), saturate(pda_params.x));
+	return color;
+}

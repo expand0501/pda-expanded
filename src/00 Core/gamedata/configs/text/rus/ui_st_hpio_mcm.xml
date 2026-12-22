@@ -9,6 +9,12 @@
 	<string id="ui_mcm_hpio_title">
 		<text>PDA Expanded от Expand</text>
 	</string>
+	<string id="ui_mcm_hpio_sun_glare_fix">
+		<text>Солнце не светит сквозь КПК</text>
+	</string>
+	<string id="ui_mcm_hpio_sun_glare_fix_desc">
+		<text>Когда поднятый 3D КПК закрывает солнце, солнечный ореол и блики гаснут, а не просвечивают сквозь него. Выкл. = просвечивают, как в исходной игре. Действует сразу.</text>
+	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Размер портрета в сообщениях</text>
 	</string>

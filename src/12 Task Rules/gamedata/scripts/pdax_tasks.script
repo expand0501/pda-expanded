@@ -1,9 +1,10 @@
--- PDA Expanded 2.9.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 2.10.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
 -- Debug output to console / log (MCM "Verbose log", off by default), errors are always printed.
 -- rawget: never auto-load MCM from here, loading it too early during startup crashes the game.
+-- luacheck: globals imt_advance
 local function debug_enabled()
 	local mcm = rawget(_G, "ui_mcm")
 	if not mcm then
@@ -346,6 +347,22 @@ end
 -- A covered task the windows offer a Turn in button for, though it is not "ready"
 function is_remote_report(task)
 	return imt_mode(task.id) == "on"
+end
+
+-- Advance payment of Immersive Tasks (its script imt_advance): what the player can write to the giver of a running task,
+-- "ask" (for an advance), "pay" (it back) or nil.
+function advance_mode(task)
+	return imt_advance and imt_advance.remote_mode and imt_advance.remote_mode(task.id) or nil
+end
+
+-- Advances of cancelled tasks to pay back: { ref, person, title, owed, time }
+function advance_debts()
+	return imt_advance and imt_advance.remote_debts and imt_advance.remote_debts() or {}
+end
+
+-- Whether this PDA can be used for task business at all; Fatal Error's part (80) adds the rule.
+function pda_allowed()
+	return true
 end
 
 function can_turn_in(task)

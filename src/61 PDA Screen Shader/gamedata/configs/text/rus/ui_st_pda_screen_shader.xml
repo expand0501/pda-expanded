@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_pda_screen_shader">
+		<text>PDA Screen Shader</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_title">
+		<text>PDA Screen Shader</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_credits">
+		<text>Полосы ЭЛТ и стекло на экране 3D КПК. Работает только с DirectX 10/11. 2D КПК не меняется.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_enabled">
+		<text>Включить эффект</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_enabled_desc">
+		<text>Включает или выключает все эффекты ЭЛТ и стекла.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_pda">
+		<text>Применять к 3D КПК</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_pda_desc">
+		<text>Эффекты на КПК в руках, в том числе на КПК из Fatal Error.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_vektor">
+		<text>Применять к часам Vektor</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_vektor_desc">
+		<text>Эффекты на экране часов. Если выключить, останется вид из мода с часами.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_promin">
+		<text>Применять к Promin</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_use_promin_desc">
+		<text>Эффекты на экране Promin. Если выключить, останется вид из его мода.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_crt_title">
+		<text>Экран ЭЛТ</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_lines">
+		<text>Плотность полос</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_lines_desc">
+		<text>Сколько полос на экране. Больше: мельче пиксели и тоньше полосы. Если КПК на экране слишком мал, узор сам исчезает.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_scanlines">
+		<text>Полосы развёртки</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_scanlines_desc">
+		<text>Сила тёмных промежутков между полосами. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_mask">
+		<text>Маска RGB</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_mask_desc">
+		<text>Сила красных, зелёных и синих полосок кинескопа. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_chroma">
+		<text>Цветная кайма</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_chroma_desc">
+		<text>Красный и синий расходятся в стороны, в полосах экрана. Только 3D КПК. 0 = выключено, текст чётче всего.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glow">
+		<text>Свечение люминофора</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glow_desc">
+		<text>Мягкий ореол вокруг ярких пикселей. Только 3D КПК. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_vignette">
+		<text>Виньетка</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_vignette_desc">
+		<text>Затемнение углов и краёв экрана. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_refresh">
+		<text>Полоса обновления</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_refresh_desc">
+		<text>Яркость слабой полосы, которая движется по экрану. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_flicker">
+		<text>Мерцание</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_flicker_desc">
+		<text>Быстрое слабое изменение яркости. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_glass_title">
+		<text>Стекло экрана</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_roughness">
+		<text>Шероховатость стекла</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_roughness_desc">
+		<text>Мало: маленький резкий блик солнца. Много: матовое стекло с широким мягким отражением.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_reflection">
+		<text>Отражение солнца и неба</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_reflection_desc">
+		<text>Сила отражения солнца и неба в стекле. Блик виден, когда солнце примерно за спиной. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_frost">
+		<text>Матовая дымка</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_frost_desc">
+		<text>Белёсая дымка матового стекла и лёгкое размытие на 3D КПК. Сильнее под углом и на солнце. 0 = выключено.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_occlusion">
+		<text>Определение тени</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_occlusion_desc">
+		<text>Как стекло узнаёт, что солнце закрыто. Движок: видно ли солнце и насколько открыто небо. Движок и свет модели: ещё и освещение самого КПК.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_none">
+		<text>Нет</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_engine">
+		<text>Движок (солнце и небо)</text>
+	</string>
+	<string id="ui_mcm_lst_pss_occl_both">
+		<text>Движок и свет модели</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_debug">
+		<text>Проверочный вид</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_debug_desc">
+		<text>Проверочные цвета на экране КПК. Видимость: красный = солнце, зелёный = открытое небо, синий = свет на КПК. Только стекло: одно отражение. Углы: красный = угол взгляда, зелёный = солнце на стекле, синий = сила солнца.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_off">
+		<text>Выключен</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_vis">
+		<text>Видимость</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_glass">
+		<text>Только стекло</text>
+	</string>
+	<string id="ui_mcm_lst_pss_dbg_angle">
+		<text>Углы</text>
+	</string>
+</string_table>

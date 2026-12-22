@@ -1,4 +1,4 @@
--- PDA Expanded 2.9.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
+-- PDA Expanded 2.10.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
 -- People the player has talked to are remembered here; givers of taken tasks and people nearby are added when the list is built.
 
 local SAVE_KEY = "pdax_contacts"
@@ -197,7 +197,7 @@ end
 -- Order of the list: ready tasks, other tasks, pinned, service people, people nearby, the rest; then by name
 function sort_weight(e)
 	if e.ready > 0 then return 1 end
-	if #e.tasks > 0 then return 2 end
+	if #e.tasks + #e.debts > 0 then return 2 end
 	if e.pinned then return 3 end
 	if e.service then return 4 end
 	return e.nearby and 5 or 6
@@ -218,13 +218,13 @@ function sort_entries(list)
 end
 
 function matches(e, filter)
-	if filter == "tasks" then return #e.tasks > 0 end
+	if filter == "tasks" then return #e.tasks + #e.debts > 0 end
 	if filter == "service" then return e.service end
 	if filter == "nearby" then return e.nearby end
 	return true
 end
 
--- Every contact, sorted. Entry: describe() plus tasks, ready (count), nearby, pinned, known, seen (last meeting).
+-- Every contact, sorted. Entry: describe() plus tasks, debts (pdax_tasks.advance_debts), ready (count), nearby, pinned, known, seen (last meeting).
 function build_list()
 	local entries, list = {}, {}
 	local function entry(id)
@@ -236,7 +236,7 @@ function build_list()
 				e = describe(id) or false
 			end
 			if e then
-				e.id, e.tasks, e.ready = id, {}, 0
+				e.id, e.tasks, e.debts, e.ready = id, {}, {}, 0
 				list[#list + 1] = e
 			end
 			entries[id] = e
@@ -250,6 +250,12 @@ function build_list()
 			task.ready = pdax_tasks.is_task_ready(task)
 			e.tasks[#e.tasks + 1] = task
 			e.ready = e.ready + (task.ready and 1 or 0)
+		end
+	end
+	for _, debt in ipairs(pdax_tasks.advance_debts()) do
+		local e = entry(debt.person)
+		if e then
+			e.debts[#e.debts + 1] = debt
 		end
 	end
 	clean(entries)
@@ -274,7 +280,7 @@ end
 
 -- The place is live for people the player would know about: task givers, service people and people nearby
 function is_place_live(e)
-	return e.nearby or e.service or #e.tasks > 0
+	return e.nearby or e.service or #e.tasks + #e.debts > 0
 end
 
 function seconds_since(time)

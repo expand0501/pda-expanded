@@ -1,6 +1,6 @@
--- PDA Expanded 2.9.0 by Expand: Contacts tab
+-- PDA Expanded 2.10.0 by Expand: Contacts tab
 -- Replaces ui_pda_contacts_tab.get_ui. Left: people (pdax_contacts.build_list), right: the selected person with the tasks
--- taken from them, or the conversation about a task (pdax_dialog).
+-- taken from them and advances to pay back, or the conversation about one of them (pdax_dialog).
 
 local TAG = "[PDAX Contacts]"
 local tr = function(id) return game.translate_string("st_pdax_ct_" .. id) end
@@ -130,6 +130,8 @@ function pdax_contact_row:__init(e, selected) super()
 	local state, color = "", CLR.gold
 	if e.ready > 0 then
 		state, color = strformat(tr("ready"), e.ready), CLR.green
+	elseif #e.debts > 0 then
+		state, color = tr("debt_state"), CLR.red
 	elseif #e.tasks > 0 then
 		state = strformat(tr("count"), #e.tasks)
 	elseif e.nearby then
@@ -174,6 +176,23 @@ function pdax_task_row:__init(task, locked) super()
 	if pdax_tasks.can_cancel(task) then
 		button("btn_cancel", game.translate_string("st_pmap_cancel"), 100):Enable(not locked)
 	end
+	local advance = pdax_tasks.advance_mode(task)
+	if advance then
+		button("btn_advance", tr("advance_" .. advance), 110):Enable(not locked)
+	end
+	hline(self, 0, TASK_H - 1, TASK_W)
+end
+
+-- The advance of a cancelled task (Immersive Tasks), to be paid back
+class "pdax_debt_row" (CUIWindow)
+function pdax_debt_row:__init(debt, locked) super()
+	self:SetWndSize(vector2():set(TASK_W, TASK_H))
+	text(self, "txt_big", 10, 8, 320, debt.title, CLR.white)
+	text(self, "txt_r", TASK_W - 146, 9, 140, tr("debt_state"), CLR.red)
+	text(self, "txt_l", 10, 30, 400, strformat(tr("debt_line"), debt.owed, debt.time), CLR.dim)
+	self.btn_pay = button_at(self, 10, 56, 110, 26)
+	self.btn_pay:TextControl():SetText(tr("advance_pay"))
+	self.btn_pay:Enable(not locked)
 	hline(self, 0, TASK_H - 1, TASK_W)
 end
 
@@ -321,7 +340,7 @@ function pdax_contacts_tab:DrawList()
 	self.entries = {}
 	self.entry = nil
 	for _, e in ipairs(all) do
-		with_tasks = with_tasks + (#e.tasks > 0 and 1 or 0)
+		with_tasks = with_tasks + (pdax_contacts.matches(e, "tasks") and 1 or 0)
 		if pdax_contacts.matches(e, self.filter) then
 			self.entries[#self.entries + 1] = e
 		end
@@ -455,7 +474,7 @@ function pdax_contacts_tab:DrawBody()
 
 	local e = self.entry
 	self.caption:SetText(e and tr("caption_tasks") or "")
-	self.no_tasks:Show(e ~= nil and #e.tasks == 0)
+	self.no_tasks:Show(e ~= nil and #e.tasks + #e.debts == 0)
 	local locked = self.processing ~= nil
 	for i, task in ipairs(e and e.tasks or {}) do
 		local row = pdax_task_row(task, locked)
@@ -469,6 +488,15 @@ function pdax_contacts_tab:DrawBody()
 		if row.btn_target then
 			self:Bind(row.btn_target, "pdax_ct_target_" .. i, function() self:OnTarget(i) end)
 		end
+		if row.btn_advance then
+			self:Bind(row.btn_advance, "pdax_ct_advance_" .. i, function() self:OnAdvance(i) end)
+		end
+		self.tasks:AddWindow(row, false)
+	end
+	for i, debt in ipairs(e and e.debts or {}) do
+		local row = pdax_debt_row(debt, locked)
+		self.task_rows[#self.task_rows + 1] = row
+		self:Bind(row.btn_pay, "pdax_ct_debt_" .. i, function() self:OnDebt(i) end)
 		self.tasks:AddWindow(row, false)
 	end
 end
@@ -543,6 +571,23 @@ function pdax_contacts_tab:OnTalk(i, mode)
 	local task = self.entry and self.entry.tasks[i]
 	if task and not self.processing then
 		self:StartTalk(task.id, mode)
+		self.pending = true
+	end
+end
+
+-- Bind keeps the first function of a button's name: look everything up by the row's number
+function pdax_contacts_tab:OnAdvance(i)
+	local task = self.entry and self.entry.tasks[i]
+	local mode = task and pdax_tasks.advance_mode(task)
+	if mode then
+		self:OnTalk(i, mode)
+	end
+end
+
+function pdax_contacts_tab:OnDebt(i)
+	local debt = self.entry and self.entry.debts[i]
+	if debt and not self.processing then
+		self.talk = pdax_dialog.start_debt(debt, self.entry)
 		self.pending = true
 	end
 end

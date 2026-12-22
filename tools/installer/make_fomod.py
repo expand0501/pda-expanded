@@ -94,6 +94,11 @@ PAGES = [
             o('scanlines', REC, 'scanlines.jpg', ('Scanlines and softer colours', 'Полосы развёртки и мягкие цвета'), (
                 'HD icons, task and quest item pictures get faint scanlines and softer colours, like KVMA Portraits Overhaul. Left: without, right: with it.',
                 'HD иконки, картинки заданий и предметов получают лёгкие полосы развёртки и мягкие цвета, как в KVMA Portraits Overhaul. Слева без эффекта, справа с ним.'), ('09 Scanline style', 1))])]),
+    (('PDA Screen Shader', 'PDA Screen Shader: экран КПК'), {}, [('PDA Screen Shader', 'PDA Screen Shader', ANY, [
+        o('screen', REC, None, ('PDA Screen Shader', 'PDA Screen Shader (экран КПК)'), (
+            'The screen of the 3D PDA looks like a real one: CRT lines, glow and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.',
+            'Экран 3D КПК выглядит как настоящий: полосы ЭЛТ, свечение и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.'),
+          '61 PDA Screen Shader')])]),
     (('Fatal Error: do you use it?', 'Fatal Error: он у вас установлен?'), {}, [('Fatal Error 1.7.9.6 by Ncenka', 'Fatal Error 1.7.9.6 от Ncenka', ONE, [
         o('nofe', REC, 'skip_{l}.jpg', ('No', 'Нет'), (
             'Skip the Fatal Error pages.', 'Пропустить страницы Fatal Error.')),
@@ -225,6 +230,7 @@ for lang in ('en', 'ru'):
                     pattern(lang, list(needs) + [opt['key']], opt['folders'])
     for keys, folders in ICONS.items():
         pattern(lang, ['fe', 'icons'] + list(keys), [(f, 0) for f in folders])
+    pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')
 w(0, '</config>')
 
