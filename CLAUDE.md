@@ -75,7 +75,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Notes icon: `tools/make_notes_icon.py`.
 - Item notifications (00, `pdax_news_items`; Expand): wraps `news_manager.relocate_item` ("in" and "out"; not while
   talking) and draws the item's icon over the dimmed game picture in `on_news_received`. **Fixed**, no MCM.
-- Tests: `tests/unit` (reward, map zoom, lower key, MCM tree, task givers, contacts and their conversations, header panels with the real DXML parser).
+- HUD messages (07; not tested in game), **MCM** `hpio/message_font_size`, `message_header_above` (off): `docs/notes.md`, "HUD messages".
+- Tests: `tests/unit` (offline; run by `lua-test.ps1`).
 
 ### Pictures (01-09)
 
@@ -107,7 +108,7 @@ Generators: `tools/` (01, 09), `tools/quest-items/` (02), `tools/frames/` (04), 
 - In game: Expand tested the 2.7.5 build (2026-12-19), covering everything up to it; suite `pdaxct` passed on 2.5.4.
   Old per-version checks: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- Reviews: 2026-12-17 (`docs/reviews/2026-12-17-2.5.6.md`) findings 4 and 7 open; 2026-12-19 (`...-2.7.4.md`) fixed except 10 (leftovers).
+- `docs/reviews/`: 2026-12-17 (2.5.6) findings 4 and 7 open; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
 - MO2 live link `PDA Expanded - 10 Better Tasklist (Claude live)` needs links for 11 and 12 too.
 - Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Their MO2 live mods `PDA Notification Sounds` and
   `SoC style PDA statistic window (Claude live)` point at nothing: Expand removes them. GitHub repos unchanged.

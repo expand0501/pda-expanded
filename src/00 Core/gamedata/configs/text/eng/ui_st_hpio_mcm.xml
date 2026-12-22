@@ -15,6 +15,18 @@
 	<string id="ui_mcm_hpio_portrait_scale_desc">
 		<text>Size of the NPC portrait in HUD PDA messages: 1 = original, 2 = twice as big, below 1 = smaller. The picture is scaled, not cropped. Applies to new messages.</text>
 	</string>
+	<string id="ui_mcm_hpio_message_font_size">
+		<text>Message font size</text>
+	</string>
+	<string id="ui_mcm_hpio_message_font_size_desc">
+		<text>Font size of HUD PDA messages: 0 = original, each step up = the game's next bigger font, -1 = one smaller. The game has only five sizes, so the last steps may look the same. Applies to new messages.</text>
+	</string>
+	<string id="ui_mcm_hpio_message_header_above">
+		<text>Message icon and header above text</text>
+	</string>
+	<string id="ui_mcm_hpio_message_header_above_desc">
+		<text>HUD PDA messages: the picture, time and header form a row on top, the message text starts below the picture and uses the full width. Off = the text stands to the right of the picture. Applies to new messages.</text>
+	</string>
 	<string id="ui_mcm_hpio_quest_pictures">
 		<text>Exact quest item pictures</text>
 	</string>

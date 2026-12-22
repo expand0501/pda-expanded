@@ -1,5 +1,5 @@
--- PDA Expanded 2.8.2 by Expand: larger message portraits
--- Scales the NPC portrait of HUD PDA messages. The engine draws that picture in cover mode (it crops the picture to the
+-- PDA Expanded 2.9.0 by Expand: HUD PDA messages (portrait size, font size, header above the text, room for the list)
+-- Portrait: scales the NPC portrait of HUD PDA messages. The engine draws that picture in cover mode (it crops the picture to the
 -- box's shape), so the box keeps the shape of the 83x47 news pictures in pixels at any resolution: scaling changes
 -- the size, never the crop. The message list clips everything left of its own edge, so the
 -- portrait cannot grow to the left: it keeps x and grows right and down, and the three text elements move right by
@@ -7,6 +7,12 @@
 -- Named modxml_zzz_* so it runs after other mods that set this layout (DXML sorts by name).
 -- The scale is the MCM setting hpio/portrait_scale (hpio_mcm.script). The engine loads this XML anew for every message,
 -- so a changed setting applies to the next one.
+-- Font: the engine has a fixed set of fonts and no text scale, so hpio/message_font_size moves the layout's own font up or
+-- down the FONTS ladder (0 = untouched). A bigger font also widens the text, so it wraps about where it did.
+-- Header above the text (hpio/message_header_above): the text starts at the portrait's left edge, below the row of portrait,
+-- time and caption. The XML gives x and width (the engine wraps the text by them), on_news_received the heights.
+-- List: the engine drops messages that don't fit into sp_log_list (270 units high) and draws a scroll bar beside a full
+-- list. The list gets all the room up to the screen edge and the game's own invisible scroll bar style. Fixed, no MCM.
 
 local FILES = {
 	[ [[ui\maingame_pda_msg.xml]] ]    = true,
@@ -14,10 +20,132 @@ local FILES = {
 	[ [[ui\maingame_pda_msg_21.xml]] ] = true,
 }
 
+local LIST_FILES = {
+	[ [[ui\messages_window.xml]] ]    = true,
+	[ [[ui\messages_window_16.xml]] ] = true,
+	[ [[ui\messages_window_21.xml]] ] = true,
+}
+
+local SCREEN_W, SCREEN_H = 1024, 768	-- UI units
+local TEXT_RIGHT = 990	-- widened text ends here (list x 15 + 975 = inside the screen, scroll bar strip left free)
+local LINE_GAP = 3		-- between the caption (or the header row) and the text below it
+
+-- Fonts by size; size = height in pixels at 1080p with GAMMA's fonts (mod 308), used only as a ratio for the text width.
+-- letterica18 and graffiti22 are as big as their neighbours, so they are no steps of their own.
+local FONTS = {
+	{ name = "arial_14", size = 16 },
+	{ name = "letterica16", size = 22 },
+	{ name = "graffiti19", size = 26 },
+	{ name = "letterica25", size = 38 },
+	{ name = "graffiti32", size = 43 },
+}
+local FONT_STEP = { arial_14 = 1, letterica16 = 2, letterica18 = 2, graffiti19 = 3, graffiti22 = 3, letterica25 = 4, graffiti32 = 5 }
+
 local TEXTS = { "time_static", "caption_static", "msg_static" }
+
+local function font_shift()
+	return hpio_mcm and hpio_mcm.get("message_font_size") or 0
+end
+
+local function header_above()
+	return hpio_mcm and hpio_mcm.get("message_header_above") or false
+end
+
+-- The text's right edge stays, so it gets wider by what it moves left.
+local function text_below_icon(xml_obj, icon_x)
+	local r = xml_obj:query("msg_static")
+	local el = r and r[1]
+	local a = el and xml_obj:getElementAttr(el)
+	local x, w = tonumber(a and a.x), tonumber(a and a.width)
+	if x and w then
+		xml_obj:setElementAttr(el, { x = icon_x, width = w + x - icon_x })
+	end
+end
+
+local function set_fonts(xml_obj)
+	local shift = font_shift()
+	if shift == 0 then return end
+	for _, name in ipairs(TEXTS) do
+		local r = xml_obj:query(name)
+		local el = r and r[1]
+		local t = xml_obj:query(name .. " > text")
+		local text = t and t[1]
+		local step = text and FONT_STEP[xml_obj:getElementAttr(text).font]
+		if step then
+			local new = math.max(1, math.min(#FONTS, step + shift))
+			if new ~= step then
+				xml_obj:setElementAttr(text, { font = FONTS[new].name })
+			end
+			local a = xml_obj:getElementAttr(el)
+			local x, w = tonumber(a.x), tonumber(a.width)
+			if name == "msg_static" and new > step and x and w then
+				local wide = math.min(w * FONTS[new].size / FONTS[step].size, TEXT_RIGHT - 15 - x)
+				xml_obj:setElementAttr(el, { width = math.max(w, wide) })
+			end
+		end
+	end
+end
+
+local function make_room(xml_file_name, xml_obj)
+	local res = xml_obj:query("sp_log_list")
+	local el = res and res[1]
+	local a = el and xml_obj:getElementAttr(el)
+	local x, y, h = tonumber(a and a.x), tonumber(a and a.y), tonumber(a and a.height)
+	if not (x and y and h) then
+		printf("[HPIO] sp_log_list not found in %s, left unchanged", xml_file_name)
+		return
+	end
+	local new = { width = SCREEN_W - x, scroll_profile = "hidden", always_show_scroll = 0 }
+	if tonumber(a.inverse_dir) == 1 then	-- grows up from its bottom edge, which stays
+		new.y, new.height = 0, y + h
+	else
+		new.height = SCREEN_H - y
+	end
+	xml_obj:setElementAttr(el, new)
+end
+
+local function place_text(message, msg_text, icon, y)
+	msg_text:SetWndPos(vector2():set(msg_text:GetWndPos().x, y))
+	local height = math.max(icon:GetWndPos().y + icon:GetHeight(), y + msg_text:GetHeight()) + LINE_GAP
+	message:SetWndSize(vector2():set(message:GetWidth(), height))
+end
+
+-- Time and caption stand at half the portrait's height, the text below whichever of them is taller.
+local function place_header(message, time_text, caption_text, msg_text, icon)
+	time_text:AdjustHeightToText()
+	caption_text:AdjustHeightToText()
+	local top, icon_h = icon:GetWndPos().y, icon:GetHeight()
+	local row_h = math.max(time_text:GetHeight(), caption_text:GetHeight())
+	local y = top + math.max(0, (icon_h - row_h) / 2)
+	time_text:SetWndPos(vector2():set(time_text:GetWndPos().x, y))
+	caption_text:SetWndPos(vector2():set(caption_text:GetWndPos().x, y))
+	place_text(message, msg_text, icon, top + math.max(icon_h, row_h) + LINE_GAP)
+end
+
+-- The engine places the text by the XML alone: a bigger caption would run into the text below it. The list measures the
+-- message after this callback.
+local function on_news_received(message, time_text, caption_text, msg_text, icon)
+	if not (message and time_text and caption_text and msg_text and icon) then return end
+	if header_above() then
+		place_header(message, time_text, caption_text, msg_text, icon)
+		return
+	end
+	if font_shift() <= 0 then return end
+	caption_text:AdjustHeightToText()
+	local y = caption_text:GetWndPos().y + caption_text:GetHeight() + LINE_GAP
+	if y > msg_text:GetWndPos().y then place_text(message, msg_text, icon, y) end
+end
+
+function on_game_start()
+	RegisterScriptCallback("on_news_received", on_news_received)
+end
 
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if LIST_FILES[xml_file_name] then
+			make_room(xml_file_name, xml_obj)
+			return
+		end
 		if not FILES[xml_file_name] then return end
 		local res = xml_obj:query("icon_static")
 		local el = res and res[1]
@@ -45,5 +173,7 @@ function on_xml_read()
 			local x = t and tonumber(xml_obj:getElementAttr(t).x)
 			if x then xml_obj:setElementAttr(t, {x = x + add}) end
 		end
+		if header_above() then text_below_icon(xml_obj, tonumber(a.x) or 0) end
+		set_fonts(xml_obj)
 	end)
 end

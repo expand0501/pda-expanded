@@ -159,11 +159,24 @@ game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; 
 Moved from `CLAUDE.md` 2026-12-22, unchanged text.
 
 - **MCM** `hpio/` (every option except the HD pictures): switches `quest_pictures`,
-  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1),
+  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (off),
   `brightness` 60-220 (140), `crosshair_opacity` 20-100 (60). `00 Core` (`hpio_mcm`, strings) is always installed;
   the page lists only installed parts; without the core the parts stay off.
 - Profile `Claude Test` (2026-12-16): no file of ours replaces a winning file of another mod, apart from the merged ones
   (textures not checked).
+
+## HUD messages
+
+Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_received`.
+
+- List `sp_log_list` (`messages_window.xml`): the bottom edge stays (y 635), the top goes from 365 to 0. **Fixed**. The engine removes a
+  message that isn't completely inside the list. Scroll bar: the game's own `hidden` profile of `scroll_bar.xml`.
+- Font: the engine has no text scale, only fixed fonts, so the slider moves the layout's font along arial_14, letterica16,
+  graffiti19, letterica25, graffiti32 (1080p heights: 16/22/26/38/43 px in base GAMMA, 15/20/27/30/39 with UI Rework G.A.M.M.A. Style). Base GAMMA's
+  layout starts at letterica16, UI Rework's at arial_14 (so -1 changes nothing there). Below 1024 px screen height the first three are equal.
+- Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
+  time and caption are centred on the portrait (**fixed**, gap 3 units).
+- Disabled mod 449 (Dynamic Aspect Ratio Tweaks) scales the same list; not checked together.
 
 ## Picture decisions
 

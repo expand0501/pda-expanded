@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.0
+
+Not tested in game (offline unit tests only).
+
+- PDA notifications on the HUD: the message list can fill the screen up to its top edge; it stopped after about a third of the screen before.
+- PDA notifications on the HUD: no scroll bar when the list is full.
+- MCM: new slider "Message font size" (General page, -1 to 4, default 0 = original size).
+- MCM: new switch "Message icon and header above text" (General page, off by default): picture, time and header on top, the message text below them at full width.
+
 ## 2.8.2
 
 - MCM: "Message portrait size" is now 1 (original size) by default; it was 2. A value you saved yourself is kept.
