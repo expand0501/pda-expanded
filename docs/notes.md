@@ -154,6 +154,17 @@ less grain and sharpness at 30% strength; worn roads, concrete and
 game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; one picture per option, a FOMOD plugin cannot show more) for tasklist, contacts, taskboard, sounds (MCM), statistic, relations, notes, zoom, Living Devices and the far-away portraits; the rest are drawn by `tools/installer/pictures.py`. Missing real shots: `docs/installer-screenshots.md`.
 
 
+## Picture options
+
+Moved from `CLAUDE.md` 2026-12-22, unchanged text.
+
+- **MCM** `hpio/` (every option except the HD pictures): switches `quest_pictures`,
+  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1),
+  `brightness` 60-220 (140), `crosshair_opacity` 20-100 (60). `00 Core` (`hpio_mcm`, strings) is always installed;
+  the page lists only installed parts; without the core the parts stay off.
+- Profile `Claude Test` (2026-12-16): no file of ours replaces a winning file of another mod, apart from the merged ones
+  (textures not checked).
+
 ## Picture decisions
 
 - Painted HD pictures only (Expand, 2026-12-16). `hand_watch`, `device_torch_nv_1/2`, `rioc_*`: our own models after
