@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.10.1
+
+Not tested in game (pictures only; no script changed since 2.10.0).
+
+- HD pictures: 16 more task icons that still showed the game's small pictures now use a matching HD picture: 13 of the storylines and 3 of New Tasks (bandit, crosshair, zombie).
+- HD pictures: new pictures for the corpse task icon and for the campfire, giant, Prometheus and swamp icons of New Tasks.
+
 ## 2.10.0
 
 Not tested in game (shaders compiled offline against a stand-in for the game's `common.h`, unit tests).

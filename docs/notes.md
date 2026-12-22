@@ -48,6 +48,12 @@ and `zzzz_hdpni_icons.xml` straight into `src/01 HD pictures/gamedata`. After ch
   (`<work>/given`): Otryad_Skat, Evakuatsiya, PD_WishfulThinking, the 12 patches (light painted look). Sakharov = the model of `yan_stalker_sakharov` (`render_people.py`, `sakharov_task`).
   Not confirmed: the red "12" on his sheet stands on `ui_icons_face_controller4`, not on the patches.
 
+- Task ids without a picture of their own share the rect of a similar HD picture (Expand, 2026-12-22): `ui_pda2_mtask_overlay` (the game's default) = the compass; 13 `ui_iconsTotal_*` ids of
+  Additional Storylines and 3 `ui_new_tasks_addon_*` ids. Lines at the end of `zzzz_hdpni_icons.xml`; `pack.py` doesn't know them: put them back after a full rebuild.
+- Corpse, campfire, giant, Prometheus, swamp (`ui_icons_corpse_stalker_27`, `ui_new_tasks_addon_*`): `tools/render_quests5.py` (Blender), then `tools/compose_quests5.py`. Put in with
+  `tools/put_picture.py 01 <png> <id>` each, then `tools/scanlines.py`. Accepted by Expand 2026-12-22 and in the sheet; the giant has a closed mouth
+  (Expand's request; jaw bone turned, every game motion shows teeth).
+
 ## Rebuild
 Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` (textures_ui.db0) and `external/realesrgan`.
 1. `python tools/prep.py`  2. in the work folder: `realesrgan-ncnn-vulkan.exe -i in -o out -n realesrgan-x4plus -s 4 -m <models>`

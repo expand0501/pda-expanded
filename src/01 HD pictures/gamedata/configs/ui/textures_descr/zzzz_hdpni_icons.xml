@@ -190,5 +190,26 @@
 		<texture id="ui_iconsTotal_hide_from_surge" x="1538" y="3190" width="252" height="143" />
 		<texture id="ui_iconsTotal_locations" x="1538" y="3190" width="252" height="143" />
 		<texture id="ui_pda2_mtask_overlay" x="1538" y="3190" width="252" height="143" />
+		<texture id="ui_iconsTotal_aes_military_task" x="1538" y="2738" width="252" height="143" />
+		<texture id="ui_iconsTotal_bar_barman_job" x="1026" y="2434" width="252" height="143" />
+		<texture id="ui_iconsTotal_dar_codedoor_2" x="258" y="2890" width="252" height="143" />
+		<texture id="ui_iconsTotal_esc_blockpost_case_to_trader" x="2" y="3194" width="252" height="143" />
+		<texture id="ui_iconsTotal_esc_defend_lager" x="258" y="2738" width="252" height="143" />
+		<texture id="ui_iconsTotal_gar_car_graveyard_quest" x="1794" y="2434" width="252" height="143" />
+		<texture id="ui_iconsTotal_garbage_meet_stalker" x="2" y="1066" width="252" height="143" />
+		<texture id="ui_iconsTotal_mil_blockpost_job" x="1026" y="2130" width="252" height="143" />
+		<texture id="ui_iconsTotal_mil_kill_lukash" x="1538" y="2586" width="252" height="143" />
+		<texture id="ui_iconsTotal_mil_kill_sniper" x="1026" y="2738" width="252" height="143" />
+		<texture id="ui_iconsTotal_mil_lukash_job" x="770" y="2890" width="252" height="143" />
+		<texture id="ui_iconsTotal_weapons" x="2" y="1826" width="252" height="143" />
+		<texture id="ui_iconsTotal_yan_find_vasilyev_task" x="770" y="914" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_bandit" x="514" y="2130" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_stalker_crosshair" x="1026" y="2738" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_zombie" x="1282" y="3194" width="252" height="143" />
+		<texture id="ui_icons_corpse_stalker_27" x="1794" y="3190" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_campfire" x="1538" y="3714" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_prometheus" x="1794" y="3714" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_swamp" x="1538" y="3862" width="252" height="143" />
+		<texture id="ui_new_tasks_addon_giant" x="1794" y="3862" width="252" height="143" />
 	</file>
 </w>
