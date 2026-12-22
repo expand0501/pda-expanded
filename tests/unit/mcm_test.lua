@@ -4,7 +4,7 @@ local PARTS = {
 	pda_map_tasks_mcm = "12 Task Rules", pda_taskboard_mcm = "20 Better Taskboard",
 	pdax_contacts_mcm = "11 Better Contacts", socpda_mcm = "30 Expanded PDA Statistic",
 	expand_pda_notes_mcm = "40 PDA Notes", pda_notif_sounds_mcm = "50 Expanded Notification Sounds",
-	catsy_paw_mcm = "65 Waypoint and Map Pins", pda_screen_shader_mcm = "61 PDA Screen Shader", mac_mcm = "80 FE PDA App Access",
+	catsy_paw_mcm = "65 Waypoint and Map Pins", pda_screen_shader_mcm = "61 PDA Screen Shader", pdax_map_labels_mcm = "62 Map Labels", mac_mcm = "80 FE PDA App Access",
 }
 
 local function setup(store, foreign)
@@ -26,6 +26,7 @@ local function setup(store, foreign)
 	stubs.class = function(name) stubs[name] = T.permissive(name) return function() end end
 	stubs.super = function() end
 	stubs.pda_screen_shader = T.load_script("../../61 PDA Screen Shader/gamedata/scripts/pda_screen_shader", stubs)
+	stubs.pdax_map_labels = T.load_script("../../62 Map Labels/gamedata/scripts/pdax_map_labels", stubs)
 	for name, folder in pairs(PARTS) do
 		stubs[name] = name == foreign and {} or T.load_script("../../" .. folder .. "/gamedata/scripts/" .. name, stubs)
 	end
@@ -47,10 +48,10 @@ end
 T.test("every part is a page of one entry and keeps its string ids", function()
 	local root = setup({}).on_mcm_load()
 	T.eq(root.id, "pdax")
-	T.eq(#root.gr, 10)
+	T.eq(#root.gr, 11)
 	local all = options(root, "pdax", {})
 	for _, path in ipairs({ "pda_map_tasks/compensation_percent", "pda_taskboard/taskboard_key", "pdax_contacts/nearby_radius",
-		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pawsys/pawgen/uisound", "pda_screen_shader/lines", "pda_apps/big_icons",
+		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pawsys/pawgen/uisound", "pda_screen_shader/lines", "pdax_map_labels/patch_size", "pda_apps/big_icons",
 		"hpio/lower_pda_key" }) do
 		T.eq(all["pdax/" .. path] and all["pdax/" .. path].hint, (path:gsub("/", "_")))
 	end
@@ -83,7 +84,7 @@ T.test("text fit values of the former page move to Better Taskboard, the newest 
 end)
 
 T.test("another mod's script without our page is skipped", function()
-	T.eq(#setup({}, "mac_mcm").on_mcm_load().gr, 9)
+	T.eq(#setup({}, "mac_mcm").on_mcm_load().gr, 10)
 end)
 
 return T.run()

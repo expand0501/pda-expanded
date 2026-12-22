@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -53,6 +53,9 @@
     "src/50 Expanded Notification Sounds/gamedata/configs/text/rus/ui_st_pda_notif_sounds_mcm.xml",
     "src/50 Expanded Notification Sounds/gamedata/scripts/zzz_pda_notif_sounds.script",
     "src/60 Map Zoom/gamedata/scripts/pdax_map_zoom.script",
+    "src/62 Map Labels/gamedata/scripts/pdax_map_labels.script",
+    "src/62 Map Labels/gamedata/scripts/pdax_map_labels_mcm.script",
+    "src/62 Map Labels/gamedata/scripts/modxml_pdax_map_labels.script",
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader.script",
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader_mcm.script"
   ],

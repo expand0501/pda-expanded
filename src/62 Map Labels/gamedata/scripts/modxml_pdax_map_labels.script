@@ -1,0 +1,22 @@
+-- PDA Expanded 2.12.0 by Expand: Map Labels, the spot type of a label
+-- An invisible point; pdax_map_labels adds the text and the patches. Below the other markers (location_level), not on the
+-- minimap, and only from the zoom at which the level names disappear (label_scale_max in mod_game_pdax_map_labels.ltx).
+
+local SPOT = [[
+<pdax_map_label>
+	<level_map spot="pdax_map_label_spot"/>
+</pdax_map_label>
+<pdax_map_label_spot width="1" height="1" stretch="1" alignment="c" location_level="-2" scale_min="3">
+	<texture a="0">ui_inGame2_PDA_icon_location</texture>
+</pdax_map_label_spot>
+]]
+
+local FILES = { ["ui\\map_spots.xml"] = true, ["ui\\map_spots_16.xml"] = true, ["ui\\map_spots_21.xml"] = true }
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if FILES[xml_file_name:lower()] then
+			xml_obj:insertFromXMLString(SPOT)
+		end
+	end)
+end

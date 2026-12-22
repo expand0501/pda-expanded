@@ -1,4 +1,4 @@
-PDA Expanded 2.11.0 by Expand
+PDA Expanded 2.12.0 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике:
@@ -13,6 +13,8 @@ PDA Expanded 2.11.0 by Expand
 - PDA Notes: ваши заметки (клавиша Home, закрыть - Esc). В окне есть ползунок непрозрачности.
 - Expanded Notification Sounds: звук и громкость каждого уведомления КПК.
 - Map Zoom: карту КПК можно приближать сильнее, предел настраивается в MCM.
+- Map Labels: названия локаций и около 100 известных мест на карте КПК, с нашивками группировок, которые сейчас там находятся.
+  Каждая часть выключается в MCM. Ничего не добавляет в сохранение.
 - HD Map: улучшенные карты всех уровней и всей Зоны (увеличенного разрешения, с облаками) или карты не меняются. Дополнительный
   флажок Redux x Meadow HD Map заменяет карту Поляны для мода Redux X Meadow (только вместе с HD Map; выбирайте
   его, только если используете этот мод). Нужен DirectX 10/11.
@@ -31,12 +33,12 @@ MO2: установите архив и поставьте PDA Expanded ниже модов на доску заданий, Fata
 Отключите моды, которые он заменяет: HD PDA Icons Overhaul, PDA My Tasks и патчи к нему, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
-Fatal Error Patches and Improvements.
+PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
 НАСТРОЙКИ (MCM)
 Один пункт PDA Expanded, в нём страница каждой установленной части: Общие (клавиша, которая опускает КПК, приближение карты, картинки, рамки), Better Tasklist, Better Contacts, Better Taskboard,
-Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, PDA Screen Shader. Настройки заменённых модов сохраняются.
+Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, Подписи на карте, PDA Screen Shader. Настройки заменённых модов сохраняются.
 Приближение карты действует после перезапуска игры.
 Свои звуки: gamedata/sounds/pda_notif_sounds/custom_1.ogg ... custom_15.ogg.
 Не вставляйте текст в заметки через Ctrl+V.

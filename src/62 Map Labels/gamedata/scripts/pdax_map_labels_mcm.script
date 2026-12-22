@@ -1,0 +1,24 @@
+-- PDA Expanded 2.12.0 by Expand: MCM page of Map Labels
+local defaults = pdax_map_labels.defaults
+
+local function check(id)
+	return { id = id, type = "check", val = 1, def = defaults[id] }
+end
+
+local function track(id, min, max, step)
+	return { id = id, type = "track", val = 2, min = min, max = max, step = step, def = defaults[id] }
+end
+
+function mcm_page()
+	pdax_map_labels.register()
+	return { id = "pdax_map_labels", sh = true, gr = {
+		{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pdax_map_labels_title", size = {512, 50}, spacing = 20 },
+		{ id = "about", type = "desc", text = "ui_mcm_pdax_map_labels_about" },
+		check("area_names"),
+		check("location_names"),
+		track("text_opacity", 10, 100, 5),
+		check("patches"),
+		track("patch_size", 50, 200, 10),
+		check("only_visited"),
+	} }
+end

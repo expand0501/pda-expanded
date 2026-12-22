@@ -1,0 +1,199 @@
+-- PDA Expanded 2.12.0 by Expand: names of places and faction patches on the PDA map
+-- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
+-- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
+-- only while the PDA is open, because the engine updates every map spot in every frame.
+
+local TAG = "[PDAX labels]"
+local SPOT = "pdax_map_label"	-- modxml_pdax_map_labels
+local PER_FRAME = 8		-- labels made per frame after the PDA opens
+local MAX_PATCHES = 3
+local PATCH_SIZE = 16		-- height at 100 %, UI units (768 = screen height)
+local PATCH_GAP = 2
+local PATCH_BOTTOM = -8		-- lower edge of the patches; the place itself is at 0
+local PATH = "pdax/pdax_map_labels/"
+
+defaults = {
+	area_names = true,
+	location_names = true,
+	text_opacity = 90,
+	only_visited = false,
+	patches = true,
+	patch_size = 100,
+}
+
+local shown = {}	-- ids of the smart terrains that have our spot
+local queue		-- places still to be labelled
+local opened = false
+local xml
+local logged = false
+
+local function get(key)
+	local v = ui_mcm and ui_mcm.get(PATH .. key)
+	if v == nil then return defaults[key] end
+	return v
+end
+
+-- Communities of the people at a place, the largest group first. Traders and zombied have no patch.
+function factions_at(smart_id, squads)
+	local count, order = {}, {}
+	for squad_id in pairs(squads or {}) do
+		local squad = alife_object(squad_id)
+		-- the same test as se_smart_terrain:stayed_squad_count
+		if squad and squad.current_target_id == smart_id and squad.commander_id then
+			local leader = alife_object(squad:commander_id())
+			local community = leader and IsStalker(nil, leader:clsid()) and alife_character_community(leader)
+			if community and pdax_news_header.has_patch(community) then
+				if not count[community] then
+					count[community] = 0
+					order[#order + 1] = community
+				end
+				count[community] = count[community] + squad:npc_count()
+			end
+		end
+	end
+	table.sort(order, function(a, b)
+		if count[a] ~= count[b] then return count[a] > count[b] end
+		return a < b
+	end)
+	for i = #order, MAX_PATCHES + 1, -1 do
+		order[i] = nil
+	end
+	return order
+end
+
+-- Places with a name in the game's texts (the fast travel names, about 100)
+local function find_places()
+	local places = {}
+	local names, patches, only_visited = get("location_names"), get("patches"), get("only_visited")
+	if not (names or patches) then return places end
+	for id, data in pairs(SIMBOARD and SIMBOARD.smarts or {}) do
+		local key = data.smrt and data.smrt:name()
+		local name = key and game.translate_string(key)
+		if name and name ~= key and name ~= "" and (not only_visited or game_statistics.has_actor_visited_smart(key)) then
+			local factions = patches and factions_at(id, data.squads) or {}
+			if names or #factions > 0 then
+				places[#places + 1] = { id = id, name = name, text = names, factions = factions }
+			end
+		end
+	end
+	return places
+end
+
+local function add_text(spot, element, name, color)
+	local wnd = xml:InitTextWnd(element, spot)
+	wnd:SetText(name)
+	wnd:SetTextColor(color)
+end
+
+local function add_patches(spot, factions, height)
+	local width = pdax_news_header.square_width(height)
+	local x = -(#factions * width + (#factions - 1) * PATCH_GAP) / 2
+	for _, community in ipairs(factions) do
+		local wnd = xml:InitStatic("patch", spot)
+		wnd:InitTexture("ui_mm_faction_" .. community)
+		wnd:SetStretchTexture(true)
+		wnd:SetWndSize(vector2():set(width, height))
+		wnd:SetWndPos(vector2():set(x, PATCH_BOTTOM - height))
+		x = x + width + PATCH_GAP
+	end
+end
+
+local function add_label(place, alpha, patch_height)
+	if level.map_has_object_spot(place.id, SPOT) == 0 then
+		level.map_add_object_spot(place.id, SPOT, place.name)
+	end
+	shown[place.id] = true
+	local spot = level.map_get_object_spot_static(place.id, SPOT)
+	if not spot then return end
+	if place.text then
+		add_text(spot, "name_shadow", place.name, GetARGB(alpha, 0, 0, 0))
+		add_text(spot, "name", place.name, GetARGB(alpha, 235, 235, 225))
+	end
+	add_patches(spot, place.factions, patch_height)
+end
+
+local function clear()
+	queue = nil
+	for id in pairs(shown) do
+		if level.map_has_object_spot(id, SPOT) ~= 0 then
+			level.map_remove_object_spot(id, SPOT)
+		end
+	end
+	shown = {}
+end
+
+local function fail(err)
+	clear()
+	if logged then return end
+	logged = true
+	printf("! %s failed, the map stays without them: %s", TAG, tostring(err))
+end
+
+-- One batch per frame; true = finished
+local function step()
+	if not queue then return true end
+	local ok, err = pcall(function()
+		for _ = 1, PER_FRAME do
+			local place = table.remove(queue.places)
+			if not place then
+				queue = nil
+				return
+			end
+			add_label(place, queue.alpha, queue.patch_height)
+		end
+	end)
+	if not ok then fail(err) end
+	return queue == nil
+end
+
+local function fill()
+	clear()
+	if not xml then
+		xml = CScriptXmlInit()
+		xml:ParseFile("pdax_map_labels.xml")
+	end
+	local ok, places = pcall(find_places)
+	if not ok then return fail(places) end
+	if #places == 0 then return end
+	queue = {
+		places = places,
+		alpha = math.floor(get("text_opacity") * 2.55 + .5),
+		patch_height = PATCH_SIZE * get("patch_size") / 100,
+	}
+	AddUniqueCall(step)
+end
+
+-- The engine gives these infos when the PDA opens and closes; the game takes the other one away each time
+local function on_info(_, info)
+	if info == "ui_pda" then
+		opened = true
+		fill()
+	elseif info == "ui_pda_hide" then
+		opened = false
+		clear()
+	end
+end
+
+-- Switching the level names is the engine's own setting, which the modded exes also have in their options: it is sent only
+-- when our option was changed, so the two never overwrite each other at a load.
+local function on_mcm_change(changes)
+	if changes and changes[PATH .. "area_names"] then
+		exec_console_cmd("pda_show_map_labels " .. (get("area_names") and 1 or 0))
+	end
+	if opened then fill() end
+end
+
+-- Also called from the MCM page: a change made in the main menu, without a loaded game, must reach the engine too
+function register()
+	RegisterScriptCallback("mcm_option_change", on_mcm_change)
+end
+
+function on_game_start()
+	register()
+	RegisterScriptCallback("actor_on_info_callback", on_info)
+	-- the level takes its spots with it
+	RegisterScriptCallback("actor_on_net_destroy", function()
+		shown, queue, opened = {}, nil, false
+		RemoveUniqueCall(step)
+	end)
+end

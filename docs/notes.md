@@ -160,7 +160,7 @@ less grain and sharpness at 30% strength; worn roads, concrete and
 ## Installer pages
 
 - Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Map Zoom, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+  Expanded Notification Sounds, Map Zoom, Map Labels, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
 - Pages exist once per language; files install through conditions that check language + option, so a hidden page installs nothing.
 
 ## Installer pictures
@@ -251,6 +251,22 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
   pixel shader masks it out of TAA.
 - Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
+
+## Map Labels
+
+Part 62 (2.12.0; Expand, 2026-12-23). PDA Map Location Labels and Faction Icons 0.4.3-c was only the idea, none of its code is used: it
+creates `script_zone` objects for its extra labels and forgets them after a load, which fills the 65k object limit.
+
+- Never create game objects for a label. A place without a smart terrain gets none.
+- Level names: engine labels (`UIMap.cpp`, `label*` keys in the level's section, `mod_game_pdax_map_labels.ltx`), text ids of `st_levels.xml`.
+  The switch is the console command `pda_show_map_labels`, sent only when the MCM option changed (the exes' options have it too).
+- Place names: `game.translate_string(<smart name>)` (vanilla fast travel names); no translation = no label.
+- Spots are non-serialized and exist only between the infos `ui_pda` and `ui_pda_hide`: `CMapManager::Update` updates and sorts every spot
+  in every frame, also with the PDA closed. 8 are made per frame. The spot is an invisible 1x1 point; text and patches are its children.
+- Patches: squads whose `current_target_id` is the smart, faction of the commander, sorted by people; read once per PDA opening.
+- **Fixed**: zoom 3 (the one of the game's small markers) is the border between level names (`label_scale_max`) and places (`scale_min`); colours, offsets, 3 patches at most.
+- **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `text_opacity` (90), `patches` (on), `patch_size` (100), `only_visited` (off; hides names and
+  patches; the game's record of visited smarts, within 50 m).
 
 ## Sun glare behind the PDA
 

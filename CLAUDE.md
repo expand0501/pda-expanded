@@ -30,8 +30,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Parts (`src/<folder>/gamedata`)
 
 00 Core (always; `hpio_mcm`: the MCM entry and its General page; `pdax_pda`: lower key and the Relations button), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 20 Better Taskboard,
-30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 80-99 Fatal Error,
-100 Living Devices patch. Folder numbers are not the page order.
+30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 80-99 Fatal Error,
+100 Living Devices patch. Numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
   after a version change; `tools/installer/pictures.py` draws the pictures.
@@ -55,6 +55,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
   only matters without it. Layout and colours **fixed**; no MCM. Marks: `tools/make_relations_marks.py`.
 - 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`. Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
+- 62: map spots only while the PDA is open; never game objects. **MCM** `pdax_map_labels/`; `docs/notes.md`, "Map Labels".
 - Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
 - 65: **MCM** `pawsys/pawgen/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
@@ -85,7 +86,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - **MCM** `hpio/`: the page lists only installed parts; without `00 Core` the parts stay off. Options and defaults: `docs/notes.md`, "Picture options".
 - Painted HD pictures only (Expand, 2026-12-16); item models, frame corners, notification pictures: `docs/notes.md`, "Picture decisions".
 - 04 also frames Contacts portraits, Encyclopedia pictures, our statistics tab and the message history (MCM `pda_frames`); details: `docs/notes.md`, "PDA frames".
-Generators: `tools/` (01, 09), `tools/quest-items/` (02), `tools/frames/` (04), `tools/scope.py` (06), `tools/npc-map/` (08).
+Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
 
 ## Dependencies and conflicts
 
@@ -104,14 +105,13 @@ Generators: `tools/` (01, 09), `tools/quest-items/` (02), `tools/frames/` (04), 
 
 ## Open items
 
-- PDA Screen Shader (2.10.0): not tested in game; no installer picture (needs a screenshot); author's name missing in the credits; confirm the permission before publishing.
+- PDA Screen Shader (2.10.0), Map Labels (2.12.0): not tested in game; no installer picture (needs a screenshot). Shader: author's name missing in the credits; confirm the permission before publishing.
 - In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. Older checks: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- `docs/reviews/`: 2026-12-22 (2.11.0) all fixed; 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
-- 2.11.0: not run in game; test list in its review.
+- `docs/reviews/`: 2026-12-22 (2.11.0, not run) all fixed; 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
 - MO2 live link `PDA Expanded - 10 Better Tasklist (Claude live)` needs links for 11 and 12 too.
-- Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Their MO2 live mods `PDA Notification Sounds` and
-  `SoC style PDA statistic window (Claude live)` point at nothing: Expand removes them. GitHub repos unchanged.
+- Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,
+  `SoC style PDA statistic window (Claude live)`) point at nothing: Expand removes them.
 - GitHub: `expand0501/pda-expanded`, public (Expand, 2026-12-16); 2.1.6 is a prerelease.
 - Installer pictures: `src/fomod/images/shot_*.jpg` (game screenshots, one per option) and `tools/installer/pictures.py`; missing real shots: `docs/installer-screenshots.md`.
 

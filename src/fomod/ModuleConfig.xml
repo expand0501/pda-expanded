@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 2.11.0 by Expand</moduleName>
+  <moduleName>PDA Expanded 2.12.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -164,6 +164,22 @@
             <description>Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 15 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.</description>
             <image path="fomod\images\shot_map_zoom.jpg" />
             <conditionFlags><flag name="en_zoom">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Map Labels">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Map Labels">
+            <description>Names on the PDA map: levels when zoomed out, about 100 known places when you zoom in, with the patches of the factions that are there now. Every part can be switched off in MCM; an option shows only the places you have visited. Creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.</description>
+            <conditionFlags><flag name="en_labels">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -545,6 +561,22 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
+    <installStep name="Map Labels: подписи на карте">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Map Labels (подписи на карте)">
+            <description>Названия на карте КПК: локации на общем плане, около 100 известных мест при приближении и нашивки группировок, которые сейчас там находятся. Каждую часть можно выключить в MCM, есть вариант показывать только посещённые места. Не создаёт игровых объектов и ничего не добавляет в сохранение. Заменяет PDA Map Location Labels and Faction Icons, отключите этот мод.</description>
+            <conditionFlags><flag name="ru_labels">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
     <installStep name="HD Map: карта высокого качества">
       <visible>
         <dependencies operator="And">
@@ -880,6 +912,15 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_labels" value="on" />
+        </dependencies>
+        <files>
+          <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_map" value="on" />
         </dependencies>
         <files>
@@ -1204,6 +1245,15 @@
         </dependencies>
         <files>
           <folder source="60 Map Zoom\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_labels" value="on" />
+        </dependencies>
+        <files>
+          <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

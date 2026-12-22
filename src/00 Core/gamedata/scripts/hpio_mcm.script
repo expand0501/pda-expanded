@@ -1,4 +1,4 @@
--- PDA Expanded 2.11.0 by Expand: MCM page and settings
+-- PDA Expanded 2.12.0 by Expand: MCM page and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() and has no on_mcm_load of its own.
 
@@ -75,7 +75,7 @@ end
 -- scripts with the pages of the other parts, in menu order
 local PAGES = {
 	"pda_map_tasks_mcm", "pdax_contacts_mcm", "pda_taskboard_mcm", "socpda_mcm", "expand_pda_notes_mcm",
-	"pda_notif_sounds_mcm", "pda_screen_shader_mcm", "catsy_paw_mcm", "mac_mcm",
+	"pda_notif_sounds_mcm", "pdax_map_labels_mcm", "pda_screen_shader_mcm", "catsy_paw_mcm", "mac_mcm",
 }
 
 -- Up to 2.1.2 every part had its own MCM entry: option path and string ids had no "pdax".

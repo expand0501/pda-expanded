@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.0
+
+Not tested in game (offline unit tests only).
+
+- New part, Map Labels: names on the PDA map. Zoomed out it shows the levels (Cordon, Garbage); zoom in for about 100 known places (Rookie Village, 100 Rads Bar) with the patches of the factions that are there now, up to three per place. Own page in the installer and in MCM: level names, place names and patches can be switched off separately; opacity, patch size, "Only visited places" (off). It creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.
+
 ## 2.11.0
 
 Not tested in game (offline unit tests only).

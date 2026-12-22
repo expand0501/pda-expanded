@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_pdax_map_labels">
+		<text>Map Labels</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_title">
+		<text>Map Labels by Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_about">
+		<text>Names on the PDA map. Zoomed out you see the names of the levels; zoom in to see the places and the factions there.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_area_names">
+		<text>Level names</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_area_names_desc">
+		<text>Shows the name of each level (Cordon, Garbage) while the map is zoomed out. The modded exes have the same switch in their options (pda_show_map_labels); the last change counts.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_location_names">
+		<text>Place names</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_location_names_desc">
+		<text>Shows the names of known places (Rookie Village, Bandit Base) when you zoom in.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_text_opacity">
+		<text>Place name opacity</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_text_opacity_desc">
+		<text>In percent. Lower: more transparent place names. Level names do not change.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches">
+		<text>Faction patches</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches_desc">
+		<text>Shows the patches of the factions that are at a place right now, up to three, the largest group first. Updated each time you open the PDA. Off: you have to find out yourself who holds a place.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patch_size">
+		<text>Patch size</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patch_size_desc">
+		<text>In percent of the normal size.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_only_visited">
+		<text>Only visited places</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_only_visited_desc">
+		<text>Shows names and patches only at places you have been to (within 50 m). Level names are always shown.</text>
+	</string>
+</string_table>

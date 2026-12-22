@@ -1,4 +1,4 @@
-PDA Expanded 2.11.0 by Expand
+PDA Expanded 2.12.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -14,6 +14,8 @@ One mod for the PDA. Pick the parts in the installer:
 - PDA Notes: your own notes (Home key, Esc closes). The window has an opacity slider.
 - Expanded Notification Sounds: sound and volume of every PDA notification.
 - Map Zoom: zoom the PDA map in closer, limit in MCM.
+- Map Labels: names of levels and about 100 known places on the PDA map, with patches of the factions that are there now.
+  Every part has a switch in MCM. Adds nothing to the save.
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds), or leave the maps alone. An extra
   checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
   if you use that mod). Needs DirectX 10/11.
@@ -32,12 +34,12 @@ To change the parts, install the mod again.
 Disable the mods it replaces: HD PDA Icons Overhaul, PDA My Tasks and its patches, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
-Fatal Error Patches and Improvements.
+PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)
 One entry, PDA Expanded, with a page for every installed part: General (key that lowers the PDA, map zoom, pictures, frames), Better Tasklist, Better Contacts, Better Taskboard,
-Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds, PDA Screen Shader. Settings of the replaced mods are kept.
+Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds, Map Labels, PDA Screen Shader. Settings of the replaced mods are kept.
 Map zoom works after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
 Do not paste text into PDA Notes with Ctrl+V.
 

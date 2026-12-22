@@ -1,4 +1,4 @@
--- PDA Expanded 2.11.0 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 2.12.0 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, faction, name. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
@@ -95,6 +95,21 @@ function split(caption)
 	end
 end
 
+-- Shared with the map labels (part 62)
+function has_patch(community)
+	if NO_PATCH[community] then return false end
+	for _, name in ipairs(FACTIONS) do
+		if name == community then return true end
+	end
+	return false
+end
+
+-- UI units are 1024x768 stretched to the screen: the width that makes a picture of this height square in pixels
+function square_width(height)
+	local dev = device()
+	return height * (dev.height * 1024) / (dev.width * 768)
+end
+
 local function line(made, message, caption_text, text, x, color)
 	local wnd = xml:InitTextWnd("line", message)
 	made[#made + 1] = wnd
@@ -130,10 +145,8 @@ local function build_rows(made, message, time_text, caption_text, color)
 	local text_h = caption_text:GetHeight()
 	local row2, name_x, patch_wnd = text_h, left, nil
 	if patch then
-		local dev = device()
 		row2 = text_h * PATCH_SCALE
-		-- UI units are 1024x768 stretched to the screen: this width makes the patch square in pixels
-		local w = row2 * (dev.height * 1024) / (dev.width * 768)
+		local w = square_width(row2)
 		patch_wnd = xml:InitStatic("patch", message)
 		made[#made + 1] = patch_wnd
 		patch_wnd:InitTexture("ui_mm_faction_" .. patch)

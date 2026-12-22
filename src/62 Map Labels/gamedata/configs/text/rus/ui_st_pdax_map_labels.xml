@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_pdax_map_labels">
+		<text>Подписи на карте</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_title">
+		<text>Подписи на карте от Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_about">
+		<text>Названия на карте КПК. На общем плане видны названия локаций, при приближении видны места и группировки в них.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_area_names">
+		<text>Названия локаций</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_area_names_desc">
+		<text>Показывает название каждой локации (Кордон, Свалка), пока карта отдалена. Такой же переключатель есть в настройках modded exes (pda_show_map_labels); действует последнее изменение.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_location_names">
+		<text>Названия мест</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_location_names_desc">
+		<text>Показывает названия известных мест (Деревня новичков, База бандитов) при приближении карты.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_text_opacity">
+		<text>Непрозрачность названий мест</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_text_opacity_desc">
+		<text>В процентах. Чем меньше, тем прозрачнее названия мест. Названия локаций не меняются.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches">
+		<text>Нашивки группировок</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches_desc">
+		<text>Показывает нашивки группировок, которые сейчас находятся в этом месте: до трёх, самая большая группа первой. Обновляется при каждом открытии КПК. Если выключить, узнавать, кто занял место, придётся самому.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patch_size">
+		<text>Размер нашивок</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patch_size_desc">
+		<text>В процентах от обычного размера.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_only_visited">
+		<text>Только посещённые места</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_only_visited_desc">
+		<text>Показывает названия и нашивки только там, где вы уже были (ближе 50 м). Названия локаций видны всегда.</text>
+	</string>
+</string_table>
