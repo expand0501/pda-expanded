@@ -224,6 +224,31 @@ T.test("the window stays inside the frame and off the cursor", function()
 	end
 end)
 
+-- 2.14.0 on Quark 1.5.5: the engine has no FindChild, and closing the PDA crashed the game
+T.test("an engine without FindChild: no pop-up, one log line, no error at closing", function()
+	local w = setup()
+	w.dialog.FindChild = false
+	w.info("ui_pda") w.info("ui_pda_hide")		-- closed before the first frame
+	w.log = nil
+	w.info("ui_pda")
+	w.frame()
+	T.ok(w.log and w.log:find("FindChild"))
+	T.eq(w.frame(), true)
+	w.info("ui_pda_hide")
+	w.log = nil
+	w.info("ui_pda") w.info("ui_pda_hide")
+	w.callbacks.actor_on_net_destroy()
+	T.eq(w.log, nil)
+	T.eq(w.made, nil)
+	T.eq(w.map.w, 700)		-- the engine's own pop-up stays
+end)
+
+T.test("an engine without the list of map spots: no stashes, the rest stays", function()
+	local w = setup(nil, "device_pda_1") fill(w)
+	w.env.level.map_get_all_object_spots = nil
+	T.eq(w.rows("l01"), "Tasks: 1 | Loners | Bandits")
+end)
+
 T.test("an error is logged once and leaves the PDA alone", function()
 	local w = setup()
 	w.info("ui_pda")

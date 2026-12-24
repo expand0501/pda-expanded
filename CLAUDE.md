@@ -68,9 +68,11 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Text fit (20): options are `pda_taskboard/text_fit_*`; `moved_from` in `taskboard_text_fit_mcm` brings old values over.
 - Dialog frames follow `hpio/notify_frames` and `notify_frame_style`.
 - Item notifications (00, `pdax_news_items`; Expand) and dialog picture frames (04): **fixed**, no own MCM; `docs/notes.md`, "Kept from CLAUDE.md".
-- "No disassembly messages" (00, `pdax_disassembly_messages`; Expand, 2026-12-23): **MCM** `hpio/hide_disassembly_messages` (off); blocked by string id on `actor_menu.set_item_news`, tool warnings stay. Not run in game.
-- HUD messages (07; not tested in game), **MCM** `hpio/message_font_size`, `message_header_above` (off), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
+- "No disassembly messages" (00, `pdax_disassembly_messages`; Expand, 2026-12-23): **MCM** `hpio/hide_disassembly_messages` (off); blocked by string id on `actor_menu.set_item_news`, tool warnings stay.
+- HUD messages (07), **MCM** `hpio/message_font_size`, `message_header_above` (off), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
 - Tests: `tests/unit` (offline; run by `lua-test.ps1`).
+- **Live link** (Expand, 2026-12-24): one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by
+  `tools/live.py`. Run it after every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
 
 ### Pictures (01-09)
 
@@ -100,14 +102,14 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Open items
 
-- PDA Screen Shader, Map Labels (2.14.0 level info too): not tested in game; no installer picture.
-- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. Older checks: `docs/history.md`, "Open in-game checks".
+- PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels (2.14.0); no installer picture.
+- Level info can't run on Quark 1.5.5 (no `FindChild`, no `map_get_all_object_spots`): off there since 2.14.1. Suites `pdaxmap`, `pdaxnew` to run again.
+- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 2.14.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- `docs/reviews/`: 2026-12-22 (2.11.0, not run) all fixed; 2026-12-24 third pass all fixed in 2.13.1 (not run in game); 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers).
-- MO2 live link `PDA Expanded - 10 Better Tasklist (Claude live)` needs links for 11 and 12 too.
+- `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers); later ones all fixed.
 - Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,
   `SoC style PDA statistic window (Claude live)`) point at nothing: Expand removes them.
-- GitHub: `expand0501/pda-expanded`, public (Expand, 2026-12-16); 2.1.6 is a prerelease.
+- GitHub: `expand0501/pda-expanded`, public.
 - Installer pictures: `src/fomod/images/shot_*.jpg` (game screenshots, one per option) and `tools/installer/pictures.py`; missing real shots: `docs/installer-screenshots.md`.
 
 ## More detail

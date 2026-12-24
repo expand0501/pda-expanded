@@ -252,6 +252,19 @@ T.test("circles lose their pop-up only where our label has the name", function()
 	T.eq(w.hints[1], "disable_hint")	-- our own point has no pop-up either
 end)
 
+-- 2.14.0 on Quark 1.5.5: the engine has no map_get_all_object_spots, and an error was logged
+T.test("an engine without the list of map spots: labels, and the circles stay as they are", function()
+	local w = setup()
+	w.circles[1] = "Rookie Village"
+	w.env.level.map_get_all_object_spots = nil
+	w.info("ui_pda") w.frames()
+	T.eq(w.count(), 3)
+	T.eq(w.circles[1], "Rookie Village")
+	w.info("ui_pda_hide")
+	T.eq(w.count(), 0)
+	T.eq(w.log, nil)
+end)
+
 T.test("circles: Russian names match without case and quotes", function()
 	TEXTS.village = "\193\224\231\224 \171\215\232\241\242\238\227\238 \205\229\225\224\187"
 	local w = with_circles(nil, { { "\193\224\231\224 \171\247\232\241\242\238\227\238 \237\229\225\224\187", 5 } })

@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.0 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 2.14.1 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 

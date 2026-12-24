@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.0 by Expand: MCM "No disassembly messages" (off by default).
+-- PDA Expanded 2.14.1 by Expand: MCM "No disassembly messages" (off by default).
 -- Hides the result messages of taking weapons, outfits, items and ammo apart, by their string id, whichever script
 -- sends them. Tool warnings (st_dis_text_3) stay.
 

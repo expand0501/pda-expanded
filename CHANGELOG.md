@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.14.1
+
+Not tested in game (offline unit tests only).
+
+- Map Labels: closing the PDA crashed the game on the Quark engine 1.5.5, which lacks an engine function that the level info pop-up needs (since 2.14.0). On such an engine the pop-up is now off, the game's own pop-up with the level's name stays, and the log has one line about it.
+- Map Labels: on the same engine the log had an error at every start of the labels, because the list of map markers is missing too. The labels work as before; the game's circles keep their pop-up there.
+
+To see the fixed crash: Quark 1.5.5, Map Labels installed, load a save, open the PDA and close it.
+
 ## 2.14.0
 
 Not tested in game (offline unit tests only).

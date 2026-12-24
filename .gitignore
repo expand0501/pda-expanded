@@ -7,3 +7,6 @@ meta.ini
 # Built zips are attached to GitHub Releases, not committed
 *.zip
 *.7z
+
+# The merged copy behind the live link (tools/live.py)
+/live/
