@@ -249,5 +249,7 @@
 ["i_harmonica_a","Instrumenti",0,["harmonica_a"]],
 ["i_device_torch_nv_1","Instrumenti",0,["device_torch_nv_1"]],
 ["i_device_torch_nv_2","Instrumenti",0,["device_torch_nv_2"]],
-["i_hand_watch","Instrumenti",0,["hand_watch"]]
+["i_hand_watch","Instrumenti",0,["hand_watch"]],
+["i_cog_family_album","Instrumenti",0,["cog_family_album"]],
+["i_cog_party_radio","Instrumenti",0,["cog_party_radio"]]
 ]

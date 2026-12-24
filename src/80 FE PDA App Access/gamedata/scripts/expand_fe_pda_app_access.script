@@ -24,6 +24,13 @@ function supported_pda()
 	return supported
 end
 
+-- Turning in tasks from the PDA, and advances in Contacts: every PDA except Fatal Error's basic one, the HP iPAQ h1930
+-- (Expand, 2026-12-24). Cancelling has no limit.
+function can_report()
+	local equipped = db.actor and db.actor:item_in_slot(8)
+	return equipped ~= nil and equipped:section() ~= "device_pda_0"
+end
+
 local function patch_almanac()
 	if almanac_patched then
 		return

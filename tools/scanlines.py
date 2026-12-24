@@ -1,13 +1,14 @@
 # Builds the FOMOD option "Scanlines and softer colours": python tools/scanlines.py
-# The two picture sheets (01, 02) with the look of the KVMA Portraits Overhaul portraits (scanlines, less saturation),
-# same names and layout, so they replace the sheets of parts 01 and 02. Run again after either sheet changes.
+# The picture sheets (00 item notification backgrounds, 01, 02) with the look of the KVMA Portraits Overhaul portraits (scanlines, less saturation),
+# same names and layout, so they replace the sheets of parts 00, 01 and 02. Run again after either sheet changes.
 import io, os, re
 import numpy as np
 from PIL import Image
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 OUT = os.path.join(SRC, '09 Scanline style', 'gamedata', 'textures', 'ui')
-SHEETS = [('01 HD pictures', 'ui_hdpni_icons', 'zzzz_hdpni_icons'),
+SHEETS = [('00 Core', 'ui_pdax_news_bg', 'ui_pdax_news_bg'),
+          ('01 HD pictures', 'ui_hdpni_icons', 'zzzz_hdpni_icons'),
           ('02 Quest item pictures', 'ui_qip_icons', 'zzzz_qip_icons')]
 SATURATION = .65   # KVMA's portraits are duller than these pictures
 STRENGTH = .075    # brightness of a light / dark line: 1 +- STRENGTH

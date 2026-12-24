@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 2.12.0 by Expand</moduleName>
+  <moduleName>PDA Expanded 2.13.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -266,9 +266,114 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Screen Shader" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Screen Shader">
-            <description>The screen of the 3D PDA looks like a real one: CRT lines, glow and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.</description>
+            <description>By pedrowav. The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.</description>
             <conditionFlags><flag name="en_screen">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Mouse cursor">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Cursor" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Do not change the cursor">
+            <description>You keep the cursor you have now. The size below does not matter.</description>
+            <conditionFlags><flag name="en_cursor_keep">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, green sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_green.png" />
+            <conditionFlags><flag name="en_cursor_white_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, gold sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_gold.png" />
+            <conditionFlags><flag name="en_cursor_white_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, red sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_red.png" />
+            <conditionFlags><flag name="en_cursor_white_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, pink sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_pink.png" />
+            <conditionFlags><flag name="en_cursor_white_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, blue sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_blue.png" />
+            <conditionFlags><flag name="en_cursor_white_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="White arrow, white sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_white.png" />
+            <conditionFlags><flag name="en_cursor_white_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, green sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_green.png" />
+            <conditionFlags><flag name="en_cursor_bronze_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, gold sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_gold.png" />
+            <conditionFlags><flag name="en_cursor_bronze_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, red sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_red.png" />
+            <conditionFlags><flag name="en_cursor_bronze_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, pink sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_pink.png" />
+            <conditionFlags><flag name="en_cursor_bronze_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, blue sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_blue.png" />
+            <conditionFlags><flag name="en_cursor_bronze_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Bronze arrow, white sign">
+            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_white.png" />
+            <conditionFlags><flag name="en_cursor_bronze_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+        <group name="Size" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Medium (32 px)">
+            <description>Size of the new cursor.</description>
+            <conditionFlags><flag name="en_cursorsize_32">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Small (26 px, as the original)">
+            <description>Size of the new cursor.</description>
+            <conditionFlags><flag name="en_cursorsize_26">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Large (40 px)">
+            <description>Size of the new cursor.</description>
+            <conditionFlags><flag name="en_cursorsize_40">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -288,7 +393,7 @@
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Yes, install the patches">
-            <description>Only with Fatal Error 1.7.9.6: without it the game will not work. Adds the tier limits (turning in tasks from the PDA, the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, and gives the launcher icons one style. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.</description>
+            <description>Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, and gives the launcher icons one style. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.</description>
             <image path="fomod\images\tiers_limit_en.jpg" />
             <conditionFlags><flag name="en_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -387,7 +492,7 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: fixes">
+    <installStep name="Fatal Error: other options">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
@@ -395,6 +500,14 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
+        <group name="Task board" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Task board on GETAC, Advantech and Kulon">
+            <description>Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.</description>
+            <image path="fomod\images\shot_taskboard.jpg" />
+            <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
         <group name="PDA screen" type="SelectAny"><plugins order="Explicit">
           <plugin name="Fix Advantech zoom">
             <description>Only for Fatal Error's "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.</description>
@@ -658,9 +771,114 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Screen Shader" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Screen Shader (экран КПК)">
-            <description>Экран 3D КПК выглядит как настоящий: полосы ЭЛТ, свечение и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.</description>
+            <description>Автор: pedrowav. Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.</description>
             <conditionFlags><flag name="ru_screen">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Курсор мыши">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Курсор" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Не менять курсор">
+            <description>Остаётся ваш нынешний курсор. Размер ниже не важен.</description>
+            <conditionFlags><flag name="ru_cursor_keep">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, зелёный знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_green.png" />
+            <conditionFlags><flag name="ru_cursor_white_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, золотой знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_gold.png" />
+            <conditionFlags><flag name="ru_cursor_white_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, красный знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_red.png" />
+            <conditionFlags><flag name="ru_cursor_white_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, розовый знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_pink.png" />
+            <conditionFlags><flag name="ru_cursor_white_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, синий знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_blue.png" />
+            <conditionFlags><flag name="ru_cursor_white_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Белая стрелка, белый знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_white.png" />
+            <conditionFlags><flag name="ru_cursor_white_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, зелёный знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_green.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, золотой знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_gold.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, красный знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_red.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, розовый знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_pink.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, синий знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_blue.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Бронзовая стрелка, белый знак">
+            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_white.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+        <group name="Размер" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Средний (32 px)">
+            <description>Размер нового курсора.</description>
+            <conditionFlags><flag name="ru_cursorsize_32">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Маленький (26 px, как в оригинале)">
+            <description>Размер нового курсора.</description>
+            <conditionFlags><flag name="ru_cursorsize_26">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Большой (40 px)">
+            <description>Размер нового курсора.</description>
+            <conditionFlags><flag name="ru_cursorsize_40">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -680,7 +898,7 @@
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Да, установить патчи">
-            <description>Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения по тиру (для сдачи заданий из КПК, радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике и приводит иконки меню приложений к одному виду. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.</description>
+            <description>Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике и приводит иконки меню приложений к одному виду. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.</description>
             <image path="fomod\images\tiers_limit_ru.jpg" />
             <conditionFlags><flag name="ru_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -779,7 +997,7 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: исправления">
+    <installStep name="Fatal Error: другие настройки">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
@@ -787,6 +1005,14 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
+        <group name="Доска заданий" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Доска заданий на GETAC, Advantech и «Кулоне»">
+            <description>Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.</description>
+            <image path="fomod\images\shot_taskboard.jpg" />
+            <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
         <group name="Экран КПК" type="SelectAny"><plugins order="Explicit">
           <plugin name="Исправить приближение Advantech">
             <description>Только для варианта «New PDA 3D Models» в Fatal Error с GAMMA. Экран Advantech P37B больше не обрезается при приближении. На картинке вид до исправления.</description>
@@ -1017,6 +1243,16 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
+          <flagDependency flag="en_feboard" value="on" />
+        </dependencies>
+        <files>
+          <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_fe" value="on" />
           <flagDependency flag="en_advantech" value="on" />
         </dependencies>
         <files>
@@ -1142,6 +1378,366 @@
         <files>
           <folder source="95 FE 2x1 With Tier Non-HD\gamedata" destination="gamedata" priority="0" />
           <folder source="97 FE 2x1 Config Non-HD\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_green" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_green" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_green" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_gold" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_gold" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_gold" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_red" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_red" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_red" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_pink" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_pink" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_pink" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_blue" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_blue" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_blue" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_white" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_white" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_white_white" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_green" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_green" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_green" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_gold" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_gold" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_gold" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_red" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_red" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_red" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_pink" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_pink" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_pink" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_blue" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_blue" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_blue" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_white" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_white" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_cursor_bronze_white" value="on" />
+          <flagDependency flag="en_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_40\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1355,6 +1951,16 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
+          <flagDependency flag="ru_feboard" value="on" />
+        </dependencies>
+        <files>
+          <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_fe" value="on" />
           <flagDependency flag="ru_advantech" value="on" />
         </dependencies>
         <files>
@@ -1480,6 +2086,366 @@
         <files>
           <folder source="95 FE 2x1 With Tier Non-HD\gamedata" destination="gamedata" priority="0" />
           <folder source="97 FE 2x1 Config Non-HD\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_green" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_green" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_green" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_green_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_gold_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_red" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_red" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_red" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_red_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_pink_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_blue_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_white" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_white" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_white_white" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor white_white_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_green" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_green" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_green" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_green_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_gold" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_gold_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_red" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_red" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_red" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_red_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_pink" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_pink_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_blue" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_blue_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_white" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_white" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_26\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_cursor_bronze_white" value="on" />
+          <flagDependency flag="ru_cursorsize_40" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_40\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

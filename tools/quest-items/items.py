@@ -46,7 +46,7 @@ def across(k,deg):
 TURN.update({'rioc_sid_item_1':24,'rioc_sid_item_2':-7,'rioc_duty_item':52,'rioc_ecolog_item':-17})
 LOW={'rioc_sid_item_1':33,'rioc_sid_item_2':27,'rioc_duty_item':52,'rioc_ecolog_item':24}   # camera height in degrees
 # share of the frame the item fills where it differs from its kind (Expand: these larger, those smaller)
-FILL={'rioc_sid_item_1':.88,'rioc_sid_item_2':.84,'rioc_duty_item':.9,'rioc_ecolog_item':.95,'hand_watch':.95,'device_torch_nv_1':.92,'guitar_a':.88,'tea':.97,'mineral_water':.97,'antibio_chlor':.6,'antirad':.62,'cigar':.63,'drug_antidot':.6,'jar':.62,'joint':.62}
+FILL={'cog_family_album':.93,'rioc_sid_item_1':.88,'rioc_sid_item_2':.84,'rioc_duty_item':.9,'rioc_ecolog_item':.95,'hand_watch':.95,'device_torch_nv_1':.92,'guitar_a':.88,'tea':.97,'mineral_water':.97,'antibio_chlor':.6,'antirad':.62,'cigar':.63,'drug_antidot':.6,'jar':.62,'joint':.62}
 SIZE={'mutant_part_lurker_tail':1.9,'mutant_part_fracture_hand':1.9,'mutant_part_cat_claw':1.0}   # in the bag; default 1.45
 # which sets suit which things; neighbours cycle through them
 SETS={'medicine':('table','tiles','cabinet','canvas','greentile','steel','redtiles','oldwood'),
@@ -70,7 +70,7 @@ def group(n):
     if '/trade/' in v.replace('\\','/') or 'rukzak' in v: return 'junk'
     return 'food'
 INDOOR={'meadow':'canvas','forest':'oldwood','gravel':'crate','cracked':'bench','asphalt':'parquet','concrete':'table'}
-SET={'rioc_sid_item_1':'table','rioc_sid_item_2':'crate','rioc_duty_item':'bench','rioc_ecolog_item':'cabinet','guitar_a':'oldwood','harmonica_a':'bench','hand_watch':'table','device_torch_nv_1':'bench','device_torch_nv_2':'darkwood','cooking':'table','fieldcooker':'bench','antibio_chlor':'table','mirror':'darkwood','marijuana':'bench'}
+SET={'cog_family_album':'table','cog_party_radio':'crate','rioc_sid_item_1':'table','rioc_sid_item_2':'crate','rioc_duty_item':'bench','rioc_ecolog_item':'cabinet','guitar_a':'oldwood','harmonica_a':'bench','hand_watch':'table','device_torch_nv_1':'bench','device_torch_nv_2':'darkwood','cooking':'table','fieldcooker':'bench','antibio_chlor':'table','mirror':'darkwood','marijuana':'bench'}
 EXTRA['darkwood']=PROPS['darkwood']=_slab('wood/wood_old',.6,.32)
 def place(n):
     """(set name, position within its group): set by group, in turn."""
@@ -85,7 +85,7 @@ def sized(n,rot,size):
     if n in REMADE:
         k=REMADE[n](); a,b=bounds(k); R=Matrix.Rotation(math.radians(rot[2]),4,'Z')
         for o in k: o.data.transform(R@Matrix.Translation(-(a+b)/2))
-        real={'sewing_kit_h':.22,'vodka_quality':.24,'bread':.3,'itm_sleepbag':.55,'cards':.2,'duct_tape':.13,'steel_wool':.14,'morphine':.16,'cooking':.34,'cleaning_kit_p':.34,'cleaning_kit_s':.34,'ramrod_tool':.34,'o_cleaning':.34,'cleaning_kit_r7':.3,'guitar_a':1.0,'harmonica_a':.11,'hand_watch':.2,'device_torch_nv_1':.22,'device_torch_nv_2':.22,'rioc_sid_item_1':.5,'rioc_sid_item_2':.5,'rioc_duty_item':.15,'rioc_ecolog_item':.45}.get(n,.12)
+        real={'sewing_kit_h':.22,'vodka_quality':.24,'bread':.3,'itm_sleepbag':.55,'cards':.2,'duct_tape':.13,'steel_wool':.14,'morphine':.16,'cooking':.34,'cleaning_kit_p':.34,'cleaning_kit_s':.34,'ramrod_tool':.34,'o_cleaning':.34,'cleaning_kit_r7':.3,'guitar_a':1.0,'harmonica_a':.11,'hand_watch':.2,'cog_family_album':.6,'device_torch_nv_1':.22,'device_torch_nv_2':.22,'rioc_sid_item_1':.5,'rioc_sid_item_2':.5,'rioc_duty_item':.15,'rioc_ecolog_item':.45}.get(n,.12)
         a,b=bounds(k); s=size/max(b-a)
         for o in k: o.data.transform(Matrix.Scale(s,4)); o.data.update()
         a,b=bounds(k)
@@ -130,7 +130,7 @@ def plain(n):
     if n in LOW: el=math.radians(LOW[n])
     elif n in STAND: el=math.radians(r.uniform(14,19))
     elif 'cleaning' in n or n=='ramrod_tool': el=math.radians(57)
-    elif n in('cards','sewing_kit_h'): el=math.radians(55)
+    elif n in('cards','sewing_kit_h','cog_family_album'): el=math.radians(55)
     B.camera((0,mid.y-5*math.cos(el),mid.z+5*math.sin(el)),(0,mid.y,mid.z),75); fit(k,FILL[n] if n in FILL else .52 if n=='drug_radioprotector' else .86 if n in STAND else .9 if n in ACROSS or n in('sewing_kit_h','cards','itm_expertkit','mirror') else .76)
     scene_set(n,kind,k,u,i,margin=.28); sunlight(i)
     if n=='device_flashlight': glint(k); depth_of_field(mid,.45)

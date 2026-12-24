@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<!-- Cities of Ghosts names two different album quests alike; this is the second one (without the mod the id is unused).
+	     The file name sorts after cities_of_ghosts.xml: the later file wins. -->
+	<string id="pripyat_ghost_quest_4_name">
+		<text>Старый фотоальбом</text>
+	</string>
+</string_table>

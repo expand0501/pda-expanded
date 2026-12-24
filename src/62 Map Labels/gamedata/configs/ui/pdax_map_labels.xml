@@ -1,8 +1,5 @@
 <w>
 	<!-- Labels on the PDA map, relative to the place; pdax_map_labels.script sets texts, colours, patches and their sizes -->
-	<name_shadow x="-99" y="8" width="200" height="16">
-		<text font="letterica16" align="c"/>
-	</name_shadow>
 	<name x="-100" y="7" width="200" height="16">
 		<text font="letterica16" align="c"/>
 	</name>

@@ -100,6 +100,8 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   can't be cancelled.
 - **MCM** `pdax_contacts/nearby_radius` 20-300 m (150; Expand, 2026-12-22). **Fixed**: 7 days, list update 5 s while
   open (its checkbox is kept in `axr_options.ltx`, `pdax_contacts/refresh`).
+- Location (**fixed**; Expand, 2026-12-24): distance and "Show on map" of people who are only nearby follow `pdax_pda.faction_rule` (00, shared with
+  Map Labels; not tied to its MCM switch). Task givers, debts and service people are always shown; the level name always is.
 - Phrases: Expand rewrites them himself in a later version. Mockup: `reports/contacts-mockup` in the workspace.
 
 - `pdax_tasks.show_on_map` uses the tasklist's sub tab when `ui_pda_map_tasks.script` exists, else switches to the game's map tab.
@@ -160,7 +162,7 @@ less grain and sharpness at 30% strength; worn roads, concrete and
 ## Installer pages
 
 - Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Map Zoom, Map Labels, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+  Expanded Notification Sounds, Map Zoom, Map Labels, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, Mouse cursor, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
 - Pages exist once per language; files install through conditions that check language + option, so a hidden page installs nothing.
 
 ## Installer pictures
@@ -249,6 +251,8 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
   the baseline engine, so it is checked before the call; otherwise `distort`, as in Screen Space Shaders 23.
 - No `ssfx_taa_jitter` in the vertex shader (the separate mod had it): neither Screen Space Shaders 23 nor 24 jitters this screen, and the
   pixel shader masks it out of TAA.
+- Scanlines, RGB mask, color fringing, refresh bar and flicker were removed in 2.13.0 (Expand, 2026-12-24: every slider that Expand had at 0). `lines` stays: it scales the glow
+  and the matte blur. `pss_hook_crt` keeps its arguments and only draws the vignette. Bus lane: 3 rows.
 - Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
 
@@ -263,9 +267,14 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - Place names: `game.translate_string(<smart name>)` (vanilla fast travel names); no translation = no label.
 - Spots are non-serialized and exist only between the infos `ui_pda` and `ui_pda_hide`: `CMapManager::Update` updates and sorts every spot
   in every frame, also with the PDA closed. 8 are made per frame. The spot is an invisible 1x1 point; text and patches are its children.
-- Patches: squads whose `current_target_id` is the smart, faction of the commander, sorted by people; read once per PDA opening.
+- Patches: squads whose `current_target_id` is the smart and `current_action` is not 0 with another `assigned_target_id` (= walking away; after a load it is 0 with none, those count), faction of the commander, sorted by people; read once per PDA opening.
+  Only factions with a weight above 0 in the smart's `props` (`simulation_objects_props.ltx`; `all` or `all_stalker` above 0 = every faction) get a patch (Expand, 2026-12-23: "both combined"). The weights only raise a target's priority, so other factions do visit.
+- Level names have no shadow in the engine. `label_offset_x/_y` move six of them to dark ground near the centre (chosen on the HD Map pictures); a spot can't replace
+  them, because the engine hides spots only below a zoom, not above one.
+- Patches follow the PDA (**MCM** `patches_follow_pda`, on; Expand, 2026-12-24), rule in `pdax_pda.faction_rule` (00): `item_milpda.actor_pda_can_see_mapspot`, without Milspec PDA Fatal Error's `show_map_squads`,
+  with neither every faction. On all levels, unlike the game's squad markers (Expand's choice). Off = every faction.
 - **Fixed**: zoom 3 (the one of the game's small markers) is the border between level names (`label_scale_max`) and places (`scale_min`); colours, offsets, 3 patches at most.
-- **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `text_opacity` (90), `patches` (on), `patch_size` (100), `only_visited` (off; hides names and
+- **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `text_opacity` (90), `patches` (on), `patches_follow_pda` (on), `patch_size` (100), `only_visited` (off; hides names and
   patches; the game's record of visited smarts, within 50 m).
 
 ## Sun glare behind the PDA
@@ -284,3 +293,49 @@ creates `script_zone` objects for its extra labels and forgets them after a load
   `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
   Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
   the stock Meadow map). Dropped: other resolutions, no clouds, "None".
+
+## Distance to a task (20, `pdax_travel_distance.script`, 2026-12-23)
+
+- The global map's straight line is wrong: from the door of X-18 the lab is 1.1 km away on it, Dead City is 3.2 km from Rookie Village instead of 1.7.
+- So: straight lines inside a level, level to level through the game's level changers (position and destination come with the object; a step
+  costs nothing). They arrive through the callback `server_entity_on_register`, so no scan, and levels changed by other mods work too.
+  Checked with the 1.5.3 `all.spawn` (`tests/unit/level_changers.lua`): the changers lie within about 50 m of the transitions the player uses.
+- Eight changers are left out (`LEFTOVERS`): Call of Pripyat's guide jumps, no transition in Anomaly; they made Jupiter - Zaton 0.6 km instead of 1.3.
+- Routes the player hasn't unlocked count too. Target: `load_var(actor, task_id)` (`target_id`, `smart_id`, `squad_id`); tasks that keep their
+  target to themselves (intercept, corpse, mutant data): the level the card names, average way to its transitions; on the own level "this level".
+- Not in it: the Rostok - Bar road point of `lc_custom` (base GAMMA, a script teleport without a changer); the way through Garbage is about as long.
+
+## Kept from CLAUDE.md (moved 2026-12-23)
+
+- Item notifications (00, `pdax_news_items`; Expand): wraps `news_manager.relocate_item` ("in" and "out"; while
+  talking only the rendered picture's name is swapped in, through a stand-in `db.actor`); `on_news_received` shows the item's rendered picture (`texture()` of part 02), else its icon with a hard and a soft oval shadow on a background
+  by the item's `kind` (Expand, 2026-12-23; `tools/make_news_background.py`, then `scanlines.py`), plus a +/- mark (`make_news_marks.py`). **Fixed**, no MCM.
+- Dialog pictures are framed by DXML (04, `modxml_zzz_hpio_log_frames`, with the history), following `hpio/notify_frames`.
+- Taskboard cards (20; Expand, 2026-12-23): reward column in gold, coloured text (`pdax_card_text`), distance in km (`pdax_travel_distance`), sort
+  buttons (order kept in the save, `pdax_taskboard_sort`). **Fixed**, no MCM; `show_reward` hides the reward. Distance = walked way through the level
+  changers, never the global map: `docs/notes.md`, "Distance to a task".
+- Reward hook: `news_manager.relocate_money` is swapped during the task callback, payments stay untouched, because Yellow Stash
+  Chance reads them through `dialogs.relocate_money`. It also wraps `xr_effects.pmap_compensate_*`: keep those names.
+- Givers: `pdax_task_giver.script` remembers the NPC of the open dialog for tasks given without one (save key
+  `pdax_task_givers`). Never write `task_giver_id` itself. **Fixed**, no MCM. Details: `docs/notes.md`, "Task givers".
+- Contacts (11): `ui_pdax_contacts` (window, replaces `ui_pda_contacts_tab.get_ui`), `pdax_contacts` (people, save
+  key `pdax_contacts`), `pdax_dialog` (conversation), `pdax_tasks`. Every remote finish and cancel goes through a
+  conversation there. **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit
+  `tools/contacts/phrases.txt`, then run `make_lines.py`, never the XML. Suite: `pdaxct`. Rules, fixed values:
+  `docs/notes.md`, "Contacts".
+
+## Mouse cursor (part 63)
+
+Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). Not tested in game.
+
+- `tools/cursor/build_cursor.py` writes the 36 `src/63 Cursor <arrow>_<sign>_<size>` folders and the previews (never edit
+  by hand); the installer page is `CURSOR_PAGE` in `tools/installer/make_fomod.py`. No MCM.
+- Skipped by Expand: rust metal, plain arrows, new designs (vortex, dial, glow), UA Herb.
+- The engine samples only the top-left 40x40 texels (`UICursor.cpp`, `InitInternal`): higher resolution would be cropped.
+- Frames: 64x64 uncompressed DDS, 36, 19 fps, the sign turns 10 degrees per frame.
+- Credits: Kanon Team, Lord-Infernis, Mad55 (ModDB lists the addon as Public Domain, the uploader's label).
+- Must win over other cursor mods (`cursor_kanon_team_more_variants arrow`).
+
+## Notes icon
+
+- Drawn by `tools/make_notes_icon.py`.

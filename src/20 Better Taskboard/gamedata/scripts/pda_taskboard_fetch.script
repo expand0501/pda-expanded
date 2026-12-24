@@ -14,8 +14,8 @@ function find_fetch_item(task_info)
 	local candidates = {
 		task_id .. "_fetch",
 		task_id,
-		string.gsub(task_id, "_task$", "_task_fetch"),
-		string.gsub(task_id, "_task_(%d+)$", "_task_%1_fetch")
+		(string.gsub(task_id, "_task$", "_task_fetch")),
+		(string.gsub(task_id, "_task_(%d+)$", "_task_%1_fetch"))
 	}
 
 	local seen = {}

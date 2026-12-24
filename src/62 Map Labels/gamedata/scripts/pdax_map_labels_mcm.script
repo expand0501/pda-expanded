@@ -1,4 +1,4 @@
--- PDA Expanded 2.12.0 by Expand: MCM page of Map Labels
+-- PDA Expanded 2.13.0 by Expand: MCM page of Map Labels
 local defaults = pdax_map_labels.defaults
 
 local function check(id)
@@ -18,6 +18,7 @@ function mcm_page()
 		check("location_names"),
 		track("text_opacity", 10, 100, 5),
 		check("patches"),
+		check("patches_follow_pda"),
 		track("patch_size", 50, 200, 10),
 		check("only_visited"),
 	} }

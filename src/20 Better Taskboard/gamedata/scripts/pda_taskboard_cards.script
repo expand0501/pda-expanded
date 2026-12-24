@@ -131,6 +131,12 @@ function build_task_card(task_info, opts)
 		variant_info = task_variant_info(task_info, task_ini_value)
 	end
 
+	local reward_text, reward_value = nil, nil
+	if opts.reward_details then reward_text, reward_value = opts.reward_details(task_info) end
+	local distance, distance_here = nil, nil
+	if opts.distance then distance, distance_here = opts.distance(task_info, legacy_details.task_details) end
+	local _, fetch_count = pda_taskboard_fetch.find_fetch_item(task_info)
+
 	return {
 		task_id = task_info and task_info.task_id,
 		npc_id = task_info and task_info.npc_id,
@@ -142,7 +148,11 @@ function build_task_card(task_info, opts)
 		icon = card_icon,
 		description = task_info and task_info.task_description or "",
 		extra_details = opts.extra_details and opts.extra_details(task_info) or nil,
-		reward_text = opts.reward_details and opts.reward_details(task_info) or nil,
+		reward_text = reward_text,
+		reward_value = reward_value,
+		distance = distance,
+		distance_here = distance_here,
+		fetch_count = fetch_count,
 
 		npc_name = (task_info and task_info.npc_name) or (npc and npc:character_name()) or "",
 		npc_community = npc_community or "",

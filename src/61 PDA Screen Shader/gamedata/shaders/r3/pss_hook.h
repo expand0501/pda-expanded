@@ -2,7 +2,7 @@
 //  PDA Screen Shader - hook for other mods (API version 1)
 //
 //  Lets another mod (e.g. Wearable Devices) put the PDA Screen Shader
-//  CRT and glass look on its own screens, driven by the PDA Screen
+//  vignette and glass look on its own screens, driven by the PDA Screen
 //  Shader MCM, without either mod overriding the other's files.
 //
 //  HOW TO USE (in the other mod):
@@ -28,8 +28,8 @@
 //       #endif
 //
 //  Notes:
-//  - pss_hook_crt uses fwidth(): call it outside dynamic branches
-//    (compute it, then select), as in the example.
+//  - pss_hook_crt draws no lines since PDA Expanded 2.13.0, only the
+//    vignette. metric is not used; it stays for the callers.
 //  - Everything is in metres / view space, so it works for any 3D UI
 //    quad drawn with m_WV and whose panel lies in the object XY plane.
 //  - Sun and sky visibility come from the engine bus lanes
@@ -49,30 +49,20 @@
 
 #include "pss_common.h"
 
-// Line pitch, in metres, at the default density (340 lines in the MCM).
-// The MCM "Pixel density" slider scales it.
-#ifndef PSS_HOOK_LINE_PITCH
-#define PSS_HOOK_LINE_PITCH 0.00026
-#endif
-
 // true when the effect is on for this device in the MCM
 bool pss_hook_on ( int device )
 {
 	return pss_get_cfg( device ).on > 0.5;
 }
 
-// Scanlines + RGB mask + vignette, refresh bar and flicker.
-// metric: position on the panel in metres (any origin)
-// norm:   position on the screen, 0..1 (for the vignette and refresh bar)
+// Vignette.
+// metric: not used
+// norm:   position on the screen, 0..1
 // Returns rgb unchanged when the device is off.
 float3 pss_hook_crt ( int device, float3 rgb, float2 metric, float2 norm )
 {
 	pss_cfg c	= pss_get_cfg( device );
-	float2 grid	= metric / (PSS_HOOK_LINE_PITCH * PSS_DEF_LINES / c.lines);
-	float2 fw	= fwidth( grid );
-	rgb		*= pss_crt_mul( c, grid, fw, pss_lum( rgb ) );
-	rgb		*= pss_screen_mul( c, norm );
-	return rgb;
+	return rgb * pss_screen_mul( c, norm );
 }
 
 // Glass (sun specular, matte haze) in any space: N, V, L normalised,

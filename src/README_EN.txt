@@ -1,4 +1,4 @@
-PDA Expanded 2.12.0 by Expand
+PDA Expanded 2.13.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -21,6 +21,8 @@ One mod for the PDA. Pick the parts in the installer:
   if you use that mod). Needs DirectX 10/11.
 - PDA Screen Shader: CRT lines, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.
   Works on the Fatal Error PDAs too. Needs DirectX 10/11 and Screen Space Shaders 23 or newer (part of GAMMA).
+- Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three
+  sizes. It changes the cursor in the whole game; keep PDA Expanded below other cursor mods.
 - HD PDA pictures: icons, task pictures, quest items, larger message portraits, NPC portraits fix.
 - The PDA notification "Item received" shows the icon of that item.
 - Patches for Fatal Error 1.7.9.6, and a glow fix that needs the mod Living Devices v1.6.
@@ -53,4 +55,4 @@ ONLYTILT (PDA My Tasks2), 1xaxa (PDA Taskboard Redesign), qqq (co-author of SoC 
 DeadEnvoy (Global Map Rework: the ground of the HD maps). The authors of PDA My Tasks2, PDA Taskboard Redesign,
 IL BetterMaps Grey, Advanced map scale in the PDA and
 S.T.A.L.K.E.R. Anomaly Redux X Meadow. iTheon and lizzardman (PDA Taskboard), Ncenka (Fatal Error),
-Erandis (Living Devices), the author of PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (GRIP tier badges). HD pictures and maps: Real-ESRGAN and renders of Anomaly models.
+Erandis (Living Devices), the author of PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (GRIP tier badges), Kanon Team, Lord-Infernis and Mad55 (mouse cursor). HD pictures and maps: Real-ESRGAN and renders of Anomaly models.

@@ -1,0 +1,31 @@
+-- PDA Expanded 2.13.0 by Expand: MCM "No disassembly messages" (off by default).
+-- Hides the result messages of taking weapons, outfits, items and ammo apart, by their string id, whichever script
+-- sends them. Tool warnings (st_dis_text_3) stay.
+
+local HIDDEN = {
+	st_dis_text_2  = true, -- weapon, nothing recovered
+	st_dis_text_7  = true, -- weapon, parts list
+	st_dis_text_8  = true, -- outfit, parts list
+	st_dis_text_10 = true, -- outfit, nothing recovered
+	st_dis_text_11 = true, -- item or ammo, parts list
+}
+
+local patched = false
+
+function on_game_start()
+	if patched then
+		return
+	end
+	local original = actor_menu and actor_menu.set_item_news
+	if type(original) ~= "function" then
+		printf("![PDAX] actor_menu.set_item_news not found, disassembly messages stay")
+		return
+	end
+	patched = true
+	actor_menu.set_item_news = function(color, type_m, text, ...)
+		if HIDDEN[text] and hpio_mcm.get("hide_disassembly_messages") then
+			return
+		end
+		return original(color, type_m, text, ...)
+	end
+end

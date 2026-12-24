@@ -31,7 +31,13 @@
 		<text>Faction patches</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_patches_desc">
-		<text>Shows the patches of the factions that are at a place right now, up to three, the largest group first. Updated each time you open the PDA. Off: you have to find out yourself who holds a place.</text>
+		<text>Shows the patches of the factions that are at a place right now, up to three, the largest group first. Only factions that usually gather there are shown; other visitors are left out, except at places open to everyone. Updated each time you open the PDA. Off: you have to find out yourself who holds a place.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches_follow_pda">
+		<text>Patches follow the PDA</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches_follow_pda_desc">
+		<text>A patch shows only if your PDA model could show the squads of that faction: a simple PDA shows none, better ones your faction, neutrals or everyone. Rules of Milspec PDA or Fatal Error, including faction data from hacked PDAs when Milspec PDA requires it. Works on every level. Off, or without these mods: all factions.</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_patch_size">
 		<text>Patch size</text>

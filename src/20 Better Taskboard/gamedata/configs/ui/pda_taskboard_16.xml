@@ -25,7 +25,51 @@
 	</debug_panel_text>
 
 	<!-- Quest cards are rolled back to the pre-redesign layout. -->
-	<task_list x="162" y="0" width="596" height="614" item_height="106" can_select="0" always_show_scroll="1"/>
+	<!-- Order of the cards; the active button is disabled (colour d). -->
+	<sort_label x="166" y="2" width="68" height="22" complex_mode="0">
+		<text align="l" vert_align="c" font="letterica16" r="125" g="131" b="131">st_pdax_tb_sort</text>
+	</sort_label>
+
+	<sort_default_bg x="236" y="2" width="78" height="22" stretch="1">
+		<texture>ui_inGame2_pda_buttons_background</texture>
+	</sort_default_bg>
+	<sort_default x="236" y="2" width="78" height="22">
+		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_default</text>
+		<text_color>
+			<e r="130" g="130" b="130"/>
+			<h r="190" g="190" b="190"/>
+			<t r="190" g="190" b="190"/>
+			<d r="236" g="236" b="236"/>
+		</text_color>
+	</sort_default>
+
+	<sort_reward_bg x="318" y="2" width="78" height="22" stretch="1">
+		<texture>ui_inGame2_pda_buttons_background</texture>
+	</sort_reward_bg>
+	<sort_reward x="318" y="2" width="78" height="22">
+		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_reward</text>
+		<text_color>
+			<e r="130" g="130" b="130"/>
+			<h r="190" g="190" b="190"/>
+			<t r="190" g="190" b="190"/>
+			<d r="236" g="236" b="236"/>
+		</text_color>
+	</sort_reward>
+
+	<sort_distance_bg x="400" y="2" width="78" height="22" stretch="1">
+		<texture>ui_inGame2_pda_buttons_background</texture>
+	</sort_distance_bg>
+	<sort_distance x="400" y="2" width="78" height="22">
+		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_distance</text>
+		<text_color>
+			<e r="130" g="130" b="130"/>
+			<h r="190" g="190" b="190"/>
+			<t r="190" g="190" b="190"/>
+			<d r="236" g="236" b="236"/>
+		</text_color>
+	</sort_distance>
+
+	<task_list x="162" y="27" width="596" height="587" item_height="106" can_select="0" always_show_scroll="1"/>
 
 	<refresh_overlay_border x="348" y="273" width="224" height="68" stretch="1">
 		<texture r="115" g="115" b="115">ui_inGame2_pda_taskboard_popup_background</texture>
@@ -81,12 +125,17 @@
 		<texture>ui\ui_noise</texture>
 	</task_card_icon>
 
-	<task_details x="201" y="12" width="342" height="68" complex_mode="1">
+	<task_details x="201" y="11" width="236" height="90" complex_mode="1">
 		<text align="l" vert_align="t" font="letterica18" r="150" g="150" b="150">details placeholder</text>
 	</task_details>
 
-	<task_reward x="201" y="84" width="290" height="18" complex_mode="0">
-		<text align="l" vert_align="t" font="letterica16" r="155" g="155" b="155">reward placeholder</text>
+	<!-- Reward: a column of its own on the right, above the variant arrows. -->
+	<task_reward_label x="441" y="40" width="102" height="16" complex_mode="0">
+		<text align="r" vert_align="t" font="letterica16" r="125" g="131" b="131">reward</text>
+	</task_reward_label>
+
+	<task_reward x="441" y="56" width="102" height="20" complex_mode="0">
+		<text align="r" vert_align="t" font="letterica18" r="217" g="180" b="95">reward placeholder</text>
 	</task_reward>
 
 	<task_variant_prev x="501" y="85" width="14" height="14" stretch="1">

@@ -21,7 +21,7 @@ local function install()
 	-- remaining buttons when remote turn-in is unavailable for a row.
 	local refresh = window.Refresh
 	window.Refresh = function(self, ...)
-		show_turn_in = expand_fe_pda_app_access.supported_pda()
+		show_turn_in = expand_fe_pda_app_access.can_report()
 		return refresh(self, ...)
 	end
 
@@ -35,27 +35,27 @@ local function install()
 
 	local turn_in = window.OnTurnIn
 	window.OnTurnIn = function(self, ...)
-		if not expand_fe_pda_app_access.supported_pda() then
+		if not expand_fe_pda_app_access.can_report() then
 			self.refresh_pending = true
 			return
 		end
 		return turn_in(self, ...)
 	end
 
-	-- One rule for every window: Contacts (11) and pdax_tasks.turn_in ask pdax_tasks.can_turn_in, which has no tier check.
+	-- One rule for every window: Contacts (11) and pdax_tasks.turn_in ask pdax_tasks.can_turn_in, which has no PDA check.
 	-- The tasklist keeps its own copy of the function (taken at load) and is handled above.
 	local rules = rawget(_G, "pdax_tasks")
 	local can_turn_in = rules and rules.can_turn_in
 	if type(can_turn_in) == "function" then
 		rules.can_turn_in = function(...)
-			if not expand_fe_pda_app_access.supported_pda() then
+			if not expand_fe_pda_app_access.can_report() then
 				return false, "pda_tier"
 			end
 			return can_turn_in(...)
 		end
 	end
 	if rules and type(rules.pda_allowed) == "function" then
-		rules.pda_allowed = expand_fe_pda_app_access.supported_pda -- advances of Immersive Tasks in Contacts
+		rules.pda_allowed = expand_fe_pda_app_access.can_report -- advances of Immersive Tasks in Contacts
 	end
 	patched = true
 end

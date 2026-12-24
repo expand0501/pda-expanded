@@ -25,6 +25,13 @@ local function async_tasks_per_tick(ctx)
 	return math.floor(number_setting(ctx.config(), "async_tasks_per_tick", ctx.async_default_tasks_per_tick, 1, 50))
 end
 
+-- The engine deletes an NPC's script object when it goes offline, so the async job keeps ids, never objects,
+-- and asks again in each step. nil when the NPC is gone (or its id now belongs to something else).
+local function live_npc(ref)
+	local npc = level.object_by_id(ref.id)
+	if npc and npc:section() == ref.section then return npc end
+end
+
 local function reset_refresh_debug(ctx)
 	local debug_stats = ctx.debug_stats
 	local config = ctx.config()
@@ -184,17 +191,20 @@ function async_refresh_step(ctx, job)
 
 		if job.stage == "nearby" then
 			local stage_start = ctx.now_ms()
-			job.npc_list = ctx.get_nearby_npcs()
+			job.npc_refs = {}
+			for _, npc in ipairs(ctx.get_nearby_npcs()) do
+				job.npc_refs[#job.npc_refs + 1] = { id = npc:id(), section = npc:section() }
+			end
 			if debug_profile then debug_stats.profile_nearby_ms = ctx.now_ms() - stage_start end
-			debug_stats.last_npc_count = #job.npc_list
+			debug_stats.last_npc_count = #job.npc_refs
 			job.stage = "generate"
 			job.npc_index = 1
 			job.stage_start = ctx.now_ms()
 
 		elseif job.stage == "generate" then
 			local processed = 0
-			while job.npc_index <= #job.npc_list and processed < job.npc_per_tick do
-				local npc = job.npc_list[job.npc_index]
+			while job.npc_index <= #job.npc_refs and processed < job.npc_per_tick do
+				local npc = live_npc(job.npc_refs[job.npc_index])
 				job.npc_index = job.npc_index + 1
 				processed = processed + 1
 
@@ -226,14 +236,18 @@ function async_refresh_step(ctx, job)
 				end
 			end
 
-			if job.npc_index > #job.npc_list then
+			if job.npc_index > #job.npc_refs then
 				if debug_profile then debug_stats.profile_generate_ms = ctx.now_ms() - job.stage_start end
 				job.stage = "collect"
 			end
 
 		elseif job.stage == "collect" then
 			local stage_start = ctx.now_ms()
-			ctx.set_prepared_tasks_data(ctx.get_prepared_task_data(job.npc_list))
+			local npc_list = {}
+			for _, ref in ipairs(job.npc_refs) do
+				npc_list[#npc_list + 1] = live_npc(ref)
+			end
+			ctx.set_prepared_tasks_data(ctx.get_prepared_task_data(npc_list))
 			if debug_profile then debug_stats.profile_collect_ms = ctx.now_ms() - stage_start end
 			job.stage = "filter"
 

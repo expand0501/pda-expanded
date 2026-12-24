@@ -11,6 +11,15 @@ The overhaul's own changelog is `CHANGELOG.md`.
   The description field is single-line (edit box).
 - 2.6.3 (search information of Immersive Tasks): not tested in game. Check: the list with one bounty in each difficulty and one
   location task; the text matches the map marker's hint, also after a load; without Immersive Tasks nothing changes.
+- 2.13.0 (item notifications): not tested in game. Check: receive and lose an item with a rendered picture, one without (each background), a gun with a scope; size and place of the +/- sign, fade out; hand over and receive an item in a dialog, then keep talking and play on (the real `db.actor` is back).
+- 2.13.0 (map labels, screen shader): not tested in game. Check: patches with PDA 1, 2, 3 and Milspec / Getac, option off, change with the PDA open; the six moved
+  level names and the outline of place names, at several zooms; the PDA picture after "Default" on the PDA Screen Shader page, no raw text ids on both pages.
+- 2.13.0 (contacts location): not tested in game. Check: with the h1945 a nearby loner has no distance and no "Show on map", a trader and a task giver have both; with PDA 3.1 the loner has them too.
+- 2.13.0 (Fatal Error access): not tested in game. Check: turn in with the GETAC (tasklist and Contacts), not with the h1930, cancel with both; task board icon in the launcher, tab and
+  taskboard key on the GETAC, Advantech and Kulon with the installer option, blocked without it; no "Taskboard" line in their item descriptions.
+- 2.13.0 (taskboard cards): not tested in game. Check: five-line card ("Cold-blooded Betrayal"), reward column, "unknown", MCM "show reward" off, fetch
+  card with "You have", variant arrows (text, distance and reward change), sort buttons and their text, order after save and load, Russian texts,
+  distances against the map (own level, neighbour level, a lab or Agroprom underground).
 - 2.6.2 (compass, taskboard): not tested in game. Check: the PDA taskboard shows the worn field compass for "Recover Sidorovich's
   Shipment" before it is taken, the case after; storyline tasks in Better Tasklist show the same compass.
 - 2.6.1 (quest item pictures): not tested in game. Check: take "Recover Sidorovich's shipment", Petrenko's and Sakharov's

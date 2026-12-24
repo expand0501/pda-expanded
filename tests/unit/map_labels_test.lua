@@ -8,7 +8,8 @@ local function setup(options)
 	local w = { spots = {}, texts = {}, patches = {}, commands = {}, callbacks = {}, added = 0, objects = {}, visited = {} }
 	local smarts = {}
 	local function place(id, name)
-		smarts[id] = { smrt = { name = function() return name end }, squads = {} }
+		smarts[id] = { smrt = { name = function() return name end,
+			props = { stalker = 1, csky = 1, army = 1, bandit = 1, dolg = 1, trader = 1, monolith = 0 } }, squads = {} }
 	end
 	place(1, "village") place(2, "bar") place(3, "empty") place(4, "sim_12")
 	w.smarts, w.place = smarts, place
@@ -21,6 +22,7 @@ local function setup(options)
 	local function widget(kind)
 		local wnd = setmetatable({}, { __index = function() return function() end end })
 		wnd.SetText = function(_, text) w.texts[#w.texts + 1] = text end
+		wnd.GetWndPos = function() return { x = 0, y = 0 } end
 		wnd.InitTexture = function(_, name) w.patches[#w.patches + 1] = name end
 		return wnd
 	end
@@ -47,6 +49,15 @@ local function setup(options)
 		AddUniqueCall = function(f) w.step = f end,
 		RemoveUniqueCall = function(f) if w.step == f then w.step = nil end end,
 		RegisterScriptCallback = function(name, f) w.callbacks[name] = f end,
+		-- the real rule from 00 Core, with the mods the test put into the environment
+		pdax_pda = { faction_rule = function()
+			local env = w.env
+			return T.load_script("../../00 Core/gamedata/scripts/pdax_pda", {
+				item_milpda = rawget(env, "item_milpda") or false, fatal_error_mcm = rawget(env, "fatal_error_mcm") or false,
+				db = rawget(env, "db"), ini_sys = rawget(env, "ini_sys"), game_relations = rawget(env, "game_relations"),
+				get_actor_true_community = rawget(env, "get_actor_true_community"),
+			}).faction_rule()
+		end },
 		exec_console_cmd = function(c) w.commands[#w.commands + 1] = c end,
 		printf = function(...) w.log = string.format(...) end,
 	})
@@ -74,7 +85,7 @@ T.test("named places get a label while the PDA is open, none afterwards", functi
 	w.info("ui_pda") w.frames()
 	T.eq(w.count(), 3)
 	T.eq(w.spots[4], nil)
-	T.eq(#w.texts, 6)	-- shadow and text
+	T.eq(#w.texts, 15)	-- outline (4) and text
 	w.info("ui_pda_hide")
 	T.eq(w.count(), 0)
 	T.eq(w.log, nil)
@@ -103,9 +114,61 @@ T.test("patches: largest faction first, three at most, only who is there", funct
 	w.squad(13, 1, "bandit", 1) w.squad(14, 1, "army", 2)
 	w.squad(15, 1, "monster", 9) w.squad(16, 1, "trader", 9) w.squad(17, 1, "dolg", 9, 2)
 	w.smarts[1].squads[18] = true	-- a squad that is gone
-	T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads), " "), "stalker csky army")
+	w.squad(19, 1, "monolith", 9) w.squad(20, 1, "greh", 9)	-- not favored by the place
+	w.squad(21, 1, "dolg", 9)	-- has left again
+	w.objects[21].current_action, w.objects[21].assigned_target_id = 0, 2
+	T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, w.smarts[1].smrt.props), " "), "stalker csky army")
 	w.info("ui_pda") w.frames()
 	T.eq(#w.patches, 3)
+end)
+
+local function patches_with(options, change)
+	local w = setup(options)
+	w.squad(10, 1, "stalker", 3) w.squad(11, 1, "bandit", 2) w.squad(12, 2, "stalker", 1)
+	change(w.env, w)
+	w.info("ui_pda") w.frames()
+	T.eq(w.count(), 3)	-- the names stay
+	T.eq(w.log, nil)
+	table.sort(w.patches)
+	return (table.concat(w.patches, " "):gsub("ui_mm_faction_", ""))
+end
+
+T.test("patches follow Milspec PDA's rule, asked once per faction", function()
+	local asked = 0
+	local function milspec(env)
+		env.item_milpda = { actor_pda_can_see_mapspot = function(c) asked = asked + 1 return c == "stalker" end }
+	end
+	T.eq(patches_with(nil, milspec), "stalker stalker")
+	T.eq(asked, 2)
+	T.eq(patches_with({ patches_follow_pda = false }, milspec), "bandit stalker stalker")
+	T.eq(asked, 2)
+	T.eq(patches_with(nil, function() end), "bandit stalker stalker")	-- neither mod
+end)
+
+T.test("patches follow Fatal Error's rule without Milspec PDA", function()
+	for mode, expected in pairs({ faction = "stalker stalker", neutral = "stalker stalker", enemies = "bandit", all = "bandit stalker stalker", none = "" }) do
+		T.eq(patches_with(nil, function(env)
+			env.fatal_error_mcm = {}
+			env.db = { actor = { item_in_slot = function() return { section = function() return "device_pda" end } end } }
+			env.ini_sys = { r_string_ex = function() return mode ~= "none" and mode or nil end }
+			env.get_actor_true_community = function() return "stalker" end
+			env.game_relations = { is_factions_enemies = function(a, b) return a ~= b end }
+		end), expected, mode)
+	end
+end)
+
+T.test("patches: a squad counts right after a load", function()
+	local w = setup()
+	w.squad(10, 1, "stalker", 2) w.objects[10].current_action = 0
+	T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, w.smarts[1].smrt.props), " "), "stalker")
+end)
+
+T.test("patches: a place open to everyone shows any faction", function()
+	local w = setup()
+	w.squad(10, 1, "stalker", 2)
+	for _, key in ipairs({ "all", "all_stalker" }) do
+		T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, { [key] = 1, stalker = 0 }), " "), "stalker")
+	end
 end)
 
 T.test("only visited places hides names and patches of the others", function()

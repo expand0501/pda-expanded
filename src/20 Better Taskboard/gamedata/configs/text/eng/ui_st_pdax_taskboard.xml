@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_pdax_tb_km">
+		<text>km</text>
+	</string>
+	<string id="st_pdax_tb_here">
+		<text>this level</text>
+	</string>
+	<string id="st_pdax_tb_have">
+		<text>You have:</text>
+	</string>
+	<string id="st_pdax_tb_stashes">
+		<text>in stashes:</text>
+	</string>
+	<string id="st_pdax_tb_unknown">
+		<text>unknown</text>
+	</string>
+	<string id="st_pdax_tb_sort">
+		<text>Sort by:</text>
+	</string>
+	<string id="st_pdax_tb_sort_default">
+		<text>Default</text>
+	</string>
+	<string id="st_pdax_tb_sort_reward">
+		<text>Reward</text>
+	</string>
+	<string id="st_pdax_tb_sort_distance">
+		<text>Distance</text>
+	</string>
+</string_table>

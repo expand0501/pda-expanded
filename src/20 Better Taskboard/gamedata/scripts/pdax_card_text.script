@@ -1,0 +1,190 @@
+-- PDA Expanded by Expand: Better Taskboard, the text of a task card
+-- Title bright, labels dim, distance after the location, "You have" on one line. Text that is too tall for its box is
+-- made to fit: short lines share a line, then a smaller font, then "...". Runs when a card is drawn, never per frame.
+
+local find, gsub, gmatch, match = string.find, string.gsub, string.gmatch, string.match
+local concat, remove = table.concat, table.remove
+
+-- Fixed colours
+local TITLE = "%c[255,236,236,236]"
+local LABEL = "%c[255,125,131,131]"
+local VALUE = "%c[255,185,188,188]"
+local DISTANCE = "%c[255,143,169,184]"
+local ENOUGH = "%c[255,127,179,90]"
+local MISSING = "%c[255,200,50,60]"
+
+local MAX_LABEL = 30  -- a longer text before ":" is a sentence
+local FIT_SLACK = 0.5 -- rounding allowance of measured heights
+local NEWLINE = "\\n" -- the UI's line break is the two characters \ and n
+
+local function plain(text)
+	return (gsub(gsub(gsub(text, "%%c%[[^%]]*%]", ""), "^%s+", ""), "%s+$", ""))
+end
+
+-- A line of the "how many you have" message without its number: equal for the message and its template
+local function count_key(text)
+	text = gsub(text, "%%?%$clr_number", "")
+	text = gsub(text, "%%?%$clr_txt", "")
+	text = gsub(text, "%$count", "")
+	return (gsub(plain(text), "[%d%s%%]", ""))
+end
+
+-- A line is a list of { colour, text }
+local function parse_line(text, first)
+	text = plain(text)
+	if text == "" then return nil end
+	if first then
+		return { { TITLE, (gsub(text, "%s*:$", "")) } }
+	end
+	local label, value = match(text, "^([^:]+:)%s+(.+)$")
+	if label and #label <= MAX_LABEL then
+		return { { LABEL, label .. " " }, { VALUE, value } }
+	end
+	return { { VALUE, text } }
+end
+
+-- Lines of the card's text, and the location it names
+local function read_lines(card, text)
+	local lines, location = {}, nil
+	local have_key = count_key(game.translate_string("st_fetch_count_have"))
+	local stash_key = count_key(game.translate_string("st_fetch_count_in_stashes"))
+	local location_label = plain(game.translate_string("st_location"))
+	local have, stash, total
+	for raw in gmatch(gsub(text, "\\n", "\n"), "[^\n]+") do
+		-- Quest Item Tooltip adds " / In stashes x5", the count in all stashes, to the last of the two lines
+		local head, all = match(plain(raw), "^(.-)%s+/%s.-(%d+)$")
+		local key = count_key(head or raw)
+		local number = tonumber(match(head or plain(raw), "%d+"))
+		if number and (key == have_key or key == stash_key) then
+			if key == have_key then have = number else stash = number end
+			total = tonumber(all) or total
+		else
+			local line = parse_line(raw, #lines == 0)
+			lines[#lines + 1] = line
+			if line and line[2] and not location and plain(line[1][2]) == location_label then
+				location = line
+			end
+		end
+	end
+	if total then stash = math.max(total, stash or 0) end -- all stashes include the nearby ones
+	if have then
+		local color = have + (stash or 0) >= (card.fetch_count or 1) and ENOUGH or MISSING
+		local line = { { LABEL, game.translate_string("st_pdax_tb_have") .. " " }, { color, tostring(have) } }
+		if stash then
+			line[3] = { LABEL, ", " .. game.translate_string("st_pdax_tb_stashes") .. " " }
+			line[4] = { color, tostring(stash) }
+		end
+		lines[#lines + 1] = line
+	end
+	return lines, location
+end
+
+-- The level name a card shows, for pdax_travel_distance
+function location_of(details)
+	local label = plain(game.translate_string("st_location"))
+	for raw in gmatch(gsub(details or "", "\\n", "\n"), "[^\n]+") do
+		local text = plain(raw)
+		if label ~= "" and find(text, label, 1, true) == 1 then
+			return plain(text:sub(#label + 1))
+		end
+	end
+end
+
+local function line_text(line)
+	local parts = {}
+	for i = 1, #line do parts[i] = line[i][2] end
+	return concat(parts)
+end
+
+local function line_width(wnd, text)
+	wnd:SetTextComplexMode(false)
+	wnd:SetText(text)
+	wnd:AdjustWidthToText()
+	return wnd:GetWidth()
+end
+
+-- The engine breaks a line when it comes closer to the edge than one "o"
+local function wrap_limit(wnd, box_w)
+	return box_w - line_width(wnd, "o")
+end
+
+local function compose(wnd, lines, box_w)
+	local limit = wrap_limit(wnd, box_w)
+	local out = {}
+	for i = 1, #lines do
+		local line = lines[i]
+		local text = line_text(line)
+		if line_width(wnd, text) <= limit then
+			local parts = {}
+			for k = 1, #line do parts[k] = line[k][1] .. line[k][2] end
+			out[i] = concat(parts)
+		else
+			-- one colour: the engine would break a coloured line inside a word
+			out[i] = (i == 1 and TITLE or VALUE) .. text
+		end
+	end
+	return concat(out, NEWLINE)
+end
+
+-- Joins the two neighbour lines that are shortest together; the title keeps its line. False when no pair fits.
+local function join_shortest_pair(wnd, lines, box_w)
+	local limit = wrap_limit(wnd, box_w)
+	local best
+	for i = 2, #lines - 1 do
+		local width = line_width(wnd, line_text(lines[i]) .. ", " .. line_text(lines[i + 1]))
+		if width <= limit then best, limit = i, width end
+	end
+	if not best then return false end
+	local line = lines[best]
+	line[#line + 1] = { LABEL, ", " }
+	for _, part in ipairs(remove(lines, best + 1)) do line[#line + 1] = part end
+	return true
+end
+
+-- Writes the card's text into its label. text: title and details with "\n" marks.
+function set(row, card, text)
+	local wnd = row.text_details
+	-- a variant switch fills the same row again: start from the layout's own font
+	row.details_font = row.details_font or wnd:GetFont()
+	if row.details_font then wnd:SetFont(row.details_font) end
+
+	local box_w, box_h = wnd:GetWidth(), wnd:GetHeight()
+	local lines, location = read_lines(card, text)
+	if location and card.distance then
+		local distance = card.distance_here and game.translate_string("st_pdax_tb_here")
+			or pdax_travel_distance.text(card.distance)
+		location[#location + 1] = { DISTANCE, " (" .. distance .. ")" }
+	end
+
+	local result
+	local function fits()
+		result = compose(wnd, lines, box_w)
+		wnd:SetTextComplexMode(true)
+		wnd:SetWndSize(vector2():set(box_w, box_h))
+		wnd:SetText(result)
+		wnd:AdjustHeightToText()
+		return wnd:GetHeight() <= box_h + FIT_SLACK
+	end
+	local function join_until_fits()
+		while not fits() do
+			if not join_shortest_pair(wnd, lines, box_w) then return false end
+		end
+		return true
+	end
+
+	if not join_until_fits() then
+		local small = GetFontLetterica16Russian()
+		if small then wnd:SetFont(small) end
+		if not join_until_fits() then
+			while not fits() and #lines > 1 do
+				remove(lines)
+				local last = lines[#lines]
+				last[#last] = { last[#last][1], gsub(last[#last][2], "%.%.%.$", "") .. "..." }
+			end
+		end
+	end
+
+	wnd:SetTextComplexMode(true)
+	wnd:SetWndSize(vector2():set(box_w, box_h))
+	wnd:SetText(result)
+end

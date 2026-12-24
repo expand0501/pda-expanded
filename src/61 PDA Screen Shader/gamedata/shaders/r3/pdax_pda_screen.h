@@ -104,13 +104,10 @@ _out main(v2p I)
 {
 	pss_cfg cfg = pss_get_cfg(PSS_DEVICE_PDA);
 
-	// the virtual CRT grid follows the aspect of the UI texture
+	// blur and glow are measured in virtual pixels, their grid follows the aspect of the UI texture
 	float2 dims;
 	s_pdascreen.GetDimensions(dims.x, dims.y);
 	float2 grid = float2(cfg.lines * dims.x / max(dims.y, 1.0), cfg.lines);
-
-	// derivatives outside any branch (against moire)
-	float2 fw = fwidth(I.tc0 * grid);
 
 	// glass geometry, world space
 	float3 V = normalize(eye_position - I.Pw.xyz);
@@ -137,14 +134,9 @@ _out main(v2p I)
 	}
 	uv = screen_distort(uv);
 
-	// picture with horizontal chromatic aberration
-	float2 ca = float2(cfg.chroma / grid.x, 0.0);
-	float3 col;
-	col.r = s_pdascreen.Sample(smp_base, uv + ca).r;
-	col.g = s_pdascreen.Sample(smp_base, uv).g;
-	col.b = s_pdascreen.Sample(smp_base, uv - ca).b;
+	float3 col = screen_tex(uv);
 
-	// neighbours: phosphor glow and blur of the matte glass
+	// neighbours: glow and blur of the matte glass
 	float frost_angle = pss_frost_angle(cfg, ndv);
 	float2 g = (0.6 + GLASS_BLUR_TAPS * frost_angle) / grid;
 	float3 nb = (screen_tex(uv + float2(g.x, 0)) + screen_tex(uv - float2(g.x, 0))
@@ -155,8 +147,6 @@ _out main(v2p I)
 	col += extra_col;
 	col = screen_glitch(col, uv, I.tc0);
 
-	// CRT: scanlines and RGB mask, vignette, refresh bar, flicker
-	col *= pss_crt_mul(cfg, uv * grid, fw, pss_lum(col));
 	col *= pss_screen_mul(cfg, uv);
 
 	// glass: sun, sky and matte haze

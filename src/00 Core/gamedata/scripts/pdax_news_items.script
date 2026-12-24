@@ -1,14 +1,32 @@
--- PDA Expanded 2.12.0 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
+-- PDA Expanded 2.13.0 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
 -- news_manager.relocate_item is wrapped: while it runs, the item's section is kept. The engine shows a news without delay
--- at once, inside give_game_news, so on_news_received of that call sees it. The game's picture is painted
--- black (a plain background) and the item icon is drawn over it, fitted, as a direct child of the message so it fades with it.
--- Dialog messages (give_talk_message2, while talking) are not PDA notifications and stay as they are. Fixed, no MCM;
+-- at once, inside give_game_news, so on_news_received of that call sees it. An item with a rendered picture (part 02,
+-- optional) shows that picture. The others get a background for their type (tools/make_news_background.py) with a soft
+-- oval shadow (tools/make_news_marks.py), the item
+-- icon and its hard shadow over it, fitted, as direct children of the message so they fade with it.
+-- A mark at the bottom left (tools/make_news_marks.py) tells received (green +) from lost (red -).
+-- Dialog messages (give_talk_message2, while talking) take only a texture name and scripts can't reach their window: items with
+-- a rendered picture show it there, others keep the game's picture. Fixed, no MCM;
 -- never per frame, no save data.
 
 local TAG = "[PDAX]"
 local PAD = .1         -- free margin around the item icon, part of the picture's size
+local ARMOR_PAD = .02  -- the same for armor and helmets: their icons have wide empty margins of their own
+local SHADOW = .03     -- offset of the icon's shadow, part of the picture's height
+local OVAL = .84 * 1.6	-- soft shadow: side of its texture per side of the icon (the oval is .84 of it, the rest is blur)
+local MARK, MARK_GAP = 40 / 143, 5 / 143	-- size of the +/- mark and its distance from the corner, same measure
+
+-- Background (texture pdax_news_bg_<name>) by the item's "kind"; outfits and helmets are "o_...", all others get "other"
+local BACKGROUND = {
+	w_rifle = "weapon", w_sniper = "weapon", w_smg = "weapon", w_shotgun = "weapon", w_pistol = "weapon", w_melee = "weapon",
+	i_medical = "medicine",
+	i_tool = "tool", i_kit = "tool", i_repair = "tool", i_device = "tool", i_part = "tool", i_attach = "tool",
+	i_upgrade = "tool", upgrade_kit = "tool", w_misc = "tool",
+	i_backpack = "outfit",
+}
 
 local pending = nil    -- section of the item whose news is being sent
+local direction = nil  -- "in" or "out", of the same news
 local patched, failed = false, false
 local xml
 
@@ -24,6 +42,42 @@ local function finish(...)
 	return ...
 end
 
+-- Texture name of the item's rendered picture, nil when part 02 is not installed or has none for this item.
+-- A weapon variant (a fitted scope: a section of its own) without one shows the picture of its base weapon.
+local function picture_name(sec)
+	local pictures = zzz_quest_item_pictures
+	return pictures and (pictures.texture(sec) or pictures.texture(ini_sys:r_string_ex(sec, "parent_section"))) or nil
+end
+
+-- relocate_item picks the picture itself and calls db.actor:give_talk_message2 with it. For that one call db.actor is a
+-- stand-in that puts our picture in its place and hands everything else to the real actor.
+local function talk_message(texture, original, ...)
+	local real = db.actor
+	local stand_in = setmetatable({}, { __index = function(_, key)
+		local value = real[key]
+		if type(value) ~= "function" then
+			return value
+		end
+		return function(_, ...)
+			if key == "give_talk_message2" then
+				local caption, text = ...
+				return value(real, caption, text, texture, select(4, ...))
+			end
+			return value(real, ...)
+		end
+	end })
+	db.actor = stand_in
+	local ok, result = pcall(original, ...)
+	if db.actor == stand_in then
+		db.actor = real
+	end
+	if not ok then
+		log_once("item picture on a dialog message failed: %s", tostring(result))
+		return
+	end
+	return result
+end
+
 local function install()
 	if patched then
 		return
@@ -35,44 +89,103 @@ local function install()
 		return
 	end
 	news_manager.relocate_item = function(actor, kind, item, ...)
-		if (kind == "in" or kind == "out") and type(item) == "string" and db.actor and not db.actor:is_talking() then
-			pending = item
+		if (kind == "in" or kind == "out") and type(item) == "string" and db.actor then
+			if db.actor:is_talking() then
+				local texture = picture_name(item)
+				if texture then
+					return talk_message(texture, original, actor, kind, item, ...)
+				end
+			else
+				pending, direction = item, kind
+			end
 		end
 		return finish(original(actor, kind, item, ...))
 	end
 end
 
-local function item_icon(message, icon, sec)
-	if not ini_sys:section_exist(sec) then
-		return
+-- The rendered picture in place of the game's one. False when there is none.
+local function item_picture(icon, sec)
+	local texture = picture_name(sec)
+	if not texture then
+		return false
 	end
-	local w = (ini_sys:r_float_ex(sec, "inv_grid_width") or 0) * 50
-	local h = (ini_sys:r_float_ex(sec, "inv_grid_height") or 0) * 50
-	if w <= 0 or h <= 0 then
-		return
-	end
-	local x = (ini_sys:r_float_ex(sec, "inv_grid_x") or 0) * 50
-	local y = (ini_sys:r_float_ex(sec, "inv_grid_y") or 0) * 50
+	icon:InitTexture(texture)
+	return true
+end
 
-	-- UI units are wider than screen pixels on a wide screen: keep the icon's own proportions
-	local kx = utils_xml and utils_xml.screen_ratio and utils_xml.screen_ratio() or 1
-	local bw, bh = icon:GetWidth(), icon:GetHeight()
-	local s = math.min(bw * (1 - 2 * PAD) / (w * kx), bh * (1 - 2 * PAD) / h)
-	local dw, dh = w * kx * s, h * s
-	local pos = icon:GetWndPos()
+local function background(sec)
+	local kind = ini_sys:r_string_ex(sec, "kind") or ""
+	return "pdax_news_bg_" .. (BACKGROUND[kind] or kind:find("^o_") and "outfit" or "other")
+end
 
+-- UI units are wider than screen pixels on a wide screen: widths are multiplied by this to keep a picture's proportions
+local function width_factor()
+	return utils_xml and utils_xml.screen_ratio and utils_xml.screen_ratio() or 1
+end
+
+local function add_static(message, texture, x, y, w, h)
 	if not xml then
 		xml = CScriptXmlInit()
 		xml:ParseFile("pdax_news_item.xml")
 	end
 	local st = xml:InitStatic("item", message)
-	st:InitTexture(utils_xml.get_icons_texture(sec))
-	st:SetTextureRect(Frect():set(x, y, x + w, y + h))
+	st:InitTexture(texture)
 	st:SetStretchTexture(true)
-	st:SetWndPos(vector2():set(pos.x + (bw - dw) / 2, pos.y + (bh - dh) / 2))
-	st:SetWndSize(vector2():set(dw, dh))
-	-- only the alpha is replaced while the message fades, so the black stays
-	icon:SetTextureColor(GetARGB(255, 0, 0, 0))
+	st:SetWndPos(vector2():set(x, y))
+	st:SetWndSize(vector2():set(w, h))
+	return st
+end
+
+local function add_mark(message, icon, kind)
+	local kx, bh = width_factor(), icon:GetHeight()
+	local pos = icon:GetWndPos()
+	add_static(message, "pdax_news_mark_" .. kind, pos.x + bh * MARK_GAP * kx, pos.y + bh * (1 - MARK - MARK_GAP),
+		bh * MARK * kx, bh * MARK)
+end
+
+-- The soft oval shadow, a little right of and below the icon's middle. Cut at the picture's edges: statics aren't clipped.
+local function add_oval(message, pos, bw, bh, kx, dw, dh)
+	local w, h = dw * OVAL, dh * OVAL
+	local x, y = pos.x + (bw - w) / 2 + bh * 3 / 143 * kx, pos.y + (bh - h) / 2 + bh * 6 / 143
+	local x1, y1 = math.max(x, pos.x), math.max(y, pos.y)
+	local x2, y2 = math.min(x + w, pos.x + bw), math.min(y + h, pos.y + bh)
+	local st = add_static(message, "pdax_news_shadow", x1, y1, x2 - x1, y2 - y1)
+	st:SetTextureRect(Frect():set((x1 - x) / w * 128, (y1 - y) / h * 128, (x2 - x) / w * 128, (y2 - y) / h * 128))
+end
+
+-- False when the item has no inventory icon: the game's picture stays.
+local function item_icon(message, icon, sec)
+	if not ini_sys:section_exist(sec) then
+		return false
+	end
+	local w = (ini_sys:r_float_ex(sec, "inv_grid_width") or 0) * 50
+	local h = (ini_sys:r_float_ex(sec, "inv_grid_height") or 0) * 50
+	if w <= 0 or h <= 0 then
+		return false
+	end
+	local x = (ini_sys:r_float_ex(sec, "inv_grid_x") or 0) * 50
+	local y = (ini_sys:r_float_ex(sec, "inv_grid_y") or 0) * 50
+
+	local kx = width_factor()
+	local bw, bh = icon:GetWidth(), icon:GetHeight()
+	local pad = (ini_sys:r_string_ex(sec, "kind") or ""):find("^o_") and ARMOR_PAD or PAD
+	local s = math.min(bw * (1 - 2 * pad) / (w * kx), bh * (1 - 2 * pad) / h)
+	local dw, dh = w * kx * s, h * s
+	local pos = icon:GetWndPos()
+
+	local texture = utils_xml.get_icons_texture(sec)
+	local function draw(dx, dy)
+		local st = add_static(message, texture, pos.x + (bw - dw) / 2 + dx, pos.y + (bh - dh) / 2 + dy, dw, dh)
+		st:SetTextureRect(Frect():set(x, y, x + w, y + h))
+		return st
+	end
+	icon:InitTexture(background(sec))
+	icon:SetStretchTexture(true)
+	add_oval(message, pos, bw, bh, kx, dw, dh)
+	-- the hard shadow is the icon in black; only the alpha is replaced while the message fades, so the black stays
+	draw(bh * SHADOW * kx, bh * SHADOW):SetTextureColor(GetARGB(255, 0, 0, 0))
+	draw(0, 0)
+	return true
 end
 
 -- The engine draws this picture in "cover" mode: cropped to the shape of its box, measured in UI units. Those are not square
@@ -90,8 +203,16 @@ local function show_whole(icon)
 end
 
 local function on_news_received(message, time_text, caption_text, msg_text, icon)
-	local sec = pending
+	local sec, kind = pending, direction
 	pending = nil
+	local picture
+	if sec and icon then
+		local ok, shown = pcall(item_picture, icon, sec)
+		if not ok then
+			log_once("item picture on a notification failed (%s): %s", sec, tostring(shown))
+		end
+		picture = ok and shown
+	end
 	if icon then
 		local ok, err = pcall(show_whole, icon)
 		if not ok then
@@ -101,7 +222,11 @@ local function on_news_received(message, time_text, caption_text, msg_text, icon
 	if not (sec and message and icon) then
 		return
 	end
-	local ok, err = pcall(item_icon, message, icon, sec)
+	local ok, err = pcall(function()
+		if picture or item_icon(message, icon, sec) then
+			add_mark(message, icon, kind)
+		end
+	end)
 	if not ok then
 		log_once("item icon on a notification failed (%s): %s", sec, tostring(err))
 	end

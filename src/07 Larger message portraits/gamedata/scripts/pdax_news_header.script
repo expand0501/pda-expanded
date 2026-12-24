@@ -1,4 +1,4 @@
--- PDA Expanded 2.12.0 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 2.13.0 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, faction, name. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).

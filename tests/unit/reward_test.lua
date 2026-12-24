@@ -59,4 +59,25 @@ T.test("an error still shows the money and restores the message function", funct
 	T.eq(w.news_manager.relocate_money, show)
 end)
 
+T.test("statistics: reward, later compensation and rounding all count as task pay", function()
+	local money, cb = 0, {}
+	local actor = { money = function() return money end, give_money = function(_, n) money = money + n end }
+	local news = { relocate_money = function() end }
+	local dialogs = { relocate_money = function(_, n) actor:give_money(n) news.relocate_money(actor, "in", n) end }
+	local stats = T.load_script("../../30 Expanded PDA Statistic/gamedata/scripts/socpda_core", {
+		db = { actor = actor }, dialogs = dialogs, printf = function() end,
+		socpda_outcomes = setmetatable({}, { __index = function() return function() end end }),
+		RegisterScriptCallback = function(name, fn) cb[name] = fn end,
+	})
+	stats.on_game_start()
+	cb.load_state({ socpda = {} })
+	local reward = T.load_script(DIR .. "better_tasklist_reward", { news_manager = news, db = { actor = actor } })
+	stats.count_task_pay(reward.collect, function() dialogs.relocate_money(actor, 1230) end)
+	local m = {}
+	cb.save_state(m)
+	T.eq(money, 1250)
+	T.eq(m.socpda.money.task, 1250)
+	T.eq(m.socpda.money.other, nil)
+end)
+
 return T.run()

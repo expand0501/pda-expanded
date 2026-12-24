@@ -336,6 +336,29 @@ end
 -- Window
 -- -----------------------------------------------------------------------------
 
+-- Fixed colours of the reward
+local REWARD_COLOR = GetARGB(255, 217, 180, 95)
+local REWARD_UNKNOWN_COLOR = GetARGB(255, 138, 143, 143)
+
+-- Order of the cards: "default", "reward" (highest first) or "distance" (nearest first). Kept in the save.
+local SORT_MODES = { "default", "reward", "distance" }
+local SORT_SAVE_KEY = "pdax_taskboard_sort"
+local sort_mode = "default"
+
+-- Cards without the value go last; equal ones keep the board's own order
+local function sort_cards(entries)
+	if sort_mode == "default" then return end
+	local by_reward = sort_mode == "reward"
+	for i, e in ipairs(entries) do
+		e.index = i
+		e.key = by_reward and e.card.reward_value and -e.card.reward_value or not by_reward and e.card.distance or math.huge
+	end
+	table.sort(entries, function(a, b)
+		if a.key ~= b.key then return a.key < b.key end
+		return a.index < b.index
+	end)
+end
+
 class "pda_taskboard_tab" (CUIScriptWnd)
 
 function pda_taskboard_tab:__init(backend)
@@ -378,6 +401,18 @@ function pda_taskboard_tab:InitControls()
 	self:Register(self.task_list, "task_list")
 	self:AddCallback("task_list", ui_events.LIST_ITEM_CLICKED, self.OnTaskClicked, self)
 
+	xml:InitTextWnd("sort_label", self.frame)
+	self.sort_buttons = {}
+	for _, mode in ipairs(SORT_MODES) do
+		local name = "sort_" .. mode
+		xml:InitFrame(name .. "_bg", self.frame)
+		local btn = xml:Init3tButton(name, self.frame)
+		self:Register(btn, name)
+		self:AddCallback(name, ui_events.BUTTON_CLICKED, function() self:OnSortClicked(mode) end, self)
+		self.sort_buttons[mode] = btn
+	end
+	self:UpdateSortButtons()
+
 	self.details_popup = xml:InitFrame("details_popup", self.frame)
 	self.details_popup_title = xml:InitTextWnd("details_popup_title", self.details_popup)
 	self.details_popup_meta = xml:InitTextWnd("details_popup_meta", self.details_popup)
@@ -399,6 +434,20 @@ function pda_taskboard_tab:InitControls()
 	self.task_items = {}
 	self.popup_card_id = nil
 	self:UpdateDebugPanel()
+end
+
+-- The button of the current order is disabled, which draws its text bright
+function pda_taskboard_tab:UpdateSortButtons()
+	for mode, btn in pairs(self.sort_buttons) do
+		btn:Enable(mode ~= sort_mode)
+	end
+end
+
+function pda_taskboard_tab:OnSortClicked(mode)
+	if self.refresh_in_progress or mode == sort_mode then return end
+	sort_mode = mode
+	self:UpdateSortButtons()
+	self:RefreshTaskList(self.current_category)
 end
 
 function pda_taskboard_tab:ShowRefreshOverlay(text)
@@ -577,15 +626,14 @@ function pda_taskboard_tab:DrawTaskList(category_name)
 	local data = self.backend.get_data()
 	local tasks = category_tasks(data, self.current_category, self.backend)
 
+	local entries = {}
 	for _, task in ipairs(tasks) do
 		local ok, card = pcall(function()
 			return self.backend.get_task_card(task)
 		end)
 
 		if ok and card then
-			local item_task = task_list_element(card, task, self)
-			self.task_list:AddExistingItem(item_task)
-			table.insert(self.task_items, item_task)
+			entries[#entries + 1] = { card = card, task = task }
 		elseif not ok then
 			if printe then
 				printe("! PDA Taskboard card render failed: " .. tostring(card))
@@ -593,6 +641,13 @@ function pda_taskboard_tab:DrawTaskList(category_name)
 				printf("! PDA Taskboard card render failed: %s", tostring(card))
 			end
 		end
+	end
+
+	sort_cards(entries)
+	for _, entry in ipairs(entries) do
+		local item_task = task_list_element(entry.card, entry.task, self)
+		self.task_list:AddExistingItem(item_task)
+		table.insert(self.task_items, item_task)
 	end
 
 	return #self.task_items
@@ -961,10 +1016,12 @@ function task_list_element:__init(card, task_info, owner) super(card.task_id)
 	self.current_task_icon = init_texture_if_changed(self.icon, card.icon, self.current_task_icon, "ui\\ui_noise")
 
 	self.text_details = xml:InitTextWnd("task_details", self.frame)
-	self.text_details:SetText(card_main_text(card))
+	pdax_card_text.set(self, card, card_main_text(card))
 
+	self.reward_label = xml:InitTextWnd("task_reward_label", self.frame)
+	self.reward_label:SetText(ui_translate("st_pda_taskboard_reward", "Reward"))
 	self.text_reward = xml:InitTextWnd("task_reward", self.frame)
-	self.text_reward:SetText(card.reward_text or "")
+	self:ShowReward(card)
 
 	self.variant_label = xml:InitTextWnd("task_variant_label", self.frame)
 	self.variant_prev = xml:Init3tButton("task_variant_prev", self.frame)
@@ -994,6 +1051,13 @@ function task_list_element:__init(card, task_info, owner) super(card.task_id)
 	self.info_hitbox = self.info_icon
 end
 
+-- No text: the reward is switched off in MCM
+function task_list_element:ShowReward(card)
+	self.reward_label:Show(card.reward_text ~= nil)
+	self.text_reward:SetText(card.reward_text or "")
+	self.text_reward:SetTextColor(card.reward_value and REWARD_COLOR or REWARD_UNKNOWN_COLOR)
+end
+
 function task_list_element:RefreshCard(card)
 	if not card then return end
 
@@ -1009,10 +1073,10 @@ function task_list_element:RefreshCard(card)
 		self.current_task_icon = init_texture_if_changed(self.icon, card.icon, self.current_task_icon, "ui\\ui_noise")
 	end
 	if self.text_details then
-		self.text_details:SetText(card_main_text(card))
+		pdax_card_text.set(self, card, card_main_text(card))
 	end
 	if self.text_reward then
-		self.text_reward:SetText(card.reward_text or "")
+		self:ShowReward(card)
 	end
 
 	if self.variant_prev and self.variant_label and self.variant_next then
@@ -1037,10 +1101,7 @@ end
 -- -----------------------------------------------------------------------------
 
 local function taskboard_key_value()
-	if pda_taskboard and pda_taskboard.load_settings then
-		pda_taskboard.load_settings()
-	end
-
+	-- runs on every key release: pda_taskboard reloads config itself on load and on option change
 	local cfg = pda_taskboard and pda_taskboard.config
 	return (cfg and cfg.taskboard_key) or DIK_keys.DIK_J
 end
@@ -1083,6 +1144,8 @@ function on_key_release(key)
 	local actor_has_pda = db and db.actor and db.actor.item_in_slot and db.actor:item_in_slot(8)
 
 	if not pda_menu:IsShown() and actor_has_pda then
+		-- this event comes before the open window gets the key: never open over inventory, trade or a dialog
+		if not (db.actor:alive() and actor_menu.is_hud_free()) then return end
 		if pda3d then
 			db.actor:activate_slot(8)
 		else
@@ -1099,6 +1162,17 @@ function on_key_release(key)
 	end
 end
 
+local function save_state(m_data)
+	m_data[SORT_SAVE_KEY] = sort_mode ~= "default" and sort_mode or nil
+end
+
+local function load_state(m_data)
+	local saved = m_data[SORT_SAVE_KEY]
+	sort_mode = (saved == "reward" or saved == "distance") and saved or "default"
+end
+
 function on_game_start()
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
 	RegisterScriptCallback("on_key_release", on_key_release)
 end

@@ -194,6 +194,10 @@ local function reward_extra_details(task_info)
 	})
 end
 
+local function task_distance(task_info, details)
+	return pdax_travel_distance.to_task(task_info and task_info.task_id, pdax_card_text.location_of(details))
+end
+
 local function append_unique_value(list, seen, value)
 	if not value or value == "" then return end
 	if seen[value] then return end
@@ -395,7 +399,8 @@ local function task_card_options(overrides)
 		task_icon = task_icon,
 		captured_legacy_details = captured_legacy_details,
 		extra_details = taskboard_extra_details,
-		reward_details = reward_extra_details
+		reward_details = reward_extra_details,
+		distance = task_distance
 	}
 	for key, value in pairs(overrides or {}) do options[key] = value end
 	return options

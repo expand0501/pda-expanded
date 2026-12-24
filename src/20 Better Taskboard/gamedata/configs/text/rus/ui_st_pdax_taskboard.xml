@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_pdax_tb_km">
+		<text>км</text>
+	</string>
+	<string id="st_pdax_tb_here">
+		<text>эта локация</text>
+	</string>
+	<string id="st_pdax_tb_have">
+		<text>У вас:</text>
+	</string>
+	<string id="st_pdax_tb_stashes">
+		<text>в тайниках:</text>
+	</string>
+	<string id="st_pdax_tb_unknown">
+		<text>неизвестна</text>
+	</string>
+	<string id="st_pdax_tb_sort">
+		<text>Сортировка:</text>
+	</string>
+	<string id="st_pdax_tb_sort_default">
+		<text>Обычная</text>
+	</string>
+	<string id="st_pdax_tb_sort_reward">
+		<text>Награда</text>
+	</string>
+	<string id="st_pdax_tb_sort_distance">
+		<text>Расстояние</text>
+	</string>
+</string_table>

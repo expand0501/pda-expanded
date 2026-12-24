@@ -1,7 +1,8 @@
--- PDA Expanded 2.12.0 by Expand: small changes to the PDA itself
+-- PDA Expanded 2.13.0 by Expand: small changes to the PDA itself
 -- 1. MCM pdax/hpio/lower_pda_key: lowers a raised 3D PDA. The game's own reload key does it without us; this key is for
 -- setups where a mod (AmmoCheck One Key) owns R and the game's reload action sits on another key.
 -- 2. Relations tab: the button that switches between words and numbers has no caption.
+-- 3. faction_rule: which factions the equipped PDA may show on the map (Map Labels, Better Contacts).
 
 local TAG = "[PDAX]"
 local PDA_SLOTS = { [8] = true, [14] = true } -- PDA_SLOT, and the slot of the 3D PDA items
@@ -72,6 +73,25 @@ local function on_before_key_press(key)
 	elseif key ~= game_key then
 		CreateTimeEvent("pdax", "lower_pda", 0, lower)
 	end
+end
+
+-- Fatal Error's rule for squad markers (its sim_squad_scripted.show), used by it only without Milspec PDA
+local HIDDEN = { monolith = true, greh = true, zombied = true }
+local function fatal_error_sees(community)
+	local pda = db.actor:item_in_slot(8)
+	local mode = pda and ini_sys:r_string_ex(pda:section(), "show_map_squads")
+	local own = get_actor_true_community()
+	if mode == "faction" then return community == own end
+	if mode == "neutral" then return not game_relations.is_factions_enemies(own, community) end
+	if mode == "all" then return HIDDEN[own] or not HIDDEN[community] end
+	if mode == "enemies" then return game_relations.is_factions_enemies(own, community) and not HIDDEN[community] end
+	return false
+end
+
+-- Function(community) -> whether the equipped PDA may show that faction: Milspec PDA's rule (PDA model, blacklist, faction data
+-- from hacked PDAs), which also covers the Fatal Error PDAs, or Fatal Error's own. nil without both mods = every faction.
+function faction_rule()
+	return item_milpda and item_milpda.actor_pda_can_see_mapspot or fatal_error_mcm and fatal_error_sees or nil
 end
 
 local function patch_relations()

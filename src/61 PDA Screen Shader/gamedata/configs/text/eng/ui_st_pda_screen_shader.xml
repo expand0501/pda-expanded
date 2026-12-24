@@ -7,13 +7,13 @@
 		<text>PDA Screen Shader</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_credits">
-		<text>CRT lines and glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change.</text>
+		<text>Glow, vignette and reflecting glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change. By pedrowav.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_enabled">
 		<text>Enable effect</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_enabled_desc">
-		<text>Turns all CRT and glass effects on or off.</text>
+		<text>Turns all picture and glass effects on or off.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_use_pda">
 		<text>Apply to 3D PDA</text>
@@ -34,34 +34,16 @@
 		<text>Effects on the Promin screen. Off keeps the look of its own mod.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_crt_title">
-		<text>CRT screen</text>
+		<text>Picture</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_lines">
-		<text>Scanline density</text>
+		<text>Fine detail</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_lines_desc">
-		<text>How many lines cover the screen. Higher: smaller pixels and thinner lines. The pattern fades out by itself when the PDA is too small on screen.</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_scanlines">
-		<text>Scanlines</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_scanlines_desc">
-		<text>Strength of the dark gaps between lines. 0 = off.</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_mask">
-		<text>RGB pixel mask</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_mask_desc">
-		<text>Strength of the red, green and blue stripes of the tube. 0 = off.</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_chroma">
-		<text>Color fringing</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_chroma_desc">
-		<text>Red and blue shift apart sideways, in screen lines. 3D PDA only. 0 = off, sharpest text.</text>
+		<text>How fine the glow and the blur of the matte haze are. Higher: a tighter halo and sharper text. Lower: softer and wider. 3D PDA only.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_glow">
-		<text>Phosphor glow</text>
+		<text>Screen glow</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_glow_desc">
 		<text>Soft halo around bright pixels. 3D PDA only. 0 = off.</text>
@@ -71,18 +53,6 @@
 	</string>
 	<string id="ui_mcm_pda_screen_shader_vignette_desc">
 		<text>Darker corners and edges of the screen. 0 = off.</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_refresh">
-		<text>Refresh bar</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_refresh_desc">
-		<text>Brightness of the faint band that moves over the screen. 0 = off.</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_flicker">
-		<text>Flicker</text>
-	</string>
-	<string id="ui_mcm_pda_screen_shader_flicker_desc">
-		<text>Fast, slight change of brightness. 0 = off.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_glass_title">
 		<text>Screen glass</text>

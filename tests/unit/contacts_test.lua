@@ -34,6 +34,7 @@ local function setup()
 		ranks = { get_obj_rank_name = function() return "novice" end },
 		db = { OnlineStalkers = {}, actor = { position = function() return {} end } },
 		ui_mcm = { get = function(path) return path == "pdax/pdax_contacts/nearby_radius" and 68 or nil end },
+		pdax_pda = { faction_rule = function() return w.rule end },
 		pdax_task_giver = { get_giver_id = function(_, id) return id end },
 		pdax_tasks = {
 			log_debug = function() end,
@@ -53,6 +54,26 @@ local function setup()
 	end
 	return w
 end
+
+T.test("location: task givers and service people always, people nearby only by the PDA's rule", function()
+	local w = setup()
+	local see = w.env.can_locate
+	local function person(extra)
+		local e = { community = "stalker", tasks = {}, debts = {} }
+		for k, v in pairs(extra or {}) do e[k] = v end
+		return e
+	end
+	T.eq(see(person({ nearby = true })), true)	-- neither Milspec PDA nor Fatal Error
+	T.eq(see(person()), false)
+	w.rule = function(c) return c == "dolg" end
+	T.eq(see(person({ nearby = true })), false)
+	T.eq(see(person({ nearby = true, community = "dolg" })), true)
+	T.eq(see(person({ community = "dolg" })), false)	-- not nearby
+	T.eq(see(person({ nearby = true, service = true })), true)
+	T.eq(see(person({ tasks = { {} } })), true)
+	T.eq(see(person({ debts = { {} } })), true)
+	T.eq(w.env.is_place_live(person({ nearby = true })), true)	-- the level is still shown
+end)
 
 T.test("ready tasks first, then tasks, pinned, traders, the rest", function()
 	local w = setup()

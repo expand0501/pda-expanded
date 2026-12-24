@@ -1,4 +1,4 @@
--- PDA Expanded 2.12.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 2.13.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
@@ -477,8 +477,8 @@ end
 
 function pan_map_to(target_id)
 	local se_obj = target_id and alife_object(target_id)
-	if not se_obj then
-		log_debug("pan_map: target %s has no server object, map opened without focus", target_id)
+	if not se_obj or se_obj.m_game_vertex_id == 65535 then
+		log_debug("pan_map: target %s has no server object or game vertex, map opened without focus", target_id)
 		return
 	end
 
@@ -696,7 +696,12 @@ local function install()
 		-- The error raised again below carries the traceback of the failing line (collect adds its own)
 		local ok, err
 		if remote and state == task.completed then
-			ok, err = pcall(better_tasklist_reward.collect, run)
+			local count = socpda_core and socpda_core.count_task_pay	-- the statistics part is optional
+			if count then
+				ok, err = pcall(count, better_tasklist_reward.collect, run)
+			else
+				ok, err = pcall(better_tasklist_reward.collect, run)
+			end
 		else
 			ok, err = xpcall(run, debug.traceback)
 		end

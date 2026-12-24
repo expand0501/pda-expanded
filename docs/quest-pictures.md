@@ -97,3 +97,9 @@ Artefacts stand over 3D grounds (`tools/ground.py`: meadow, forest floor, gravel
 - Side finding, unverified: `sim_default_monolith_trader_task_4` and `..._greh_..._4` pass `8:12` where a count and
   sections are expected.
 - Repository not created on GitHub (ask public/private).
+
+## Cities of Ghosts quests (Expand, 2026-12-24)
+
+- `simulation_task_666o/p/q` have fixed items (table in the script; they save no `_fetch`). The album is our own open one with
+  sepia loading-screen photos, no people (`tools/quest-items/remade.py`); added with `add_pictures.py`. The title of 666p is
+  overridden (`zzz_qip_quest_titles.xml`, sorts after the mod's text file). Not run in game.

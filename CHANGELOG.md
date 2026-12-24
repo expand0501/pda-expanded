@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.13.0
+
+Not tested in game (offline unit tests only).
+
+- New installer page "Mouse cursor": the Kanon Team radiation cursor redrawn (credits: Kanon Team, Lord-Infernis, Mad55), white or bronze arrow, six sign colors, 26 / 32 / 40 px. Default: the cursor is not changed. It applies to the whole game.
+- Quest pictures: the Cities of Ghosts quests "Family Heirloom" and "Disco in the Zone" show the photo album and the radio. The second album quest is now called "The Old Photo Album", so the two can be told apart.
+- MCM: new option "No disassembly messages" (General page, off by default): hides the result messages of taking weapons, outfits, items and ammo apart. Tool warnings stay.
+- MCM: the Map zoom hint now says that the map also reopens at this zoom after you walk more than 3 m (the game engine does this).
+- Map Labels: faction patches show only factions that the place attracts in the game's simulation, so passing visitors (for example Sin at the Radar checkpoint) are left out. Places open to every faction show whoever is there. A squad that has already left is no longer counted.
+- Better Taskboard: new look of the task cards. The reward has its own place on the right, in gold ("unknown" when the board can't tell it), titles are bright, labels dim, and "You have" is one line, green when inventory and nearby stashes together hold enough.
+- Better Taskboard: the cards show how far the target is, for example "Location: Great Swamps (~1.3 km)". It is the way you walk, through the level transitions, so a lab under your feet is near and not a kilometre away as on the game's internal map.
+- Better Taskboard: the cards can be sorted by reward (highest first) or distance (nearest first), with buttons above the list. The choice is kept in the save.
+- Better Taskboard: long card text (for example "Cold-blooded Betrayal": name, faction, location, item) no longer runs into the reward line.
+- Icon frames: pictures in dialogs have the frame of the HUD notifications (same MCM switch and shape; applies after loading a save).
+- PDA notifications "Item received" and "Item lost": items with a quest item picture (about 340) show that picture; a weapon with a fitted scope shows its base weapon. Needs the installer option for quest item pictures. Other items show their inventory icon with a sharp and a soft shadow (armor and helmets drawn larger), on a background for their type in place of black: boards (weapons), tiles (medicine), rusty metal (tools, parts), canvas (outfits, helmets), concrete (the rest). A green plus or red minus at the bottom left tells received from lost.
+- Item messages inside a dialog show the quest item picture too, for items that have one; others keep the game's box with arrows.
+- Expanded PDA Statistic: with Artefact Identification installed, artefacts a trader hasn't identified yet are counted as "Unknown artefact" in the artefact statistics.
+- Better Taskboard: a crash is prevented when a character leaves the area while the board is still loading.
+- Better Taskboard: the taskboard key no longer opens the PDA over the inventory, a trade or a dialog, or after death.
+- Expanded PDA Statistic: for a task turned in from the PDA, the compensation and the rounding up to 50 are now counted as task money.
+- PDA Screen Shader: the effects scanlines, RGB pixel mask, color fringing, refresh bar and flicker are removed, with their MCM options. "Scanline density" is now "Fine detail" (how fine the glow and the blur of the matte haze are). New MCM defaults: fine detail 450 (was 340), glow 0.5 (0.12), vignette 1 (0.25), glass roughness 0.2 (0.35), reflection 2 (3), matte haze 1 (0.5), shade detection "Engine + model light". Values already saved in MCM stay.
+- Map Labels: new MCM option "Patches follow the PDA" (on): a faction patch shows only if your PDA model could show that faction's squads, by the rules of Milspec PDA (faction data from hacked PDAs included) or Fatal Error. It works on every level. Off, or without these mods: all factions, as before.
+- Better Contacts: people who are only nearby stay in the list, but their distance and "Show on map" are hidden if your PDA model can't show their faction on the map (rules of Milspec PDA or Fatal Error, as for the patches). Task givers, traders, mechanics and other unique characters keep both. Without these mods nothing changes.
+- Fatal Error: tasks can be turned in from every PDA except the HP iPAQ h1930, now also from the GETAC. Cancelling works on every PDA, as before.
+- Fatal Error: new installer option (selected by default): the task board also works on the GETAC, Advantech and Kulon PDAs, where Fatal Error blocks it.
+- Map Labels: easier to read. Level names are brighter and no longer transparent, and six of them (Darkscape, Rostok, Wild Territory, Yantar, Pripyat, Generators) moved off bright ground; place names have a black outline.
+
 ## 2.12.0
 
 Not tested in game (offline unit tests only).
@@ -28,7 +55,7 @@ Not tested in game (pictures only; no script changed since 2.10.0).
 
 Not tested in game (shaders compiled offline against a stand-in for the game's `common.h`, unit tests).
 
-- New part, PDA Screen Shader: CRT lines, phosphor glow and glass with sun and sky reflections on the screen of the 3D PDA. Own page in the installer and in MCM; settings of the separate mod PDA Screen Shader are kept. Disable that mod.
+- New part, PDA Screen Shader (by pedrowav): CRT lines, phosphor glow and glass with sun and sky reflections on the screen of the 3D PDA. Own page in the installer and in MCM; settings of the separate mod PDA Screen Shader are kept. Disable that mod.
 - PDA Screen Shader works on the Fatal Error PDAs, which have their own screen shaders, and keeps the glitches of each PDA. The separate mod had no effect there.
 - Fixed: the sun glare and lens flares shone through a raised 3D PDA that covers the sun. They now fade by the part of the sun that the PDA covers. MCM, General: "No sun glare through the PDA" (on).
 - Compared with the separate mod: the screen no longer takes part in the TAA jitter (it is masked out of TAA and could shake), every setting has a hint, Russian texts.

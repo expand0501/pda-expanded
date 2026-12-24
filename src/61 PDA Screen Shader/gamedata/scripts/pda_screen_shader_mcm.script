@@ -1,4 +1,4 @@
--- PDA Expanded 2.12.0 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 2.13.0 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 
@@ -31,13 +31,8 @@ function mcm_page()
 	end
 	add({ id = "crt_title", type = "title", text = "ui_mcm_pda_screen_shader_crt_title" })
 	add(track("lines", 120, 720, 10))
-	add(track("scanlines", 0, 1, 0.01))
-	add(track("mask", 0, 1, 0.01))
-	add(track("chroma", 0, 2, 0.05))
 	add(track("glow", 0, 0.5, 0.01))
 	add(track("vignette", 0, 1, 0.01))
-	add(track("refresh", 0, 0.2, 0.005))
-	add(track("flicker", 0, 0.05, 0.001))
 	add({ id = "glass_title", type = "title", text = "ui_mcm_pda_screen_shader_glass_title" })
 	add(track("roughness", 0.05, 1, 0.01))
 	add(track("reflection", 0, 3, 0.05))

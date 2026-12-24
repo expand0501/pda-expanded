@@ -149,16 +149,21 @@ def milspec(l, r):
 
 def tiers(l, r):
     im, d = canvas(r('What a PDA can do', 'Что умеет КПК'))
-    d.text((560, 100), 'HP iPAQ h1930', TEXT, font(24, True), anchor='mm')
-    d.text((830, 100), r('h1945 and higher', 'h1945 и выше'), TEXT, font(24, True), anchor='mm')
-    rows = r(['Turn in tasks from the PDA', 'RF receiver app', 'Artefact Almanac'], ['Сдача заданий из КПК', 'Радиоприёмник', 'Artefact Almanac'])
-    for i, t in enumerate(rows):
+    columns = ((490, 'h1930'), (670, 'GETAC'), (860, r('h1945 and higher', 'h1945 и выше')))
+    for x, name in columns:
+        d.text((x, 100), name, TEXT, font(24, True), anchor='mm')
+    rows = ((r('Turn in tasks from the PDA', 'Сдача заданий из КПК'), (0, 1, 1)), (r('RF receiver app', 'Радиоприёмник'), (0, 0, 1)),
+            ('Artefact Almanac', (0, 0, 1)))
+    for i, (name, allowed) in enumerate(rows):
         y = 140 + i * 130
         panel(d, (30, y, 970, y + 110))
-        d.text((50, y + 55), t, TEXT, font(26), anchor='lm')
-        d.line((540, y + 35, 580, y + 75), RED, 9)
-        d.line((580, y + 35, 540, y + 75), RED, 9)
-        d.line((808, y + 56, 824, y + 74, 856, y + 36), GREEN, 9, joint='curve')
+        d.text((50, y + 55), name, TEXT, font(26), anchor='lm')
+        for (x, _), yes in zip(columns, allowed):
+            if yes:
+                d.line((x - 22, y + 56, x - 6, y + 74, x + 26, y + 36), GREEN, 9, joint='curve')
+            else:
+                d.line((x - 20, y + 35, x + 20, y + 75), RED, 9)
+                d.line((x + 20, y + 35, x - 20, y + 75), RED, 9)
     save(im, 'tiers_limit_' + l)
 
 

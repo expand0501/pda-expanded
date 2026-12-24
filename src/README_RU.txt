@@ -1,4 +1,4 @@
-PDA Expanded 2.12.0 by Expand
+PDA Expanded 2.13.0 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике:
@@ -15,6 +15,8 @@ PDA Expanded 2.12.0 by Expand
 - Map Zoom: карту КПК можно приближать сильнее, предел настраивается в MCM.
 - Map Labels: названия локаций и около 100 известных мест на карте КПК, с нашивками группировок, которые сейчас там находятся.
   Каждая часть выключается в MCM. Ничего не добавляет в сохранение.
+- Курсор мыши (по желанию): перерисованный курсор с радиационным знаком от Kanon Team, белая или бронзовая стрелка,
+  шесть цветов знака, три размера. Меняет курсор во всей игре; ставьте PDA Expanded ниже других модов на курсор.
 - HD Map: улучшенные карты всех уровней и всей Зоны (увеличенного разрешения, с облаками) или карты не меняются. Дополнительный
   флажок Redux x Meadow HD Map заменяет карту Поляны для мода Redux X Meadow (только вместе с HD Map; выбирайте
   его, только если используете этот мод). Нужен DirectX 10/11.
@@ -52,4 +54,4 @@ Catspaw (Personal Adjustable Waypoint: скрипты, тексты и графика путевой точки и
 ONLYTILT (PDA My Tasks2), 1xaxa (PDA Taskboard Redesign), qqq (соавтор SoC style PDA statistic window), Invertlook (HD Map).
 DeadEnvoy (Global Map Rework: местность на HD картах). Авторы PDA My Tasks2, PDA Taskboard Redesign, IL BetterMaps Grey, Advanced map scale in the PDA и
 S.T.A.L.K.E.R. Anomaly Redux X Meadow. iTheon и lizzardman (PDA Taskboard), Ncenka (Fatal Error),
-Erandis (Living Devices), автор PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (значки тиров из GRIP). HD картинки и карты: Real-ESRGAN и рендеры моделей Anomaly.
+Erandis (Living Devices), автор PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (значки тиров из GRIP), Kanon Team, Lord-Infernis и Mad55 (курсор мыши). HD картинки и карты: Real-ESRGAN и рендеры моделей Anomaly.

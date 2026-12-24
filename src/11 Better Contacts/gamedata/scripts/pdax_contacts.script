@@ -1,4 +1,4 @@
--- PDA Expanded 2.12.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
+-- PDA Expanded 2.13.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
 -- People the player has talked to are remembered here; givers of taken tasks and people nearby are added when the list is built.
 
 local SAVE_KEY = "pdax_contacts"
@@ -37,7 +37,9 @@ local function now_seconds()
 	return game.get_game_time():diffSec(level.get_start_time())
 end
 
+-- nil for an object without a game vertex
 local function level_of(se_obj)
+	if se_obj.m_game_vertex_id == 65535 then return nil end
 	return alife():level_name(pdax_tasks.get_level_id(se_obj))
 end
 
@@ -81,7 +83,7 @@ function describe(id)
 		role = role_of(se_obj:name(), se_obj:section_name()),
 		alive = is_alive(se_obj),
 		service = is_service(se_obj),
-		level = level_of(se_obj),
+		level = level_of(se_obj) or "",
 	}
 end
 
@@ -108,7 +110,7 @@ function remember(id)
 		contacts[se_obj.id] = c
 		log("contacts: %s (%s) added", c.name, se_obj.id)
 	end
-	c.time, c.level = now_seconds(), level_of(se_obj)
+	c.time, c.level = now_seconds(), level_of(se_obj) or c.level or ""
 end
 
 function is_known(id)
@@ -281,6 +283,16 @@ end
 -- The place is live for people the player would know about: task givers, service people and people nearby
 function is_place_live(e)
 	return e.nearby or e.service or #e.tasks + #e.debts > 0
+end
+
+-- Whether the tab may give the exact location (distance, map marker). People who are only nearby: if the equipped PDA could
+-- show their faction on the map (Expand, 2026-12-24)
+function can_locate(e)
+	if e.service or #e.tasks + #e.debts > 0 then
+		return true
+	end
+	local sees = pdax_pda.faction_rule()
+	return e.nearby == true and (not sees or sees(e.community) and true or false)
 end
 
 function seconds_since(time)

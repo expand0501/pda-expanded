@@ -15,6 +15,12 @@
 	<string id="ui_mcm_hpio_sun_glare_fix_desc">
 		<text>When a raised 3D PDA covers the sun, the sun glare and lens flares fade out instead of shining through it. Off = the glare shines through as in the original game. Applies at once.</text>
 	</string>
+	<string id="ui_mcm_hpio_hide_disassembly_messages">
+		<text>No disassembly messages</text>
+	</string>
+	<string id="ui_mcm_hpio_hide_disassembly_messages_desc">
+		<text>Hides the messages that list what you got (or that you got nothing) after taking a weapon, outfit, item or ammo apart. Warnings about a missing tool stay. Applies at once.</text>
+	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Message portrait size</text>
 	</string>
@@ -61,7 +67,7 @@
 		<text>Frames on notifications</text>
 	</string>
 	<string id="ui_mcm_hpio_notify_frames_desc">
-		<text>Frames around the icons of HUD PDA notifications. Applies to new notifications.</text>
+		<text>Frames around the icons of HUD PDA notifications and the pictures in dialogs. Applies to new notifications; in dialogs after loading a save.</text>
 	</string>
 	<string id="ui_mcm_hpio_notify_frame_style">
 		<text>Notification frame shape</text>
@@ -103,7 +109,7 @@
 		<text>Map zoom</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_desc">
-		<text>How close you can zoom the PDA map: higher = closer. The unmodded game uses 6. Applies after a game restart.</text>
+		<text>How close you can zoom the PDA map: higher = closer. The unmodded game uses 6. The map also opens at this zoom again after you walk more than 3 m, so set it lower if that is too close. Applies after a game restart.</text>
 	</string>
 	<string id="ui_mcm_hpio_lower_pda_key">
 		<text>PDA Expanded: lower the 3D PDA</text>

@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "2.12.0",
+  "version": "2.13.0",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -12,6 +12,7 @@
     "src/00 Core/gamedata/scripts/modxml_pdax_header.script",
     "src/11 Better Contacts/gamedata/scripts/pdax_contacts_mcm.script",
     "src/00 Core/gamedata/scripts/pdax_news_items.script",
+    "src/00 Core/gamedata/scripts/pdax_disassembly_messages.script",
     "src/02 Quest item pictures/gamedata/scripts/zzz_quest_item_pictures.script",
     "src/03 Offline portraits fix/gamedata/scripts/trop_offline_portraits.script",
     "src/04 Icon frames/gamedata/scripts/taskboard_icon_frames.script",
@@ -59,5 +60,5 @@
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader.script",
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader_mcm.script"
   ],
-  "indexNote": "merges HD PDA Icons Overhaul, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Meadow Grey PDA Map, Taskboard Redesign Fixes"
+  "indexNote": "merges HD PDA Icons Overhaul, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Meadow Grey PDA Map, Taskboard Redesign Fixes, Kanon Cursor Redrawn"
 }

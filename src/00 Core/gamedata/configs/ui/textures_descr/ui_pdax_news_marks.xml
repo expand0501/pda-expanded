@@ -1,0 +1,6 @@
+<w>
+	<file name="ui\ui_pdax_news_marks">
+		<texture id="pdax_news_mark_in" x="12" y="12" width="40" height="40" />
+		<texture id="pdax_news_mark_out" x="76" y="12" width="40" height="40" />
+	</file>
+</w>

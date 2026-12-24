@@ -1,11 +1,12 @@
--- PDA Expanded 2.12.0 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
+-- PDA Expanded 2.13.0 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
 -- Pictures: textures ids "qip_<item section>" or "qip_hunt_<species>", listed in configs\items\settings\qip_pictures.ltx.
 -- Items not listed there keep the quest's own picture.
 
 local ini = ini_file("items\\settings\\qip_pictures.ltx")
 
 -- Texture for a picture key (item section or "hunt_<species>"), nil when we have none.
-local function texture(key)
+-- Also called by pdax_news_items (00) for item notifications.
+function texture(key)
 	-- money quests keep a number in "<task>_fetch", and line_exist takes strings only
 	if type(key) == "string" and ini:line_exist("pictures", key) then
 		return "qip_" .. key
@@ -113,11 +114,18 @@ local function corpse_item(task_id)
 	end
 end
 
+-- Cities of Ghosts: the requested item is fixed by the quest, which saves no "<task>_fetch".
+local fixed_items = {
+	simulation_task_666o = "cog_family_album",
+	simulation_task_666p = "cog_family_album",
+	simulation_task_666q = "cog_party_radio",
+}
+
 local function picture(task_id)
 	if not (db.actor and task_id and hpio_mcm and hpio_mcm.get("quest_pictures")) then
 		return
 	end
-	local pic = texture(load_var(db.actor, task_id .. "_fetch")) or texture(corpse_item(task_id))
+	local pic = texture(fixed_items[task_id]) or texture(load_var(db.actor, task_id .. "_fetch")) or texture(corpse_item(task_id))
 	if pic then
 		return pic
 	end

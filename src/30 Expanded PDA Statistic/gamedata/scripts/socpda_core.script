@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 2.12.0 by Expand: Expanded PDA Statistic
+	PDA Expanded 2.13.0 by Expand: Expanded PDA Statistic
 	Shadow of Chernobyl PDA features for Anomaly / G.A.M.M.A.:
 	- death counter of the player (survives save loading),
 	- detailed kill statistics (mutants by kind, people by faction and rank),
@@ -419,6 +419,26 @@ local function trade_done(m0, ...)
 		dbg("trade %s", d)
 	end
 	return ...
+end
+
+-- A task turned in from the PDA (12 Task Rules): fn pays the reward, the compensation and the rounding, partly after
+-- the "tasks_completed" increment. The whole change in money is task pay, and no other counter takes a share.
+function count_task_pay(fn, ...)
+	local session, actor = data, db.actor
+	if not (session and actor) then return fn(...) end
+	task_money0 = nil
+	local before = actor:money()
+	money_busy = money_busy + 1
+	local ok, err = pcall(fn, ...)
+	money_busy = money_busy - 1
+	if data == session and db.actor == actor then
+		local amount = actor:money() - before
+		if amount > 0 then
+			inc_by(session.money, "task", amount)
+			dbg("PDA task pay %s", amount)
+		end
+	end
+	if not ok then error(err, 0) end
 end
 
 -- Tasks QoL Pack and vanilla schedule the fetch payout inside fetch_reward_and_remove.
@@ -1108,6 +1128,12 @@ local function item_name(sec)
 	return inv and game.translate_string(inv) or sec
 end
 
+-- Artefact Identification (optional mod): not identified yet, so no name; these are merged into one row
+local function artefact_name(sec)
+	if afid_core and afid_core.is_hidden(sec) then return afid_core.hidden_name(sec) end
+	return item_name(sec)
+end
+
 local function weapon_name(sec)
 	if sec == "none" then return game.translate_string("st_socpda_wpn_none") end
 	return item_name(sec)
@@ -1293,7 +1319,7 @@ local ROWS = {
 		add_summary(rows, "st_socpda_sum_art_found", artefacts_since_install())
 		add_pda_summary(rows, "st_socpda_sum_unlocked_articles", 15)
 		add_section(rows, "st_socpda_sec_kind")
-		count_rows(rows, data.art, item_name, true)
+		count_rows(rows, data.art, artefact_name, true)
 		add_before(rows, data.base_art, nil, "st_socpda_art_before_install")
 	end,
 	dress = function(rows)

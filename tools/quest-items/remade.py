@@ -345,5 +345,69 @@ def itm_sleepbag():
             out.append(_move(_rbox(w,d,.022,.008,steel),M@Matrix.Translation((dx,dy,R*1.09))))
     return out
 
+def _print(name,k,tw=420,th=300):
+    """An old sepia print of a game location (its loading picture): faded, grainy, cream border."""
+    im=bpy.data.images.load(HERE+'/../../../../external/unpacked/anomaly/textures/intro/intro_%s.dds'%name,check_existing=True)
+    w0,h0=im.size; P=np.array(im.pixels[:],np.float32).reshape(h0,w0,4)[...,:3]
+    used=np.where(P.std(axis=1).max(axis=1)>.02)[0]; P=P[used[0]:used[-1]+1]; h0=len(P)   # part of the texture is empty
+    cw=min(w0*.82,h0*.82*tw/th); ch=cw*th/tw      # the middle: the loading pictures have dark frames
+    ys=((h0-ch)/2+np.arange(th)*ch/th).astype(int); xs=((w0-cw)/2+np.arange(tw)*cw/tw).astype(int)
+    g=P[ys][:,xs]@np.array((.3,.59,.11),np.float32)
+    g=np.clip((g-np.percentile(g,1))/(np.percentile(g,98)-np.percentile(g,1)+1e-3),0,1)**.72
+    y,x=np.mgrid[0:th,0:tw].astype(float); v=((x/tw-.5)**2+(y/th-.5)**2)
+    g=g*(1-.5*v)+1.0*v*.35+.05*fbm(th,tw,110,60+k)
+    a=np.array((.2,.13,.08))+g[...,None]*(np.array((.86,.76,.56))-(.2,.13,.08))
+    b=np.zeros((th+36,tw+36,3))+(.8,.74,.6); b[18:-18,18:-18]=a
+    b*=(1+.1*fbm(th+36,tw+36,70,70+k))[...,None]
+    return textured('print%d'%k,image('print%d'%k,np.clip(b,0,1)),.45,0)
+
+def _sheet(name,x0,x1,y0,y1,zf,m,lift=0.,ang=0.,n=24):
+    """A thin rectangle lying on the surface zf(x,y), turned by ang, with 0..1 UVs."""
+    cx,cy=(x0+x1)/2,(y0+y1)/2; c,s=math.cos(math.radians(ang)),math.sin(math.radians(ang)); V=[]; UV=[]; F=[]
+    for j in range(n+1):
+        for i in range(n+1):
+            dx,dy=(x1-x0)*(i/n-.5),(y1-y0)*(j/n-.5); x,y=cx+dx*c-dy*s,cy+dx*s+dy*c
+            V.append((x,y,zf(x,y)+lift)); UV.append((i/n,j/n))
+    for j in range(n):
+        for i in range(n): a=j*(n+1)+i; F.append((a,a+1,a+n+2,a+n+1))
+    o=mesh(name,V,F,m); lay=o.data.uv_layers.new(name='UVMap').data
+    for p in o.data.polygons:
+        for li in p.loop_indices: lay[li].uv=UV[o.data.loops[li].vertex_index]
+    return o
+
+def cog_family_album():
+    """A worn photo album lying open: leather cover, thick page blocks curving into the gutter, mounted sepia prints."""
+    leather=_pbr('leather',(.07,.016,.01),.42,0,.6,55); edge=_pbr('pages',(.5,.42,.28),.85,0,.4,260)
+    kraft=_pbr('kraft',(.19,.125,.072),.9,0,.35,120); corner=_pbr('corner',(.012,.01,.008),.5); ribbon=_pbr('ribbon',(.16,.012,.01),.55,0,.3,300)
+    W,D=1.05,1.3                                  # one page
+    def top(x,y):
+        t=min(abs(x)/W,1); return .06+.11*math.sin(min(t/.3,1)*math.pi/2)**.8-.045*max(0,t-.3)/.7
+    out=[_rbox(2*W+.12,D+.1,.04,.02,leather)]
+    for s in (-1,1):
+        n=40; xs=[s*(W*i/n) for i in range(n+1)]; V=[]; F=[]
+        for x in xs: V+=[(x,-D/2,.035),(x,-D/2,top(x,0)),(x,D/2,top(x,0)),(x,D/2,.035)]
+        for i in range(n):
+            a=i*4; b=a+4; F+=[(a,b,b+1,a+1),(a+1,b+1,b+2,a+2),(a+2,b+2,b+3,a+3)]
+        F.append((n*4,n*4+3,n*4+2,n*4+1))
+        o=mesh('block%d'%s,V,F,edge); o.data.materials.append(kraft)
+        for p in o.data.polygons:
+            if p.index<n*3 and p.index%3==1: p.material_index=1
+        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free()
+        out.append(o)
+    k=0
+    for name,cx,cy,w,h,ang in (('l01_escape_1',-.54,.3,.74,.54,3),('jupiter_1',-.52,-.31,.74,.54,-4),
+            ('l10_limansk_5',.53,.29,.76,.55,-3),('l01_escape_7',.56,-.33,.7,.51,11)):
+        loose=k==3; lift=.02 if loose else .004
+        out.append(_sheet('photo%d'%k,cx-w/2,cx+w/2,cy-h/2,cy+h/2,top,_print(name,k),lift,ang))
+        if not loose:
+            c,s=math.cos(math.radians(ang)),math.sin(math.radians(ang))
+            for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                P=[(sx*(w/2+.012),sy*(h/2+.012)),(sx*(w/2-.09),sy*(h/2+.012)),(sx*(w/2+.012),sy*(h/2-.09))]
+                V=[(cx+a*c-b*s,cy+a*s+b*c) for a,b in P]; V=[(x,y,top(x,y)+.009) for x,y in V]
+                out.append(mesh('mount',V,[(0,1,2) if sx*sy>0 else (0,2,1)],corner))
+        k+=1
+    out+=_bake([tube([Vector((.015,y,z)) for y,z in ((.6,top(0,0)+.012),(0,top(0,0)+.012),(-.62,top(0,0)+.01),(-.74,.03),(-.86,.012))],.016,.016,ribbon)])
+    return out
+
 REMADE={f.__name__:f for f in (antibio_sulfad,antiemetic,drug_antidot,drug_psy_blockade,drug_radioprotector,morphine,sewing_kit_h,duct_tape,
-    vodka_quality,cooking,steel_wool,bread,cards,mutant_part_cat_thyroid,itm_sleepbag)}
+    vodka_quality,cooking,steel_wool,bread,cards,mutant_part_cat_thyroid,itm_sleepbag,cog_family_album)}

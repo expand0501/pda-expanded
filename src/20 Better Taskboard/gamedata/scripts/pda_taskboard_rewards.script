@@ -65,11 +65,12 @@ local function money_range_text(min_reward, max_reward)
 	return tostring(min_reward) .. "-" .. tostring(max_reward) .. " RU"
 end
 
-local function format_reward_line(min_reward, max_reward)
+-- Text of the reward and its middle value for sorting (nil when it is unknown)
+local function format_reward(min_reward, max_reward)
 	local money = money_range_text(min_reward, max_reward)
-	if not money then return nil end
+	if not money then return taskboard_translate("st_pdax_tb_unknown", "unknown"), nil end
 
-	return taskboard_translate("st_pda_taskboard_reward", "Reward") .. ": ~" .. money
+	return "~" .. money, (min_reward + (max_reward or min_reward)) / 2
 end
 
 local function reward_eco_factor()
@@ -421,7 +422,7 @@ function reward_extra_details(task_info, opts)
 		min_reward, max_reward = reward_from_fetch_task(task_info)
 	end
 
-	return format_reward_line(min_reward, max_reward)
+	return format_reward(min_reward, max_reward)
 end
 
 function cache_counts()

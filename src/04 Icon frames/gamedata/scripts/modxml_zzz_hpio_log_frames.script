@@ -1,35 +1,72 @@
--- PDA Expanded 2.12.0 by Expand: frames in the PDA message history
--- The history (Messages tab) is built by the engine from the logs_item node of pda_logs*.xml, out of reach of scripts.
--- The engine creates the auto_static children of the picture node together with each picture, so the two frame layers
--- of the HUD notification frame go in there. Follows the MCM options hpio/pda_frames and hpio/brightness; the engine
--- reads this XML when the PDA is created, so a changed setting applies after loading a save.
--- Named modxml_zzz_* so it runs after other mods that set this layout (DXML sorts by name).
+-- PDA Expanded 2.13.0 by Expand: frames in the PDA message history and on pictures in dialogs
+-- The history (Messages tab, logs_item node of pda_logs*.xml) and the dialog window (msg_icon nodes of talk*.xml) are
+-- built by the engine, out of reach of scripts. The engine creates the auto_static children of the picture node
+-- together with each picture, so the frame layers of the HUD notification frame go in there.
+-- History follows the MCM option hpio/pda_frames; dialogs follow hpio/notify_frames and hpio/notify_frame_style, as the
+-- HUD notifications do. Both use hpio/brightness. The engine reads these XML files when it builds the window, so a
+-- changed setting applies after loading a save.
+-- Named modxml_zzz_* so it runs after other mods that set these layouts (DXML sorts by name).
 
-local FILES = {
+local LOGS = {
 	[ [[ui\pda_logs.xml]] ]    = true,
 	[ [[ui\pda_logs_16.xml]] ] = true,
 	[ [[ui\pda_logs_21.xml]] ] = true,
 }
+local TALK = {
+	[ [[ui\talk.xml]] ]    = true,
+	[ [[ui\talk_16.xml]] ] = true,
+	[ [[ui\talk_21.xml]] ] = true,
+}
 
--- Fixed: the dark PDA panel colour, as in taskboard_icon_frames.script
+-- Fixed: the dark PDA panel colour and the line width, as in taskboard_icon_frames.script
 local PANEL = 'r="30" g="32" b="33"'
-local LAYER = '<auto_static x="0" y="0" width="%s" height="%s" stretch="1"><texture %s>ui\\tbif_news_%s</texture></auto_static>'
+local LINE = 1
+local LAYER = '<auto_static x="%s" y="%s" width="%s" height="%s" stretch="1"><texture %s>ui\\%s</texture></auto_static>'
+
+local function line_rgb()
+	local b = hpio_mcm.get("brightness")
+	return string.format('r="%d" g="%d" b="%d"', b, b, b)
+end
+
+local function bevel(w, h)
+	return string.format(LAYER, 0, 0, w, h, PANEL, "tbif_news_corner")
+		.. string.format(LAYER, 0, 0, w, h, line_rgb(), "tbif_news_line")
+end
+
+local function plain(w, h)
+	local rgb = line_rgb()
+	local function bar(x, y, bw, bh)
+		return string.format(LAYER, x, y, bw, bh, rgb, "hpio_px")
+	end
+	return bar(0, 0, w, LINE) .. bar(0, h - LINE, w, LINE) .. bar(0, 0, LINE, h) .. bar(w - LINE, 0, LINE, h)
+end
+
+-- Frames every picture node the query finds; a node without a size shows no picture and is left alone.
+local function frame(xml_obj, query, make, file)
+	local found = 0
+	for _, el in ipairs(xml_obj:query(query) or {}) do
+		local a = xml_obj:getElementAttr(el)
+		local w, h = a and tonumber(a.width), a and tonumber(a.height)
+		if w and h and w > 0 and h > 0 then
+			xml_obj:insertFromXMLString(make(w, h), el)
+			found = found + 1
+		end
+	end
+	if found == 0 then
+		printf("[HPIO] no picture (%s) found in %s, not framed", query, file)
+	end
+end
 
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
-		if not FILES[xml_file_name] then return end
-		if not (hpio_mcm and hpio_mcm.get("pda_frames")) then return end
-		local res = xml_obj:query("logs_item > image")
-		local el = res and res[1]
-		local a = el and xml_obj:getElementAttr(el)
-		local w, h = a and tonumber(a.width), a and tonumber(a.height)
-		if not (w and h) then
-			printf("[HPIO] logs_item picture not found in %s, message history not framed", xml_file_name)
-			return
+		if not hpio_mcm then return end
+		if LOGS[xml_file_name] then
+			if hpio_mcm.get("pda_frames") then
+				frame(xml_obj, "logs_item > image", bevel, xml_file_name)
+			end
+		elseif TALK[xml_file_name] and hpio_mcm.get("notify_frames") then
+			local make = hpio_mcm.get("notify_frame_style") == "plain" and plain or bevel
+			frame(xml_obj, "msg_icon", make, xml_file_name)
 		end
-		local b = hpio_mcm.get("brightness")
-		local line = string.format('r="%d" g="%d" b="%d"', b, b, b)
-		xml_obj:insertFromXMLString(string.format(LAYER, w, h, PANEL, "corner")
-			.. string.format(LAYER, w, h, line, "line"), el)
 	end)
 end

@@ -1,0 +1,9 @@
+<w>
+	<file name="ui\ui_pdax_news_bg">
+		<texture id="pdax_news_bg_weapon" x="2" y="2" width="252" height="143" />
+		<texture id="pdax_news_bg_medicine" x="258" y="2" width="252" height="143" />
+		<texture id="pdax_news_bg_tool" x="2" y="154" width="252" height="143" />
+		<texture id="pdax_news_bg_outfit" x="258" y="154" width="252" height="143" />
+		<texture id="pdax_news_bg_other" x="2" y="306" width="252" height="143" />
+	</file>
+</w>

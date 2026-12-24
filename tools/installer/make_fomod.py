@@ -18,6 +18,25 @@ def o(key, default, picture, name, text, *folders):
 
 # A FOMOD plugin has one picture only (MO2 shows no more), so each option has exactly one.
 
+# Mouse cursor (part 63, folders and previews from tools/cursor/build_cursor.py): one folder per look and size.
+LOOK_METALS = (('white', 'White arrow', 'Белая стрелка'), ('bronze', 'Bronze arrow', 'Бронзовая стрелка'))
+LOOK_COLORS = (('green', 'green sign', 'зелёный знак'), ('gold', 'gold sign', 'золотой знак'), ('red', 'red sign', 'красный знак'),
+               ('pink', 'pink sign', 'розовый знак'), ('blue', 'blue sign', 'синий знак'), ('white', 'white sign', 'белый знак'))
+CURSOR_SIZES = ((32, REC, 'Medium (32 px)', 'Средний (32 px)'), (26, OPT, 'Small (26 px, as the original)', 'Маленький (26 px, как в оригинале)'),
+                (40, OPT, 'Large (40 px)', 'Большой (40 px)'))
+CURSOR_TEXT = ('The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.',
+               'Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.')
+CURSOR_KEEP = o('cursor_keep', REC, None, ('Do not change the cursor', 'Не менять курсор'), (
+    'You keep the cursor you have now. The size below does not matter.', 'Остаётся ваш нынешний курсор. Размер ниже не важен.'))
+CURSOR_LOOKS = [o('cursor_%s_%s' % (m, c), OPT, 'cursor_%s_%s.png' % (m, c), ('%s, %s' % (men, cen), '%s, %s' % (mru, cru)), CURSOR_TEXT)
+                for m, men, mru in LOOK_METALS for c, cen, cru in LOOK_COLORS]
+CURSOR_PAGE = (('Mouse cursor', 'Курсор мыши'), {}, [
+    ('Cursor', 'Курсор', ONE, [CURSOR_KEEP] + CURSOR_LOOKS),
+    ('Size', 'Размер', ONE, [o('cursorsize_%d' % n, default, None, (en, ru), ('Size of the new cursor.', 'Размер нового курсора.'))
+                             for n, default, en, ru in CURSOR_SIZES])])
+CURSORS = {('cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cursor %s_%s_%d' % (m, c, n)
+           for m, _, _ in LOOK_METALS for c, _, _ in LOOK_COLORS for n, _, _, _ in CURSOR_SIZES}
+
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
     (('Better Tasklist and Better Contacts', 'Better Tasklist и Better Contacts'), {}, [('Tasks in the PDA', 'Задания в КПК', ANY, [
@@ -101,15 +120,16 @@ PAGES = [
                 'HD иконки, картинки заданий и предметов получают лёгкие полосы развёртки и мягкие цвета, как в KVMA Portraits Overhaul. Слева без эффекта, справа с ним.'), ('09 Scanline style', 1))])]),
     (('PDA Screen Shader', 'PDA Screen Shader: экран КПК'), {}, [('PDA Screen Shader', 'PDA Screen Shader', ANY, [
         o('screen', REC, None, ('PDA Screen Shader', 'PDA Screen Shader (экран КПК)'), (
-            'The screen of the 3D PDA looks like a real one: CRT lines, glow and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.',
-            'Экран 3D КПК выглядит как настоящий: полосы ЭЛТ, свечение и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.'),
+            'By pedrowav. The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.',
+            'Автор: pedrowav. Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.'),
           '61 PDA Screen Shader')])]),
+    CURSOR_PAGE,
     (('Fatal Error: do you use it?', 'Fatal Error: он у вас установлен?'), {}, [('Fatal Error 1.7.9.6 by Ncenka', 'Fatal Error 1.7.9.6 от Ncenka', ONE, [
         o('nofe', REC, 'skip_{l}.jpg', ('No', 'Нет'), (
             'Skip the Fatal Error pages.', 'Пропустить страницы Fatal Error.')),
         o('fe', OPT, 'tiers_limit_{l}.jpg', ('Yes, install the patches', 'Да, установить патчи'), (
-            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds the tier limits (turning in tasks from the PDA, the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, and gives the launcher icons one style. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.',
-            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения по тиру (для сдачи заданий из КПК, радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике и приводит иконки меню приложений к одному виду. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.'),
+            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, and gives the launcher icons one style. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.',
+            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике и приводит иконки меню приложений к одному виду. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.'),
           '80 FE PDA App Access', '90 FE Grey Almanac Icon', '98 FE No BIOS Frame')])]),
     (('Fatal Error: PDA items', 'Fatal Error: предметы КПК'), {'fe': 1}, [
         ('PDA item icons', 'Иконки КПК', ONE, [
@@ -136,7 +156,11 @@ PAGES = [
         ('Icon resolution', 'Разрешение иконок', ONE, [
             o('r100', REC, 'icons_hd_{l}.jpg', ('HD Icons Framework (100 px)', 'HD Icons Framework (100 px)'), ('For builds with HD Inventory Icons Framework, GAMMA included.', 'Для сборок с HD Inventory Icons Framework, в том числе GAMMA.')),
             o('r50', OPT, 'icons_nonhd_{l}.jpg', ('Standard (50 px)', 'Обычное (50 px)'), ('For builds without HD Inventory Icons Framework.', 'Для сборок без HD Inventory Icons Framework.'))])]),
-    (('Fatal Error: fixes', 'Fatal Error: исправления'), {'fe': 1}, [
+    (('Fatal Error: other options', 'Fatal Error: другие настройки'), {'fe': 1}, [
+        ('Task board', 'Доска заданий', ANY, [
+            o('feboard', REC, 'shot_taskboard.jpg', ('Task board on GETAC, Advantech and Kulon', 'Доска заданий на GETAC, Advantech и «Кулоне»'), (
+                'Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.',
+                'Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.'), '101 FE Taskboard Access')]),
         ('PDA screen', 'Экран КПК', ANY, [
             o('advantech', OPT, 'advantech-zoom-before.jpg', ('Fix Advantech zoom', 'Исправить приближение Advantech'), (
                 'Only for Fatal Error\'s "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.',
@@ -235,6 +259,8 @@ for lang in ('en', 'ru'):
                     pattern(lang, list(needs) + [opt['key']], opt['folders'])
     for keys, folders in ICONS.items():
         pattern(lang, ['fe', 'icons'] + list(keys), [(f, 0) for f in folders])
+    for keys, folder in CURSORS.items():
+        pattern(lang, list(keys), [(folder, 0)])
     pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')
 w(0, '</config>')

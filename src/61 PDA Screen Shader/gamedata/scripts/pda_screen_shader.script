@@ -1,5 +1,5 @@
--- PDA Expanded 2.12.0 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
--- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[4], rows described in pss_common.h). Sun and sky come from
+-- PDA Expanded 2.13.0 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[3], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
 
@@ -11,18 +11,13 @@ defaults = {
 	use_pda = true,
 	use_vektor = true,
 	use_promin = true,
-	lines = 340,
-	scanlines = 0.32,
-	mask = 0.16,
-	chroma = 0.35,
-	glow = 0.12,
-	vignette = 0.25,
-	refresh = 0.04,
-	flicker = 0.012,
-	roughness = 0.35,
-	reflection = 3,
-	frost = 0.5,
-	occlusion = 1,
+	lines = 450,
+	glow = 0.5,
+	vignette = 1,
+	roughness = 0.2,
+	reflection = 2,
+	frost = 1,
+	occlusion = 2,
 	debug = 0,
 }
 
@@ -46,7 +41,7 @@ local function register()
 	if no_bus then return false end
 	if shader_bus then
 		-- nil instead of a fatal error when another mod owns the lane
-		token = shader_bus.try_register(LANE, "PDA Expanded", "PDA Screen Shader: CRT and glass settings")
+		token = shader_bus.try_register(LANE, "PDA Expanded", "PDA Screen Shader: glow, vignette and glass settings")
 	end
 	if token then return true end
 	no_bus = true
@@ -72,10 +67,9 @@ local function apply()
 		return registered_devices[name] and switch(device_options[name]) or (on and 1 or 0)
 	end
 	shader_bus.set_array(token, 0, {
-		{ get("lines"), get("scanlines"), get("mask"), get("chroma") },
-		{ get("glow"), get("vignette"), get("refresh"), get("flicker") },
-		{ get("roughness"), get("reflection"), get("frost"), get("debug") },
-		{ switch("use_pda"), device("vektor"), device("promin"), get("occlusion") },
+		{ get("lines"), get("glow"), get("vignette"), get("debug") },
+		{ get("roughness"), get("reflection"), get("frost"), get("occlusion") },
+		{ switch("use_pda"), device("vektor"), device("promin"), 0 },
 	})
 end
 

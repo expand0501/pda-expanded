@@ -359,5 +359,7 @@
 		<texture id="qip_rioc_sid_item_2" x="2306" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_duty_item" x="2562" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_ecolog_item" x="2818" y="2278" width="252" height="143" />
+		<texture id="qip_cog_family_album" x="3074" y="2278" width="252" height="143" />
+		<texture id="qip_cog_party_radio" x="3330" y="2278" width="252" height="143" />
 	</file>
 </w>
