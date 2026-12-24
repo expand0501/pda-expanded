@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.1 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
+-- PDA Expanded 2.14.2 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
 -- Replaces the engine's pop-up with the level's name. Runs only while the PDA is open: the engine tells scripts neither the
 -- zoom nor the level under the cursor, so both are read in every frame (Expand's OK, 2026-12-24).
 
@@ -11,6 +11,8 @@ local MARKER_HINT = 80		-- room for the engine's pop-up of a marker when both st
 local PADDING = 10
 local PATCH_HEIGHT = 16
 local MAX_FACTIONS = 8
+local ANCHOR = "pdax_map_anchor"	-- modxml_pdax_map_labels
+local HINT_HEIGHT = 64		-- the engine's pop-up with the name of a level
 
 -- What a PDA model tells: 1 = no amounts, no mutants; 2 = amounts and mutants; 3 = also which mutants. Others: 1.
 local STEPS = {
@@ -31,6 +33,10 @@ local layout			-- the map's frame inside the PDA's map window
 local levels			-- rectangles of the levels, as parts of the global map
 local known			-- facts read once per PDA opening
 local xml
+-- Only for engines without FindChild (Quark 1.5.5):
+local window			-- our window; kept no longer than the PDA is open, because the engine owns it
+local with_title		-- how it was made
+local anchors			-- one map spot per level, see map_from_anchors
 
 local tr = game.translate_string
 local get = pdax_map_labels.get
@@ -200,10 +206,11 @@ local function read_levels()
 	local ini = game_ini()
 	local bound = numbers(ini:r_string_ex("global_map", "bound_rect"))
 	local width, height = bound[3] - bound[1], bound[4] - bound[2]
-	local list = { height = height }
+	local list = { width = width, height = height, corners = {} }
 	for name in pairs(utils_data.collect_section(ini, "level_maps_single", true)) do
 		local r = numbers(ini:r_string_ex(name, "global_rect"))
 		if #r == 4 and tr(name) ~= name then
+			list.corners[name] = { x = r[1] - bound[1], y = r[2] - bound[2] }
 			list[#list + 1] = { name = name,
 				x1 = (r[1] - bound[1]) / width, x2 = (r[3] - bound[1]) / width,
 				y1 = (r[2] - bound[2]) / height, y2 = (r[4] - bound[2]) / height }
@@ -212,16 +219,19 @@ local function read_levels()
 	return list
 end
 
--- The level at a point of the global map (0-1); of overlapping ones the smallest
-function level_at(list, x, y)
-	local best, best_area
+-- The level at a point of the global map (0-1); of overlapping ones the smallest, or with by_name the first by name.
+-- Second result: true where levels overlap
+function level_at(list, x, y, by_name)
+	local best, best_rank
+	local found = 0
 	for _, l in ipairs(list) do
 		if x >= l.x1 and x <= l.x2 and y >= l.y1 and y <= l.y2 then
-			local area = (l.x2 - l.x1) * (l.y2 - l.y1)
-			if not best or area < best_area then best, best_area = l.name, area end
+			local rank = by_name and l.name or (l.x2 - l.x1) * (l.y2 - l.y1)
+			found = found + 1
+			if not best or rank < best_rank then best, best_rank = l.name, rank end
 		end
 	end
-	return best
+	return best, found > 1
 end
 
 -- The engine shows its pop-up only at exactly the smallest zoom (UIMap.cpp, difference below 0.001). A map 0.3 % larger
@@ -242,12 +252,13 @@ end
 local function remove_window(dialog)
 	if not visible then return end
 	visible = false
-	if not dialog.FindChild then return end		-- such an engine never had our window, see map_window
-	local wnd = dialog:FindChild(WINDOW)
+	local wnd = window
+	if dialog.FindChild then wnd = dialog:FindChild(WINDOW) end
+	window = nil
 	if wnd then dialog:DetachChild(wnd) end		-- the engine deletes it: it was made by CScriptXmlInit
 end
 
-local function make_window(dialog, lvl)
+local function make_window(dialog, lvl, titled)
 	local rows = rows_of(lvl)
 	if not xml then
 		xml = CScriptXmlInit()
@@ -256,9 +267,12 @@ local function make_window(dialog, lvl)
 	visible = true
 	local wnd = xml:InitStatic("info", dialog)
 	wnd:SetWindowName(WINDOW)
-	local title = xml:InitTextWnd("info_title", wnd)
-	title:SetText(tr(lvl))
-	local y = title:GetWndPos().y + title:GetHeight() + 4
+	local y = PADDING
+	if titled then
+		local title = xml:InitTextWnd("info_title", wnd)
+		title:SetText(tr(lvl))
+		y = title:GetWndPos().y + title:GetHeight() + 4
+	end
 	for _, row in ipairs(rows) do
 		local text = xml:InitTextWnd("info_row", wnd)
 		local x = PADDING
@@ -293,33 +307,143 @@ function place_window(cx, cy, w, h, frame)
 	return x, math.max(frame.y, math.min(y, frame.y + frame.h - h))
 end
 
+-- Below or above the engine's pop-up with the name of the level (fit_in_rect2 in UIWindow.cpp), so both look like one.
+-- nil = no room there
+function place_at_hint(cx, cy, w, h, frame)
+	local left_half, top_half = cx - frame.x < frame.w / 2 - CURSOR, cy - frame.y < frame.h / 2 - CURSOR
+	local x = left_half and cx + CURSOR or cx - w
+	local y = top_half and cy + CURSOR + HINT_HEIGHT or cy - HINT_HEIGHT - h
+	if x < frame.x or y < frame.y or x + w > frame.x + frame.w or y + h > frame.y + frame.h then return end
+	return x, y
+end
+
 local rect = Frect()
 
-local function level_under_cursor(dialog, map, cursor)
-	if map:GetHeight() / levels.height >= MAX_ZOOM then return end
+-- Without FindChild the map is found by its spots. One invisible spot per level: its absolute position minus its position on
+-- the level's map is the corner of that map, which lies at global_rect * zoom on the global map. Two corners give the zoom.
+local function add_anchors()
+	anchors = {}
+	local sum = {}
+	for id in pairs(SIMBOARD and SIMBOARD.smarts or {}) do
+		local se_obj = alife_object(id)
+		local lvl = level_of(se_obj)
+		if lvl and levels.corners[lvl] then
+			local s = sum[lvl] or { x = 0, z = 0 }
+			sum[lvl] = s
+			s[#s + 1] = { id = id, x = se_obj.position.x, z = se_obj.position.z }
+			s.x, s.z = s.x + se_obj.position.x, s.z + se_obj.position.z
+		end
+	end
+	for lvl, s in pairs(sum) do		-- the place nearest to the middle of the others is in view most often
+		local best, best_distance
+		for _, place in ipairs(s) do
+			local dx, dz = place.x - s.x / #s, place.z - s.z / #s
+			local distance = dx * dx + dz * dz
+			if not best_distance or distance < best_distance then best, best_distance = place.id, distance end
+		end
+		level.map_add_object_spot(best, ANCHOR, "disable_hint")
+		anchors[#anchors + 1] = { id = best, corner = levels.corners[lvl] }
+	end
+end
+
+local function remove_anchors()
+	for _, anchor in ipairs(anchors or {}) do
+		if level.map_has_object_spot(anchor.id, ANCHOR) ~= 0 then level.map_remove_object_spot(anchor.id, ANCHOR) end
+	end
+	anchors = nil
+end
+
+-- Two corners give the zoom of an axis; the farther apart, the more exact
+local function zoom_of(axis, view, low, high)
+	for _, a in ipairs(anchors) do
+		if a.seen then
+			if not low or a.corner[axis] < low.corner[axis] then low = a end
+			if not high or a.corner[axis] > high.corner[axis] then high = a end
+		end
+	end
+	if low and high.corner[axis] - low.corner[axis] > 20 then
+		return (high[view] - low[view]) / (high.corner[axis] - low.corner[axis])
+	end
+end
+
+-- Left, top, width and height of the global map on the screen, nil when too few levels are in view
+local function map_from_anchors()
+	if not anchors then add_anchors() end
+	local any
+	for _, a in ipairs(anchors) do
+		local spot = level.map_get_object_spot_static(a.id, ANCHOR)
+		a.seen = false
+		if spot then
+			spot:GetAbsoluteRect(rect)
+			local pos = spot:GetWndPos()
+			a.left, a.top, a.pos = rect.x1 - pos.x, rect.y1 - pos.y, pos.y
+			-- a spot out of view is on no map: both positions are the same
+			a.seen = math.abs(a.left) > 1 or math.abs(a.top) > 1
+			if a.seen then any = a end
+		end
+	end
+	if not any then return end
+	local zoom_x, zoom_y = zoom_of("x", "left"), zoom_of("y", "top")
+	if zoom_x and zoom_y and zoom_x > 0 and zoom_y > 0 then
+		levels.narrow = zoom_x / zoom_y		-- the same for every zoom: the screen's shape
+		for _, a in ipairs(anchors) do
+			if a.seen then a.scale = a.pos / zoom_y end
+		end
+	elseif levels.narrow then		-- a single level in view: its spot moves on the level's map with the zoom
+		for _, a in ipairs(anchors) do
+			if a.seen and a.scale and a.scale > 1 then any, zoom_y = a, a.pos / a.scale end
+		end
+		if not (any.scale and zoom_y) then return end
+		zoom_x = zoom_y * levels.narrow
+	else
+		return
+	end
+	return any.left - any.corner.x * zoom_x, any.top - any.corner.y * zoom_y, levels.width * zoom_x, levels.height * zoom_y
+end
+
+local function map_box(map)
+	if not map then return map_from_anchors() end
+	map:GetAbsoluteRect(rect)
+	return rect.x1, rect.y1, map:GetWidth(), map:GetHeight()
+end
+
+local function level_under_cursor(dialog, cursor, left, top, w, h, by_name)
+	if not left or h / levels.height >= MAX_ZOOM then return end
 	dialog:GetAbsoluteRect(rect)
 	local x, y = cursor.x - rect.x1 - layout.x, cursor.y - rect.y1 - layout.y
 	if x < 0 or y < 0 or x > layout.w or y > layout.h then return end
-	map:GetAbsoluteRect(rect)
-	return level_at(levels, (cursor.x - rect.x1) / map:GetWidth(), (cursor.y - rect.y1) / map:GetHeight())
+	return level_at(levels, (cursor.x - left) / w, (cursor.y - top) / h, by_name)
 end
 
 -- The PDA's map window and the global map, nil on other pages. Asked for in every frame: the engine makes both anew, for
--- example when the language changes. The level maps are named "map" too; the global map is the first one.
+-- example when the language changes. Without FindChild: the window only. The level maps are named "map" too; the global map is the first one.
 local function map_window()
 	local pda = ActorMenu.get_pda_menu()
 	local dialog = pda and pda:GetActiveSection() == "eptTasks" and pda:GetActiveDialog()
 	if dialog and not dialog.FindChild then
-		return fail("this engine has no FindChild (Quark 1.5.5 or older modded exes), its own pop-ups stay")
+		if dialog:IsShown() then return dialog end
+		return
 	end
 	local map = dialog and dialog:IsShown() and dialog:FindChild("map")
 	if map and map:IsShown() and map:GetWidth() > 0 and map:GetHeight() > 0 then return dialog, map end
 end
 
-local function show(dialog, cursor)
-	local wnd = visible and dialog:FindChild(WINDOW) or make_window(dialog, hovered)
+-- named: the engine shows its own pop-up with the level's name. titled: ours has the name too
+local function show(dialog, cursor, named, titled)
+	if named and #rows_of(hovered) == 0 then return remove_window(dialog) end
+	local wnd
+	if dialog.FindChild then
+		wnd = visible and dialog:FindChild(WINDOW) or make_window(dialog, hovered, true)
+	else
+		if window and with_title ~= titled then remove_window(dialog) end
+		window = window or make_window(dialog, hovered, titled)
+		wnd, with_title = window, titled
+	end
 	dialog:GetAbsoluteRect(rect)
-	local x, y = place_window(cursor.x - rect.x1, cursor.y - rect.y1, wnd:GetWidth(), wnd:GetHeight(), layout)
+	local cx, cy, w, h = cursor.x - rect.x1, cursor.y - rect.y1, wnd:GetWidth(), wnd:GetHeight()
+	local x, y
+	if named then x, y = place_at_hint(cx, cy, w, h, layout) end
+	if not x then x, y = place_window(cx, cy, w, h, layout) end
 	wnd:SetWndPos(vector2():set(x, y))
 end
 
@@ -330,16 +454,25 @@ local function update()
 		return
 	end
 	local info = get("level_info")
-	resize_map(map, info or get("area_names"))
+	if map then resize_map(map, info or get("area_names")) end
 	local cursor = info and GetCursorPosition()
-	local lvl = cursor and level_under_cursor(dialog, map, cursor)
-	local menu = lvl and dialog:FindChild("property_box")
+	local left, top, w, h
+	if cursor then left, top, w, h = map_box(map) end
+	-- Where levels overlap, the engine's pop-up takes the first by name (seen in game at three pairs, not promised by its
+	-- code), so there ours has the name too
+	local named = left and not map and w < math.max(layout.w, layout.h * w / h) * 1.002
+	local lvl, overlap
+	if cursor then lvl, overlap = level_under_cursor(dialog, cursor, left, top, w, h, named) end
+	-- shortcut: without FindChild the pop-up also stays while the map's right click menu is open
+	local menu = lvl and map and dialog:FindChild("property_box")
 	if menu and menu:IsShown() then lvl = nil end
 	if lvl ~= hovered or not lvl then
 		remove_window(dialog)
 		if lvl ~= hovered then hovered, since = lvl, time_global() end
 	end
-	if lvl and time_global() - since >= DELAY then show(dialog, cursor) end
+	if lvl and time_global() - since >= DELAY then
+		show(dialog, cursor, named, not named or overlap)
+	end
 end
 
 -- true = finished
@@ -369,9 +502,15 @@ end
 -- The closed PDA has the map window as its active dialog
 local function stop()
 	opened, known, hovered = false, nil, nil
+	remove_anchors()
 	local pda = ActorMenu.get_pda_menu()
 	local dialog = pda and pda:GetActiveDialog()
-	if dialog then remove_window(dialog) end
+	if window and not (dialog and pda:GetActiveSection() == "eptTasks") then
+		window:Show(false)		-- closed on another page: it stays hidden in the map window, which can't be reached now
+		window = nil
+	elseif dialog then
+		remove_window(dialog)
+	end
 end
 
 local function on_info(_, info)
@@ -384,6 +523,7 @@ function on_game_start()
 		known, hovered = nil, nil
 	end)
 	RegisterScriptCallback("actor_on_net_destroy", function()
+		anchors = nil		-- the level takes its spots with it
 		stop()
 		RemoveUniqueCall(frame)
 	end)

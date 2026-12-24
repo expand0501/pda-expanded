@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.2
+
+The pop-up was tried in game on Quark 1.5.5 (2D and 3D PDA); the rest is as in 2.14.1.
+
+- Map Labels: the level info pop-up now also works on the Quark engine 1.5.5, where 2.14.1 had to turn it off. On the fully zoomed out map the game's box with the level's name stays there, and ours with the info sits right next to it. Stashes are not listed on that engine, because it can't tell which places are marked.
+
 ## 2.14.1
 
 Not tested in game (offline unit tests only).

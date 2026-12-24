@@ -11,7 +11,7 @@ The overhaul's own changelog is `CHANGELOG.md`.
   The description field is single-line (edit box).
 - 2.6.3 (search information of Immersive Tasks): not tested in game. Check: the list with one bounty in each difficulty and one
   location task; the text matches the map marker's hint, also after a load; without Immersive Tasks nothing changes.
-- 2.11.0 to 2.14.1: `tests.md`.
+- 2.11.0 to 2.14.2: `tests.md`.
 - 2.6.2 (compass, taskboard): not tested in game. Check: the PDA taskboard shows the worn field compass for "Recover Sidorovich's
   Shipment" before it is taken, the case after; storyline tasks in Better Tasklist show the same compass.
 - 2.6.1 (quest item pictures): not tested in game. Check: take "Recover Sidorovich's shipment", Petrenko's and Sakharov's
@@ -42,6 +42,26 @@ The overhaul's own changelog is `CHANGELOG.md`.
 - The Clean picture style was dropped (Expand, 2026-12-16), its code removed from `tools/`.
 
 ## Test runs of PDA Expanded
+
+### 2.14.2, 2026-12-24, by hand through the live link (no suite)
+
+Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5; judged from screenshots.
+- Level info shows on Cordon, Meadow, Great Swamps, Darkscape, NPP North, the centre of Pripyat; 2D and 3D PDA; at the smallest zoom beside the engine's name box, zoomed in with a
+  title of its own; gone on another page and back again. After closing the PDA no `pdax_map_anchor` spot is left; no script error in the log.
+- Found and fixed: under the engine's "Cordon" stood the info of Meadow (overlapping levels). The engine took the first by name at three pairs.
+- `load` with the test's 2D PDA open crashes Quark (`CUIPdaWnd::MouseMovement`, CRASH-LOG-55 and 56, no script); with the PDA closed first two loads went well. A normal quickload with the PDA in the hands: unknown.
+
+### 2.14.1, 2026-12-24, suites `pdaxmap` (run 20261224-182909) and `pdaxnew` (run 20261224-183738)
+
+Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5.
+- `pdaxmap`: 10 PASS (`basics`, `labels`, `reopen`, `only_visited`, `names_off`, `patches_off`, `all_off`, `mcm`, `pda3d`, `level_info`), `popup` and `circles`
+  UNCLEAR (skipped: Quark lacks the functions). No crash when the PDA closes: the fix of 2.14.1 works (verified).
+- `follow` FAIL: test bug (verified; the watcher was installed twice), no hidden faction was shown. Fixed in the runner, not run again.
+- `saveload`: engine crash after the load, `CUIPdaWnd::MouseMovement` (Quark CRASH-LOG-55), no script in the stack. The runner loaded with its 2D PDA
+  still open; the runner closes it now (trigger: inference). Unknown: a normal quickload with the PDA in the hands. Not run again.
+- `pdaxnew`: `basics` PASS (25), then a clean exit without a crash in `board` (MCM was opened by hand in the run; the game was probably closed by hand,
+  inference). Two spawns had failed there ("no AI node", test setup). 11 scenarios without a result.
+- Expand, same day: on Quark the zoomed out map shows only the level's name, not our level info.
 
 ### 2.14.0, 2026-12-24, suite `pdaxmap`, run 20261224-181645
 

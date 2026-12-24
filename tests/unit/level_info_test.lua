@@ -17,6 +17,7 @@ local function window(name, w, h, parent, x, y)
 	function m:SetWndPos(v) self.x, self.y = v.x, v.y end
 	function m:GetWndPos() return { x = self.x, y = self.y } end
 	function m:IsShown() return self.shown end
+	function m:Show(on) self.shown = on end
 	function m:SetWindowName(n) self.name = n end
 	function m:SetText(t) self.text = t end
 	function m:GetAbsoluteRect(r)
@@ -224,23 +225,115 @@ T.test("the window stays inside the frame and off the cursor", function()
 	end
 end)
 
--- 2.14.0 on Quark 1.5.5: the engine has no FindChild, and closing the PDA crashed the game
-T.test("an engine without FindChild: no pop-up, one log line, no error at closing", function()
-	local w = setup()
+-- An engine without FindChild (Quark 1.5.5): the map is known only by the spots on it. In 2.14.0 closing the PDA crashed the
+-- game there, in 2.14.1 the pop-up was off. Global map 1000 x 2000; l01 starts at 0, 0, l02 at 100, 100.
+local CORNER, SPOT_AT = { 0, 100 }, { 200, 40 }		-- of the levels; the place on its level, in units of the global map
+local function quark(options, pda)
+	local w = setup(options, pda)
 	w.dialog.FindChild = false
-	w.info("ui_pda") w.info("ui_pda_hide")		-- closed before the first frame
-	w.log = nil
-	w.info("ui_pda")
-	w.frame()
-	T.ok(w.log and w.log:find("FindChild"))
-	T.eq(w.frame(), true)
+	w.placed, w.hidden, w.kx = {}, {}, .75
+	w.map.h = 1400 / .75		-- the frame is 700 wide: 1000 units * zoom * screen shape .75
+	w.env.SIMBOARD = { smarts = { [1] = { squads = w.smart_squads }, [2] = { squads = w.smart_squads } } }
+	for id = 1, 2 do w.objects[id] = { m_game_vertex_id = id, position = { x = 0, z = 0 } } end
+	local l = w.env.level
+	l.map_get_all_object_spots = nil
+	l.map_has_object_spot = function(id, kind) return (kind ~= "pdax_map_anchor" or w.placed[id]) and 1 or 0 end
+	l.map_add_object_spot = function(id) w.placed[id] = true end
+	l.map_remove_object_spot = function(id) w.placed[id] = nil end
+	l.map_get_object_spot_static = function(id)
+		if not w.placed[id] then return end
+		local zoom = w.map.h / 2000
+		local x, y = SPOT_AT[id] * zoom * w.kx, SPOT_AT[id] * zoom
+		local left, top = w.map.x + CORNER[id] * zoom * w.kx, w.map.y + CORNER[id] * zoom
+		if w.hidden[id] then left, top = 0, 0 end
+		return { GetWndPos = function() return { x = x, y = y } end,
+			GetAbsoluteRect = function(_, r) r.x1, r.y1 = left + x - .4, top + y - .5 end }
+	end
+	w.popup = function()
+		for _, c in ipairs(w.dialog.children) do
+			if c.name == "pdax_level_info" and c.shown then return c end
+		end
+	end
+	return w
+end
+
+T.test("without FindChild: the map is found by its spots, the pop-up comes and goes", function()
+	local w = quark() fill(w)
+	w.map.h, w.map.w = 2000, 2000 * .5 * .75		-- not the smallest zoom: with our own title
+	w.info("ui_pda") w.run()
+	T.eq(w.popup(), nil)
+	w.run(500) T.eq(w.popup().children[1].text, "Cordon")
+	w.run(100) T.eq(w.made, 1)
+	w.cursor = { x = 10 + 150 * .75, y = 10 + 150 }		-- Garbage, inside Cordon's rectangle
+	w.run(10) T.eq(w.popup(), nil)
+	w.run(500) T.eq(w.popup().children[1].text, "Garbage")
+	w.section = "eptLogs"
+	w.run() w.section = "eptTasks" w.run()
+	T.eq(w.popup(), nil)
+	w.run(500) T.ok(w.popup())
 	w.info("ui_pda_hide")
-	w.log = nil
+	T.eq(w.popup(), nil) T.eq(next(w.placed), nil)
+	w.run() T.eq(w.frame, nil)
+end)
+
+T.test("without FindChild: at the smallest zoom below the engine's own pop-up, without a second name", function()
+	local w = quark() fill(w)
+	w.info("ui_pda") w.run() w.run(500)
+	T.ok(w.popup()) T.ok(w.popup().children[1].text ~= "Cordon")
+	T.eq(w.popup().x, 20 + 21) T.eq(w.popup().y, 20 + 21 + 64)
+	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2
+	w.run() T.eq(w.popup().children[1].text, "Cordon")		-- zoomed in: made anew with the name
+	w = quark()
+	w.info("ui_pda") w.run() w.run(500)
+	T.eq(w.popup(), nil)		-- nothing to tell: the engine's name is enough
+	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2
+	w.run() T.eq(w.popup().children[1].text, "Cordon")
+	w.map.w, w.map.h = w.map.w / 1.2, w.map.h / 1.2
+	w.run() T.eq(w.popup(), nil)		-- zoomed out again on the same level
+end)
+
+-- 2.14.2, first try in game: under the engine's "Cordon" stood the info of Meadow
+T.test("without FindChild: where levels overlap, the pop-up follows the engine's and has the name", function()
+	local w = quark() fill(w)
+	local zoom = w.map.h / 2000
+	local function at(x, y) w.cursor = { x = 10 + x * zoom * .75, y = 10 + y * zoom } w.run() w.run(500) end
+	at(150, 150) w.info("ui_pda") w.run() w.run(500)
+	T.eq(w.popup().children[1].text, "Cordon")		-- l01 before l02
+	at(50, 50) T.ok(w.popup().children[1].text ~= "Cordon")		-- only Cordon: the engine's name is enough
+	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2 zoom = zoom * 1.2
+	at(150, 150) T.eq(w.popup().children[1].text, "Garbage")		-- no pop-up of the engine: the smallest
+end)
+
+T.test("without FindChild: one level in view is enough once two were", function()
+	local w = quark() fill(w)
+	w.hidden[2] = true
+	w.map.h, w.map.w = 2000, 750
+	w.info("ui_pda") w.run() w.run(600)
+	T.eq(w.popup(), nil)
+	w.hidden[2] = nil
+	w.run() w.hidden[2] = true
+	w.map.h, w.map.w = 3000, 1125
+	w.cursor = { x = 10 + 150 * 1.5 * .75, y = 10 + 150 * 1.5 }
+	w.run() w.run(500)
+	T.eq(w.popup().children[1].text, "Garbage")
+	w.map.h, w.map.w = 6000, 2250
+	w.run() T.eq(w.popup(), nil)
+end)
+
+T.test("without FindChild: closing on another page, before the first frame, and at a level change", function()
+	local w = quark() fill(w)
 	w.info("ui_pda") w.info("ui_pda_hide")
+	w.info("ui_pda") w.run() w.run(500) T.ok(w.popup())
+	local dialog = w.dialog
+	w.section, w.dialog = "eptLogs", window("logs", 1, 1)
+	w.info("ui_pda_hide")
+	T.eq(dialog.children[#dialog.children].shown, false)
+	w.section, w.dialog = "eptTasks", dialog
+	w.info("ui_pda") w.run()
+	T.ok(next(w.placed))
+	w.env.level.map_remove_object_spot = function() error("the level is gone") end
 	w.callbacks.actor_on_net_destroy()
 	T.eq(w.log, nil)
-	T.eq(w.made, nil)
-	T.eq(w.map.w, 700)		-- the engine's own pop-up stays
 end)
 
 T.test("an engine without the list of map spots: no stashes, the rest stays", function()

@@ -102,9 +102,9 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Open items
 
-- PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels (2.14.0); no installer picture.
-- Level info can't run on Quark 1.5.5 (no `FindChild`, no `map_get_all_object_spots`): off there since 2.14.1. Suites `pdaxmap`, `pdaxnew` to run again.
-- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 2.14.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".
+- PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels; no installer picture (Expand takes the one of Map Labels later).
+- Level info runs on Quark 1.5.5 since 2.14.2 through map spots (seen in game by Claude, not by Expand): `docs/notes.md`, "Level info and circles". To run again: `pdaxmap` `follow`, `saveload`; `pdaxnew`.
+- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 2.14.2: `tests.md`; older: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
 - `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 open except the variant buttons; 2026-12-19 (2.7.4) fixed except 10 (leftovers); later ones all fixed.
 - Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,

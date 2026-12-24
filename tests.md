@@ -1,9 +1,9 @@
 # PDA Expanded: in-game test list
 
-## 2.11.0 to 2.14.1 (one pass)
+## 2.11.0 to 2.14.2 (one pass)
 
-None of this was tested by Expand yet. Build: 2.14.1 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
-On Quark 1.5.5 the level info pop-up is off (the engine lacks `FindChild`): its checks need `AnomalyDX11.exe` or a newer Quark.
+None of this was tested by Expand yet. Build: 2.14.2 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
+On Quark 1.5.5 the level info stands right below or above the game's box with the level's name (since 2.14.2), and marked stashes are not listed there.
 Priority order: with little time, do parts 1 to 4. "FE" = needs Fatal Error, "IT" = needs Immersive Tasks 1.4.0.
 Setup: a mid-game save with several tasks, a marked stash, a few PDA models, and a second save made before 2.11.0.
 

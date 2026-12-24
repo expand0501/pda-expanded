@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.1 by Expand: MCM page of Map Labels
+-- PDA Expanded 2.14.2 by Expand: MCM page of Map Labels
 local defaults = pdax_map_labels.defaults
 
 local function check(id)
