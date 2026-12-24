@@ -64,15 +64,22 @@ T.test("statistics: reward, later compensation and rounding all count as task pa
 	local actor = { money = function() return money end, give_money = function(_, n) money = money + n end }
 	local news = { relocate_money = function() end }
 	local dialogs = { relocate_money = function(_, n) actor:give_money(n) news.relocate_money(actor, "in", n) end }
+	local gs = { increment_statistic = function() end }
 	local stats = T.load_script("../../30 Expanded PDA Statistic/gamedata/scripts/socpda_core", {
-		db = { actor = actor }, dialogs = dialogs, printf = function() end,
+		db = { actor = actor }, dialogs = dialogs, game_statistics = gs, task = { completed = 1 }, printf = function() end,
 		socpda_outcomes = setmetatable({}, { __index = function() return function() end end }),
 		RegisterScriptCallback = function(name, fn) cb[name] = fn end,
 	})
 	stats.on_game_start()
 	cb.load_state({ socpda = {} })
 	local reward = T.load_script(DIR .. "better_tasklist_reward", { news_manager = news, db = { actor = actor } })
-	stats.count_task_pay(reward.collect, function() dialogs.relocate_money(actor, 1230) end)
+	-- as in game: the exes' task callback and the "tasks_completed" counter fire inside the turn-in
+	local tm = { task_info = { t1 = {} } }
+	stats.count_task_pay(reward.collect, function()
+		cb.actor_on_task_callback(nil, 1, tm, "t1")
+		dialogs.relocate_money(actor, 1230)
+		gs.increment_statistic("tasks_completed")
+	end)
 	local m = {}
 	cb.save_state(m)
 	T.eq(money, 1250)

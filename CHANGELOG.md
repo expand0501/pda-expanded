@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.13.1
+
+Not tested in game (offline unit tests only).
+
+- Expanded PDA Statistic: the money of a task turned in from the PDA was counted almost twice as task money (since 2.13.0). The player's money was always right. Saves played with 2.13.0 keep the extra amount.
+- Better Tasklist: a task given by a squad shows the squad leader's portrait, name and faction, also with picture frames off or not installed.
+- Fatal Error: "Big icons" of the app launcher applies without loading a save.
+- Living Devices patch: "PDA Glow Reach" works again (the default looks as before; higher values can let light through the PDA).
+- Better Taskboard: the unused task cancelling code no longer hooks the game, unless a save still holds an unfinished cancellation.
+
 ## 2.13.0
 
 Not tested in game (offline unit tests only).

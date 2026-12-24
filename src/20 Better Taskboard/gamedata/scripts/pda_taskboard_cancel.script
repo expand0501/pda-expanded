@@ -955,13 +955,14 @@ function load_state(m_data)
 	m_data[SAVE_KEY] = nil
 end
 
+-- The wrappers go in only when a cancellation starts or a save still holds one (older versions)
 local function on_game_load()
-	install_wrappers()
-	restore_pending_cancellations()
+	if type(pending_restore) == "table" then
+		restore_pending_cancellations()
+	end
 end
 
 function on_game_start()
-	install_wrappers()
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)
 	RegisterScriptCallback("on_game_load", on_game_load)

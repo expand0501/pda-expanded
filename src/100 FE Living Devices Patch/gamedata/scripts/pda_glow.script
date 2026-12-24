@@ -421,12 +421,12 @@ local function place_one(e, f, cam, on, ring_mul)
         lx, ly, lz = SCREEN.x, SCREEN.y - cfg.pda_depth / 1000, SCREEN.z
         rgb = { cfg.pda_red, cfg.pda_green, cfg.pda_blue }
         k = POWER * cfg.pda_brightness * level * ring_mul
-        base = SCREEN_RANGE
+        base = SCREEN_RANGE * cfg.pda_range / DEFAULTS.pda_range
     elseif e.frame then
         lx, ly, lz = SCREEN.x + FRAME_OFF.x, SCREEN.y + FRAME_OFF.y, SCREEN.z
         rgb = { cfg.pda_red, cfg.pda_green, cfg.pda_blue }
         k = FRAME_POWER * cfg.pda_frame * level * ring_mul
-        base = FRAME_RANGE
+        base = FRAME_RANGE * cfg.pda_range / DEFAULTS.pda_range
     else
         lx, ly, lz = e.x, e.y, e.z
         rgb = e.led.rgb

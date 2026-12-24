@@ -1,4 +1,4 @@
--- PDA Expanded 2.13.0 by Expand: icon frames
+-- PDA Expanded 2.13.1 by Expand: icon frames
 -- Draws a thin frame with a bevelled bottom-right corner around the giver portrait and the task picture of every
 -- task card of "PDA Taskboard Redesign", and around the icon of every HUD PDA notification (there MCM can choose a plain one)
 -- (callback on_news_received). The taskboard part wraps pda_taskboard_tab:DrawTaskList and
@@ -264,32 +264,9 @@ local function frame_stats_open(tab)
 end
 
 -- PDA My Tasks: a task card (pda_map_tasks_row) is built fresh on every refresh and filled once, so the frames are
--- made once per card. The giver of some tasks is a squad: My Tasks finds no portrait for it, so take its first member's.
-local function squad_member(id)
-	local se = id and alife_object(id)
-	if not (se and se.squad_members) then return end
-	for m in se:squad_members() do
-		local sm = m and m.id and alife_object(m.id)
-		if sm and sm.character_icon then
-			local ok, icon = pcall(sm.character_icon, sm)
-			if ok and icon and icon ~= "" then return sm, icon end
-		end
-	end
-end
-
-local function my_tasks_giver(row, task)
-	local obj = task and task.obj
-	if not (obj and obj.task_giver_id and row.giver_icon and hpio_mcm and hpio_mcm.get("offline_portraits")) then return end
-	local sm, icon = squad_member(obj.task_giver_id)
-	if not sm then return end
-	row.giver_icon:InitTexture(icon)
-	row.giver_info:SetText(sm:character_name() .. "\\n" .. game.translate_string("ui_st_community") .. ": " ..
-		game.translate_string(sm:community()))
-end
-
-local function frame_my_task(row, task)
+-- made once per card.
+local function frame_my_task(row)
 	if not (row and row.frame and hpio_mcm and hpio_mcm.get("frames")) then return end
-	my_tasks_giver(row, task)
 	if row.hpio_framed then return end
 	row.hpio_framed = true
 	-- cut the black outline of an 83x47 game picture, as trim_picture does for the taskboard

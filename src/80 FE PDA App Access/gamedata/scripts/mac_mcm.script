@@ -65,7 +65,9 @@ end
 
 function on_option_change()
 	LAUNCHER_KEY = ui_mcm.get("pdax/pda_apps/launcher_key")
-    big_icons = ui_mcm.get("pdax/pda_apps/big_icons")
+    local big = ui_mcm.get("pdax/pda_apps/big_icons")
+    if big ~= big_icons then SINGLETON = nil end -- icon size is read only when the launcher is built
+    big_icons = big
 end
 
 ----------------------------------------------------------------------------------------------------
