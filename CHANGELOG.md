@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.14.0
+
+Not tested in game (offline unit tests only).
+
+- Map Labels: new pop-up for a level on the zoomed out map, in place of the game's pop-up that only named the level: your tasks and marked stashes there, the factions with their patches, and in words how many people and mutants there are. A simple PDA tells no amounts and no mutants, a better one both, the best also the two most common mutants. Factions follow the rule of the patches ("Patches follow the PDA"); with that option off every PDA tells everything. New MCM option "Level info" (on).
+- Map Labels: the game's circles on places no longer show a pop-up with the name that our label already shows. Circles without a label (for example anomaly fields) keep theirs, and with "Place names" off all of them do.
+
 ## 2.13.1
 
 Not tested in game (offline unit tests only).

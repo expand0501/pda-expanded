@@ -1,0 +1,385 @@
+-- PDA Expanded 2.14.0 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
+-- Replaces the engine's pop-up with the level's name. Runs only while the PDA is open: the engine tells scripts neither the
+-- zoom nor the level under the cursor, so both are read in every frame (Expand's OK, 2026-12-24).
+
+local TAG = "[PDAX level info]"
+local WINDOW = "pdax_level_info"
+local DELAY = 500		-- ms the cursor rests on a level, as for the engine's pop-ups
+local MAX_ZOOM = 3		-- from here on the map shows the places (scale_min in modxml_pdax_map_labels)
+local CURSOR = 21		-- UI units between cursor and window, as for the engine's pop-ups
+local MARKER_HINT = 80		-- room for the engine's pop-up of a marker when both stand on the same side
+local PADDING = 10
+local PATCH_HEIGHT = 16
+local MAX_FACTIONS = 8
+
+-- What a PDA model tells: 1 = no amounts, no mutants; 2 = amounts and mutants; 3 = also which mutants. Others: 1.
+local STEPS = {
+	device_pda_0 = 1, device_pda_1 = 1, device_pda_getac = 1,
+	device_pda_2 = 2,
+	device_pda_3 = 3, device_pda_4 = 3, device_pda_milspec = 3, device_pda_new = 3,
+}
+local STASHES = { treasure = true, treasure_searched = true, treasure_unique = true }
+-- Mutants whose name in the encyclopedia differs from their species
+local SPECIES = { dog = "blind_dog", giant = "pseudogiant" }
+
+local opened = false
+local broken = false		-- an error was logged: off until the next load
+local enlarged = false		-- the map is a little larger than its smallest size, against the engine's pop-up
+local visible = false		-- our window may exist
+local hovered, since		-- level under the cursor, and since when
+local layout			-- the map's frame inside the PDA's map window
+local levels			-- rectangles of the levels, as parts of the global map
+local known			-- facts read once per PDA opening
+local xml
+
+local tr = game.translate_string
+local get = pdax_map_labels.get
+local level_of = pdax_map_labels.level_of
+
+local function fail(err)
+	broken = true
+	printf("! %s failed, no pop-ups for levels: %s", TAG, tostring(err))
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							WHAT IS KNOWN ABOUT A LEVEL
+------------------------------------------------------------------------------------------------------------------
+
+local function word(count)
+	return tr(count <= 5 and "pdax_li_few" or count <= 15 and "pdax_li_some" or count <= 30 and "pdax_li_many" or "pdax_li_very_many")
+end
+
+local function read_squads()
+	local by_level, seen = {}, {}
+	for _, data in pairs(SIMBOARD and SIMBOARD.smarts or {}) do
+		for id in pairs(data.squads or {}) do
+			local squad = not seen[id] and alife_object(id)
+			local lvl = squad and squad.commander_id and level_of(squad)
+			seen[id] = true
+			if lvl then
+				by_level[lvl] = by_level[lvl] or {}
+				table.insert(by_level[lvl], squad.id)
+			end
+		end
+	end
+	return by_level
+end
+
+local function add(counts, lvl)
+	if lvl then counts[lvl] = (counts[lvl] or 0) + 1 end
+end
+
+-- Only tasks with a marker on the map: the others don't tell the player where to go either
+local function read_tasks()
+	local counts = {}
+	local manager = task_manager.get_task_manager()
+	for id in pairs(manager and manager.task_info or {}) do
+		local task = db.actor:get_task(id, true)
+		local target, spot = task and task:get_map_object_id(), task and task:get_map_location()
+		if target and target ~= 65535 and spot and spot ~= "" and level.map_has_object_spot(target, spot) ~= 0 then
+			add(counts, level_of(alife_object(target)))
+		end
+	end
+	return counts
+end
+
+-- The game removes the marker when the stash is emptied
+local function read_stashes()
+	local counts, seen = {}, {}
+	for _, spot in pairs(level.map_get_all_object_spots()) do
+		if STASHES[spot.spot_type] and not seen[spot.id] then
+			seen[spot.id] = true
+			add(counts, level_of(alife_object(spot.id)))
+		end
+	end
+	return counts
+end
+
+local function read_known()
+	local follow = get("patches_follow_pda")
+	local pda = db.actor:item_in_slot(8)
+	return {
+		step = follow and (pda and STEPS[pda:section()] or 1) or 3,
+		sees = pdax_map_labels.pda_rule(),
+		squads = read_squads(),
+		tasks = read_tasks(),
+		stashes = read_stashes(),
+		rows = {},
+	}
+end
+
+local function by_count(counts)
+	local order = {}
+	for name in pairs(counts) do order[#order + 1] = name end
+	table.sort(order, function(a, b)
+		if counts[a] ~= counts[b] then return counts[a] > counts[b] end
+		return a < b
+	end)
+	return order
+end
+
+local function count_squads(lvl)
+	local people, species, mutants = {}, {}, 0
+	for _, id in ipairs(known.squads[lvl] or {}) do
+		local squad = alife_object(id)
+		if squad and squad.commander_id then
+			if is_squad_monster[squad.player_id] then
+				mutants = mutants + squad:npc_count()
+				for member in squad:squad_members() do
+					local se_obj = known.step == 3 and alife_object(member.id)
+					local kind = se_obj and ini_sys:r_string_ex(se_obj:section_name(), "species")
+					if kind then species[kind] = (species[kind] or 0) + 1 end
+				end
+			else
+				local community = pdax_map_labels.squad_community(squad)
+				if community and pdax_news_header.has_patch(community) and (not known.sees or known.sees(community)) then
+					people[community] = (people[community] or 0) + squad:npc_count()
+				end
+			end
+		end
+	end
+	return people, species, mutants
+end
+
+local function two_most_common(species)
+	local names = {}
+	for _, kind in ipairs(by_count(species)) do
+		local key = "encyclopedia_mutants_" .. (SPECIES[kind] or kind)
+		if #names < 2 and tr(key) ~= key then names[#names + 1] = tr(key) end
+	end
+	return names
+end
+
+-- Lines of the pop-up: { text = , patch = faction or nil }
+function rows_of(lvl)
+	known = known or read_known()
+	if known.rows[lvl] then return known.rows[lvl] end
+	local rows = {}
+	local function row(text, patch) rows[#rows + 1] = { text = text, patch = patch } end
+
+	if known.tasks[lvl] then row(tr("pdax_li_tasks") .. ": " .. known.tasks[lvl]) end
+	if known.stashes[lvl] then row(tr("pdax_li_stashes") .. ": " .. known.stashes[lvl]) end
+	local people, species, mutants = count_squads(lvl)
+	if get("patches") then
+		for i, community in ipairs(by_count(people)) do
+			if i > MAX_FACTIONS then break end
+			row(tr(community) .. (known.step > 1 and ": " .. word(people[community]) or ""), community)
+		end
+	end
+	if known.step > 1 and mutants > 0 then
+		row(tr("pdax_li_mutants") .. ": " .. word(mutants))
+		local names = two_most_common(species)
+		if #names > 0 then row(tr("pdax_li_mostly") .. ": " .. table.concat(names, ", ")) end
+	end
+	known.rows[lvl] = rows
+	return rows
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							MAP AND WINDOW
+------------------------------------------------------------------------------------------------------------------
+
+-- The engine doesn't export the frame of the map; it reads it from the same file
+local function read_layout()
+	local file = CScriptXmlInit()
+	file:ParseFile("pda_tasks.xml")
+	local function number(node, key) return tonumber(file:ReadAttribute("map_wnd:" .. node, 0, key)) or 0 end
+	local w, h = number("level_frame", "width"), number("level_frame", "height")
+	if w <= 0 or h <= 0 then error("no map frame in pda_tasks.xml") end
+	return { x = number("main_wnd", "x") + number("level_frame", "x"), y = number("main_wnd", "y") + number("level_frame", "y"), w = w, h = h }
+end
+
+local function numbers(text)
+	local list = {}
+	for n in (text or ""):gmatch("%-?[%d%.]+") do list[#list + 1] = tonumber(n) end
+	return list
+end
+
+local function read_levels()
+	local ini = game_ini()
+	local bound = numbers(ini:r_string_ex("global_map", "bound_rect"))
+	local width, height = bound[3] - bound[1], bound[4] - bound[2]
+	local list = { height = height }
+	for name in pairs(utils_data.collect_section(ini, "level_maps_single", true)) do
+		local r = numbers(ini:r_string_ex(name, "global_rect"))
+		if #r == 4 and tr(name) ~= name then
+			list[#list + 1] = { name = name,
+				x1 = (r[1] - bound[1]) / width, x2 = (r[3] - bound[1]) / width,
+				y1 = (r[2] - bound[2]) / height, y2 = (r[4] - bound[2]) / height }
+		end
+	end
+	return list
+end
+
+-- The level at a point of the global map (0-1); of overlapping ones the smallest
+function level_at(list, x, y)
+	local best, best_area
+	for _, l in ipairs(list) do
+		if x >= l.x1 and x <= l.x2 and y >= l.y1 and y <= l.y2 then
+			local area = (l.x2 - l.x1) * (l.y2 - l.y1)
+			if not best or area < best_area then best, best_area = l.name, area end
+		end
+	end
+	return best
+end
+
+-- The engine shows its pop-up only at exactly the smallest zoom (UIMap.cpp, difference below 0.001). A map 0.3 % larger
+-- has none. The size is always counted from the smallest one, so it can't creep.
+local function resize_map(map, suppress)
+	local w, h = map:GetWidth(), map:GetHeight()
+	local smallest = math.max(layout.w, layout.h * w / h)
+	local target
+	if suppress and w < smallest * 1.002 then
+		target, enlarged = smallest * 1.003, true
+	elseif not suppress and enlarged then
+		enlarged = false
+		if w < smallest * 1.004 then target = smallest end
+	end
+	if target then map:SetWndSize(vector2():set(target, target * h / w)) end
+end
+
+local function remove_window(dialog)
+	if not visible then return end
+	visible = false
+	local wnd = dialog:FindChild(WINDOW)
+	if wnd then dialog:DetachChild(wnd) end		-- the engine deletes it: it was made by CScriptXmlInit
+end
+
+local function make_window(dialog, lvl)
+	local rows = rows_of(lvl)
+	if not xml then
+		xml = CScriptXmlInit()
+		xml:ParseFile("pdax_map_labels.xml")
+	end
+	visible = true
+	local wnd = xml:InitStatic("info", dialog)
+	wnd:SetWindowName(WINDOW)
+	local title = xml:InitTextWnd("info_title", wnd)
+	title:SetText(tr(lvl))
+	local y = title:GetWndPos().y + title:GetHeight() + 4
+	for _, row in ipairs(rows) do
+		local text = xml:InitTextWnd("info_row", wnd)
+		local x = PADDING
+		if row.patch then
+			local width = pdax_news_header.square_width(PATCH_HEIGHT)
+			local patch = xml:InitStatic("patch", wnd)
+			patch:InitTexture("ui_mm_faction_" .. row.patch)
+			patch:SetStretchTexture(true)
+			patch:SetWndSize(vector2():set(width, PATCH_HEIGHT))
+			patch:SetWndPos(vector2():set(x, y))
+			x = x + width + 5
+		end
+		text:SetWndSize(vector2():set(wnd:GetWidth() - x - PADDING, text:GetHeight()))
+		text:SetWndPos(vector2():set(x, y))
+		text:SetText(row.text)
+		text:AdjustHeightToText()
+		y = y + math.max(text:GetHeight(), PATCH_HEIGHT) + 2
+	end
+	wnd:SetWndSize(vector2():set(wnd:GetWidth(), y + PADDING))
+	return wnd
+end
+
+-- Beside the cursor on the side where the engine puts no pop-up of a marker, if there is room
+function place_window(cx, cy, w, h, frame)
+	local left_half, top_half = cx - frame.x < frame.w / 2 - CURSOR, cy - frame.y < frame.h / 2 - CURSOR
+	local left, right = cx - CURSOR - w, cx + CURSOR
+	local x, room = right, 0
+	if left_half and left >= frame.x then x = left
+	elseif left_half then room = MARKER_HINT
+	elseif right + w > frame.x + frame.w then x, room = left, MARKER_HINT end
+	local y = top_half and cy + CURSOR + room or cy - CURSOR - room - h
+	return x, math.max(frame.y, math.min(y, frame.y + frame.h - h))
+end
+
+local rect = Frect()
+
+local function level_under_cursor(dialog, map, cursor)
+	if map:GetHeight() / levels.height >= MAX_ZOOM then return end
+	dialog:GetAbsoluteRect(rect)
+	local x, y = cursor.x - rect.x1 - layout.x, cursor.y - rect.y1 - layout.y
+	if x < 0 or y < 0 or x > layout.w or y > layout.h then return end
+	map:GetAbsoluteRect(rect)
+	return level_at(levels, (cursor.x - rect.x1) / map:GetWidth(), (cursor.y - rect.y1) / map:GetHeight())
+end
+
+-- The PDA's map window and the global map, nil on other pages. Asked for in every frame: the engine makes both anew, for
+-- example when the language changes. The level maps are named "map" too; the global map is the first one.
+local function map_window()
+	local pda = ActorMenu.get_pda_menu()
+	local dialog = pda and pda:GetActiveSection() == "eptTasks" and pda:GetActiveDialog()
+	local map = dialog and dialog:IsShown() and dialog:FindChild("map")
+	if map and map:IsShown() and map:GetWidth() > 0 and map:GetHeight() > 0 then return dialog, map end
+end
+
+local function show(dialog, cursor)
+	local wnd = visible and dialog:FindChild(WINDOW) or make_window(dialog, hovered)
+	dialog:GetAbsoluteRect(rect)
+	local x, y = place_window(cursor.x - rect.x1, cursor.y - rect.y1, wnd:GetWidth(), wnd:GetHeight(), layout)
+	wnd:SetWndPos(vector2():set(x, y))
+end
+
+local function update()
+	local dialog, map = map_window()
+	if not dialog then
+		hovered = nil
+		return
+	end
+	local info = get("level_info")
+	resize_map(map, info or get("area_names"))
+	local cursor = info and GetCursorPosition()
+	local lvl = cursor and level_under_cursor(dialog, map, cursor)
+	local menu = lvl and dialog:FindChild("property_box")
+	if menu and menu:IsShown() then lvl = nil end
+	if lvl ~= hovered or not lvl then
+		remove_window(dialog)
+		if lvl ~= hovered then hovered, since = lvl, time_global() end
+	end
+	if lvl and time_global() - since >= DELAY then show(dialog, cursor) end
+end
+
+-- true = finished
+local function frame()
+	if not opened or broken then return true end
+	local ok, err = pcall(update)
+	if not ok then fail(err) end
+	return not ok
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							CALLBACKS
+------------------------------------------------------------------------------------------------------------------
+
+local function start()
+	if broken then return end
+	local ok, err = pcall(function()
+		layout = layout or read_layout()
+		levels = levels or read_levels()
+	end)
+	if not ok then return fail(err) end
+	opened, known, hovered = true, nil, nil
+	visible = true		-- one left by an earlier session or page is removed first
+	AddUniqueCall(frame)
+end
+
+-- The closed PDA has the map window as its active dialog
+local function stop()
+	opened, known, hovered = false, nil, nil
+	local pda = ActorMenu.get_pda_menu()
+	local dialog = pda and pda:GetActiveDialog()
+	if dialog then remove_window(dialog) end
+end
+
+local function on_info(_, info)
+	if info == "ui_pda" then start() elseif info == "ui_pda_hide" then stop() end
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_info_callback", on_info)
+	RegisterScriptCallback("mcm_option_change", function()
+		known, hovered = nil, nil
+	end)
+	RegisterScriptCallback("actor_on_net_destroy", function()
+		stop()
+		RemoveUniqueCall(frame)
+	end)
+end

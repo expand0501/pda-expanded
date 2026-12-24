@@ -5,7 +5,7 @@ local TEXTS = { village = "Rookie Village", bar = "100 Rads Bar", empty = "Old F
 
 -- Places 1-3 have a name, 4 has none. People: squads 10+ with leaders 100+.
 local function setup(options)
-	local w = { spots = {}, texts = {}, patches = {}, commands = {}, callbacks = {}, added = 0, objects = {}, visited = {} }
+	local w = { spots = {}, texts = {}, patches = {}, commands = {}, callbacks = {}, circles = {}, hints = {}, added = 0, objects = {}, visited = {} }
 	local smarts = {}
 	local function place(id, name)
 		smarts[id] = { smrt = { name = function() return name end,
@@ -42,10 +42,25 @@ local function setup(options)
 		GetARGB = function() return 0 end,
 		level = {
 			map_has_object_spot = function(id) return w.spots[id] and 1 or 0 end,
-			map_add_object_spot = function(id) w.spots[id] = true w.added = w.added + 1 end,
-			map_remove_object_spot = function(id) w.spots[id] = nil end,
+			map_add_object_spot = function(id, kind, hint)
+				if kind == "primary_object" then w.circles[id] = hint return end
+				w.spots[id] = true w.added = w.added + 1 w.hints[#w.hints + 1] = hint
+			end,
+			map_remove_object_spot = function(id, kind)
+				if kind == "primary_object" then w.circles[id] = nil else w.spots[id] = nil end
+			end,
+			map_change_spot_hint = function(id, _, hint) w.circles[id] = hint end,
+			map_get_all_object_spots = function()
+				local list = { { id = 900, spot_type = "treasure", hint = "Rookie Village" } }
+				for id, hint in pairs(w.circles) do
+					list[#list + 1] = { id = id, spot_type = "primary_object", hint = hint ~= "disable_hint" and hint or nil }
+				end
+				return list
+			end,
 			map_get_object_spot_static = function(id) return w.spots[id] and {} end,
 		},
+		alife = function() return { level_name = function(_, id) return "level" .. id end } end,
+		game_graph = function() return { vertex = function(_, v) return { level_id = function() return v end } end } end,
 		AddUniqueCall = function(f) w.step = f end,
 		RemoveUniqueCall = function(f) if w.step == f then w.step = nil end end,
 		RegisterScriptCallback = function(name, f) w.callbacks[name] = f end,
@@ -212,6 +227,46 @@ T.test("an error removes the labels and is logged", function()
 	w.frames()
 	T.eq(w.count(), 0)
 	T.ok(w.log and w.log:find("failed"))
+end)
+
+-- Circles: id 200+, places at 0, 0 of level 1
+local function with_circles(options, circles)
+	local w = setup(options)
+	for id = 1, 3 do w.objects[id] = { m_game_vertex_id = 1, position = { x = 0, z = 0 } } end
+	for i, c in ipairs(circles) do
+		w.circles[200 + i] = c[1]
+		w.objects[200 + i] = { m_game_vertex_id = c[3] or 1, position = { x = c[2], z = 0 } }
+	end
+	w.info("ui_pda") w.frames()
+	T.eq(w.log, nil)
+	return w
+end
+
+T.test("circles lose their pop-up only where our label has the name", function()
+	local w = with_circles(nil, {
+		{ "Rookie village", 50 }, { "Rookie", 50 }, { "Old Farm anomaly field", 199 },
+		{ "Rookie Village", 201 }, { "Rookie Village", 50, 2 }, { "Springboard", 5 },
+	})
+	T.eq(w.circles[201], "disable_hint") T.eq(w.circles[202], "disable_hint") T.eq(w.circles[203], "disable_hint")
+	T.eq(w.circles[204], "Rookie Village") T.eq(w.circles[205], "Rookie Village") T.eq(w.circles[206], "Springboard")
+	T.eq(w.hints[1], "disable_hint")	-- our own point has no pop-up either
+end)
+
+T.test("circles: Russian names match without case and quotes", function()
+	TEXTS.village = "\193\224\231\224 \171\215\232\241\242\238\227\238 \205\229\225\224\187"
+	local w = with_circles(nil, { { "\193\224\231\224 \171\247\232\241\242\238\227\238 \237\229\225\224\187", 5 } })
+	TEXTS.village = "Rookie Village"
+	T.eq(w.circles[201], "disable_hint")
+end)
+
+T.test("circles get their pop-up back when the names are switched off", function()
+	local options = {}
+	local w = with_circles(options, { { "Rookie village", 50 } })
+	w.info("ui_pda_hide") w.info("ui_pda") w.frames()
+	T.eq(w.circles[201], "disable_hint")
+	options.location_names, options.patches = false, false
+	w.callbacks.mcm_option_change({ ["pdax/pdax_map_labels/location_names"] = true })
+	T.eq(w.circles[201], "Rookie village")
 end)
 
 return T.run()

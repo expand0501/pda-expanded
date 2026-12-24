@@ -1,4 +1,4 @@
--- PDA Expanded 2.13.1 by Expand: names of places and faction patches on the PDA map
+-- PDA Expanded 2.14.0 by Expand: names of places and faction patches on the PDA map
 -- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
 -- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
 -- only while the PDA is open, because the engine updates every map spot in every frame.
@@ -11,9 +11,12 @@ local PATCH_SIZE = 16		-- height at 100 %, UI units (768 = screen height)
 local PATCH_GAP = 2
 local PATCH_BOTTOM = -8		-- lower edge of the patches; the place itself is at 0
 local PATH = "pdax/pdax_map_labels/"
+local CIRCLE = "primary_object"		-- the game's spot type of a location circle (pda.fill_primary_objects)
+local CIRCLE_RANGE = 200		-- m; a circle this near to a place of the same name marks that place
 
 defaults = {
 	area_names = true,
+	level_info = true,
 	location_names = true,
 	text_opacity = 90,
 	only_visited = false,
@@ -27,8 +30,9 @@ local queue		-- places still to be labelled
 local opened = false
 local xml
 local logged = false
+local hidden = {}	-- circles whose pop-up is off: id -> its text
 
-local function get(key)
+function get(key)
 	local v = ui_mcm and ui_mcm.get(PATH .. key)
 	if v == nil then return defaults[key] end
 	return v
@@ -36,7 +40,7 @@ end
 
 -- Which factions the equipped PDA may show (pdax_pda.faction_rule), asked once per faction and PDA opening. nil = every faction.
 -- The game shows squads only on the actor's level; the patches follow the faction part on every level (Expand, 2026-12-24).
-local function pda_rule()
+function pda_rule()
 	if not get("patches_follow_pda") then return end
 	local rule = pdax_pda.faction_rule()
 	if not rule then return end
@@ -47,6 +51,18 @@ local function pda_rule()
 		end
 		return known[community]
 	end
+end
+
+function level_of(se_obj)
+	local vertex = se_obj and se_obj.m_game_vertex_id
+	if not vertex or vertex == 65535 then return end
+	return alife():level_name(game_graph():vertex(vertex):level_id())
+end
+
+-- The faction of a squad of people, nil for mutants
+function squad_community(squad)
+	local leader = squad:commander_id() and alife_object(squad:commander_id())
+	return leader and IsStalker(nil, leader:clsid()) and alife_character_community(leader) or nil
 end
 
 -- Communities of the people at a place, the largest group first. Traders and zombied have no patch. Only factions that
@@ -65,8 +81,7 @@ function factions_at(smart_id, squads, favored, sees)
 		local left = squad and squad.current_action == 0 and squad.assigned_target_id
 			and squad.assigned_target_id ~= smart_id
 		if squad and squad.current_target_id == smart_id and not left and squad.commander_id then
-			local leader = alife_object(squad:commander_id())
-			local community = leader and IsStalker(nil, leader:clsid()) and alife_character_community(leader)
+			local community = squad_community(squad)
 			if community and (anyone or (favored[community] or 0) > 0) and pdax_news_header.has_patch(community)
 				and (not sees or sees(community)) then
 				if not count[community] then
@@ -106,6 +121,53 @@ local function find_places()
 	return places
 end
 
+-- A name without case, spaces and punctuation (texts are Windows-1251 in Russian)
+local function plain(name)
+	name = name:lower():gsub("[%s%p\171\187]", "")
+	return (name:gsub("[\192-\223]", function(c) return string.char(c:byte() + 32) end))
+end
+
+-- "Yanov" and "Yanov Station" near each other are the same place
+local function has_label(circle, text, places)
+	local lvl, name = level_of(circle), plain(text)
+	if not lvl or name == "" then return false end
+	for _, place in ipairs(places) do
+		if place.text then
+			place.plain = place.plain or plain(place.name)
+			if name:find(place.plain, 1, true) or place.plain:find(name, 1, true) then
+				local smart = alife_object(place.id)
+				if smart and level_of(smart) == lvl then
+					local dx, dz = smart.position.x - circle.position.x, smart.position.z - circle.position.z
+					if dx * dx + dz * dz <= CIRCLE_RANGE * CIRCLE_RANGE then return true end
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- Turns off the pop-up of the circles whose place has our label. The engine can't turn it on again, so such a circle is
+-- made anew when its label is gone. Circles are not saved, and pda.fill_primary_objects adds only missing ones.
+local function update_circles(places)
+	for _, spot in pairs(level.map_get_all_object_spots()) do
+		local id = spot.id
+		local text = spot.spot_type == CIRCLE and (spot.hint or hidden[id])
+		local circle = text and text ~= "" and alife_object(id)
+		if circle then
+			if has_label(circle, text, places) then
+				if spot.hint then
+					level.map_change_spot_hint(id, CIRCLE, "disable_hint")
+				end
+				hidden[id] = text
+			elseif hidden[id] then
+				level.map_remove_object_spot(id, CIRCLE)
+				level.map_add_object_spot(id, CIRCLE, text)
+				hidden[id] = nil
+			end
+		end
+	end
+end
+
 local function add_text(spot, name, color, dx, dy)
 	local wnd = xml:InitTextWnd("name", spot)
 	wnd:SetText(name)
@@ -130,7 +192,7 @@ end
 
 local function add_label(place, alpha, patch_height)
 	if level.map_has_object_spot(place.id, SPOT) == 0 then
-		level.map_add_object_spot(place.id, SPOT, place.name)
+		level.map_add_object_spot(place.id, SPOT, "disable_hint")
 	end
 	shown[place.id] = true
 	local spot = level.map_get_object_spot_static(place.id, SPOT)
@@ -188,6 +250,9 @@ local function fill()
 	end
 	local ok, places = pcall(find_places)
 	if not ok then return fail(places) end
+	local err
+	ok, err = pcall(update_circles, places)
+	if not ok then fail(err) end		-- the labels work without it
 	if #places == 0 then return end
 	queue = {
 		places = places,
@@ -227,7 +292,7 @@ function on_game_start()
 	RegisterScriptCallback("actor_on_info_callback", on_info)
 	-- the level takes its spots with it
 	RegisterScriptCallback("actor_on_net_destroy", function()
-		shown, queue, opened = {}, nil, false
+		shown, hidden, queue, opened = {}, {}, nil, false
 		RemoveUniqueCall(step)
 	end)
 end

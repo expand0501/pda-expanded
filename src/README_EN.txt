@@ -1,4 +1,4 @@
-PDA Expanded 2.13.1 by Expand
+PDA Expanded 2.14.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -14,7 +14,7 @@ One mod for the PDA. Pick the parts in the installer:
 - PDA Notes: your own notes (Home key, Esc closes). The window has an opacity slider.
 - Expanded Notification Sounds: sound and volume of every PDA notification.
 - Map Zoom: zoom the PDA map in closer, limit in MCM.
-- Map Labels: names of levels and about 100 known places on the PDA map, with patches of the factions that are there now.
+- Map Labels: names of levels and about 100 known places on the PDA map, with patches of the factions that are there now. Rest the cursor on a level to see your tasks, stashes, factions and mutants there.
   Every part has a switch in MCM. Adds nothing to the save.
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds), or leave the maps alone. An extra
   checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only

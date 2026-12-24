@@ -277,6 +277,20 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `text_opacity` (90), `patches` (on), `patches_follow_pda` (on), `patch_size` (100), `only_visited` (off; hides names and
   patches; the game's record of visited smarts, within 50 m).
 
+### Level info and circles (2.14.0; Expand, 2026-12-24)
+
+- `pdax_level_info.script`: our pop-up of a level. Reads map size and level under the cursor in every frame while the PDA is open (Expand's OK, this use only):
+  the engine exports neither. Facts are read once per PDA opening, at the first pop-up; people and mutants count on the level the squad is on now.
+- **MCM** `level_info` (on). Pop-up: on = ours; off = none while `area_names` is on; both off = the engine's.
+- **Fixed** steps by PDA section (`STEPS`): 1 no amounts, no mutants; 2 both; 3 also the two most common mutants; unknown models and no PDA = 1. `patches_follow_pda` off = step 3
+  and every faction. `patches` off = no factions here. Fatal Error's own `tier` key is another scale.
+- **Fixed** words: 1-5 few, 6-15 some, 16-30 many, 31+ very many. First guess, not yet compared with a real save.
+- The engine's pop-up (`UIMap.cpp`, `CUILevelMap::Update`) shows only at exactly the smallest zoom, so the map is kept 0.3 % larger. The zoom action sets the exact size after
+  the scripts ran: the engine's pop-up may flash for one frame at the end of zooming out (inference, check in game).
+- The window is made by `CScriptXmlInit`, so the engine owns it. It is found by name each time, never kept in Lua.
+- Circles (`primary_object`): pop-up off (`disable_hint`) when a label within 200 m on the same level has the same name or one contains the other. The engine can't turn it on again: the spot is made anew.
+  Between zoom 1 and 3 such a circle has no name. Its right-click menu has the level's name as title. Circles whose names differ from ours keep their pop-up.
+
 ## Sun glare behind the PDA
 
 - The engine draws lens flares and the glare last (`RenderFlares` in `phase_combine`), without a depth test, and checks the sun with a ray
@@ -307,6 +321,7 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 
 ## Kept from CLAUDE.md (moved 2026-12-23)
 
+- 20: the redesign's `pda_16.xml` is left out on purpose: identical to base GAMMA's (293 iTheon) and it would replace Fatal Error's.
 - Item notifications (00, `pdax_news_items`; Expand): wraps `news_manager.relocate_item` ("in" and "out"; while
   talking only the rendered picture's name is swapped in, through a stand-in `db.actor`); `on_news_received` shows the item's rendered picture (`texture()` of part 02), else its icon with a hard and a soft oval shadow on a background
   by the item's `kind` (Expand, 2026-12-23; `tools/make_news_background.py`, then `scanlines.py`), plus a +/- mark (`make_news_marks.py`). **Fixed**, no MCM.
