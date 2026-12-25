@@ -284,15 +284,18 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - **MCM** `level_info` (on). Pop-up: on = ours; off = none while `area_names` is on; both off = the engine's.
 - **Fixed** steps by PDA section (`STEPS`): 1 no amounts, no mutants; 2 both; 3 also the two most common mutants; unknown models and no PDA = 1. `patches_follow_pda` off = step 3
   and every faction. `patches` off = no factions here. Fatal Error's own `tier` key is another scale.
-- **Fixed** words: 1-5 few, 6-15 some, 16-30 many, 31+ very many for people; low, average, high, very high for mutants (Expand, 2026-12-25). First guess, not yet compared with a real save.
+- **Fixed** words: 1-5 low, 6-15 average, 16-30 elevated, 31+ high, for mutants ("population") and for people ("presence"; Russian "численность") (Expand, 2026-12-25). First guess, not yet compared with a real save.
 - The engine's pop-up (`UIMap.cpp`, `CUILevelMap::Update`) shows only at exactly the smallest zoom, so the map is kept 0.3 % larger. The zoom action sets the exact size after
   the scripts ran: the engine's pop-up may flash for one frame at the end of zooming out (inference, check in game).
 - The window is made by `CScriptXmlInit`, so the engine owns it. It is found by name each time, never kept in Lua (except without `FindChild`, below).
-- **Engine without `FindChild`** (Quark 1.5.5; since 2.14.2; Expand, 2026-12-24): the map window can't be reached. While the PDA is open, one invisible 1x1 spot per
+- **Engine without `FindChild`** (Quark 1.5.5; since 2.14.2; Expand, 2026-12-24): the map window can't be reached. While the PDA is open, one invisible spot per
   level (`pdax_map_anchor`) sits on a smart terrain. A spot's `GetAbsoluteRect` minus `GetWndPos` = the corner of its level's map = the global map's corner + `global_rect` x zoom
   (x also x .75 on 16:9); two levels give corner and zoom, later one in view is enough. A spot out of view has absolute = local position (all measured in game).
-  The map can't be made 0.3 % larger there, so at the smallest zoom the engine's name box stays and ours sits right below or above it, without a title.
-  Where levels overlap (Cordon / Meadow, the two Pripyats, NPP North / Generators) the engine names the first by name; ours does the same and has a title there.
+  The map can't be made 0.3 % larger there, so since 2.14.4 the spots keep the engine's name box away (`hide_engine_popup`): 6000x6000, `disable_hint`, `location_level` -4,
+  disabled for the mouse. The engine's hint belongs to one window at a time; a spot takes it before the level does and shows nothing, the game's own markers stand higher and still take it.
+  The level under the cursor when the spots come had it first, so the cursor goes to x = 0 for one frame and back. The spots' place is added to every right-click menu, so
+  `pda.property_box_add_properties` is wrapped and skips it unless the cursor is on it. Checked in game 2026-12-25 (`docs/history.md`, "Test runs").
+  Where levels overlap (Cordon / Meadow, the two Pripyats, NPP North / Generators) ours takes the first by name, as the engine does. Both options off = no spots, the engine's box is back.
   The window's reference is kept only while the PDA is open. Limits: ours can stay while the map's right-click menu is open; no stash counts (no `map_get_all_object_spots`).
 - Circles (`primary_object`): pop-up off (`disable_hint`) when a label within 200 m on the same level has the same name or one contains the other. The engine can't turn it on again: the spot is made anew.
   Between zoom 1 and 3 such a circle has no name. Its right-click menu has the level's name as title. Circles whose names differ from ours keep their pop-up.

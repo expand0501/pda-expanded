@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.14.4
+
+Checked in game on Quark 1.5.5 (2D and 3D PDA). Not tried there: dragging the map and the mouse wheel. Not run on the plain modded exes.
+
+- Map Labels, level info on the Quark engine 1.5.5: the game's own box with the level's name no longer shows on the fully zoomed out map. Only our pop-up is left, always with the level's name as title. Tasks, level changers and circles keep their pop-ups.
+- Level info: new words for the amounts. Mutant population is low, average, elevated or high; factions have a low, average, elevated or high presence. English and Russian.
+
 ## 2.14.3
 
 Not tested in game (offline unit tests only).

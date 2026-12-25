@@ -5,8 +5,9 @@ local TEXTS = { l01 = "Cordon", l02 = "Garbage", stalker = "Loners", bandit = "B
 	encyclopedia_mutants_boar = "Boar", encyclopedia_mutants_blind_dog = "Blind dog", encyclopedia_mutants_flesh = "Flesh",
 	pdax_li_tasks = "Tasks", pdax_li_stashes = "Stashes", pdax_li_mutants = "Mutant population",
 	pdax_li_species = "Dominant species", pdax_li_species_one = "One species",
-	pdax_li_low = "low", pdax_li_average = "average", pdax_li_high = "high", pdax_li_very_high = "very high",
-	pdax_li_few = "few", pdax_li_some = "some", pdax_li_many = "many", pdax_li_very_many = "very many" }
+	pdax_li_low = "low", pdax_li_average = "average", pdax_li_elevated = "elevated", pdax_li_high = "high",
+	pdax_li_people_low = "low presence", pdax_li_people_average = "average presence",
+	pdax_li_people_elevated = "elevated presence", pdax_li_people_high = "high presence" }
 
 -- A window with the engine's size, position and children
 local function window(name, w, h, parent, x, y)
@@ -94,6 +95,7 @@ local function setup(options, pda)
 			item_in_slot = function() return pda and { section = function() return pda end } end,
 			get_task = function(_, id) return w.tasks[id] end,
 		} },
+		pda = { property_box_add_properties = function(_, id) w.menu_of = id return "done" end },
 		level = { map_get_all_object_spots = function() return w.spots end, map_has_object_spot = function(_, s) return s == "gone" and 0 or 1 end },
 	}) do common[k] = v end
 	w.env = T.load_script(PARTS .. "pdax_level_info", common)
@@ -139,8 +141,8 @@ T.test("what each PDA step tells", function()
 		device_pda_1 = all .. "Loners | Bandits",
 		device_pda_getac = all .. "Loners | Bandits",
 		some_other_pda = all .. "Loners | Bandits",
-		device_pda_2 = all .. "Loners: some | Bandits: few | Mutant population: high",
-		device_pda_3 = all .. "Loners: some | Bandits: few | Mutant population: high | Dominant species: Blind dog, Boar",
+		device_pda_2 = all .. "Loners: average presence | Bandits: low presence | Mutant population: elevated",
+		device_pda_3 = all .. "Loners: average presence | Bandits: low presence | Mutant population: elevated | Dominant species: Blind dog, Boar",
 	}) do
 		local w = setup(nil, pda) fill(w)
 		-- the harness reads task_info through the table made before fill
@@ -152,12 +154,12 @@ end)
 T.test("level info: the switches of the patches", function()
 	local w = setup({ patches_follow_pda = false }, "device_pda_1") fill(w)
 	w.rule = function() return false end
-	T.eq(w.rows("l02"), "Bandits: very many")
+	T.eq(w.rows("l02"), "Bandits: high presence")
 	w = setup(nil, "device_pda_3") fill(w)
 	w.rule = function(c) return c == "stalker" end
-	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Loners: some | Mutant population: high | Dominant species: Blind dog, Boar")
+	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Loners: average presence | Mutant population: elevated | Dominant species: Blind dog, Boar")
 	w = setup({ patches = false }, "device_pda_2") fill(w)
-	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Mutant population: high")
+	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Mutant population: elevated")
 	T.eq(setup(nil, nil).rows("l01"), "")
 end)
 
@@ -249,8 +251,11 @@ local function quark(options, pda)
 		local left, top = w.map.x + CORNER[id] * zoom * w.kx, w.map.y + CORNER[id] * zoom
 		if w.hidden[id] then left, top = 0, 0 end
 		return { GetWndPos = function() return { x = x, y = y } end,
-			GetAbsoluteRect = function(_, r) r.x1, r.y1 = left + x - .4, top + y - .5 end }
+			GetWidth = function() return 4500 end, GetHeight = function() return 6000 end,
+			Enable = function(_, on) w.enabled = on end,
+			GetAbsoluteRect = function(_, r) r.x1, r.y1 = left + x - 2250, top + y - 3000 end }
 	end
+	w.env.SetCursorPosition = function(v) w.cursor = { x = v.x, y = v.y } end
 	w.popup = function()
 		for _, c in ipairs(w.dialog.children) do
 			if c.name == "pdax_level_info" and c.shown then return c end
@@ -262,7 +267,7 @@ end
 T.test("without FindChild: the map is found by its spots, the pop-up comes and goes", function()
 	local w = quark() fill(w)
 	w.map.h, w.map.w = 2000, 2000 * .5 * .75		-- not the smallest zoom: with our own title
-	w.info("ui_pda") w.run()
+	w.info("ui_pda") w.run() w.run()
 	T.eq(w.popup(), nil)
 	w.run(500) T.eq(w.popup().children[1].text, "Cordon")
 	w.run(100) T.eq(w.made, 1)
@@ -278,32 +283,33 @@ T.test("without FindChild: the map is found by its spots, the pop-up comes and g
 	w.run() T.eq(w.frame, nil)
 end)
 
-T.test("without FindChild: at the smallest zoom below the engine's own pop-up, without a second name", function()
+-- 2.14.3: the engine's pop-up with the name stood beside ours
+T.test("without FindChild: our spots keep the engine's pop-up away", function()
 	local w = quark() fill(w)
-	w.info("ui_pda") w.run() w.run(500)
-	T.ok(w.popup()) T.ok(w.popup().children[1].text ~= "Cordon")
-	T.eq(w.popup().x, 20 + 21) T.eq(w.popup().y, 20 + 21 + 64)
-	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2
-	w.run() T.eq(w.popup().children[1].text, "Cordon")		-- zoomed in: made anew with the name
-	w = quark()
-	w.info("ui_pda") w.run() w.run(500)
-	T.eq(w.popup(), nil)		-- nothing to tell: the engine's name is enough
-	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2
-	w.run() T.eq(w.popup().children[1].text, "Cordon")
-	w.map.w, w.map.h = w.map.w / 1.2, w.map.h / 1.2
-	w.run() T.eq(w.popup(), nil)		-- zoomed out again on the same level
+	w.info("ui_pda") w.run()
+	T.ok(w.placed[1] and w.placed[2]) T.eq(w.enabled, false)
+	T.eq(w.cursor.x, 0)		-- off the map for one frame: the level under it loses the engine's pop-up
+	w.run() T.eq(w.cursor.x, 20) T.eq(w.cursor.y, 20)
+	w.run(500) T.eq(w.popup().children[1].text, "Cordon")
+	w.run(500) T.eq(w.cursor.x, 20)
+	w.info("ui_pda_hide") w.info("ui_pda") w.run() T.eq(w.cursor.x, 0)
+	w.info("ui_pda_hide") T.eq(w.cursor.x, 20)		-- closed within that frame
+	w.info("ui_pda") w.run() w.section = "eptLogs" w.run() T.eq(w.cursor.x, 20)		-- another page within it
+	w = quark({ level_info = false }) w.info("ui_pda") w.run() w.run(500)
+	T.ok(w.placed[1]) T.eq(w.popup(), nil)		-- our names on the map: no pop-up at all
+	w = quark({ level_info = false, area_names = false }) w.info("ui_pda") w.run() w.run(500)
+	T.eq(next(w.placed), nil) T.eq(w.popup(), nil) T.eq(w.cursor.x, 20)		-- the engine's pop-up
 end)
 
--- 2.14.2, first try in game: under the engine's "Cordon" stood the info of Meadow
-T.test("without FindChild: where levels overlap, the pop-up follows the engine's and has the name", function()
+T.test("without FindChild: a marker's menu has no entries of the place that carries our spot", function()
 	local w = quark() fill(w)
-	local zoom = w.map.h / 2000
-	local function at(x, y) w.cursor = { x = 10 + x * zoom * .75, y = 10 + y * zoom } w.run() w.run(500) end
-	at(150, 150) w.info("ui_pda") w.run() w.run(500)
-	T.eq(w.popup().children[1].text, "Cordon")		-- l01 before l02
-	at(50, 50) T.ok(w.popup().children[1].text ~= "Cordon")		-- only Cordon: the engine's name is enough
-	w.map.w, w.map.h = w.map.w * 1.2, w.map.h * 1.2 zoom = zoom * 1.2
-	at(150, 150) T.eq(w.popup().children[1].text, "Garbage")		-- no pop-up of the engine: the smallest
+	local menu = function(id, hint) w.menu_of = nil return w.env.pda.property_box_add_properties({}, id, "l01", hint) end
+	T.eq(menu(1), "done")		-- PDA closed: untouched
+	w.info("ui_pda") w.run() w.run()
+	T.eq(menu(1), nil) T.eq(w.menu_of, nil)
+	T.eq(menu(7), "done") T.eq(menu(1, "a task"), "done")		-- another object, a real marker on the same place
+	w.cursor = { x = w.map.x + 200 * w.map.h / 2000 * .75 + 5, y = w.map.y + 200 * w.map.h / 2000 }
+	T.eq(menu(1), "done")		-- the cursor is on the place itself
 end)
 
 T.test("without FindChild: one level in view is enough once two were", function()
@@ -325,7 +331,7 @@ end)
 T.test("without FindChild: closing on another page, before the first frame, and at a level change", function()
 	local w = quark() fill(w)
 	w.info("ui_pda") w.info("ui_pda_hide")
-	w.info("ui_pda") w.run() w.run(500) T.ok(w.popup())
+	w.info("ui_pda") w.run() w.run() w.run(500) T.ok(w.popup())
 	local dialog = w.dialog
 	w.section, w.dialog = "eptLogs", window("logs", 1, 1)
 	w.info("ui_pda_hide")

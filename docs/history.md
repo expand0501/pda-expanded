@@ -11,7 +11,7 @@ The overhaul's own changelog is `CHANGELOG.md`.
   The description field is single-line (edit box).
 - 2.6.3 (search information of Immersive Tasks): not tested in game. Check: the list with one bounty in each difficulty and one
   location task; the text matches the map marker's hint, also after a load; without Immersive Tasks nothing changes.
-- 2.11.0 to 2.14.3: `tests.md`.
+- 2.11.0 to 2.14.4: `tests.md`.
 - 2.6.2 (compass, taskboard): not tested in game. Check: the PDA taskboard shows the worn field compass for "Recover Sidorovich's
   Shipment" before it is taken, the case after; storyline tasks in Better Tasklist show the same compass.
 - 2.6.1 (quest item pictures): not tested in game. Check: take "Recover Sidorovich's shipment", Petrenko's and Sakharov's
@@ -42,6 +42,17 @@ The overhaul's own changelog is `CHANGELOG.md`.
 - The Clean picture style was dropped (Expand, 2026-12-16), its code removed from `tools/`.
 
 ## Test runs of PDA Expanded
+
+### 2.14.4, 2026-12-25, by hand through the live link (no suite)
+Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5, one launch; judged from screenshots.
+- The engine's name box never showed in the screenshots, ours did, with title and new words: Cordon, Meadow, Great Swamps, Darkscape, NPP South, Generators; after zooming in and out, after another page, after reopening
+  with the cursor on a level; 2D and 3D PDA. Both MCM options off (overridden in memory): the engine's box is back, no spot left.
+- Markers keep their pop-ups: two tasks, a level changer, an anomaly circle. Right click on them: menu as it should be, the entry of our spot is filtered out (seen in the calls). Empty map: no menu.
+- FPS with the map open, on / off: 98.6, 97.5 / 98.6, 96.0. The cursor is back after its one-frame move.
+- No line of this mod's errors in the log, no crash.
+- No spot left after closing the 2D PDA. In 3D the count was taken with the PDA still in the hands (the engine reopens the window then, `PDA.cpp`), so it proves nothing; same close path as 2D (inference).
+- At the left edge a tall task pop-up can cover ours (Great Swamps).
+- Not tested: dragging and the mouse wheel (need a real mouse), a load with the 3D PDA in the hands, plain modded exes.
 
 ### 2.14.2, 2026-12-24, by hand through the live link (no suite)
 

@@ -78,22 +78,22 @@
 	<string id="pdax_li_average">
 		<text>средняя</text>
 	</string>
+	<string id="pdax_li_elevated">
+		<text>повышенная</text>
+	</string>
 	<string id="pdax_li_high">
 		<text>высокая</text>
 	</string>
-	<string id="pdax_li_very_high">
-		<text>очень высокая</text>
+	<string id="pdax_li_people_low">
+		<text>низкая численность</text>
 	</string>
-	<string id="pdax_li_few">
-		<text>мало</text>
+	<string id="pdax_li_people_average">
+		<text>средняя численность</text>
 	</string>
-	<string id="pdax_li_some">
-		<text>немного</text>
+	<string id="pdax_li_people_elevated">
+		<text>повышенная численность</text>
 	</string>
-	<string id="pdax_li_many">
-		<text>много</text>
-	</string>
-	<string id="pdax_li_very_many">
-		<text>очень много</text>
+	<string id="pdax_li_people_high">
+		<text>высокая численность</text>
 	</string>
 </string_table>

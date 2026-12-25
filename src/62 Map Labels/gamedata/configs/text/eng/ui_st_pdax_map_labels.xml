@@ -78,22 +78,22 @@
 	<string id="pdax_li_average">
 		<text>average</text>
 	</string>
+	<string id="pdax_li_elevated">
+		<text>elevated</text>
+	</string>
 	<string id="pdax_li_high">
 		<text>high</text>
 	</string>
-	<string id="pdax_li_very_high">
-		<text>very high</text>
+	<string id="pdax_li_people_low">
+		<text>low presence</text>
 	</string>
-	<string id="pdax_li_few">
-		<text>few</text>
+	<string id="pdax_li_people_average">
+		<text>average presence</text>
 	</string>
-	<string id="pdax_li_some">
-		<text>some</text>
+	<string id="pdax_li_people_elevated">
+		<text>elevated presence</text>
 	</string>
-	<string id="pdax_li_many">
-		<text>many</text>
-	</string>
-	<string id="pdax_li_very_many">
-		<text>very many</text>
+	<string id="pdax_li_people_high">
+		<text>high presence</text>
 	</string>
 </string_table>
