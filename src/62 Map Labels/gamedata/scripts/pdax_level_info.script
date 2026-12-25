@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.2 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
+-- PDA Expanded 2.14.3 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
 -- Replaces the engine's pop-up with the level's name. Runs only while the PDA is open: the engine tells scripts neither the
 -- zoom nor the level under the cursor, so both are read in every frame (Expand's OK, 2026-12-24).
 
@@ -51,8 +51,10 @@ end
 --							WHAT IS KNOWN ABOUT A LEVEL
 ------------------------------------------------------------------------------------------------------------------
 
-local function word(count)
-	return tr(count <= 5 and "pdax_li_few" or count <= 15 and "pdax_li_some" or count <= 30 and "pdax_li_many" or "pdax_li_very_many")
+local PEOPLE = { "pdax_li_few", "pdax_li_some", "pdax_li_many", "pdax_li_very_many" }
+local MUTANTS = { "pdax_li_low", "pdax_li_average", "pdax_li_high", "pdax_li_very_high" }
+local function word(count, words)
+	return tr(words[count <= 5 and 1 or count <= 15 and 2 or count <= 30 and 3 or 4])
 end
 
 local function read_squads()
@@ -170,13 +172,13 @@ function rows_of(lvl)
 	if get("patches") then
 		for i, community in ipairs(by_count(people)) do
 			if i > MAX_FACTIONS then break end
-			row(tr(community) .. (known.step > 1 and ": " .. word(people[community]) or ""), community)
+			row(tr(community) .. (known.step > 1 and ": " .. word(people[community], PEOPLE) or ""), community)
 		end
 	end
 	if known.step > 1 and mutants > 0 then
-		row(tr("pdax_li_mutants") .. ": " .. word(mutants))
+		row(tr("pdax_li_mutants") .. ": " .. word(mutants, MUTANTS))
 		local names = two_most_common(species)
-		if #names > 0 then row(tr("pdax_li_mostly") .. ": " .. table.concat(names, ", ")) end
+		if #names > 0 then row(tr(#names > 1 and "pdax_li_species" or "pdax_li_species_one") .. ": " .. table.concat(names, ", ")) end
 	end
 	known.rows[lvl] = rows
 	return rows

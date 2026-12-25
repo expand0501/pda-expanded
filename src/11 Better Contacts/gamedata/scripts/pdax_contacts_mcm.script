@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.2 by Expand: MCM page of Better Contacts
+-- PDA Expanded 2.14.3 by Expand: MCM page of Better Contacts
 NEARBY_RADIUS = 150		-- metres; the game's own PDA (device_pda): 68
 
 function mcm_page()

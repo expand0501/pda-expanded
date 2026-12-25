@@ -64,10 +64,25 @@
 		<text>Отмеченные тайники</text>
 	</string>
 	<string id="pdax_li_mutants">
-		<text>Мутанты</text>
+		<text>Популяция мутантов</text>
 	</string>
-	<string id="pdax_li_mostly">
-		<text>В основном</text>
+	<string id="pdax_li_species">
+		<text>Доминирующие виды</text>
+	</string>
+	<string id="pdax_li_species_one">
+		<text>Доминирующий вид</text>
+	</string>
+	<string id="pdax_li_low">
+		<text>низкая</text>
+	</string>
+	<string id="pdax_li_average">
+		<text>средняя</text>
+	</string>
+	<string id="pdax_li_high">
+		<text>высокая</text>
+	</string>
+	<string id="pdax_li_very_high">
+		<text>очень высокая</text>
 	</string>
 	<string id="pdax_li_few">
 		<text>мало</text>

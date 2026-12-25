@@ -1,8 +1,8 @@
 # PDA Expanded: in-game test list
 
-## 2.11.0 to 2.14.2 (one pass)
+## 2.11.0 to 2.14.3 (one pass)
 
-None of this was tested by Expand yet. Build: 2.14.2 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
+None of this was tested by Expand yet. Build: 2.14.3 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
 On Quark 1.5.5 the level info stands right below or above the game's box with the level's name (since 2.14.2), and marked stashes are not listed there.
 Priority order: with little time, do parts 1 to 4. "FE" = needs Fatal Error, "IT" = needs Immersive Tasks 1.4.0.
 Setup: a mid-game save with several tasks, a marked stash, a few PDA models, and a second save made before 2.11.0.
@@ -20,7 +20,7 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 
 - [ ] Zoomed out: level names readable, also Darkscape, Rostok, Wild Territory, Yantar, Pripyat, Generators. Zoomed in: place names with a black outline and up to three patches.
 - [ ] Zoomed out, cursor on a level: our pop-up shows your tasks, marked stashes, factions. Watch for the game's own pop-up flashing at the end of zooming out.
-- [ ] Same level with PDA 1, 2 and 3: 1 tells no amounts and no mutants, 2 both, 3 also the two most common mutants. Do "few / some / many" feel right?
+- [ ] Same level with PDA 1, 2 and 3: 1 tells no amounts and no mutants, 2 both, 3 also the two most common mutants. Do "few / some / many" and the mutant "low / average / high" feel right?
 - [ ] Patches: a weak PDA shows fewer factions than a strong one, also after changing the PDA. "Patches follow the PDA" off: every faction.
 - [ ] A circle on a labelled place has no second pop-up with the name; an anomaly field keeps its own. "Place names" off: all circles have theirs again.
 - [ ] "Level info" off: no level pop-up. "Level names" off too: the game's pop-up is back.

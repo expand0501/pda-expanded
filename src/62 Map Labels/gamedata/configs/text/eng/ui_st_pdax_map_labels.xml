@@ -64,10 +64,25 @@
 		<text>Marked stashes</text>
 	</string>
 	<string id="pdax_li_mutants">
-		<text>Mutants</text>
+		<text>Mutant population</text>
 	</string>
-	<string id="pdax_li_mostly">
-		<text>Mostly</text>
+	<string id="pdax_li_species">
+		<text>Dominant species</text>
+	</string>
+	<string id="pdax_li_species_one">
+		<text>Dominant species</text>
+	</string>
+	<string id="pdax_li_low">
+		<text>low</text>
+	</string>
+	<string id="pdax_li_average">
+		<text>average</text>
+	</string>
+	<string id="pdax_li_high">
+		<text>high</text>
+	</string>
+	<string id="pdax_li_very_high">
+		<text>very high</text>
 	</string>
 	<string id="pdax_li_few">
 		<text>few</text>

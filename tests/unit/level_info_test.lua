@@ -3,7 +3,9 @@ local T = require("harness")
 local PARTS = "../../62 Map Labels/gamedata/scripts/"
 local TEXTS = { l01 = "Cordon", l02 = "Garbage", stalker = "Loners", bandit = "Bandits",
 	encyclopedia_mutants_boar = "Boar", encyclopedia_mutants_blind_dog = "Blind dog", encyclopedia_mutants_flesh = "Flesh",
-	pdax_li_tasks = "Tasks", pdax_li_stashes = "Stashes", pdax_li_mutants = "Mutants", pdax_li_mostly = "Mostly",
+	pdax_li_tasks = "Tasks", pdax_li_stashes = "Stashes", pdax_li_mutants = "Mutant population",
+	pdax_li_species = "Dominant species", pdax_li_species_one = "One species",
+	pdax_li_low = "low", pdax_li_average = "average", pdax_li_high = "high", pdax_li_very_high = "very high",
 	pdax_li_few = "few", pdax_li_some = "some", pdax_li_many = "many", pdax_li_very_many = "very many" }
 
 -- A window with the engine's size, position and children
@@ -137,8 +139,8 @@ T.test("what each PDA step tells", function()
 		device_pda_1 = all .. "Loners | Bandits",
 		device_pda_getac = all .. "Loners | Bandits",
 		some_other_pda = all .. "Loners | Bandits",
-		device_pda_2 = all .. "Loners: some | Bandits: few | Mutants: many",
-		device_pda_3 = all .. "Loners: some | Bandits: few | Mutants: many | Mostly: Blind dog, Boar",
+		device_pda_2 = all .. "Loners: some | Bandits: few | Mutant population: high",
+		device_pda_3 = all .. "Loners: some | Bandits: few | Mutant population: high | Dominant species: Blind dog, Boar",
 	}) do
 		local w = setup(nil, pda) fill(w)
 		-- the harness reads task_info through the table made before fill
@@ -153,9 +155,9 @@ T.test("level info: the switches of the patches", function()
 	T.eq(w.rows("l02"), "Bandits: very many")
 	w = setup(nil, "device_pda_3") fill(w)
 	w.rule = function(c) return c == "stalker" end
-	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Loners: some | Mutants: many | Mostly: Blind dog, Boar")
+	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Loners: some | Mutant population: high | Dominant species: Blind dog, Boar")
 	w = setup({ patches = false }, "device_pda_2") fill(w)
-	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Mutants: many")
+	T.eq(w.rows("l01"), "Tasks: 1 | Stashes: 1 | Mutant population: high")
 	T.eq(setup(nil, nil).rows("l01"), "")
 end)
 

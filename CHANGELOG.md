@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.3
+
+Not tested in game (offline unit tests only).
+
+- Map Labels, level info pop-up: "Mutants: some" is now "Mutant population: average" (low, average, high, very high), and "Mostly" is now "Dominant species". English and Russian.
+
 ## 2.14.2
 
 The pop-up was tried in game on Quark 1.5.5 (2D and 3D PDA); the rest is as in 2.14.1.
