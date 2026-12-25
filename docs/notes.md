@@ -193,6 +193,7 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
   time and caption are centred on the portrait (**fixed**, gap 3 units).
 - Header brightness (`message_header_brightness`): percent of (255, 232, 219); the game's `ui_5` (135, 123, 116) is 53% of it.
+- `pdax_news_header.sender_place(caption)` (2.14.5) is read by "UI Patches by Expand" to size its dark panel: keep the name and the result.
 - Two-row header (Expand, 2026-12-22; `pdax_news_header.script`, **fixed**): time + location, then patch + faction + name. Only for captions
   "name, faction" whose end is a known `st_dyn_news_comm_<faction>_6` text. The caption holds no sender object, so the location comes from wraps of
   `dynamic_news_helper.GetCommunityDescription` (index 6, called with the sender) and `GetPointDescription`, kept by name: it is the place at writing time

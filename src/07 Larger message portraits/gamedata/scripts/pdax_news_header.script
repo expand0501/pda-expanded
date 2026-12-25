@@ -95,6 +95,13 @@ function split(caption)
 	end
 end
 
+-- Location shown in the first row of a message with this caption, nil when there is none. Read by "UI Patches by Expand"
+-- (dark background behind messages) to measure that row.
+function sender_place(caption)
+	local name = split(caption)
+	return name and place_of(name)
+end
+
 -- Shared with the map labels (part 62)
 function has_patch(community)
 	if NO_PATCH[community] then return false end

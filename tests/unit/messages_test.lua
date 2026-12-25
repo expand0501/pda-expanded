@@ -205,6 +205,18 @@ T.test("sender: unknown location, faction without a patch, header above", functi
 	T.eq(w.msg.y, 103)
 end)
 
+T.test("sender_place: the first row's location for other mods, nil without sender or location", function()
+	clock = 0
+	shared.dynamic_news_helper.GetPointDescription({ stalker = true, place = "near the mill",
+		character_name = function() return "Place Probe" end })
+	local place = shared.pdax_news_header.sender_place
+	assert(place("Place Probe, Ecologist") == "Near the mill")
+	assert(place("Nobody Known, Ecologist") == nil and place("Place Probe") == nil and place(nil) == nil)
+	clock = 5 * 60 * 1000 + 1
+	assert(place("Place Probe, Ecologist") == nil)
+	clock = 0
+end)
+
 T.test("a trader gets the patch of their squad's faction, none when it is unknown", function()
 	for _, case in ipairs({ { "doctor_squad", "ui_mm_faction_ecolog" }, { "other_squad" }, {} }) do
 		shared.dynamic_news_helper.GetCommunityDescription({ stalker = true, community = "trader", squad = case[1],
