@@ -81,16 +81,26 @@ PAGES = [
             'Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound.',
             'В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними.'),
           '50 Expanded Notification Sounds')])]),
+    (('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints: метки на карте'), {}, [('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints', ANY, [
+        o('pins', REC, None, ('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints (метки)'), (
+            'A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw". Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.',
+            'Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw». Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.'),
+          '65 Waypoint and Map Pins')])]),
     (('Map Zoom', 'Map Zoom: приближение карты'), {}, [('Map Zoom', 'Map Zoom', ANY, [
         o('zoom', REC, 'shot_map_zoom.jpg', ('Map Zoom', 'Map Zoom (приближение карты)'), (
             'Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 15 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.',
             'Карту КПК можно приближать намного сильнее. Предел настраивается в MCM на странице PDA Expanded: от 6 (как в игре) до 30, по умолчанию 15. Изменение действует после перезапуска игры. Заменяет Advanced map scale in the PDA.'),
           '60 Map Zoom')])]),
     (('Map Labels', 'Map Labels: подписи на карте'), {}, [('Map Labels', 'Map Labels', ANY, [
-        o('labels', REC, None, ('Map Labels', 'Map Labels (подписи на карте)'), (
+        o('labels', REC, 'shot_map_labels.jpg', ('Map Labels', 'Map Labels (подписи на карте)'), (
             'Names on the PDA map: levels when zoomed out, about 100 known places when you zoom in, with the patches of the factions that are there now. Every part can be switched off in MCM; an option shows only the places you have visited. Creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.',
             'Названия на карте КПК: локации на общем плане, около 100 известных мест при приближении и нашивки группировок, которые сейчас там находятся. Каждую часть можно выключить в MCM, есть вариант показывать только посещённые места. Не создаёт игровых объектов и ничего не добавляет в сохранение. Заменяет PDA Map Location Labels and Faction Icons, отключите этот мод.'),
           '62 Map Labels')])]),
+    (('Map Icons', 'Map Icons: значки на карте'), {}, [('Map Icons', 'Map Icons', ANY, [
+        o('mapicons', REC, 'map_icons.jpg', ('Map Icons', 'Map Icons (значки на карте)'), (
+            'New markers for "Important Objects" on the PDA map and the minimap: traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. One colour per role on a dark square, readable on bright ground too. Guides and quest characters no longer look the same.',
+            'Новые значки для «Важных объектов» на карте КПК и мини-карте: торговцы, бармены, техники, медики, проводники, квестовые персонажи, лидеры, места сна и ящики. У каждой роли свой цвет на тёмном квадрате, значки видны и на светлом фоне. Проводники и квестовые персонажи больше не выглядят одинаково.'),
+          '64 Map Icons')])]),
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
         ('HD Map', 'HD Map', ANY, [
             o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), (
@@ -276,9 +286,7 @@ write('info.xml', '''<?xml version="1.0" encoding="UTF-8"?>
   <Author>Expand</Author>
   <Version>%s</Version>
 </fomod>''' % (NAME, VERSION))
-# Parts kept in src but offered by no option (Expand, 2026-12-20: Simplified Personal Adjustable Waypoints, hidden for now).
-HIDDEN = {'65 Waypoint and Map Pins'}
-left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used - HIDDEN
+left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used
 assert not left, 'folders no option installs: %s' % left
 pictures = {p for p in os.listdir(os.path.join(ROOT, 'src', 'fomod', 'images')) if p not in '\n'.join(out)}
 print('pages:', len(PAGES) + 1, 'unused pictures:', pictures or 'none')

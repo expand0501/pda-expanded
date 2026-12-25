@@ -699,4 +699,7 @@ This message won't bother you again. Good hunting, %s.</text>
 	<string id="ui_mcm_pawsys_credits">
 		<text>A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). Only the waypoint and the map pins are kept.</text>
 	</string>
+	<string id="ui_mcm_pawsys_icons_title">
+		<text>Pin icons to choose from</text>
+	</string>
 </string_table>

@@ -11,7 +11,7 @@ The overhaul's own changelog is `CHANGELOG.md`.
   The description field is single-line (edit box).
 - 2.6.3 (search information of Immersive Tasks): not tested in game. Check: the list with one bounty in each difficulty and one
   location task; the text matches the map marker's hint, also after a load; without Immersive Tasks nothing changes.
-- 2.11.0 to 2.14.4: `tests.md`.
+- 2.11.0 to 3.0.0: `tests.md`.
 - 2.6.2 (compass, taskboard): not tested in game. Check: the PDA taskboard shows the worn field compass for "Recover Sidorovich's
   Shipment" before it is taken, the case after; storyline tasks in Better Tasklist show the same compass.
 - 2.6.1 (quest item pictures): not tested in game. Check: take "Recover Sidorovich's shipment", Petrenko's and Sakharov's
@@ -42,6 +42,20 @@ The overhaul's own changelog is `CHANGELOG.md`.
 - The Clean picture style was dropped (Expand, 2026-12-16), its code removed from `tools/`.
 
 ## Test runs of PDA Expanded
+
+### 2026-12-25, 3.0.0 in work (files still say 2.14.4): UDE and message sounds (`pdaxnew`)
+
+Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5.
+- `20261225-091243` (standalone UDE Perf Patch still enabled): `ude_absent` PASS, `disassembly` PASS, `ude` FAIL with two test bugs (**verified**
+  by the rerun): one speaker of a squad of another faction counted as missing, and gossip started within the 1 s pause of the PDA sound.
+- `20261225-091717` (standalone patch gone, sound fix in): `ude` PASS, 14 checks. Same speakers as UDE's scan apart from the known difference;
+  first run: 105 in 24.6 ms by UDE, 104 in 0.7 ms by ours. Every conversation and gossip message played its sound on default settings.
+- `20261225-092845` (both new MCM options): `news_deaths` PASS, `ude_absent` PASS, `ude` 15 checks passed, one gossip message silent.
+  `20261225-093227`, after the runner waits for the end of the conversation: `ude` PASS, 17 checks. The game plays one PDA sound at a time with a pause of 1 s
+  (`sound_theme.actor_sound`), so a message right after another one has none (**inference** for the silent one).
+  Speakers with `ude_all_squads` on: 105 as UDE, 2.0 ms against 25.0 ms; off: 104 in 0.8 ms.
+- Not reproduced: the user's silent UDE messages. The lost return value is proven offline only (`tests/unit/news_sounds_test.lua`).
+- Not run: a game without UDE installed (`ude_absent` uses a stand-in class), base GAMMA.
 
 ### 2.14.4, 2026-12-25, by hand through the live link (no suite)
 Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5, one launch; judged from screenshots.

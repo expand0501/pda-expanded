@@ -113,6 +113,10 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   `qip_scope_<20..90>.dds` with the opacity baked in (`tools/scope.py`); found by its texture rect in the 01/09 sheet.
   Not in the message history (XML).
 
+- Look (Expand, 2026-12-25; 3.0.0): the view through a scope: tube ring, soft shadow in the glass, almost black outside, reticle with a small black
+  outline. Rejected: a plain ring, a lighter outside, a scope with knobs. The scope lies under the icon frames (04), else it covers their
+  cut corner: a child of the picture on cards; in notifications `taskboard_icon_frames` calls `add_to_message` before it adds its frame.
+
 ## Layout details
 
 - Notification pictures: the engine crops them to the box in UI units (16:9: 25% of the width); `pdax_news_items` (00)
@@ -132,6 +136,9 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
 - 65 (from `paw-lite`, 2.1.0): **MCM** `pawsys/pawgen/`; file names, MCM id and save keys are Catspaw's. Removed on purpose:
   HUD markers, hotkeys, cartography, ping, autotag. Related: 329 Fair Fast Travel, 413 Milspec PDA, UI Rework (patches
   both windows by control name: keep the hidden `check_*` controls), 287 Massive Text Overhaul. Reviews: `docs/reviews/`.
+- Interaction Dot Marks (452) finds our script by its name and calls `hide_hud_pin`, `marker_dist_shown` and `marker_hint_shown`
+  unchecked (player crash, fixed in 3.0.0): keep these empty functions. Its body badges (`bodies_use_paw_patches`, off by default)
+  use textures only 330 defines. While 330 is enabled, its copy of `utils_catspaw_hudmarks` loads, not 452's.
 - Pins (Expand, 2026-12-19; from 2.7.0): fewest sprites of the original. A pin has an optional **name** (label above it,
   modded exes only), an optional **description** (the game's map hint; none, no pop-up) and an **icon**. Right-click map,
   "add pin" opens the window; the pin exists after OK. Ten icons, one `ui_icons_paw.dds` of 256x256
@@ -162,7 +169,7 @@ less grain and sharpness at 30% strength; worn roads, concrete and
 ## Installer pages
 
 - Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Map Zoom, Map Labels, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, Mouse cursor, then the Fatal Error pages and Living Devices. Every option has text and one picture. Part 65 (Simplified Personal Adjustable Waypoints) is hidden from the installer since 2.8.2 (Expand, 2026-12-20): sources stay in `src/65`, no option installs them. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+  Expanded Notification Sounds, Simplified Personal Adjustable Waypoints (part 65), Map Zoom, Map Labels, Map Icons, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, Mouse cursor, then the Fatal Error pages and Living Devices. Every option has text and one picture (65 has none). Part 65 was hidden from the installer from 2.8.2 to 2.14.4 because of the Interaction Dot Marks crash. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
 - Pages exist once per language; files install through conditions that check language + option, so a hidden page installs nothing.
 
 ## Installer pictures
@@ -175,8 +182,8 @@ game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; 
 Moved from `CLAUDE.md` 2026-12-22, unchanged text.
 
 - **MCM** `hpio/` (every option except the HD pictures): switches `quest_pictures`,
-  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (off), `message_header_brightness` 30-100 (85),
-  `brightness` 60-220 (140), `crosshair_opacity` 20-100 (60). `00 Core` (`hpio_mcm`, strings) is always installed;
+  `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (on), `message_header_brightness` 30-100 (85),
+  `brightness` 60-220 (140), `crosshair_opacity` 20-100 (90). `00 Core` (`hpio_mcm`, strings) is always installed;
   the page lists only installed parts; without the core the parts stay off.
 - Profile `Claude Test` (2026-12-16): no file of ours replaces a winning file of another mod, apart from the merged ones
   (textures not checked).
@@ -193,7 +200,7 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
   time and caption are centred on the portrait (**fixed**, gap 3 units).
 - Header brightness (`message_header_brightness`): percent of (255, 232, 219); the game's `ui_5` (135, 123, 116) is 53% of it.
-- `pdax_news_header.sender_place(caption)` (2.14.5) is read by "UI Patches by Expand" to size its dark panel: keep the name and the result.
+- `pdax_news_header.sender_place(caption)` (3.0.0) is read by "UI Patches by Expand" to size its dark panel: keep the name and the result.
 - Two-row header (Expand, 2026-12-22; `pdax_news_header.script`, **fixed**): time + location, then patch + faction + name. Only for captions
   "name, faction" whose end is a known `st_dyn_news_comm_<faction>_6` text. The caption holds no sender object, so the location comes from wraps of
   `dynamic_news_helper.GetCommunityDescription` (index 6, called with the sender) and `GetPointDescription`, kept by name: it is the place at writing time
@@ -257,6 +264,17 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
 
+## Map Icons
+
+Part 64 (Expand, 2026-12-25): pictures for the nine spot types `ui_pda2_{trader,barman,mechanic,medic,scout,quest_npc,special,actor_sleep,actor_box}_location`.
+- Look chosen by Expand: dark square, frame and symbol in one muted colour per role ("F"). Rejected: teal ring, solid badge, shape by group, bright
+  colours, and F with a dimmer frame, larger symbol and tinted ground, also in five group colours. Mockups: `reports/map-icons/`.
+- Texture and description: `tools/map-icons/make_map_icons.py`, never by hand. Sprites are 2x the 19 and 14 units of the spots, one mip level.
+- `modxml_zzz_pdax_map_icons` sets only the texture names. DXML callbacks run in the order of the script names, so it comes after AlphaLion's
+  (`modxml_AL_MapSpots*`, base GAMMA), which sets the same nodes.
+- No star as a symbol: it is AlphaLion's squad leader. The engine's filter "Important objects" doesn't hide barmen and `special` (`UITaskWnd.cpp`).
+- Not changed: companion, player mine, the contact marker of part 11 (game's VIP picture).
+
 ## Map Labels
 
 Part 62 (2.12.0; Expand, 2026-12-23). PDA Map Location Labels and Faction Icons 0.4.3-c was only the idea, none of its code is used: it
@@ -270,6 +288,13 @@ creates `script_zone` objects for its extra labels and forgets them after a load
   in every frame, also with the PDA closed. 8 are made per frame. The spot is an invisible 1x1 point; text and patches are its children.
 - Patches: squads whose `current_target_id` is the smart and `current_action` is not 0 with another `assigned_target_id` (= walking away; after a load it is 0 with none, those count), faction of the commander, sorted by people; read once per PDA opening.
   Only factions with a weight above 0 in the smart's `props` (`simulation_objects_props.ltx`; `all` or `all_stalker` above 0 = every faction) get a patch (Expand, 2026-12-23: "both combined"). The weights only raise a target's priority, so other factions do visit.
+- One base can be several smarts with a single name (Freedom: name on `mil_smart_terrain_7_12`, people at 7_7, 7_8, 7_10). A smart without a name and with `base` above 0 lends its people to the nearest
+  named smart of its level within `BASE_RANGE` (**fixed** 130 m; 7_10 is 122 m away), only factions that both attract. Checked with the 1.5.3 `all.spawn` positions.
+- Patches end 4 units above the name (`PATCH_BOTTOM` 3; Expand, 2026-12-25; was 15), so they can cover an icon that stands exactly on the place.
+- Patches have a soft shadow all around (**fixed**; Expand, 2026-12-25): the patch itself in black behind it, three times, larger and fainter (`SHADOW`), so it has the shape of any icon set. Rejected: outlines, plates, one rounded square for all; the size stays the player's choice (`patch_size`), never a fix for visibility.
+- Brain Scorcher (**fixed**; Expand, 2026-12-25): without the info `bar_deactivate_radar_done` only `monolith` and `greh` are shown on `l10_radar` and `l10_red_forest` (`can_live`), in patches and level info.
+  The simulation does send others there; only the display changes. The game sets the info at the start when story mode is off or the player's faction is immune.
+- A level's name is drawn with its own map, so the map of an overlapping level can cover it (`pripyat` under `l11_pripyat`, seen in game): offset 28 keeps the text clear at the smallest zoom.
 - Level names have no shadow in the engine. `label_offset_x/_y` move six of them to dark ground near the centre (chosen on the HD Map pictures); a spot can't replace
   them, because the engine hides spots only below a zoom, not above one.
 - Patches follow the PDA (**MCM** `patches_follow_pda`, on; Expand, 2026-12-24), rule in `pdax_pda.faction_rule` (00): `item_milpda.actor_pda_can_see_mapspot`, without Milspec PDA Fatal Error's `show_map_squads`,
@@ -280,24 +305,31 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 
 ### Level info and circles (2.14.0; Expand, 2026-12-24)
 
-- `pdax_level_info.script`: our pop-up of a level. Reads map size and level under the cursor in every frame while the PDA is open (Expand's OK, this use only):
-  the engine exports neither. Facts are read once per PDA opening, at the first pop-up; people and mutants count on the level the squad is on now.
-- **MCM** `level_info` (on). Pop-up: on = ours; off = none while `area_names` is on; both off = the engine's.
-- **Fixed** steps by PDA section (`STEPS`): 1 no amounts, no mutants; 2 both; 3 also the two most common mutants; unknown models and no PDA = 1. `patches_follow_pda` off = step 3
+- `pdax_level_info.script`: our pop-up of a level, only on the fully zoomed out map (Expand, 2026-12-25). Works out map size and level under the cursor every 50 ms while the PDA is open
+  (Expand's OK, this use only): the engine exports neither. Facts are read once per PDA opening, at the first pop-up; people and mutants count on the level the squad is on now.
+- Nothing is tied to one map: levels and rectangles come from `game.ltx` as loaded (`level_maps_single`, `global_rect`, the engine's own source), names from the texts, places from the simulation.
+  A level that another mod adds or moves works by itself (inference). Only the drawn names (`mod_game_pdax_map_labels.ltx`) are a fixed list with offsets for our pictures.
+- **MCM** `level_info` (on). Pop-up: on = ours; off = none while `area_names` is on; both off = the engine's (no spots then).
+- **MCM** `mutants_need_upgrade` (on; Expand, 2026-12-25), `pdax_mutant_forecast.script`: mutants only on a PDA with the item `pdax_mutant_database`: population on every model, species still from step 3. Off = by the steps alone.
+  First completion of `yan_stalker_sakharov_task_4` gives one, then Sakharov stocks one per `trader_on_restock` (GAMMA's). **Fixed**: price 15000; bound to one PDA by its object id and section (saved in `m_data.pdax_mutant_forecast`; the game sends no unregister event for PDAs, class `D_PDA`, so removed ones are dropped after a load);
+  farther than 10 m from Sakharov = turned in from the PDA: no item, only the shop. Earlier completions don't count. With the option or `level_info` off, a completion does nothing.
+  The item inherits the game's unused `itm_guide_usb_2`, so it has a picture in the base sheet and in GRIP.
+- **Fixed** steps by PDA section (`STEPS`): 1 no amounts, no mutants; 2 both; 3 also up to three dominant species; unknown models and no PDA = 1. `patches_follow_pda` off = step 3
   and every faction. `patches` off = no factions here. Fatal Error's own `tier` key is another scale.
+- **Fixed**: rats and tushkanos count for the population but are never named as dominant (Expand, 2026-12-25).
 - **Fixed** words: 1-5 low, 6-15 average, 16-30 elevated, 31+ high, for mutants ("population") and for people ("presence"; Russian "численность") (Expand, 2026-12-25). First guess, not yet compared with a real save.
-- The engine's pop-up (`UIMap.cpp`, `CUILevelMap::Update`) shows only at exactly the smallest zoom, so the map is kept 0.3 % larger. The zoom action sets the exact size after
-  the scripts ran: the engine's pop-up may flash for one frame at the end of zooming out (inference, check in game).
-- The window is made by `CScriptXmlInit`, so the engine owns it. It is found by name each time, never kept in Lua (except without `FindChild`, below).
-- **Engine without `FindChild`** (Quark 1.5.5; since 2.14.2; Expand, 2026-12-24): the map window can't be reached. While the PDA is open, one invisible spot per
-  level (`pdax_map_anchor`) sits on a smart terrain. A spot's `GetAbsoluteRect` minus `GetWndPos` = the corner of its level's map = the global map's corner + `global_rect` x zoom
-  (x also x .75 on 16:9); two levels give corner and zoom, later one in view is enough. A spot out of view has absolute = local position (all measured in game).
-  The map can't be made 0.3 % larger there, so since 2.14.4 the spots keep the engine's name box away (`hide_engine_popup`): 6000x6000, `disable_hint`, `location_level` -4,
-  disabled for the mouse. The engine's hint belongs to one window at a time; a spot takes it before the level does and shows nothing, the game's own markers stand higher and still take it.
-  The level under the cursor when the spots come had it first, so the cursor goes to x = 0 for one frame and back. The spots' place is added to every right-click menu, so
-  `pda.property_box_add_properties` is wrapped and skips it unless the cursor is on it. Checked in game 2026-12-25 (`docs/history.md`, "Test runs").
-  Where levels overlap (Cordon / Meadow, the two Pripyats, NPP North / Generators) ours takes the first by name, as the engine does. Both options off = no spots, the engine's box is back.
-  The window's reference is kept only while the PDA is open. Limits: ours can stay while the map's right-click menu is open; no stash counts (no `map_get_all_object_spots`).
+- Stashes: filled entries of `treasure_manager.caches` that have one of the three stash markers; works without `map_get_all_object_spots` (Quark 1.5.5).
+- Look: `InitFrame` with `ui_icons_PDA_tooltips`, as the engine's hint (`map_hint.cpp`). A plain static has no texture of that name and came out dark blue.
+- Finding the map, the same way on every engine since 3.0.0 (Quark 1.5.5 has no `FindChild`): one invisible spot per level (`pdax_map_anchor`) on a smart terrain. A spot's
+  `GetAbsoluteRect` minus `GetWndPos` = the corner of its level's map = the global map's corner + `global_rect` x zoom (x also x .75 on 16:9); two levels give corner and zoom, later one in view
+  is enough. A spot out of view has absolute = local position (all measured in game).
+- The spots also keep the engine's name box away (`hide_engine_popup`): 6000x6000, `disable_hint`, `location_level` -4, disabled for the mouse. The engine's hint belongs to one window at a time;
+  a spot takes it before the level does and shows nothing, the game's own markers stand higher and still take it. The level under the cursor when the spots come had it first, so the cursor
+  goes to x = 0 for one frame and back. The spots' place is added to every right-click menu, so `pda.property_box_add_properties` is wrapped and skips it unless the cursor is on it.
+- Overlapping rectangles (Cordon / Meadow, the two Pripyats, NPP North / Generators): the level with the smart terrain nearest to the cursor. Such a level gets a second 1x1 spot (`pdax_map_point`):
+  two places give the scale of its map, so all its places are known. The engine itself just takes the first by name; 2.14.4 took the smaller rectangle (wrong over Cordon's north).
+- `CUIWindow:IsCursorOverWindow` on a spot doesn't tell the level: the engine checks only the spot's own rectangle.
+- The window is made by `CScriptXmlInit`, so the engine owns it; the reference is kept only while the PDA is open.
 - Circles (`primary_object`): pop-up off (`disable_hint`) when a label within 200 m on the same level has the same name or one contains the other. The engine can't turn it on again: the spot is made anew.
   Between zoom 1 and 3 such a circle has no name. Its right-click menu has the level's name as title. Circles whose names differ from ours keep their pop-up.
 
@@ -321,12 +353,24 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 ## Distance to a task (20, `pdax_travel_distance.script`, 2026-12-23)
 
 - The global map's straight line is wrong: from the door of X-18 the lab is 1.1 km away on it, Dead City is 3.2 km from Rookie Village instead of 1.7.
-- So: straight lines inside a level, level to level through the game's level changers (position and destination come with the object; a step
-  costs nothing). They arrive through the callback `server_entity_on_register`, so no scan, and levels changed by other mods work too.
+- So: inside a level the straight line times `WALK` (**fixed** 1.5), level to level through the game's level changers (position and destination come with the object; a step
+  adds its gap on the map). They arrive through the callback `server_entity_on_register`, so no scan, and levels changed by other mods work too.
   Checked with the 1.5.3 `all.spawn` (`tests/unit/level_changers.lua`): the changers lie within about 50 m of the transitions the player uses.
 - Eight changers are left out (`LEFTOVERS`): Call of Pripyat's guide jumps, no transition in Anomaly; they made Jupiter - Zaton 0.6 km instead of 1.3.
-- Routes the player hasn't unlocked count too. Target: `load_var(actor, task_id)` (`target_id`, `smart_id`, `squad_id`); tasks that keep their
-  target to themselves (intercept, corpse, mutant data): the level the card names, average way to its transitions; on the own level "this level".
+- `WALK` (**fixed** 1.5, Expand 2026-12-25). Measured on the game graph in the `all.spawn` of Redux X Meadow 1.6 (paths of NPCs / straight line): median
+  1.43 over all levels, 1.33 to 1.37 from Rookie Village to the Army Warehouses.
+- `GAPS` (**fixed**, Expand 2026-12-25): a transition adds the distance between its two ends on the global map picture. Both ends placed with the levels'
+  `bound_rect` (`level.ltx`) and `global_rect`, scale 3.64 m per unit (most levels), checked by eye on `ui_global_map.dds`. Other changers (mods; Redux X Meadow 1.6
+  adds 8 around Meadow) = `NEW_GAP` 150 m. An end on an underground (`weathers` not `atmosfear`) = `LAB_GAP` 30 m.
+- Routes the player hasn't unlocked (`txr_routes`) count only when there is no other way. This matters only in games started with the routes option off;
+  it is on by default (`opened_routes`), then every route counts. Checked again after 5 s, so a route bought from a guide counts.
+- A card without a location line gets one when the level is known: saved task data, a level name or story object in the task's `target` line, or
+  `PLACES` (New Tasks offers whose conversation names the place, with the spot of the first stage; "Mystery of the Swamps" starts in the Army Warehouses,
+  "Urgent Orders" at Yantar's bunker). None for fetch tasks, "Brain Game", "Gambling with Life" and "Vengence Amplified": any place will do.
+- Own level: metres in a straight line without `WALK` (Expand: 1.5x would look like a bug there), in hundreds rounded down ("~300 m" for 373; Expand, 2026-12-25), "near" below 100 m, no number when only the level is known (faction and mutant hunts, "Cold-blooded Betrayal");
+  Expand doesn't want a scan of all squads for it.
+- Target: `load_var(actor, task_id)` (`target_id`, `smart_id`, `squad_id`); tasks that keep their
+  target to themselves (intercept, corpse, mutant data): the level the card names, average way to its transitions.
 - Not in it: the Rostok - Bar road point of `lc_custom` (base GAMMA, a script teleport without a changer); the way through Garbage is about as long.
 
 ## Kept from CLAUDE.md (moved 2026-12-23)
@@ -360,6 +404,27 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - Frames: 64x64 uncompressed DDS, 36, 19 fps, the sign turns 10 degrees per frame.
 - Credits: Kanon Team, Lord-Infernis, Mad55 (ModDB lists the addon as Public Domain, the uploader's label).
 - Must win over other cursor mods (`cursor_kanon_team_more_variants arrow`).
+
+## UDE (00, `pdax_ude_perf.script`, 3.0.0)
+
+- UDE (`dynamic_news_manager.script` with NPC radio conversations) looped `alife():object(i)` for 1..65534 in one frame, every 240 s
+  at 50%, to find speakers. We replace `TickConversation` and `GossipAboutPlayer`; speakers come from `SIMBOARD.squads`. The rest is UDE's
+  code (about 60 lines, permission given by its author, Expand 2026-12-25).
+- Set in `on_game_start`: UDE creates its manager about 27 s after the load and keeps `self.TickConversation` in its timer.
+- **MCM** `hpio/ude_overhear` (on; Expand, 2026-12-25): when other factions are available, half of the conversations are theirs (**fixed**), weighted by
+  their number of possible speakers (**fixed**). Available = `pdax_pda.faction_rule` allows it, UDE has texts for it (not Renegades), at least 2 speakers. No rule
+  (neither Milspec PDA nor Fatal Error) = own faction only, unlike the map patches. PDA Hacking counts through Milspec PDA's own "must decrypt" option.
+- Own faction always includes its members in squads of other factions, as in UDE. Gossip about the player: own faction only (**fixed**).
+- A Renegade player hears Bandits as their own faction, whatever the PDA and the switch (**fixed**; Expand, 2026-12-25): UDE has no Renegade texts.
+  Gossip picks 2 random members (UDE: always from the
+  first 6 ids) and keeps ids, not server objects, between turns.
+- Still UDE's: the full scan in `GossipPlayerJoinedFaction` (only on a faction change), and server objects kept between the turns of a
+  conversation.
+- `__ude_perf_patch` on the class: set by the standalone patch too, so the two never patch twice.
+- Sound of news (50): our wrapper passes a sound key the helper doesn't know and plays the sound itself unless the helper returns false.
+  Before 3.0.0 it needed `true`, so a mod whose wrapper lost the return value made all Zone news silent. UDE's and vanilla's obituaries,
+  death reports and replies are sent with "no_sound": category `news_deaths`, **MCM** `pda_notif_sounds/pdans_news/news_deaths_snd`,
+  "off" by default (Expand, 2026-12-25). Third field of `CATEGORIES` = a default other than "default". Other mods that send "no_sound" follow it too.
 
 ## Notes icon
 

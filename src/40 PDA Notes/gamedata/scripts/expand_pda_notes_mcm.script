@@ -1,11 +1,11 @@
--- PDA Expanded 2.14.4 by Expand: PDA Notes, settings
+-- PDA Expanded 3.0.0 by Expand: PDA Notes, settings
 
 defaults = {
 	hotkey = DIK_keys.DIK_HOME,
 	mac_app = true,
 	encyclopedia = true,
 	pause = false,
-	opacity = 100,
+	opacity = 85,
 }
 
 function get(key)

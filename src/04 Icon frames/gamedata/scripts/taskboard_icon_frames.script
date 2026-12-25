@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.4 by Expand: icon frames
+-- PDA Expanded 3.0.0 by Expand: icon frames
 -- Draws a thin frame with a bevelled bottom-right corner around the giver portrait and the task picture of every
 -- task card of "PDA Taskboard Redesign", and around the icon of every HUD PDA notification (there MCM can choose a plain one)
 -- (callback on_news_received). The taskboard part wraps pda_taskboard_tab:DrawTaskList and
@@ -306,6 +306,7 @@ end
 
 -- The frame statics are direct children of the message, so the engine fades them together with it.
 local function on_news_received(message, time_text, caption_text, msg_text, icon)
+	if zzz_quest_item_pictures_scope then zzz_quest_item_pictures_scope.add_to_message(message, icon) end	-- below the frame
 	if not (message and icon and hpio_mcm and hpio_mcm.get("notify_frames")) then return end
 	local ok, err = pcall(function()
 		load_xml()

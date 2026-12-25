@@ -1,0 +1,33 @@
+-- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
+-- barmen and leaders beside them, on the PDA map and the minimap. Changes only the texture of the game's spots.
+-- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
+
+local ICONS = {
+	trader = "trader",
+	barman = "barman",
+	mechanic = "mechanic",
+	medic = "medic",
+	scout = "guide",
+	quest_npc = "person",
+	special = "special",
+	actor_sleep = "bed",
+	actor_box = "box",
+}
+
+local function set_texture(xml_obj, spot, texture)
+	local el = xml_obj:query(spot .. " > texture")[1]
+	if el then
+		xml_obj:setText(el, texture)
+	end
+end
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		-- map_spots.xml, _16 and _21 (screen formats)
+		if not xml_file_name:lower():find("^ui\\map_spots_?%d*%.xml$") then return end
+		for spot, icon in pairs(ICONS) do
+			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon)
+			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. "_small")
+		end
+	end)
+end

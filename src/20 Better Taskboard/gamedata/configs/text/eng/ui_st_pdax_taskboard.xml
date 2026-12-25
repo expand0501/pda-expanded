@@ -3,8 +3,11 @@
 	<string id="st_pdax_tb_km">
 		<text>km</text>
 	</string>
+	<string id="st_pdax_tb_m">
+		<text>m</text>
+	</string>
 	<string id="st_pdax_tb_here">
-		<text>this level</text>
+		<text>near</text>
 	</string>
 	<string id="st_pdax_tb_have">
 		<text>You have:</text>

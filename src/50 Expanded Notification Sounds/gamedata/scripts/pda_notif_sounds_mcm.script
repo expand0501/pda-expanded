@@ -48,7 +48,7 @@ function mcm_page()
 		local id, page = cats[i][1], cats[i][2]
 		local gr = by_page[page]
 		local path = "pdax/pda_notif_sounds/" .. page
-		local snd_opt = { id = id .. "_snd", type = "list", val = 0, def = "default", content = content, hint = "pda_notif_sounds_snd" }
+		local snd_opt = { id = id .. "_snd", type = "list", val = 0, def = cats[i][3] or "default", content = content, hint = "pda_notif_sounds_snd" }
 		local vol_opt = { id = id .. "_vol", type = "track", val = 2, def = 100, min = 0, max = 150, step = 5, hint = "pda_notif_sounds_vol" }
 		gr[#gr+1] = { id = "hdr_" .. id, type = "title", text = "ui_mcm_pda_notif_sounds_cat_" .. id, align = "l", clr = hdr_clr }
 		gr[#gr+1] = { id = "desc_" .. id, type = "desc", text = "ui_mcm_pda_notif_sounds_cat_" .. id .. "_desc" }

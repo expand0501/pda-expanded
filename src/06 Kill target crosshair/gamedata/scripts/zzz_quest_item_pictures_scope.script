@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.4 by Expand: kill target crosshair: a scope reticle over the face of a kill target on the cards of
+-- PDA Expanded 3.0.0 by Expand: kill target crosshair: a scope reticle over the face of a kill target on the cards of
 -- "PDA Taskboard Redesign", and over the sniper task picture (ui_inGame2_Odin_vistrel, drawn without a reticle by
 -- tools/compose.py) on those cards, in PDA notifications and in the task list of Better Tasklist.
 -- The reticle's aim point is the middle of the picture (tools/scope.py). MCM: hpio/crosshair (on), hpio/crosshair_opacity.
@@ -38,12 +38,13 @@ local function load_xml()
 	end
 end
 
--- A scope static over the picture, a child of parent
-local function add_scope(parent, icon)
+-- A scope static over the picture. A child of the picture itself unless parent is given: so the icon frames (04) are drawn
+-- over it, else its dark edge would cover their cut corner.
+local function add_scope(icon, parent)
 	load_xml()
-	local pos = icon:GetWndPos()
-	local scope = xml:InitStatic("scope", parent)
-	scope:SetWndPos(vector2():set(pos.x, pos.y))
+	local scope = xml:InitStatic("scope", parent or icon)
+	local pos = parent and icon:GetWndPos()
+	scope:SetWndPos(vector2():set(pos and pos.x or 0, pos and pos.y or 0))
 	scope:SetWndSize(vector2():set(icon:GetWidth(), icon:GetHeight()))
 	return scope
 end
@@ -79,7 +80,7 @@ local function add_scopes(tab)
 	for i = 1, #items do
 		local row = items[i]
 		if row and row.frame and row.icon and row.card and (row.card.category == TARGET_CATEGORY or row.current_task_icon == SNIPER) then
-			row.qip_scope = add_scope(row.frame, row.icon)
+			row.qip_scope = add_scope(row.icon)
 			row.qip_scope:SetTextureColor(GetARGB(math.floor(opacity() * 2.55), 255, 255, 255))
 			update_row(row)
 		end
@@ -95,7 +96,7 @@ local function fill_my_task(row)
 	end
 	local show = enabled() and row.icon_texture == SNIPER
 	if show and not row.qip_scope then
-		row.qip_scope = add_scope(row, row.task_icon)
+		row.qip_scope = add_scope(row.task_icon)
 	end
 	if row.qip_scope then
 		row.qip_scope:SetTextureColor(GetARGB(math.floor(opacity() * 2.55), 255, 255, 255))
@@ -122,13 +123,15 @@ local function is_sniper_icon(icon)
 		and math.floor(r.x2 + .5) == SNIPER_RECT[3] and math.floor(r.y2 + .5) == SNIPER_RECT[4]
 end
 
-local function on_news_received(message, time_text, caption_text, msg_text, icon)
+-- The engine fades only direct children of the message, so the scope can't be a child of the icon here. The order of the callbacks
+-- isn't fixed: with the icon frames installed, taskboard_icon_frames calls this before it adds its frame.
+function add_to_message(message, icon)
 	if not (message and icon and enabled()) then
 		return
 	end
 	local ok, err = pcall(function()
 		if is_sniper_icon(icon) then
-			add_scope(message, icon):InitTexture(scope_texture())
+			add_scope(icon, message):InitTexture(scope_texture())
 		end
 	end)
 	if not ok then
@@ -161,7 +164,9 @@ function on_game_start()
 		return
 	end
 	patched = true
-	RegisterScriptCallback("on_news_received", on_news_received)
+	if not taskboard_icon_frames then
+		RegisterScriptCallback("on_news_received", function(message, _, _, _, icon) add_to_message(message, icon) end)
+	end
 
 	local tab = ui_pda_taskboard_tab
 	if tab and tab.pda_taskboard_tab and tab.task_list_element then

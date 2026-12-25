@@ -35,9 +35,12 @@ save(rows(gray, 525, 1000), 'gray')
 
 cross = shot.convert('RGBA')
 scope = Image.open(SCOPE).convert('RGBA')
-scope.putalpha(scope.getchannel('A').point(lambda v: round(v * .6)))  # the default opacity
-for x1, y1, x2, y2 in TARGETS:
-    cross.alpha_composite(scope.resize((x2 - x1, y2 - y1), Image.LANCZOS), (x1, y1))
+scope.putalpha(scope.getchannel('A').point(lambda v: round(v * .9)))  # the default opacity
+for x1, y1, x2, y2 in TARGETS:  # inside the frame's line, and not over its cut corner
+    w, h = x2 - x1 - 4, y2 - y1 - 3
+    part = scope.resize((w, h), Image.LANCZOS)
+    ImageDraw.Draw(part).polygon([(w, h - 24), (w, h), (w - 22, h)], fill=(0, 0, 0, 0))
+    cross.alpha_composite(part, (x1 + 2, y1 + 2))
 save(rows(cross.convert('RGB'), 525, 1000), 'crosshair')
 
 # quest item pictures: a few of the mod's own pictures from its sheet

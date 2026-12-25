@@ -15,6 +15,7 @@ local function setup(store, foreign)
 	local stubs = {
 		axr_main = { config = config },
 
+		pdax_ude_perf = { has_ude = function() return true end },
 		DIK_keys = setmetatable({}, { __index = function() return 1 end }),
 		socpda_core = { get_defaults = function() return setmetatable({}, { __index = function() return true end }) end },
 		zzz_pda_notif_sounds = {
@@ -81,6 +82,22 @@ T.test("text fit values of the former page move to Better Taskboard, the newest 
 	T.eq(store["pdax/pda_taskboard/text_fit_long_name"], 2)
 	mcm.on_mcm_load()
 	T.eq(config.saves, 1)
+end)
+
+T.test("defaults and option counts of the sorted pages", function()
+	local all = options(setup({}).on_mcm_load(), "pdax", {})
+	T.eq(all["pdax/hpio/hide_disassembly_messages"].def, true)
+	T.eq(all["pdax/expand_pda_notes/opacity"].def, 85)
+	local counts = {}
+	for path, item in pairs(all) do
+		if item.val then
+			local page = path:match("^pdax/([^/]+)")
+			counts[page] = (counts[page] or 0) + 1
+		end
+	end
+	T.eq(counts.pda_taskboard, 18)
+	T.eq(counts.pdax_map_labels, 9)
+	T.eq(counts.pawsys, 14)
 end)
 
 T.test("another mod's script without our page is skipped", function()

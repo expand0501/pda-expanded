@@ -1,9 +1,9 @@
 # PDA Expanded: in-game test list
 
-## 2.11.0 to 2.14.4 (one pass)
+## 2.11.0 to 3.0.0 (one pass)
 
-None of this was tested by Expand yet. Build: 2.14.4 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
-On Quark 1.5.5 only our level info shows, the game's box with the level's name must never appear (since 2.14.4); marked stashes are not listed there.
+None of this was tested by Expand yet. Build: 3.0.0 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").
+On Quark 1.5.5 only our level info shows, the game's box with the level's name must never appear (since 2.14.4); marked stashes are counted there since 3.0.0.
 Priority order: with little time, do parts 1 to 4. "FE" = needs Fatal Error, "IT" = needs Immersive Tasks 1.4.0.
 Setup: a mid-game save with several tasks, a marked stash, a few PDA models, and a second save made before 2.11.0.
 
@@ -14,26 +14,36 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 - [ ] Load the old save, play a minute, save, load again: no crash, nothing twice (tabs, buttons, labels).
 - [ ] Open the PDA and click through every tab, then change the level and open the map again.
 - [ ] MCM, PDA Expanded, in English and Russian: no raw text ids. Press "Default" on the PDA Screen Shader page: the PDA picture stays readable.
+- [ ] MCM: General, Better Taskboard, Map Labels and Waypoints have section titles; every Better Taskboard option has a hint; values changed earlier are still there.
 - [ ] After the session: no line in `xray_*.log` that starts with `!` and has `[PDAX`, `[HPIO]`, `[PdaxDistance]`, `[TaskboardTextFit]`, `[TCD]` or `[SoCPDA]`.
 
 ### 2. Map Labels (2.12.0 to 2.14.0)
 
 - [ ] Zoomed out: level names readable, also Darkscape, Rostok, Wild Territory, Yantar, Pripyat, Generators. Zoomed in: place names with a black outline and up to three patches.
 - [ ] Zoomed out, cursor on a level: our pop-up shows your tasks, marked stashes, factions. Watch for the game's own pop-up flashing at the end of zooming out.
-- [ ] Same level with PDA 1, 2 and 3: 1 tells no amounts and no mutants, 2 both, 3 also the two most common mutants. Do the words "low / average / elevated / high" (presence of a faction, mutant population) feel right?
+- [ ] Mutant upgrade: no mutants in the pop-up without it. Do Sakharov's "Recover the Tracking Device", hand it in to him: you get the memory stick (picture, name, text), its menu has "install on PDA". Installed: mutants show, also after save and load. A second PDA has none; installing twice on one PDA is refused and keeps the stick. After his next restock Sakharov sells one; is the price right?
+- [ ] "Mutants need a PDA upgrade" off, same level with PDA 1, 2 and 3: 1 tells no amounts and no mutants, 2 both, 3 also up to three dominant species, never rats or tushkanos. Do the words "low / average / elevated / high" (presence of a faction, mutant population) feel right?
 - [ ] Patches: a weak PDA shows fewer factions than a strong one, also after changing the PDA. "Patches follow the PDA" off: every faction.
+- [ ] The Freedom base ("camp between the barracks") has a Freedom patch; the Duty base, Agroprom and the Dark Valley factory have theirs. No loners on Radar and in the Red Forest before the Brain Scorcher is off.
+- [ ] Patches stand close above the place name without touching it, also at patch size 50 and 200; icons on the same spot are still readable.
+- [ ] Patches are easy to see on dark and bright ground, with a soft shadow around them, also at patch size 50 and 200.
+- [ ] Zoomed out: "Outskirts of Pripyat" is complete and doesn't touch "Pripyat centre".
 - [ ] A circle on a labelled place has no second pop-up with the name; an anomaly field keeps its own. "Place names" off: all circles have theirs again.
 - [ ] "Level info" off: no level pop-up. "Level names" off too: the game's pop-up is back.
+- [ ] Simplified Personal Adjustable Waypoints (part 65, 3.0.0; not in the live link) with Interaction Dot Marks (452) enabled and 330 disabled: dot marks appear and disappear without a crash; set, move, remove a waypoint and pins; save and load.
+- [ ] Fatal Error, part 65: on the HP iPAQ h1945 the map's right-click menu sets a waypoint and a pin; its description no longer says that cartography isn't supported. On the h1930 the menu has no waypoint or pin entries, and LCtrl / LAlt + right-click do nothing (3.0.0).
 - [ ] Map open for a minute, zooming (mouse wheel) and dragging in a busy level: both work as before, no stutter.
 
 ### 3. Task board cards (2.13.0, 2.13.1)
 
 - [ ] Reward on the right in gold ("unknown" when not known), long cards ("Cold-blooded Betrayal") don't run into it, also in Russian.
 - [ ] "You have" on a fetch card is green only with enough items in the inventory and nearby stashes together.
-- [ ] Distances make sense for the own level, a neighbour level and a lab. The variant arrows change text, distance and reward together.
+- [ ] Distances make sense for the own level (hundreds of metres, "near" below 100 m), a neighbour level and a lab; Cordon to the Army Warehouses is about 5 km (3.0.0). "Clear the Meadow" and "Dead Night" have a location line with a distance. The variant arrows change text, distance and reward together.
 - [ ] Sort by reward and by distance; the order stays after save and load. MCM "Show reward estimate on task cards" off hides the reward.
 - [ ] Bounty offers still appear, no stutter when the board refreshes.
 - [ ] The task board key does nothing in the inventory, a trade, a dialog and after death.
+
+- [ ] Kill target cards: the target is seen through a scope; the ring is round, the frame's line and cut corner are not covered. The same on the sniper picture in a notification (it fades out with the message) and in the Tasklist (3.0.0).
 
 ### 4. Turning in, Contacts, statistics (2.11.0 to 2.13.1)
 
@@ -53,6 +63,10 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 - [ ] Give and get an item in a dialog, then keep talking and play on: right picture, no error, inventory normal.
 - [ ] "No disassembly messages" on: taking a weapon and an item apart is silent, tool warnings still come. Off: messages are back.
 
+- [ ] With UDE, sounds on default: each message of a radio conversation has its sound (3.0.0).
+- [ ] MCM, Zone news: "Deaths and replies" is off; with Default an obituary has a sound. "Play sample" works. Names and hints are shown in English and Russian.
+- [ ] MCM, General: "UDE: overhear other factions" is there with UDE and missing without it.
+
 ### 6. Look (2.13.0, 2.13.1)
 
 - [ ] PDA screen by day, by night, in rain and with a lamp behind you: readable, no black or flickering screen, on each PDA model you own (FE).
@@ -65,6 +79,14 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 
 - [ ] A "Mouse cursor" choice: right arrow, sign and size in the main menu, inventory and PDA; the click point is the arrow's tip.
 - [ ] FE: without the option for the GETAC, Advantech and Kulon the task board is blocked there.
+
+### 8. Map Icons (part 64)
+
+Look accepted in game by Expand (2026-12-25, live mod, 3.0.0 in progress).
+
+- [x] PDA map, zoomed in at a base: trader, technician, medic, bed and the others have coloured squares; sharp, not shifted or cut.
+- [x] The minimap shows the same icons, smaller.
+- [ ] The button "Important Objects" still hides and shows them; resting the cursor on one still shows its name.
 
 ### Results
 

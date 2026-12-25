@@ -150,10 +150,14 @@ function set(row, card, text)
 
 	local box_w, box_h = wnd:GetWidth(), wnd:GetHeight()
 	local lines, location = read_lines(card, text)
+	if card.distance and not location and card.target_level and #lines > 0 then
+		-- a card without a location line gets one, under the title
+		location = { { LABEL, plain(game.translate_string("st_location")) .. " " }, { VALUE, game.translate_string(card.target_level) } }
+		table.insert(lines, 2, location)
+	end
 	if location and card.distance then
-		local distance = card.distance_here and game.translate_string("st_pdax_tb_here")
-			or pdax_travel_distance.text(card.distance)
-		location[#location + 1] = { DISTANCE, " (" .. distance .. ")" }
+		local distance = pdax_travel_distance.text(card.distance, card.distance_place)
+		if distance then location[#location + 1] = { DISTANCE, " (" .. distance .. ")" } end
 	end
 
 	local result

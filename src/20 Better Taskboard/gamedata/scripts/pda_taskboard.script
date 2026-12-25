@@ -195,7 +195,13 @@ local function reward_extra_details(task_info)
 end
 
 local function task_distance(task_info, details)
-	return pdax_travel_distance.to_task(task_info and task_info.task_id, pdax_card_text.location_of(details))
+	local id = task_info and task_info.task_id
+	return pdax_travel_distance.to_task({
+		id = id,
+		giver_id = task_info and task_info.npc_id,
+		target = task_ini_value(id, "target"),
+		target_functor = task_ini_value(id, "target_functor")
+	}, pdax_card_text.location_of(details))
 end
 
 local function append_unique_value(list, seen, value)

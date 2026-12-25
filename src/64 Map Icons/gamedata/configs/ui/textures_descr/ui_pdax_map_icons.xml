@@ -1,0 +1,22 @@
+<w>
+	<file name="ui\ui_pdax_map_icons">
+		<texture id="ui_pdax_map_trader" x="2" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_barman" x="44" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_mechanic" x="86" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_medic" x="128" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_guide" x="170" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_person" x="212" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_special" x="254" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_bed" x="296" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_box" x="338" y="2" width="38" height="38" />
+		<texture id="ui_pdax_map_trader_small" x="2" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_barman_small" x="34" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_mechanic_small" x="66" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_medic_small" x="98" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_guide_small" x="130" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_person_small" x="162" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_special_small" x="194" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_bed_small" x="226" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_box_small" x="258" y="44" width="28" height="28" />
+	</file>
+</w>

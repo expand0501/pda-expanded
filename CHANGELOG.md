@@ -1,5 +1,41 @@
 # Changelog
 
+## 3.0.0
+
+Not tested in game as a whole (offline unit tests only).
+
+- Autolooter: its "Remote looting disabled" message no longer shows. No setting.
+- Map Labels, level info: looks like the game's own pop-ups and shows only on the fully zoomed out map.
+- Level info: where two levels overlap on the map (north of Cordon and Meadow), the level with the nearest place under the cursor is shown. Before, Meadow's pop-up came over Cordon.
+- Level info: always right at the cursor. Near the left edge it stood far above it.
+- Level info: marked stashes are now counted on the Quark engine 1.5.5 too.
+- Level info: up to three dominant species instead of two. Rats and tushkanos still count for the mutant population, but are never named as dominant.
+- New: mutant tracking database, an upgrade for your PDA. The level info tells about mutants only on a PDA that has it. Sakharov gives you the first one for his task "Recover the Tracking Device" (hand it in to him in person), then he sells it. One database upgrades one PDA. It shows the mutant population on every PDA model, and the dominant species on the best ones.
+- MCM, Map Labels: "Mutants need a PDA upgrade" (on). Off: the PDA model alone decides, as before. In running games mutants disappear from the level info until you get the upgrade; earlier completions of the task don't count.
+- Level info: a right click closes the pop-up until the cursor leaves the level, so it doesn't cover the map's menu.
+- Level info: looks at the map 20 times a second instead of in every frame.
+- Better Taskboard: distances were too short, for example 1.7 km from Cordon to the Army Warehouses, now about 5 km. The way inside a level is counted 1.5 times the straight line, because paths bend, and the ground between two levels on the global map counts too (150 m for transitions added by other mods, 30 m for labs and undergrounds). If you play with locked level transitions, only those you have unlocked count.
+- Better Taskboard: more cards show a location and distance, for example "Clear the Meadow of mutants", "Dead Night" and "Mystery of the Swamps". Fetch tasks have none, because the item can come from anywhere.
+- Better Taskboard: a target on your own level shows metres in a straight line, in hundreds and rounded down (373 m = "~300 m"), and "near" below 100 m.
+- Map Labels: faction patches were missing at large bases that the game splits into several places with only one name, for example the Freedom base. People within 130 m now count at the named place.
+- Map Labels: faction patches have a soft shadow, so they stand out from the map.
+- Map Labels: the faction patches stand closer to the place name.
+- Kill target crosshair: looks like the view through a scope, with a dark surround and a black outline on the reticle.
+- MCM: every option of Better Taskboard has a hint. General, Better Taskboard, Map Labels and Waypoints are sorted into titled sections; saved values stay.
+- Installer: a picture for Map Labels.
+- Map Labels: until the Brain Scorcher is off, patches and level info show only Monolith and Sin on Radar and in the Red Forest.
+- Map Labels: the name "Outskirts of Pripyat" was cut off by the map of the city's centre.
+- Installer: the option "Simplified Personal Adjustable Waypoints" is back: a waypoint and map pins by right-clicking the PDA map. Disable "330- Personal Adjustable Waypoint - Catspaw" if you pick it. Waypoint and pins in your save are kept.
+- Simplified Personal Adjustable Waypoints: fixed a crash with Interaction Dot Marks (`attempt to call field 'hide_hud_pin'`) when one of its marks disappeared.
+- Fatal Error: waypoints and map pins now also work on the HP iPAQ h1945. Only the h1930 stays without them: its map menu no longer offers entries that do nothing, and Ctrl or Alt + right-click no longer gets around the limit.
+- UDE (NPC radio conversations): a short freeze every few minutes is gone. The UDE Perf Patch is now part of PDA Expanded, always on; without UDE it does nothing. Remove the standalone patch.
+- New: with UDE installed, half of its radio conversations come from other factions, neutral or hostile: those your PDA can show on the map (its model and, with Milspec PDA, the faction data you have collected). Without Milspec PDA and Fatal Error only your own faction talks, as in UDE. MCM, General: "UDE: overhear other factions" (on, shown only with UDE).
+- UDE: Renegade players now hear Bandit conversations. UDE has none for Renegades, so their radio was silent.
+- Expanded Notification Sounds: Zone news, UDE messages included, could stay silent with all sounds on default when another mod changed the way news is sent.
+- Expanded Notification Sounds: new type "Deaths and replies" (Zone news page) for obituaries, death reports and the replies to them. Off by default, because the game sends them without a sound.
+- New defaults, for new installs and for options you never changed: task board scan radius 150 m (was 100), task board key not bound (was J), message picture and title above the text on, crosshair opacity 90 % (was 60), notes window opacity 85 % (was 100), "No disassembly messages" on (was off), big launcher icons on (Fatal Error).
+- New installer option Map Icons: new markers for "Important Objects" (traders, barmen, technicians, medics, guides, quest characters, leaders, beds, storage boxes) on the PDA map and the minimap. A dark square with one colour per role; before, all were teal, faded on bright ground, and guides looked like quest characters.
+
 ## 2.14.4
 
 Checked in game on Quark 1.5.5 (2D and 3D PDA). Not tried there: dragging the map and the mouse wheel. Not run on the plain modded exes.

@@ -27,7 +27,7 @@ qip = sheet('02 Quest item pictures', 'ui_qip_icons.dds', 'zzzz_qip_icons.xml')
 # the add-on effects, taken from the taskboard screenshot the installer demos use
 shot = Image.open(os.path.join(os.path.dirname(__file__), 'taskboard_shot.png')).convert('RGBA')
 scope = Image.open(os.path.join(SRC, '06 Kill target crosshair', 'gamedata', 'textures', 'ui', 'qip_scope.dds')).convert('RGBA')
-scope.putalpha(scope.getchannel('A').point(lambda v: round(v * .6)))  # the default opacity
+scope.putalpha(scope.getchannel('A').point(lambda v: round(v * .9)))  # the default opacity
 FRAMED = (400, 29, 679, 178)  # a task picture with its frame
 TARGET = (400, 811, 678, 959)  # a kill-target picture
 

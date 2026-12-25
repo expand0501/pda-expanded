@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.4 by Expand: names of places and faction patches on the PDA map
+-- PDA Expanded 3.0.0 by Expand: names of places and faction patches on the PDA map
 -- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
 -- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
 -- only while the PDA is open, because the engine updates every map spot in every frame.
@@ -9,14 +9,23 @@ local PER_FRAME = 8		-- labels made per frame after the PDA opens
 local MAX_PATCHES = 3
 local PATCH_SIZE = 16		-- height at 100 %, UI units (768 = screen height)
 local PATCH_GAP = 2
-local PATCH_BOTTOM = -8		-- lower edge of the patches; the place itself is at 0
+-- Soft shadow of a patch: the patch itself in black, larger and fainter each time: { size to the patch, opacity 0-255 }
+local SHADOW = { { 1.35, 64 }, { 1.22, 102 }, { 1.09, 153 } }
+local PATCH_BOTTOM = 3		-- lower edge of the patches, 4 above the name (pdax_map_labels.xml); the place itself is at 0
 local PATH = "pdax/pdax_map_labels/"
 local CIRCLE = "primary_object"		-- the game's spot type of a location circle (pda.fill_primary_objects)
+local BASE_RANGE = 130		-- m; a base without a name this near to a named place belongs to it
 local CIRCLE_RANGE = 200		-- m; a circle this near to a place of the same name marks that place
+
+-- Until the Brain Scorcher is off, only these factions can live on these levels (Expand). The simulation sends squads of
+-- others there all the same: they are not shown. The game sets the info at the start when story mode is off.
+local SCORCHED = { l10_radar = true, l10_red_forest = true }
+local PSI_PROOF = { monolith = true, greh = true }
 
 defaults = {
 	area_names = true,
 	level_info = true,
+	mutants_need_upgrade = true,
 	location_names = true,
 	text_opacity = 90,
 	only_visited = false,
@@ -59,21 +68,28 @@ function level_of(se_obj)
 	return alife():level_name(game_graph():vertex(vertex):level_id())
 end
 
+function can_live(community, lvl)
+	return not SCORCHED[lvl] or PSI_PROOF[community] or has_alife_info("bar_deactivate_radar_done")
+end
+
 -- The faction of a squad of people, nil for mutants
 function squad_community(squad)
 	local leader = squad:commander_id() and alife_object(squad:commander_id())
 	return leader and IsStalker(nil, leader:clsid()) and alife_character_community(leader) or nil
 end
 
--- Communities of the people at a place, the largest group first. Traders and zombied have no patch. Only factions that
--- the place attracts in the simulation (favored: its weights from simulation_objects_props.ltx), so passing visitors of
--- other factions are left out. A place with the weight all or all_stalker attracts every faction, as in
--- smart_terrain.target_precondition. sees: pda_rule, or nil for every faction.
-function factions_at(smart_id, squads, favored, sees)
-	local count, order = {}, {}
-	if not favored then return order end
-	local anyone = (favored.all or 0) > 0 or (favored.all_stalker or 0) > 0
-	for squad_id in pairs(squads or {}) do
+-- The faction counts at a place only when the place attracts it in the simulation (favored: its weights from
+-- simulation_objects_props.ltx), so passing visitors of other factions are left out. A place with the weight all or
+-- all_stalker attracts every faction, as in smart_terrain.target_precondition.
+local function attracts(favored, community)
+	return (favored.all or 0) > 0 or (favored.all_stalker or 0) > 0 or (favored[community] or 0) > 0
+end
+
+local function add_people(count, smart_id, data, sees)
+	local favored = data.smrt.props
+	if not favored then return end
+	local lvl = level_of(data.smrt)
+	for squad_id in pairs(data.squads or {}) do
 		local squad = alife_object(squad_id)
 		-- as se_smart_terrain:stayed_squad_count, but without a squad that has left again: it keeps current_target_id
 		-- while it walks to a target that is not a smart terrain (current_action 0, assigned_target_id elsewhere). Right
@@ -82,16 +98,30 @@ function factions_at(smart_id, squads, favored, sees)
 			and squad.assigned_target_id ~= smart_id
 		if squad and squad.current_target_id == smart_id and not left and squad.commander_id then
 			local community = squad_community(squad)
-			if community and (anyone or (favored[community] or 0) > 0) and pdax_news_header.has_patch(community)
-				and (not sees or sees(community)) then
-				if not count[community] then
-					count[community] = 0
-					order[#order + 1] = community
-				end
-				count[community] = count[community] + squad:npc_count()
+			if community and attracts(favored, community) and pdax_news_header.has_patch(community)
+				and can_live(community, lvl) and (not sees or sees(community)) then
+				count[community] = (count[community] or 0) + squad:npc_count()
 			end
 		end
 	end
+end
+
+-- Communities of the people at a place, the largest group first. Traders and zombied have no patch. bases: ids of the bases
+-- without a name that belong to the place; only factions that the place itself attracts too. sees: pda_rule, or nil for
+-- every faction.
+function factions_at(smart_id, bases, sees)
+	local smarts = SIMBOARD.smarts
+	local count, order = {}, {}
+	add_people(count, smart_id, smarts[smart_id], sees)
+	local favored = smarts[smart_id].smrt.props
+	for _, id in ipairs(favored and bases or {}) do
+		local there = {}
+		add_people(there, id, smarts[id], sees)
+		for community, people in pairs(there) do
+			if attracts(favored, community) then count[community] = (count[community] or 0) + people end
+		end
+	end
+	for community in pairs(count) do order[#order + 1] = community end
 	table.sort(order, function(a, b)
 		if count[a] ~= count[b] then return count[a] > count[b] end
 		return a < b
@@ -102,17 +132,52 @@ function factions_at(smart_id, squads, favored, sees)
 	return order
 end
 
+local function name_of(data)
+	local key = data.smrt and data.smrt:name()
+	local name = key and game.translate_string(key)
+	return name and name ~= key and name ~= "" and name or nil, key
+end
+
+-- A large base is several smart terrains, but only one has a name (Freedom's: the barracks, while its people are at the
+-- headquarters, the gate and the trader). Returns named place -> ids of the bases without a name that are nearest to it.
+local function find_bases()
+	local by_level, bases = {}, {}
+	for id, data in pairs(SIMBOARD.smarts) do
+		local lvl = name_of(data) and level_of(data.smrt)
+		if lvl then
+			by_level[lvl] = by_level[lvl] or {}
+			table.insert(by_level[lvl], { id = id, pos = data.smrt.position })
+		end
+	end
+	for id, data in pairs(SIMBOARD.smarts) do
+		local props = data.smrt and data.smrt.props
+		if props and (props.base or 0) > 0 and not name_of(data) then
+			local pos, best, best_distance = data.smrt.position, nil, BASE_RANGE * BASE_RANGE
+			for _, place in ipairs(by_level[level_of(data.smrt)] or {}) do
+				local dx, dz = place.pos.x - pos.x, place.pos.z - pos.z
+				local distance = dx * dx + dz * dz
+				if distance < best_distance then best, best_distance = place.id, distance end
+			end
+			if best then
+				bases[best] = bases[best] or {}
+				table.insert(bases[best], id)
+			end
+		end
+	end
+	return bases
+end
+
 -- Places with a name in the game's texts (the fast travel names, about 100)
 local function find_places()
 	local places = {}
 	local names, patches, only_visited = get("location_names"), get("patches"), get("only_visited")
-	if not (names or patches) then return places end
+	if not ((names or patches) and SIMBOARD and SIMBOARD.smarts) then return places end
 	local sees = patches and pda_rule()
-	for id, data in pairs(SIMBOARD and SIMBOARD.smarts or {}) do
-		local key = data.smrt and data.smrt:name()
-		local name = key and game.translate_string(key)
-		if name and name ~= key and name ~= "" and (not only_visited or game_statistics.has_actor_visited_smart(key)) then
-			local factions = patches and factions_at(id, data.squads, data.smrt.props, sees) or {}
+	local bases = patches and find_bases()
+	for id, data in pairs(SIMBOARD.smarts) do
+		local name, key = name_of(data)
+		if name and (not only_visited or game_statistics.has_actor_visited_smart(key)) then
+			local factions = patches and factions_at(id, bases[id], sees) or {}
 			if names or #factions > 0 then
 				places[#places + 1] = { id = id, name = name, text = names, factions = factions }
 			end
@@ -178,16 +243,28 @@ local function add_text(spot, name, color, dx, dy)
 	end
 end
 
+-- x, y: the middle of the picture
+local function add_picture(spot, community, x, y, width, height)
+	local wnd = xml:InitStatic("patch", spot)
+	wnd:InitTexture("ui_mm_faction_" .. community)
+	wnd:SetStretchTexture(true)
+	wnd:SetWndSize(vector2():set(width, height))
+	wnd:SetWndPos(vector2():set(x - width / 2, y - height / 2))
+	return wnd
+end
+
 local function add_patches(spot, factions, height)
 	local width = pdax_news_header.square_width(height)
-	local x = -(#factions * width + (#factions - 1) * PATCH_GAP) / 2
-	for _, community in ipairs(factions) do
-		local wnd = xml:InitStatic("patch", spot)
-		wnd:InitTexture("ui_mm_faction_" .. community)
-		wnd:SetStretchTexture(true)
-		wnd:SetWndSize(vector2():set(width, height))
-		wnd:SetWndPos(vector2():set(x, PATCH_BOTTOM - height))
-		x = x + width + PATCH_GAP
+	local step, y = width + PATCH_GAP, PATCH_BOTTOM - height / 2
+	local first = -(#factions - 1) * step / 2
+	for i, community in ipairs(factions) do		-- all shadows first: none lies on a neighbour's patch
+		for _, layer in ipairs(SHADOW) do
+			local wnd = add_picture(spot, community, first + (i - 1) * step, y, width * layer[1], height * layer[1])
+			wnd:SetTextureColor(GetARGB(layer[2], 0, 0, 0))
+		end
+	end
+	for i, community in ipairs(factions) do
+		add_picture(spot, community, first + (i - 1) * step, y, width, height)
 	end
 end
 

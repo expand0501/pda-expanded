@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "2.14.4"
+script_version          = "3.0.0"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -195,7 +195,9 @@ function roll_value(val,min,max)
 end
 
 
-function valid_pda(feature)
+-- Fatal Error replaces this function: there the PDA needs "cartography". Asked before any marker or menu entry is made.
+-- silent: no message about an NPC's PDA
+function valid_pda(feature, silent)
     feature = feature or "show_w"
     local dev = db.actor and db.actor:item_in_slot(8)
     local sec = dev and dev:section()
@@ -203,8 +205,7 @@ function valid_pda(feature)
     if dev and pda_defs[sec] then
         if pda_defs[sec][feature] then return true end
     elseif item_device.device_npc_pda[sec] then
-        local text = ts("st_paw_npc_pda_equipped")
-        dotip(text)
+        if not silent then dotip(ts("st_paw_npc_pda_equipped")) end
     else
         dl("WARNING: Equipped PDA %s not found in pda_defs - if this is a valid player PDA, add to that table to enable support",sec)
     end
@@ -311,6 +312,19 @@ end
 function end_waypoint_task()
     waypoint_canceling = true
     return cancel_task()
+end
+
+-- Interaction Dot Marks (utils_catspaw_hudmarks) calls these three functions of the original without checking that they
+-- exist; hide_hud_pin for every mark it removes. We have no HUD markers, so there is nothing to hide or show.
+function hide_hud_pin()
+end
+
+function marker_dist_shown()
+    return false
+end
+
+function marker_hint_shown()
+    return false
 end
 
 function get_current_waypoint()
@@ -1425,6 +1439,7 @@ end
 function on_map_right_click(property_ui, map_table)
     if not map_table then return end
     if map_table.object_id ~= 65535 then return end
+    if not valid_pda("show_w") then return end
 
     local pos = map_table.pos
     local se_obj = register_script_zone(pos,map_table.lvid,map_table.gvid)
@@ -1468,6 +1483,7 @@ function on_map_right_click(property_ui, map_table)
 end
 
 function map_spot_menu_add_property(property_ui,id)
+    if not valid_pda("show_w", true) then return end -- comes once for every marker under the cursor
     last_clicked_id = id
     get_context_menu_options(property_ui,id)
 end

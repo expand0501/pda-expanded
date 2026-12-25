@@ -57,7 +57,7 @@ function mcm_page()
 	options = {
 		id = "pda_apps", sh = true, gr= {
 			{ id = "launcher_key", type = "key_bind", val = 2, def = DIK_keys.DIK_RCONTROL},
-            { id = "big_icons", type = "check", val = 1, def = false},
+            { id = "big_icons", type = "check", val = 1, def = true},
 		}
 	}
 	return options

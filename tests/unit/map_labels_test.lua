@@ -5,7 +5,7 @@ local TEXTS = { village = "Rookie Village", bar = "100 Rads Bar", empty = "Old F
 
 -- Places 1-3 have a name, 4 has none. People: squads 10+ with leaders 100+.
 local function setup(options)
-	local w = { spots = {}, texts = {}, patches = {}, commands = {}, callbacks = {}, circles = {}, hints = {}, added = 0, objects = {}, visited = {} }
+	local w = { spots = {}, texts = {}, patches = {}, shadows = {}, commands = {}, callbacks = {}, circles = {}, hints = {}, added = 0, objects = {}, visited = {} }
 	local smarts = {}
 	local function place(id, name)
 		smarts[id] = { smrt = { name = function() return name end,
@@ -24,6 +24,7 @@ local function setup(options)
 		wnd.SetText = function(_, text) w.texts[#w.texts + 1] = text end
 		wnd.GetWndPos = function() return { x = 0, y = 0 } end
 		wnd.InitTexture = function(_, name) w.patches[#w.patches + 1] = name end
+		wnd.SetTextureColor = function() w.shadows[#w.shadows + 1] = table.remove(w.patches) end	-- a tinted copy
 		return wnd
 	end
 	w.env = T.load_script(FILE, {
@@ -132,9 +133,10 @@ T.test("patches: largest faction first, three at most, only who is there", funct
 	w.squad(19, 1, "monolith", 9) w.squad(20, 1, "greh", 9)	-- not favored by the place
 	w.squad(21, 1, "dolg", 9)	-- has left again
 	w.objects[21].current_action, w.objects[21].assigned_target_id = 0, 2
-	T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, w.smarts[1].smrt.props), " "), "stalker csky army")
+	T.eq(table.concat(w.env.factions_at(1), " "), "stalker csky army")
 	w.info("ui_pda") w.frames()
 	T.eq(#w.patches, 3)
+	T.eq(#w.shadows, 9)
 end)
 
 local function patches_with(options, change)
@@ -175,15 +177,47 @@ end)
 T.test("patches: a squad counts right after a load", function()
 	local w = setup()
 	w.squad(10, 1, "stalker", 2) w.objects[10].current_action = 0
-	T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, w.smarts[1].smrt.props), " "), "stalker")
+	T.eq(table.concat(w.env.factions_at(1), " "), "stalker")
 end)
 
 T.test("patches: a place open to everyone shows any faction", function()
 	local w = setup()
 	w.squad(10, 1, "stalker", 2)
 	for _, key in ipairs({ "all", "all_stalker" }) do
-		T.eq(table.concat(w.env.factions_at(1, w.smarts[1].squads, { [key] = 1, stalker = 0 }), " "), "stalker")
+		w.smarts[1].smrt.props = { [key] = 1, stalker = 0 }
+		T.eq(table.concat(w.env.factions_at(1), " "), "stalker")
 	end
+end)
+
+-- Place 1 has the name, 4 to 6 have none; levels are 1 and 2
+T.test("patches: people of a base without a name count at the named place next to it", function()
+	local w = setup()
+	w.place(5, "sim_13") w.place(6, "sim_14")
+	for id, spot in pairs({ { 1, 0 }, { 1, 900 }, { 2, 0 }, { 1, 100 }, { 1, 140 }, { 2, 10 } }) do
+		local smrt = w.smarts[id].smrt
+		smrt.m_game_vertex_id, smrt.position = spot[1], { x = spot[2], y = 0, z = 0 }
+	end
+	w.smarts[4].smrt.props = { base = 1, freedom = 5, stalker = 1, monolith = 1 }
+	w.smarts[5].smrt.props = { base = 1, stalker = 1 }		-- too far away
+	w.smarts[6].smrt.props = { base = 0, stalker = 1 }		-- no base
+	w.smarts[1].smrt.props = { freedom = 5 }
+	w.squad(10, 4, "freedom", 3) w.squad(11, 4, "stalker", 9)	-- the named place attracts no loners
+	w.squad(12, 5, "freedom", 9) w.squad(13, 6, "stalker", 9)
+	w.info("ui_pda") w.frames()
+	T.eq(w.log, nil)
+	T.eq(table.concat(w.patches, " "), "ui_mm_faction_freedom")
+end)
+
+T.test("Radar and the Red Forest: only the psi-proof factions until the Brain Scorcher is off", function()
+	local w = setup()
+	w.env.alife = function() return { level_name = function() return "l10_radar" end } end
+	w.smarts[1].smrt.m_game_vertex_id = 1
+	w.smarts[1].smrt.props = { all = 1 }
+	w.squad(10, 1, "stalker", 5) w.squad(11, 1, "monolith", 2) w.squad(12, 1, "greh", 1)
+	w.env.has_alife_info = function() return false end
+	T.eq(table.concat(w.env.factions_at(1), " "), "monolith greh")
+	w.env.has_alife_info = function(info) return info == "bar_deactivate_radar_done" end
+	T.eq(table.concat(w.env.factions_at(1), " "), "stalker monolith greh")
 end)
 
 T.test("only visited places hides names and patches of the others", function()

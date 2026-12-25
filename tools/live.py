@@ -13,7 +13,7 @@ SRC, LIVE = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'live')
 OUT, MANIFEST = os.path.join(LIVE, 'gamedata'), os.path.join(LIVE, 'manifest.json')
 
 CURSOR = '63 Cursor white_green_32'
-LEFT_OUT = ('65 ',                                  # Waypoint and Map Pins: hidden from the installer since 2.8.2
+LEFT_OUT = ('65 ',                                  # Waypoint and Map Pins: an installer option Expand's install doesn't have
             '81 ', '82 ', '84 ', '87 ',             # Fatal Error icons: Expand has 1x1 with tier, HD (83, 86)
             '92 ', '93 ', '94 ', '95 ', '96 ', '97 ')
 # (later part, earlier part) that may have another version of the same file; the later one wins

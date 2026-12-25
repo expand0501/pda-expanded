@@ -7,7 +7,7 @@
 		<texture>ui_mm_faction_stalker</texture>
 	</patch>
 	<!-- Pop-up of a level (pdax_level_info.script), which sets its height and places the rows -->
-	<info x="0" y="0" width="240" height="60" stretch="1">
+	<info x="0" y="0" width="240" height="64" stretch="1">
 		<texture>ui_icons_PDA_tooltips</texture>
 	</info>
 	<info_title x="10" y="10" width="220" height="18">

@@ -1,5 +1,6 @@
 -- PDA Expanded by Expand: Better Taskboard, distance to a task's target
--- The way the player walks: straight lines inside a level, and from level to level through its transitions. A straight
+-- The way the player walks: from level to level through the transitions they have unlocked, and inside a level the
+-- straight line times WALK, because paths bend. A transition adds the gap between the two levels on the map. A straight
 -- line on the global map is wrong: the game stores undergrounds and labs far from their entrances (X-18 is 1.1 km from
 -- its own door there). The transitions are the game's level changers, so levels changed by other mods work too.
 --
@@ -8,6 +9,11 @@
 
 local TAG = "[PdaxDistance]"
 local MOVE_LIMIT = 20 -- metres
+local MAX_AGE = 5000  -- ms: a route bought from a guide counts without a step
+-- Paths are longer than the straight line: 1.43 times (median) on the game graph NPCs walk on, all levels; from Rookie
+-- Village to the Army Warehouses 1.33 to 1.37
+local WALK = 1.5 -- Expand, 2026-12-25
+local LOCKED = 1000000 -- added for a transition the player hasn't unlocked: used only when there is no other way
 local sqrt, floor, huge = math.sqrt, math.floor, math.huge
 
 -- Call of Pripyat's guide jumps, still in the spawn file but without a transition the player can use. Counted, they
@@ -23,17 +29,76 @@ local LEFTOVERS = {
 	pripyat_level_changer_0000 = true,
 }
 
-local changers = {} -- [id] = { from, x, y, z, to, x, y, z }, from and to are game vertices
-local nodes         -- both ends of every changer: { level, x, y, z, other end, distance from the player }
+-- Metres between the two ends of a transition on the game's global map, where levels lie apart: measured on the map
+-- picture, 3.64 m to a unit of global_rect (docs/notes.md, "Distance to a task"). Undergrounds and labs: LAB_GAP.
+local GAPS = {
+	jupiter_to_red_forest_level_changer = 470, red_level_changer_to_jupiter = 450,
+	jupiter_level_changer_to_soc_pripyat = 820, pri_level_changer_to_jupiter = 830,
+	jupiter_to_zaton = 250, zaton_to_jupiter = 260,
+	mar_level_changer_to_escape_1 = 290, mar_level_changer_to_escape_2 = 250, esc_level_changer_to_marsh_1 = 300, esc_level_changer_to_marsh_2 = 240,
+	agr_level_changer_to_marsh_1 = 590, mar_level_changer_to_agroprom_1 = 570,
+	esc_level_changer_to_darkscape_1 = 630, ds_level_changer_to_escape = 650,
+	val_level_changer_to_darkscape = 630, ds_level_changer_to_darkvalley = 600,
+	val_level_changer_to_tc = 320, tc_level_changer_to_darkvalley = 330,
+	bar_level_changer_to_tc = 1090, tc_level_changer_to_bar = 1050,
+	tc_level_changer_to_military = 1550, mil_level_changer_to_tc = 1240,
+	gar_level_changer_to_escape_1 = 430, gar_level_changer_to_escape_2 = 810, esc_level_changer_to_garbage_1 = 430, esc_level_changer_to_garbage_2 = 760,
+	pol_level_changer_to_escape_1 = 340, esc_level_changer_to_pole_1 = 330,
+	gar_level_changer_to_agroprom_1 = 400, gar_level_changer_to_agroprom_2 = 300, agr_level_changer_to_garbage_1 = 400, agr_level_changer_to_garbage_2 = 310,
+	gar_level_changer_to_darkvalley_1 = 690, gar_level_changer_to_darkvalley_2 = 670, val_level_changer_to_garbage_1 = 690, val_level_changer_to_garbage_2 = 670,
+	gar_level_changer_to_bar_1 = 520, bar_level_changer_to_garbage_01 = 520,
+	gar_level_changer_to_rostok_1 = 700, ros_level_changer_to_garbage_1 = 730,
+	yan_level_changer_to_agroprom_1 = 520, agr_level_changer_to_yantar_1 = 550,
+	val_level_changer_to_pole_1 = 830, pol_level_changer_to_val = 830,
+	ros_level_changer_to_bar_1 = 10, bar_level_changer_to_rostok_01 = 10,
+	bar_level_changer_to_military_01 = 450, mil_level_changer_to_bar_1 = 420,
+	yan_level_changer_to_rostok_1 = 520, ros_level_changer_to_yantar_1 = 510,
+	cit_level_changer_to_military = 990, mil_level_changer_to_dead_city_1 = 990,
+	rad_level_changer_to_military_01 = 620, mil_level_changer_to_radar_1 = 600,
+	mil_level_changer_to_red_1 = 910, red_level_changer_to_military_1 = 910,
+	yan_level_changer_to_dead_city_1 = 660, cit_level_changer_to_yantar = 650,
+	lim_level_changer_to_dead_city = 990, cit_level_changer_to_limansk = 990,
+	lim_level_changer_to_red_forest = 420, red_level_changer_to_limansk = 430,
+	lim_level_changer_to_hospital = 700, katacomb_level_changer_to_limansk = 740,
+	rad_level_changer_to_red_forest = 790, red_level_changer_to_radar_1 = 770,
+	rad_level_changer_to_pripyat_01 = 520, pri_level_changer_to_radar = 520,
+	katacomb_level_changer_to_aes_1 = 2160, aes2_level_changer_to_hospital = 2170,
+	pri_level_changer_to_stancia = 1430, aes_level_changer_to_pripyat = 1440,
+	cop_pripyat_level_changer_to_soc_pripyat = 160, pri_level_changer_to_cop_pripyat = 160,
+	aes2_level_changer_to_aes1 = 130, aes_level_changer_to_aes2 = 120,
+	zaton_level_changer_to_stancia_1 = 880, aes_level_changer_to_zaton = 890,
+	aes2_level_changer_to_gen = 1130, gen_level_changer_to_aes2 = 1150,
+}
+local NEW_GAP = 150 -- a transition added by a mod
+local LAB_GAP = 30  -- into, out of or between undergrounds
+
+-- Offers that name their place only in the conversation: New Tasks (iTheon), level and spot of the first stage
+local PLACES = {
+	esc_m_trader_task_new_tasks_addon_dead_night = { "k01_darkscape", -226.6, 4.5, -317.2 },
+	mil_smart_terrain_7_7_freedom_leader_stalker_task_skyfall = { "l03_agroprom", -177.2, 5.1, -179.6 },
+	bar_dolg_general_petrenko_stalker_task_hold_the_ground = { "l02_garbage", smart = "gar_smart_terrain_6_3" },
+	cit_killers_merc_trader_stalker_task_no_step_back = { "l10_limansk", 25.7, -7, 1.8 },
+	zat_a2_stalker_barmen_task_mirage = { "zaton", -351, 40, -333.8 },
+	jup_b220_trapper_task_big_game = { "jupiter", smart = "jup_sim_2" },
+	bar_informator_mlr_task_the_living_fire = { "l02_garbage", 258.3, 1.5, 115.1 },
+	bar_visitors_barman_stalker_trader_task_baba_yaga = { "l02_garbage", 106.5, 0, -121 },
+	mar_smart_terrain_base_stalker_leader_marsh_task_house_of_horrors = { "k00_marsh", 42.4, 2.9, -240.3 },
+	task_mystery_of_the_swamps = { "l07_military", 104.9, -11.6, 166.1 },
+	bar_dolg_leader_task_urgent_orders = { "l08_yantar", smart = "yan_smart_terrain_6_4" },
+	agr_smart_terrain_1_6_near_2_military_colonel_kovalski_task_urgent_orders = { "l08_yantar", smart = "yan_smart_terrain_6_4" },
+}
+
+local changers = {} -- [id] = { from, x, y, z, to, x, y, z, name }, from and to are game vertices
+local nodes         -- both ends of every changer: { level, x, y, z, other end, distance from the player, way through }
 local by_level      -- [level id] = list of its nodes
 local level_ids     -- [level name] = level id
-local origin        -- { level, x, y, z } the distances in nodes are for
+local origin        -- { level, x, y, z, time } the distances in nodes are for
 
 local function on_register(se_obj, type_name)
 	if type_name ~= "se_level_changer" or LEFTOVERS[se_obj:name()] then return end
 	local a, b = se_obj.position, se_obj.dest_position
 	if not (a and b) then return end
-	changers[se_obj.id] = { se_obj.m_game_vertex_id, a.x, a.y, a.z, se_obj.dest_game_vertex_id, b.x, b.y, b.z }
+	changers[se_obj.id] = { se_obj.m_game_vertex_id, a.x, a.y, a.z, se_obj.dest_game_vertex_id, b.x, b.y, b.z, se_obj:name() }
 	nodes = nil
 end
 
@@ -61,12 +126,18 @@ local function add_node(level_id, x, y, z)
 	return node
 end
 
+-- The game's own mark of a level under the sky (level_weathers)
+local function is_outdoor(level_id)
+	return game_ini():r_string_ex(alife():level_name(level_id), "weathers") == "atmosfear"
+end
+
 local function build()
 	nodes, by_level, level_ids, origin = {}, {}, {}, nil
 	for _, c in pairs(changers) do
 		local from, to = level_of(c[1]), level_of(c[5])
 		if from and to then
 			local a, b = add_node(from, c[2], c[3], c[4]), add_node(to, c[6], c[7], c[8])
+			a.gap = is_outdoor(from) and is_outdoor(to) and (GAPS[c[9]] or NEW_GAP) or LAB_GAP
 			a.other, b.other = b, a -- walked both ways: some ways back have no changer of their own
 		end
 	end
@@ -80,12 +151,29 @@ local function between(a, x, y, z)
 	return sqrt(dx * dx + dy * dy + dz * dz)
 end
 
+local function walk(a, x, y, z)
+	return between(a, x, y, z) * WALK
+end
+
+-- False only for a route the game knows and the player hasn't unlocked (labs' inner doors and the like have none)
+local function is_open(a, b)
+	if alife_storage_manager.get_state().opened_routes then return true end
+	local sim = alife()
+	local from, to = txr_routes.get_map(sim:level_name(a)), txr_routes.get_map(sim:level_name(b))
+	return txr_routes.is_route_discovered(from, to) ~= false
+end
+
 -- Dijkstra from the player to every transition
 local function search(level_id, x, y, z)
+	for i = 1, #nodes, 2 do -- both ends of a changer are neighbours in the list
+		local a, b = nodes[i], nodes[i + 1]
+		a.step = a.gap + (is_open(a.level, b.level) and 0 or LOCKED)
+		b.step = a.step
+	end
 	for i = 1, #nodes do
 		local n = nodes[i]
 		n.done = false
-		n.dist = n.level == level_id and between(n, x, y, z) or huge
+		n.dist = n.level == level_id and walk(n, x, y, z) or huge
 	end
 	while true do
 		local best
@@ -95,12 +183,13 @@ local function search(level_id, x, y, z)
 		end
 		if not best then break end
 		best.done = true
-		if best.dist < best.other.dist then best.other.dist = best.dist end
+		local through = best.dist + best.step
+		if through < best.other.dist then best.other.dist = through end
 		local list = by_level[best.level]
 		for i = 1, #list do
 			local n = list[i]
 			if not n.done then
-				local d = best.dist + between(n, best.x, best.y, best.z)
+				local d = best.dist + walk(n, best.x, best.y, best.z)
 				if d < n.dist then n.dist = d end
 			end
 		end
@@ -113,22 +202,24 @@ local function prepare()
 	local pos = actor and sim and actor:position()
 	if not pos then return false end
 	if not nodes then build() end
-	local level_id = sim:level_id()
-	if not (origin and origin.level == level_id and between(origin, pos.x, pos.y, pos.z) < MOVE_LIMIT) then
-		origin = { level = level_id, x = pos.x, y = pos.y, z = pos.z }
+	local level_id, now = sim:level_id(), time_global()
+	if not (origin and origin.level == level_id and now - origin.time < MAX_AGE and between(origin, pos.x, pos.y, pos.z) < MOVE_LIMIT) then
+		origin = { level = level_id, x = pos.x, y = pos.y, z = pos.z, time = now }
 		search(level_id, pos.x, pos.y, pos.z)
 	end
 	return true
 end
 
 local function to_point(level_id, x, y, z)
-	local best = level_id == origin.level and between(origin, x, y, z) or huge
+	-- the player's own level: the plain straight line, as every other distance the game shows there
+	if level_id == origin.level then return between(db.actor:position(), x, y, z) end
+	local best = huge
 	local list = by_level[level_id] or {}
 	for i = 1, #list do
-		local d = list[i].dist + between(list[i], x, y, z)
+		local d = list[i].dist + walk(list[i], x, y, z)
 		if d < best then best = d end
 	end
-	return best < huge and best or nil
+	return best < huge and best % LOCKED or nil
 end
 
 -- Only the level is known: the average way to its transitions stands for "somewhere there"
@@ -136,7 +227,7 @@ local function to_level(level_id)
 	local list, sum, count = by_level[level_id] or {}, 0, 0
 	for i = 1, #list do
 		if list[i].dist < huge then
-			sum, count = sum + list[i].dist, count + 1
+			sum, count = sum + list[i].dist % LOCKED, count + 1
 		end
 	end
 	return count > 0 and sum / count or nil
@@ -150,9 +241,30 @@ local function find_level(name, location)
 	end
 end
 
--- Metres to the target of an offered task and whether it is only known to be on the player's own level.
+local function to_object(se_obj, level_id)
+	local obj = level.object_by_id(se_obj.id)
+	local pos = obj and obj:position() or se_obj.position
+	return pos and to_point(level_id, pos.x, pos.y, pos.z)
+end
+
+-- What to_task returns for a known spot
+local function found(metres, level_id)
+	return metres, level_id == origin.level and "near" or nil, alife():level_name(level_id)
+end
+
+-- The story object the task's "target" line points at. Not for tasks with a target function (their line is its argument).
+local function story_target(task)
+	if not task.target or task.target_functor or string.find(task.target, "%", 1, true) then return nil end
+	local id = task_functor.target_condlist(task.id, "target", task.target)
+	return id and id ~= task.giver_id and alife_object(id) or nil -- the giver is where the task ends, not where it leads
+end
+
+-- Metres to the target of an offered task, its place and its level's name. Place: "near" = a known spot on the player's own
+-- level, "level" = somewhere on the player's own level (0 metres, for sorting), nil = another level.
 -- location: the level name the card shows, for tasks that keep their target to themselves (nil: none).
-function to_task(task_id, location)
+-- task: { id, giver_id, target, target_functor }, the last two from the task's section.
+function to_task(task, location)
+	local task_id = task.id
 	if not (task_id and prepare()) then return nil end
 	local var = load_var(db.actor, task_id)
 	if type(var) ~= "table" then var = nil end
@@ -163,19 +275,36 @@ function to_task(task_id, location)
 	local level_id = se_obj and level_of(se_obj.m_game_vertex_id)
 	-- a saved target on another level than the card names belongs to an older offer
 	if level_id and (not shown or shown == level_id) then
-		local obj = level.object_by_id(id)
-		local pos = obj and obj:position() or se_obj.position
-		if pos then return to_point(level_id, pos.x, pos.y, pos.z), false end
+		return found(to_object(se_obj, level_id), level_id)
 	end
 
-	level_id = shown or find_level(var and var.lvl_target)
-	if not level_id then return nil end
-	if level_id == origin.level then return 0, true end
-	return to_level(level_id), false
+	local place = PLACES[task_id]
+	level_id = place and find_level(place[1])
+	if level_id then
+		se_obj = place.smart and SIMBOARD.smarts_by_names[place.smart]
+		if se_obj then return found(to_object(se_obj, level_id), level_id) end
+		if place[2] then return found(to_point(level_id, place[2], place[3], place[4]), level_id) end
+	end
+
+	level_id = level_id or shown or find_level(var and var.lvl_target) or find_level(task.target)
+	if not level_id then
+		se_obj = story_target(task)
+		level_id = se_obj and level_of(se_obj.m_game_vertex_id)
+		if not level_id then return nil end
+		return found(to_object(se_obj, level_id), level_id)
+	end
+	local level_name = alife():level_name(level_id)
+	if level_id == origin.level then return 0, "level", level_name end
+	return to_level(level_id), nil, level_name
 end
 
--- "~1.3 km", "<0.1 km"
-function text(metres)
+-- "~1.3 km", "<0.1 km"; on the player's own level "~400 m" (hundreds, rounded down; Expand), "near" below 100 m, nil when the spot is unknown
+function text(metres, place)
+	if place == "level" then return nil end
+	if place == "near" then
+		if metres < 100 then return game.translate_string("st_pdax_tb_here") end
+		return string.format("~%d %s", floor(metres / 100) * 100, game.translate_string("st_pdax_tb_m"))
+	end
 	local km = floor(metres / 100 + 0.5) / 10
 	local number = km < 0.1 and "<0.1" or string.format("~%.1f", km)
 	return number .. " " .. game.translate_string("st_pdax_tb_km")

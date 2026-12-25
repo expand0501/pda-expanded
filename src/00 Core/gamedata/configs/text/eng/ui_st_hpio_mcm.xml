@@ -21,6 +21,12 @@
 	<string id="ui_mcm_hpio_hide_disassembly_messages_desc">
 		<text>Hides the messages that list what you got (or that you got nothing) after taking a weapon, outfit, item or ammo apart. Warnings about a missing tool stay. Applies at once.</text>
 	</string>
+	<string id="ui_mcm_hpio_ude_overhear">
+		<text>UDE: overhear other factions</text>
+	</string>
+	<string id="ui_mcm_hpio_ude_overhear_desc">
+		<text>Half of the radio conversations that UDE adds come from other factions: those your PDA can show on the map (its model and, with Milspec PDA, the faction data you have collected). Off, or without Milspec PDA and Fatal Error: only your own faction talks.</text>
+	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Message portrait size</text>
 	</string>
@@ -97,13 +103,13 @@
 		<text>Kill target crosshair</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_desc">
-		<text>A scope crosshair over the face of a kill target on task cards.</text>
+		<text>Shows a kill target on task cards through a rifle scope: crosshair over the face, dark around it.</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_opacity">
 		<text>Crosshair opacity (%)</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_opacity_desc">
-		<text>How solid the crosshair is. Higher is easier to see and covers more of the face.</text>
+		<text>How solid the scope is. Higher: clearer crosshair and a darker picture around the scope.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom">
 		<text>Map zoom</text>
@@ -125,5 +131,17 @@
 	</string>
 	<string id="ui_mcm_hpio_credits">
 		<text>Credits: the HD maps of the installer are HD Map by Invertlook.</text>
+	</string>
+	<string id="ui_mcm_hpio_device_title">
+		<text>PDA and map</text>
+	</string>
+	<string id="ui_mcm_hpio_messages_title">
+		<text>Messages on the HUD</text>
+	</string>
+	<string id="ui_mcm_hpio_pictures_title">
+		<text>Task pictures</text>
+	</string>
+	<string id="ui_mcm_hpio_frames_title">
+		<text>Picture frames</text>
 	</string>
 </string_table>

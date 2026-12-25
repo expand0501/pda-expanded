@@ -1,39 +1,42 @@
--- PDA Expanded 2.14.4 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
+-- PDA Expanded 3.0.0 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
 -- Replaces the engine's pop-up with the level's name. Runs only while the PDA is open: the engine tells scripts neither the
--- zoom nor the level under the cursor, so both are read in every frame (Expand's OK, 2026-12-24).
+-- zoom nor the level under the cursor, so both are worked out here (Expand's OK, 2026-12-24).
+-- No level is named here: the list, the places on the map and the texts come from the game's own configs and simulation.
 
 local TAG = "[PDAX level info]"
 local WINDOW = "pdax_level_info"
 local DELAY = 500		-- ms the cursor rests on a level, as for the engine's pop-ups
-local MAX_ZOOM = 3		-- from here on the map shows the places (scale_min in modxml_pdax_map_labels)
+local CHECK = 50		-- ms between two looks at the map
 local CURSOR = 21		-- UI units between cursor and window, as for the engine's pop-ups
-local MARKER_HINT = 80		-- room for the engine's pop-up of a marker when both stand on the same side
 local PADDING = 10
 local MARKER = 15		-- half the size of a marker on the map, at most
 local PATCH_HEIGHT = 16
+local MIN_HEIGHT = 64		-- of the window: its frame needs that much, as for the engine's pop-ups
 local MAX_FACTIONS = 8
-local ANCHOR = "pdax_map_anchor"	-- modxml_pdax_map_labels
+local MAX_SPECIES = 3
+local ANCHOR, POINT = "pdax_map_anchor", "pdax_map_point"	-- modxml_pdax_map_labels
 
 -- What a PDA model tells: 1 = no amounts, no mutants; 2 = amounts and mutants; 3 = also which mutants. Others: 1.
+-- While mutants need the upgrade (MCM), it decides about them instead, on every model; which mutants still takes step 3.
 local STEPS = {
 	device_pda_0 = 1, device_pda_1 = 1, device_pda_getac = 1,
 	device_pda_2 = 2,
 	device_pda_3 = 3, device_pda_4 = 3, device_pda_milspec = 3, device_pda_new = 3,
 }
-local STASHES = { treasure = true, treasure_searched = true, treasure_unique = true }
+local STASHES = { "treasure", "treasure_searched", "treasure_unique" }		-- the game's spot types
 -- Mutants whose name in the encyclopedia differs from their species
 local SPECIES = { dog = "blind_dog", giant = "pseudogiant" }
+local VERMIN = { rat = true, tushkano = true }		-- they come in packs: counted, but never named as dominant (Expand)
 
 local opened = false
 local broken = false		-- an error was logged: off until the next load
-local enlarged = false		-- the map is a little larger than its smallest size, against the engine's pop-up
-local visible = false		-- our window may exist
 local hovered, since		-- level under the cursor, and since when
+local dismissed			-- level whose pop-up a right click has closed
+local next_check = 0
 local layout			-- the map's frame inside the PDA's map window
 local levels			-- rectangles of the levels, as parts of the global map
 local known			-- facts read once per PDA opening
 local xml
--- Only for engines without FindChild (Quark 1.5.5):
 local window			-- our window; kept no longer than the PDA is open, because the engine owns it
 local nudged			-- where the cursor was, see hide_engine_popup
 local anchors			-- one map spot per level, see map_from_anchors
@@ -91,14 +94,18 @@ local function read_tasks()
 	return counts
 end
 
--- The game removes the marker when the stash is emptied
+-- The game removes the marker when the stash is emptied. Its own list of filled stashes, because Quark 1.5.5 has no list of
+-- all markers; an entry is false when the stash is empty.
 local function read_stashes()
-	local counts, seen = {}, {}
-	if not level.map_get_all_object_spots then return counts end		-- missing in Quark 1.5.5
-	for _, spot in pairs(level.map_get_all_object_spots()) do
-		if STASHES[spot.spot_type] and not seen[spot.id] then
-			seen[spot.id] = true
-			add(counts, level_of(alife_object(spot.id)))
+	local counts = {}
+	for id, content in pairs(treasure_manager and treasure_manager.caches or {}) do
+		if content then
+			for _, spot in ipairs(STASHES) do
+				if level.map_has_object_spot(id, spot) ~= 0 then
+					add(counts, level_of(alife_object(id)))
+					break
+				end
+			end
 		end
 	end
 	return counts
@@ -107,8 +114,12 @@ end
 local function read_known()
 	local follow = get("patches_follow_pda")
 	local pda = db.actor:item_in_slot(8)
+	local step = follow and (pda and STEPS[pda:section()] or 1) or 3
+	local mutants = step > 1
+	if get("mutants_need_upgrade") then mutants = pdax_mutant_forecast.knows_mutants(pda) end
 	return {
-		step = follow and (pda and STEPS[pda:section()] or 1) or 3,
+		step = step,
+		mutants = mutants,
 		sees = pdax_map_labels.pda_rule(),
 		squads = read_squads(),
 		tasks = read_tasks(),
@@ -137,11 +148,12 @@ local function count_squads(lvl)
 				for member in squad:squad_members() do
 					local se_obj = known.step == 3 and alife_object(member.id)
 					local kind = se_obj and ini_sys:r_string_ex(se_obj:section_name(), "species")
-					if kind then species[kind] = (species[kind] or 0) + 1 end
+					if kind and not VERMIN[kind] then species[kind] = (species[kind] or 0) + 1 end
 				end
 			else
 				local community = pdax_map_labels.squad_community(squad)
-				if community and pdax_news_header.has_patch(community) and (not known.sees or known.sees(community)) then
+				if community and pdax_news_header.has_patch(community) and pdax_map_labels.can_live(community, lvl)
+					and (not known.sees or known.sees(community)) then
 					people[community] = (people[community] or 0) + squad:npc_count()
 				end
 			end
@@ -150,11 +162,11 @@ local function count_squads(lvl)
 	return people, species, mutants
 end
 
-local function two_most_common(species)
+local function most_common(species)
 	local names = {}
 	for _, kind in ipairs(by_count(species)) do
 		local key = "encyclopedia_mutants_" .. (SPECIES[kind] or kind)
-		if #names < 2 and tr(key) ~= key then names[#names + 1] = tr(key) end
+		if #names < MAX_SPECIES and tr(key) ~= key then names[#names + 1] = tr(key) end
 	end
 	return names
 end
@@ -175,9 +187,9 @@ function rows_of(lvl)
 			row(tr(community) .. (known.step > 1 and ": " .. word(people[community], PEOPLE) or ""), community)
 		end
 	end
-	if known.step > 1 and mutants > 0 then
+	if known.mutants and mutants > 0 then
 		row(tr("pdax_li_mutants") .. ": " .. word(mutants, MUTANTS))
-		local names = two_most_common(species)
+		local names = most_common(species)
 		if #names > 0 then row(tr(#names > 1 and "pdax_li_species" or "pdax_li_species_one") .. ": " .. table.concat(names, ", ")) end
 	end
 	known.rows[lvl] = rows
@@ -221,40 +233,28 @@ local function read_levels()
 	return list
 end
 
--- The level at a point of the global map (0-1); of overlapping ones the smallest
-function level_at(list, x, y)
-	local best, best_area
+-- The level at a point of the global map (0-1). The rectangles of neighbours overlap (Cordon / Meadow): then the level counts
+-- that has the nearest place. distance(name): from the cursor to that place.
+function level_at(list, x, y, distance)
+	local found = {}
 	for _, l in ipairs(list) do
-		if x >= l.x1 and x <= l.x2 and y >= l.y1 and y <= l.y2 then
-			local area = (l.x2 - l.x1) * (l.y2 - l.y1)
-			if not best or area < best_area then best, best_area = l.name, area end
-		end
+		if x >= l.x1 and x <= l.x2 and y >= l.y1 and y <= l.y2 then found[#found + 1] = l.name end
+	end
+	if #found < 2 then return found[1] end
+	local best, best_distance
+	for _, name in ipairs(found) do
+		local d = distance(name)
+		if not best or d < best_distance then best, best_distance = name, d end
 	end
 	return best
 end
 
--- The engine shows its pop-up only at exactly the smallest zoom (UIMap.cpp, difference below 0.001). A map 0.3 % larger
--- has none. The size is always counted from the smallest one, so it can't creep.
-local function resize_map(map, suppress)
-	local w, h = map:GetWidth(), map:GetHeight()
-	local smallest = math.max(layout.w, layout.h * w / h)
-	local target
-	if suppress and w < smallest * 1.002 then
-		target, enlarged = smallest * 1.003, true
-	elseif not suppress and enlarged then
-		enlarged = false
-		if w < smallest * 1.004 then target = smallest end
-	end
-	if target then map:SetWndSize(vector2():set(target, target * h / w)) end
-end
-
 local function remove_window(dialog)
-	if not visible then return end
-	visible = false
+	if not window then return end
 	local wnd = window
-	if dialog.FindChild then wnd = dialog:FindChild(WINDOW) end
 	window = nil
-	if wnd then dialog:DetachChild(wnd) end		-- the engine deletes it: it was made by CScriptXmlInit
+	if dialog.FindChild and not dialog:FindChild(WINDOW) then return end		-- the engine made the PDA anew, ours went with it
+	dialog:DetachChild(wnd)		-- the engine deletes it: it was made by CScriptXmlInit
 end
 
 local function make_window(dialog, lvl)
@@ -263,8 +263,8 @@ local function make_window(dialog, lvl)
 		xml = CScriptXmlInit()
 		xml:ParseFile("pdax_map_labels.xml")
 	end
-	visible = true
-	local wnd = xml:InitStatic("info", dialog)
+	local wnd = xml:InitFrame("info", dialog)		-- drawn like the engine's pop-ups
+	window = wnd		-- known at once, so an error below leaves nothing behind
 	wnd:SetWindowName(WINDOW)
 	local title = xml:InitTextWnd("info_title", wnd)
 	title:SetText(tr(lvl))
@@ -287,27 +287,53 @@ local function make_window(dialog, lvl)
 		text:AdjustHeightToText()
 		y = y + math.max(text:GetHeight(), PATCH_HEIGHT) + 2
 	end
-	wnd:SetWndSize(vector2():set(wnd:GetWidth(), y + PADDING))
-	return wnd
+	wnd:SetWndSize(vector2():set(wnd:GetWidth(), math.max(MIN_HEIGHT, y + PADDING)))
 end
 
--- Beside the cursor on the side where the engine puts no pop-up of a marker, if there is room
+-- Always at the cursor. The engine puts the pop-up of a marker towards the middle of the map; ours goes to the other side, or
+-- at the edge above / below that one. Only where neither has room the two may overlap.
 function place_window(cx, cy, w, h, frame)
 	local left_half, top_half = cx - frame.x < frame.w / 2 - CURSOR, cy - frame.y < frame.h / 2 - CURSOR
 	local left, right = cx - CURSOR - w, cx + CURSOR
-	local x, room = right, 0
-	if left_half and left >= frame.x then x = left
-	elseif left_half then room = MARKER_HINT
-	elseif right + w > frame.x + frame.w then x, room = left, MARKER_HINT end
-	local y = top_half and cy + CURSOR + room or cy - CURSOR - room - h
+	local above, below = cy - CURSOR - h, cy + CURSOR
+	local x, y = left_half and left or right, top_half and below or above
+	if x < frame.x or x + w > frame.x + frame.w then
+		x = left_half and right or left
+		local other = top_half and above or below
+		if other >= frame.y and other + h <= frame.y + frame.h then y = other end
+	end
 	return x, math.max(frame.y, math.min(y, frame.y + frame.h - h))
 end
 
 local rect = Frect()
 
--- Without FindChild the map is found by its spots. One invisible spot per level: its absolute position minus its position on
--- the level's map is the corner of that map, which lies at global_rect * zoom on the global map. Two corners give the zoom.
+-- The map is found by our spots on it, on every engine (Quark 1.5.5 has no FindChild to reach its window). One invisible spot
+-- per level: its absolute position minus its position on the level's map is the corner of that map, which lies at
+-- global_rect * zoom on the global map. Two corners give the zoom.
 -- The spots are larger than the map and also keep the engine's pop-up away: see hide_engine_popup.
+local function overlapped(lvl)
+	local own
+	for _, l in ipairs(levels) do if l.name == lvl then own = l end end
+	for _, l in ipairs(levels) do
+		if l ~= own and l.x1 < own.x2 and l.x2 > own.x1 and l.y1 < own.y2 and l.y2 > own.y1 then return true end
+	end
+	return false
+end
+
+-- A second, tiny spot on a level that overlaps another one: two places give the scale of the level's own map
+local function add_point(places, first)
+	local best, best_span
+	for _, place in ipairs(places) do
+		local span = math.min(math.abs(place.x - first.x), math.abs(place.z - first.z))
+		if span > 1 and (not best or span > best_span) then best, best_span = place, span end
+	end
+	if not best then return end
+	level.map_add_object_spot(best.id, POINT, "disable_hint")
+	local spot = level.map_get_object_spot_static(best.id, POINT)
+	if spot then spot:Enable(false) end
+	return best
+end
+
 local function add_anchors()
 	anchors = {}
 	local sum = {}
@@ -326,18 +352,22 @@ local function add_anchors()
 		for _, place in ipairs(s) do
 			local dx, dz = place.x - s.x / #s, place.z - s.z / #s
 			local distance = dx * dx + dz * dz
-			if not best_distance or distance < best_distance then best, best_distance = place.id, distance end
+			if not best_distance or distance < best_distance then best, best_distance = place, distance end
 		end
-		level.map_add_object_spot(best, ANCHOR, "disable_hint")
-		local spot = level.map_get_object_spot_static(best, ANCHOR)
+		level.map_add_object_spot(best.id, ANCHOR, "disable_hint")
+		local spot = level.map_get_object_spot_static(best.id, ANCHOR)
 		if spot then spot:Enable(false) end		-- clicks go through to the map and the markers
-		anchors[#anchors + 1] = { id = best, corner = levels.corners[lvl] }
+		local anchor = { id = best.id, corner = levels.corners[lvl], name = lvl, place = best, places = s }
+		anchors[#anchors + 1] = anchor		-- before the point: remove_anchors must know it if that fails
+		anchor.point = overlapped(lvl) and add_point(s, best) or nil
 	end
 end
 
 local function remove_anchors()
 	for _, anchor in ipairs(anchors or {}) do
 		if level.map_has_object_spot(anchor.id, ANCHOR) ~= 0 then level.map_remove_object_spot(anchor.id, ANCHOR) end
+		local point = anchor.point
+		if point and level.map_has_object_spot(point.id, POINT) ~= 0 then level.map_remove_object_spot(point.id, POINT) end
 	end
 	anchors = nil
 end
@@ -391,13 +421,31 @@ local function map_from_anchors()
 	return any.left - any.corner.x * zoom_x, any.top - any.corner.y * zoom_y, levels.width * zoom_x, levels.height * zoom_y
 end
 
+-- From the cursor to the nearest place of a level, squared, in UI units; without a point only its one known place counts
+local function distance_to(lvl, cursor)
+	local nearest = math.huge
+	for _, a in ipairs(anchors) do
+		if a.name == lvl and a.seen then
+			local point = a.point and level.map_get_object_spot_static(a.point.id, POINT)
+			local pos = point and point:GetWndPos()
+			local scale_x = pos and (a.left + pos.x - a.x) / (a.point.x - a.place.x) or 0
+			local scale_z = pos and (a.top + pos.y - a.y) / (a.point.z - a.place.z) or 0
+			for _, place in ipairs(pos and a.places or { a.place }) do
+				local dx = a.x + (place.x - a.place.x) * scale_x - cursor.x
+				local dy = a.y + (place.z - a.place.z) * scale_z - cursor.y
+				nearest = math.min(nearest, dx * dx + dy * dy)
+			end
+		end
+	end
+	return nearest
+end
+
 local function put_cursor_back()
 	if nudged then SetCursorPosition(nudged) end
 	nudged = nil
 end
 
--- Without FindChild the map's size can't be changed to keep the engine's pop-up with the level's name away, and that one is
--- drawn over ours. But it belongs to one window at a time: a marker under the cursor takes it before the level does (map_spot.cpp,
+-- The engine draws its pop-up with the level's name over everything, ours included. But it belongs to one window at a time: a marker under the cursor takes it before the level does (map_spot.cpp,
 -- UIMapWnd.cpp), and one with "disable_hint" shows nothing. Markers of the game stand higher and still take it from our spots.
 -- The level under the cursor when the spots come was there first, so the cursor leaves the map for that one frame.
 local function hide_engine_popup(cursor)
@@ -432,72 +480,61 @@ local function wrap_marker_menu()
 	end
 end
 
-local function map_box(map)
-	if not map then return map_from_anchors() end
-	map:GetAbsoluteRect(rect)
-	return rect.x1, rect.y1, map:GetWidth(), map:GetHeight()
-end
-
-local function level_under_cursor(dialog, cursor, left, top, w, h)
-	if not left or h / levels.height >= MAX_ZOOM then return end
+-- Only on the fully zoomed out map, as the engine's pop-up (Expand)
+local function level_under_cursor(dialog, cursor)
+	local left, top, w, h = map_from_anchors()
+	if not left or w > math.max(layout.w, layout.h * w / h) * 1.01 then return end
 	dialog:GetAbsoluteRect(rect)
 	local x, y = cursor.x - rect.x1 - layout.x, cursor.y - rect.y1 - layout.y
 	if x < 0 or y < 0 or x > layout.w or y > layout.h then return end
-	return level_at(levels, (cursor.x - left) / w, (cursor.y - top) / h)
+	return level_at(levels, (cursor.x - left) / w, (cursor.y - top) / h, function(name) return distance_to(name, cursor) end)
 end
 
--- The PDA's map window and the global map, nil on other pages. Asked for in every frame: the engine makes both anew, for
--- example when the language changes. Without FindChild: the window only. The level maps are named "map" too; the global map is the first one.
+-- The PDA's window with the map, nil on other pages. Asked for in every frame: the engine makes it anew, for example when
+-- the language changes.
 local function map_window()
 	local pda = ActorMenu.get_pda_menu()
 	local dialog = pda and pda:GetActiveSection() == "eptTasks" and pda:GetActiveDialog()
-	if dialog and not dialog.FindChild then
-		if dialog:IsShown() then return dialog end
-		return
-	end
-	local map = dialog and dialog:IsShown() and dialog:FindChild("map")
-	if map and map:IsShown() and map:GetWidth() > 0 and map:GetHeight() > 0 then return dialog, map end
+	return dialog and dialog:IsShown() and dialog or nil
 end
 
 local function show(dialog, cursor)
-	local wnd
-	if dialog.FindChild then
-		wnd = visible and dialog:FindChild(WINDOW) or make_window(dialog, hovered)
-	else
-		window = window or make_window(dialog, hovered)
-		wnd = window
-	end
+	if not window then make_window(dialog, hovered) end
 	dialog:GetAbsoluteRect(rect)
-	local cx, cy, w, h = cursor.x - rect.x1, cursor.y - rect.y1, wnd:GetWidth(), wnd:GetHeight()
-	wnd:SetWndPos(vector2():set(place_window(cx, cy, w, h, layout)))
+	local cx, cy = cursor.x - rect.x1, cursor.y - rect.y1
+	window:SetWndPos(vector2():set(place_window(cx, cy, window:GetWidth(), window:GetHeight(), layout)))
+end
+
+-- What is under the cursor now; false = the cursor is away for one frame (hide_engine_popup)
+local function look(dialog, cursor, now)
+	local info = get("level_info")
+	if not (info or get("area_names")) then remove_anchors()
+	elseif hide_engine_popup(cursor) then return false end
+	local lvl = info and level_under_cursor(dialog, cursor) or nil
+	if lvl ~= dismissed then dismissed = nil end
+	if dismissed then lvl = nil end
+	if lvl ~= hovered then
+		remove_window(dialog)
+		hovered, since = lvl, now
+	end
+	return true
 end
 
 local function update()
-	local dialog, map = map_window()
+	local dialog = map_window()
 	if not dialog then
 		put_cursor_back()
 		hovered = nil
 		return
 	end
-	local info = get("level_info")
-	local suppress = info or get("area_names")
-	if map then resize_map(map, suppress)
-	elseif not suppress then remove_anchors()
-	elseif hide_engine_popup(GetCursorPosition()) then return end
-	local cursor = info and GetCursorPosition()
-	local left, top, w, h
-	if cursor then left, top, w, h = map_box(map) end
-	local lvl = cursor and level_under_cursor(dialog, cursor, left, top, w, h)
-	-- shortcut: without FindChild the pop-up also stays while the map's right click menu is open
-	local menu = lvl and map and dialog:FindChild("property_box")
-	if menu and menu:IsShown() then lvl = nil end
-	if lvl ~= hovered or not lvl then
-		remove_window(dialog)
-		if lvl ~= hovered then hovered, since = lvl, time_global() end
+	if not hovered then remove_window(dialog) end		-- one left by another page
+	local cursor, now = GetCursorPosition(), time_global()
+	if nudged or now >= next_check then
+		next_check = now + CHECK
+		if not look(dialog, cursor, now) then return end
+		cursor = GetCursorPosition()
 	end
-	if lvl and time_global() - since >= DELAY then
-		show(dialog, cursor)
-	end
+	if hovered and now - since >= DELAY then show(dialog, cursor) end
 end
 
 -- true = finished
@@ -519,8 +556,7 @@ local function start()
 		levels = levels or read_levels()
 	end)
 	if not ok then return fail(err) end
-	opened, known, hovered = true, nil, nil
-	visible = true		-- one left by an earlier session or page is removed first
+	opened, known, hovered, dismissed, next_check = true, nil, nil, nil, 0
 	AddUniqueCall(frame)
 end
 
@@ -546,8 +582,11 @@ end
 function on_game_start()
 	wrap_marker_menu()
 	RegisterScriptCallback("actor_on_info_callback", on_info)
+	RegisterScriptCallback("on_map_right_click", function()
+		dismissed = hovered		-- a menu may open at the cursor: no pop-up over it
+	end)
 	RegisterScriptCallback("mcm_option_change", function()
-		known, hovered = nil, nil
+		known, hovered, next_check = nil, nil, 0
 	end)
 	RegisterScriptCallback("actor_on_net_destroy", function()
 		anchors = nil		-- the level takes its spots with it

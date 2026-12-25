@@ -8,7 +8,7 @@
 		<text>Better Taskboard</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_scanning_range">
-		<text>Scanning range</text>
+		<text>Scanning range, m</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_taskboard_key">
 		<text>Taskboard PDA shortcut</text>
@@ -46,5 +46,47 @@
 	</string>
 	<string id="ui_mcm_pda_taskboard_credits">
 		<text>Better Taskboard by Expand. Based on PDA Taskboard Redesign by 1xaxa.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_variants_title">
+		<text>Choice of targets</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_title">
+		<text>Background refresh and debugging</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_scanning_range_desc">
+		<text>The board lists the tasks of friendly and neutral people within this many meters of you. Higher: more tasks, but each refresh takes longer.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_taskboard_key_desc">
+		<text>Opens the PDA on the task board, or closes an open PDA. Needs a PDA in its slot. Does nothing in the inventory, a trade or a dialog.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_companions_give_tasks_desc">
+		<text>On: the board also lists tasks from your companions. Off: only from other people nearby.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_show_reward_desc">
+		<text>Shows the expected payment on each task card. It is an estimate; the final sum can differ. "Unknown" means the task does not tell.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_bounty_variant_count_desc">
+		<text>How many targets a bounty task can offer. With more than one, arrows on the card switch between them before you accept. 1 = no choice.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_stash_variant_count_desc">
+		<text>How many stashes a "find the stash" task can offer. With more than one, arrows on the card switch between them before you accept. 1 = no choice.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_refresh_desc">
+		<text>On: the board is prepared in small steps while the game runs on, so opening it does not freeze the game. Off: everything at once, ready sooner but with a possible freeze. The four sliders below work only when this is on.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_step_delay_ms_desc">
+		<text>Pause between two steps, in milliseconds. Higher: smoother game, but the tasks appear later.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_budget_ms_desc">
+		<text>When a step has taken this many milliseconds, the rest waits for the next step. Lower: smoother game, but the tasks appear later.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_npc_per_tick_desc">
+		<text>How many people one step asks for tasks, at most. Higher: the board is ready sooner, but the game may stutter.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_tasks_per_tick_desc">
+		<text>How many task cards one step prepares, at most. Higher: the board is ready sooner, but the game may stutter.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_debug_mode_desc">
+		<text>Shows refresh times and counters on the task board. Only for bug reports.</text>
 	</string>
 </string_table>

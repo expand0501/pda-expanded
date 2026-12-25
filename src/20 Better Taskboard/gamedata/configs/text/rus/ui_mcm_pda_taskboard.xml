@@ -8,7 +8,7 @@
 		<text>Better Taskboard: доска заданий</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_scanning_range">
-		<text>Радиус сканирования</text>
+		<text>Радиус сканирования, м</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_taskboard_key">
 		<text>Открыть "Объявления" в КПК</text>
@@ -46,5 +46,47 @@
 	</string>
 	<string id="ui_mcm_pda_taskboard_credits">
 		<text>Better Taskboard от Expand. Основано на PDA Taskboard Redesign от 1xaxa.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_variants_title">
+		<text>Выбор цели</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_title">
+		<text>Фоновое обновление и отладка</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_scanning_range_desc">
+		<text>На доске видны задания дружественных и нейтральных людей не дальше этого расстояния от вас, в метрах. Больше: заданий больше, но каждое обновление дольше.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_taskboard_key_desc">
+		<text>Открывает КПК на доске заданий или закрывает открытый КПК. КПК должен быть в своём слоте. В инвентаре, торговле и диалоге не действует.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_companions_give_tasks_desc">
+		<text>Вкл.: на доске есть и задания ваших напарников. Выкл.: только других людей поблизости.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_show_reward_desc">
+		<text>Показывает ожидаемую оплату на каждой карточке задания. Это оценка, итоговая сумма может отличаться. "Неизвестно": задание её не сообщает.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_bounty_variant_count_desc">
+		<text>Сколько целей может предложить задание на охоту за человеком. Если их больше одной, до принятия задания их переключают стрелки на карточке. 1 = без выбора.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_stash_variant_count_desc">
+		<text>Сколько тайников может предложить задание на поиск тайника. Если их больше одного, до принятия задания их переключают стрелки на карточке. 1 = без выбора.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_refresh_desc">
+		<text>Вкл.: доска готовится небольшими шагами, пока игра идёт, поэтому открытие не вызывает зависания. Выкл.: всё сразу, задания готовы раньше, но игра может замереть. Четыре ползунка ниже работают, только когда включено.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_step_delay_ms_desc">
+		<text>Пауза между двумя шагами, в миллисекундах. Больше: игра плавнее, но задания появляются позже.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_budget_ms_desc">
+		<text>Когда шаг занял столько миллисекунд, остальное ждёт следующего шага. Меньше: игра плавнее, но задания появляются позже.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_npc_per_tick_desc">
+		<text>Сколько людей самое большее опрашивается за один шаг. Больше: доска готова раньше, но возможны рывки.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_async_tasks_per_tick_desc">
+		<text>Сколько карточек заданий самое большее готовится за один шаг. Больше: доска готова раньше, но возможны рывки.</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_debug_mode_desc">
+		<text>Показывает на доске заданий время обновления и счётчики. Только для сообщений об ошибках.</text>
 	</string>
 </string_table>

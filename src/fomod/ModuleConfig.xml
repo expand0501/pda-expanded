@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 2.14.4 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -152,6 +152,22 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
+    <installStep name="Simplified Personal Adjustable Waypoints">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Simplified Personal Adjustable Waypoints" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Simplified Personal Adjustable Waypoints">
+            <description>A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw". Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.</description>
+            <conditionFlags><flag name="en_pins">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
     <installStep name="Map Zoom">
       <visible>
         <dependencies operator="And">
@@ -179,7 +195,25 @@
         <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
           <plugin name="Map Labels">
             <description>Names on the PDA map: levels when zoomed out, about 100 known places when you zoom in, with the patches of the factions that are there now. Every part can be switched off in MCM; an option shows only the places you have visited. Creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.</description>
+            <image path="fomod\images\shot_map_labels.jpg" />
             <conditionFlags><flag name="en_labels">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Map Icons">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Map Icons" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Map Icons">
+            <description>New markers for "Important Objects" on the PDA map and the minimap: traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. One colour per role on a dark square, readable on bright ground too. Guides and quest characters no longer look the same.</description>
+            <image path="fomod\images\map_icons.jpg" />
+            <conditionFlags><flag name="en_mapicons">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -657,6 +691,22 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
+    <installStep name="Simplified Personal Adjustable Waypoints: метки на карте">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Simplified Personal Adjustable Waypoints" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Simplified Personal Adjustable Waypoints (метки)">
+            <description>Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw». Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.</description>
+            <conditionFlags><flag name="ru_pins">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
     <installStep name="Map Zoom: приближение карты">
       <visible>
         <dependencies operator="And">
@@ -684,7 +734,25 @@
         <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
           <plugin name="Map Labels (подписи на карте)">
             <description>Названия на карте КПК: локации на общем плане, около 100 известных мест при приближении и нашивки группировок, которые сейчас там находятся. Каждую часть можно выключить в MCM, есть вариант показывать только посещённые места. Не создаёт игровых объектов и ничего не добавляет в сохранение. Заменяет PDA Map Location Labels and Faction Icons, отключите этот мод.</description>
+            <image path="fomod\images\shot_map_labels.jpg" />
             <conditionFlags><flag name="ru_labels">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Map Icons: значки на карте">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Map Icons" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Map Icons (значки на карте)">
+            <description>Новые значки для «Важных объектов» на карте КПК и мини-карте: торговцы, бармены, техники, медики, проводники, квестовые персонажи, лидеры, места сна и ящики. У каждой роли свой цвет на тёмном квадрате, значки видны и на светлом фоне. Проводники и квестовые персонажи больше не выглядят одинаково.</description>
+            <image path="fomod\images\map_icons.jpg" />
+            <conditionFlags><flag name="ru_mapicons">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -1129,6 +1197,15 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_pins" value="on" />
+        </dependencies>
+        <files>
+          <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_zoom" value="on" />
         </dependencies>
         <files>
@@ -1142,6 +1219,15 @@
         </dependencies>
         <files>
           <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_mapicons" value="on" />
+        </dependencies>
+        <files>
+          <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1837,6 +1923,15 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_pins" value="on" />
+        </dependencies>
+        <files>
+          <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_zoom" value="on" />
         </dependencies>
         <files>
@@ -1850,6 +1945,15 @@
         </dependencies>
         <files>
           <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_mapicons" value="on" />
+        </dependencies>
+        <files>
+          <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

@@ -1,0 +1,22 @@
+-- PDA Expanded 3.0.0 by Expand: hides Autolooter's "Remote looting disabled" message (iTheon's Autolooter sends it on
+-- every looter key press at a body or box while its remote looting distance is 0). "Too far" and the rest stay.
+
+local patched = false
+
+function on_game_start()
+	if patched or not z_auto_looter then
+		return
+	end
+	local original = news_manager and news_manager.send_tip
+	if type(original) ~= "function" then
+		printf("![PDAX] news_manager.send_tip not found, Autolooter's remote looting message stays")
+		return
+	end
+	patched = true
+	news_manager.send_tip = function(actor, news, ...)
+		if news == game.translate_string("st_auto_looter_remote_looting_disabled") then
+			return
+		end
+		return original(actor, news, ...)
+	end
+end

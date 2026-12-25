@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 2.14.4 by Expand: Expanded Notification Sounds -->
+<!-- PDA Expanded 3.0.0 by Expand: Expanded Notification Sounds -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>Expanded Notification Sounds</text>
@@ -153,6 +153,12 @@
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_cat_news_network_desc">
 		<text>Сеть КПК пропала (выброс, подземелье) и снова появилась.</text>
+	</string>
+	<string id="ui_mcm_pda_notif_sounds_cat_news_deaths">
+		<text>Смерти и ответы на них</text>
+	</string>
+	<string id="ui_mcm_pda_notif_sounds_cat_news_deaths_desc">
+		<text>Некрологи, сообщения о смерти и ответы на них. Игра присылает их без звука, поэтому здесь выключено. По умолчанию = обычный звук подсказки.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_cat_map_discovery">
 		<text>Открытия на карте</text>

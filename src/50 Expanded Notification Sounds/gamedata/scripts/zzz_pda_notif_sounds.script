@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 2.14.4 by Expand: Expanded Notification Sounds
+	PDA Expanded 3.0.0 by Expand: Expanded Notification Sounds
 	Choose, mute or change the volume of the sound of each type of PDA notification (MCM).
 
 	How it works
@@ -10,8 +10,8 @@
 	  for the PDA sound they play. xr_sound.set_sound_play is wrapped: an actor PDA theme follows the setting of the
 	  context category or, without a context, of the category its theme belongs to (THEME_CAT).
 	- dynamic_news_helper.send_tip (Zone news) is wrapped: its `sound` argument names the news type. We pass a key the
-	  helper doesn't know (= it plays no sound) and play the sound ourselves when the helper returned true (news was
-	  sent), delayed by the same `timeout`. Vanilla's helper and base GAMMA's replacement ("425- Dynamic News Manager
+	  helper doesn't know (= it plays no sound) and play the sound ourselves unless the helper returned false (news
+	  cancelled), delayed by the same `timeout`. Vanilla's helper and base GAMMA's replacement ("425- Dynamic News Manager
 	  Fixes and Tweaks") both play nothing for an unknown key.
 	- utils_obj.play_sound is wrapped for paths under device\pda\ (map discoveries, RF receiver, Black Market...).
 	- "Default" at 100 % calls the original function, so the game sounds exactly as without this mod.
@@ -34,7 +34,7 @@ local random = math.random
 local time_global = time_global
 local AC_ID = AC_ID  -- actor id (0), defined in _g.script
 
--- Categories: { id, MCM page }. pda_notif_sounds_mcm.script builds its pages from this list (get_categories).
+-- Categories: { id, MCM page, sound when not "default" out of the box }. pda_notif_sounds_mcm.script builds its pages from this list (get_categories).
 local CATEGORIES = {
 	{ "task_new",      "pdans_tasks" },
 	{ "task_complete", "pdans_tasks" },
@@ -50,6 +50,7 @@ local CATEGORIES = {
 	{ "news_reports",  "pdans_news" },
 	{ "news_random",   "pdans_news" },
 	{ "news_network",  "pdans_news" },
+	{ "news_deaths",   "pdans_news", "off" },
 	{ "map_discovery", "pdans_other" },
 	{ "device",        "pdans_other" },
 	{ "other",         "pdans_other" },
@@ -126,6 +127,8 @@ local DYN_SOUND = {
 	beep_2             = { "news_random",  "pda_beep_2" },
 	welcome            = { "news_network", "pda_welcome" },
 	communication_lost = { "news_network", "pda_communication_lost" },
+	-- obituaries, death reports and the replies to them: silent in the game, so our category is off by default
+	no_sound           = { "news_deaths",  "pda_tips" },
 }
 
 -- Actor PDA sound themes -> category when no wrapped sender set a context. Also the list of themes we handle.
@@ -156,6 +159,7 @@ local CAT_SAMPLE = {
 	news_reports  = "pda_beep_1",
 	news_random   = "pda_beep_2",
 	news_network  = "pda_welcome",
+	news_deaths   = "pda_tips",
 	map_discovery = "device\\pda\\spot_discovered",
 	device        = "device\\pda\\pda_guide_2",
 	other         = "pda_tips",
@@ -196,7 +200,8 @@ local enabled   = DEFAULTS.enabled
 local debug_log = DEFAULTS.debug
 local cfg       = {}    -- category -> { snd = key, vol = 0..VOL_MAX, pass = default at 100 % }
 for i = 1, #CATEGORIES do
-	cfg[CATEGORIES[i][1]] = { snd = DEFAULTS.snd, vol = DEFAULTS.vol, pass = true }
+	local snd = CATEGORIES[i][3] or DEFAULTS.snd
+	cfg[CATEGORIES[i][1]] = { snd = snd, vol = DEFAULTS.vol, pass = snd == "default" }
 end
 local settings_loaded = false
 
@@ -223,8 +228,9 @@ function load_settings()
 		local id, page = CATEGORIES[i][1], CATEGORIES[i][2]
 		local c = cfg[id]
 
-		local s = mcm_get(page .. "/" .. id .. "_snd", DEFAULTS.snd)
-		if not CHOICE_OK[s] then s = DEFAULTS.snd end
+		local def = CATEGORIES[i][3] or DEFAULTS.snd
+		local s = mcm_get(page .. "/" .. id .. "_snd", def)
+		if not CHOICE_OK[s] then s = def end
 
 		local v = tonumber(mcm_get(page .. "/" .. id .. "_vol", DEFAULTS.vol)) or DEFAULTS.vol
 		if v < 0 then v = 0 elseif v > VOL_MAX then v = VOL_MAX end
@@ -509,8 +515,10 @@ local function delayed_sound(act_id, cat, theme)
 	return true
 end
 
+-- The helper returns false for news it cancelled. nil = another mod's wrapper lost the return value: the news was sent
+-- without a sound (MARKER), so it must play here.
 local function after_dyn_tip(cat, theme, timeout, ok, ...)
-	if ok then
+	if ok ~= false then
 		timeout = tonumber(timeout) or 0
 		if timeout <= 0 then
 			play_theme(cat, theme)
@@ -527,12 +535,12 @@ end
 local function w_dyn_send_tip(msg, header, timeout, showtime, sender, sound, icon_by, ...)
 	local d = enabled and DYN_SOUND[sound == nil and "news" or sound]
 	if not d then
-		-- unknown key ("no_sound", custom keys of other mods) or mod off: untouched
+		-- unknown key (custom keys of other mods) or mod off: untouched
 		return orig_dyn_send_tip(msg, header, timeout, showtime, sender, sound, icon_by, ...)
 	end
 	if not settings_loaded then load_settings() end
 	-- icon_by "npc": personal message from a stalker (portrait icon), whatever its sound key
-	local cat = icon_by == "npc" and "news_npc" or d[1]
+	local cat = icon_by == "npc" and sound ~= "no_sound" and "news_npc" or d[1]
 	return after_dyn_tip(cat, d[2], timeout,
 		orig_dyn_send_tip(msg, header, timeout, showtime, sender, MARKER, icon_by, ...))
 end

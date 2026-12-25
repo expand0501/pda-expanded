@@ -1,0 +1,21 @@
+;; PDA Expanded by Expand: upgrade of one PDA, the mutant forecast (pdax_mutant_forecast.script)
+;; Based on the game's unused memory stick, so an icon pack's picture of that one is used here too.
+;; class II_ATTCH: with the stick's II_FOOD the game would eat it.
+[pdax_mutant_database]:itm_guide_usb_2
+$spawn                  = "devices\pdax_mutant_database"
+class                   = II_ATTCH
+kind                    = i_device
+visual                  = dynamics\devices\dev_flash_2\dev_flash_2.ogf
+attach_angle_offset     = 0.000000, -1.204452, -1.262921
+attach_position_offset  = 0.081856, -0.035081, 0.011694
+attach_bone_name        = bip01_l_hand
+auto_attach             = false
+can_trade               = true
+quest_item              = false
+cost                    = 15000
+inv_weight              = 0.02
+inv_name                = pdax_mutant_database
+inv_name_short          = pdax_mutant_database
+description             = pdax_mutant_database_descr
+use1_functor            = pdax_mutant_forecast.menu_install
+use1_action_functor     = pdax_mutant_forecast.install

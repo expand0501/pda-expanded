@@ -1,4 +1,4 @@
--- PDA Expanded 2.14.4 by Expand: MCM page and settings
+-- PDA Expanded 3.0.0 by Expand: MCM page and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() and has no on_mcm_load of its own.
 
@@ -6,11 +6,12 @@ local defaults = {
 	lower_pda_key = DIK_keys.DIK_R,
 	lower_pda_key_alone = true,
 	sun_glare_fix = true,
-	hide_disassembly_messages = false,
+	hide_disassembly_messages = true,
+	ude_overhear = true,
 	map_zoom = 15,
 	portrait_scale = 1,
 	message_font_size = 0,
-	message_header_above = false,
+	message_header_above = true,
 	message_header_brightness = 85,
 	quest_pictures = true,
 	offline_portraits = true,
@@ -20,7 +21,7 @@ local defaults = {
 	pda_frames = true,
 	brightness = 140,
 	crosshair = true,
-	crosshair_opacity = 60,
+	crosshair_opacity = 90,
 }
 
 function get(key)
@@ -43,33 +44,41 @@ local function general_page()
 	local function add(option)
 		gr[#gr + 1] = option
 	end
+	local function section(name)
+		add({ id = name .. "_title", type = "title", text = "ui_mcm_hpio_" .. name .. "_title", align = "l", clr = { 255, 200, 200, 200 } })
+	end
+	section("device")
 	add({ id = "lower_pda_key", type = "key_bind", val = 2, def = defaults.lower_pda_key })
 	add(check("lower_pda_key_alone"))
 	add(check("sun_glare_fix"))
-	add(check("hide_disassembly_messages"))
 	if pdax_map_zoom then
 		pdax_map_zoom.register()
 		add(track("map_zoom", 6, 30, 1))
 	end
+	section("messages")
 	if modxml_zzz_pdamps_portrait then
 		add(track("portrait_scale", 0.5, 3, 0.25, 1))
 		add(track("message_font_size", -1, 4, 1))
 		add(check("message_header_above"))
 		add(track("message_header_brightness", 30, 100, 5))
 	end
+	add(check("hide_disassembly_messages"))
+	if pdax_ude_perf.has_ude() then add(check("ude_overhear")) end
+	if zzz_quest_item_pictures or trop_offline_portraits or zzz_quest_item_pictures_scope then section("pictures") end
 	if zzz_quest_item_pictures then add(check("quest_pictures")) end
 	if trop_offline_portraits then add(check("offline_portraits")) end
+	if zzz_quest_item_pictures_scope then
+		add(check("crosshair"))
+		add(track("crosshair_opacity", 20, 100, 5))
+	end
 	if taskboard_icon_frames then
+		section("frames")
 		add(check("frames"))
 		add(check("notify_frames"))
 		add({ id = "notify_frame_style", type = "list", val = 0, def = defaults.notify_frame_style,
 			content = { { "bevel", "bevel" }, { "plain", "plain" } } })
 		add(check("pda_frames"))
 		add(track("brightness", 60, 220, 5))
-	end
-	if zzz_quest_item_pictures_scope then
-		add(check("crosshair"))
-		add(track("crosshair_opacity", 20, 100, 5))
 	end
 	return { id = "hpio", sh = true, gr = gr }
 end

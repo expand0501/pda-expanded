@@ -1,0 +1,107 @@
+-- PDA Expanded 3.0.0 by Expand: the mutant forecast, an upgrade of one PDA (part of Map Labels)
+-- Sakharov's own task "Recover the Tracking Device" gives the first memory stick; from then on he sells one per restock.
+-- A stick is used up in the inventory and belongs to the PDA equipped then (Expand, 2026-12-25).
+
+local TASK = "yan_stalker_sakharov_task_4"
+local GIVER = "yan_stalker_sakharov"		-- story id
+local ITEM = "pdax_mutant_database"
+local NEAR = 10		-- m; a task turned in from farther away came from the PDA: no item changes hands
+local PDA_SLOT = 8
+
+local data		-- saved: { pdas = { [item id] = section }, shop = true once the task was done }
+
+local get = pdax_map_labels.get
+
+local function reset()
+	data = { pdas = {} }
+end
+reset()
+
+-- Without the pop-up, or with the option off, there is nothing to unlock
+local function needed()
+	return get("level_info") and get("mutants_need_upgrade")
+end
+
+function knows_mutants(pda)
+	return pda ~= nil and data.pdas[pda:id()] == pda:section()
+end
+
+-- The game gives the id of a removed item to a new one, and it doesn't tell scripts when a PDA is removed (class D_PDA has no
+-- script class, so server_entity_on_unregister never comes). So an entry counts only for the same model, and those whose PDA is
+-- gone are dropped after each load.
+-- shortcut: a new PDA of the same model that gets the id before the next load counts as upgraded
+local function drop_removed()
+	for id, section in pairs(data.pdas) do
+		local se_obj = alife_object(id)
+		local now = se_obj and se_obj:section_name()
+		-- true: test saves from before the release of 2.14.5
+		data.pdas[id] = (section == now or section == true) and now or nil
+	end
+end
+
+local function tell(text)
+	db.actor:give_game_news(game.translate_string(ITEM), game.translate_string(text), "ui_inGame2_Poslednie_razrabotki", 0, 8000)
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							THE ITEM (functors in mod_system_pdax_mutant_forecast.ltx)
+------------------------------------------------------------------------------------------------------------------
+
+function menu_install(obj)
+	local owner = obj:parent()
+	return owner and owner:id() == AC_ID and game.translate_string("pdax_mf_install") or false
+end
+
+function install(obj)
+	local pda = db.actor:item_in_slot(PDA_SLOT)
+	if not pda then return tell("pdax_mf_no_pda") end
+	if knows_mutants(pda) then return tell("pdax_mf_has_it") end
+	data.pdas[pda:id()] = pda:section()
+	alife_release(obj)
+	tell("pdax_mf_installed")
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							TASK AND SHOP
+------------------------------------------------------------------------------------------------------------------
+
+local function giver_is_near()
+	local npc = get_story_object(GIVER)
+	return npc and npc:position():distance_to(db.actor:position()) <= NEAR
+end
+
+local function on_task(_, state, _, id)
+	if id ~= TASK or state ~= task.completed or data.shop or not needed() then return end
+	data.shop = true
+	if giver_is_near() then
+		alife_create_item(ITEM, db.actor)
+		news_manager.relocate_item(db.actor, "in", ITEM, 1)
+		tell("pdax_mf_got")
+	else
+		tell("pdax_mf_sold")
+	end
+end
+
+local function on_restock(npc)
+	if data.shop and needed() and npc and npc:id() == get_story_object_id(GIVER) then
+		trader_autoinject.spawn_items(npc, { [ITEM] = 1 }, true)	-- true: only if he has none left
+	end
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							CALLBACKS
+------------------------------------------------------------------------------------------------------------------
+
+function on_game_start()
+	RegisterScriptCallback("save_state", function(m_data)
+		m_data.pdax_mutant_forecast = data
+	end)
+	RegisterScriptCallback("load_state", function(m_data)
+		reset()
+		local saved = m_data.pdax_mutant_forecast		-- nil in saves from before this version
+		if saved then data = { pdas = saved.pdas or {}, shop = saved.shop } end
+	end)
+	RegisterScriptCallback("actor_on_first_update", drop_removed)
+	RegisterScriptCallback("actor_on_task_callback", on_task)
+	if trader_autoinject then RegisterScriptCallback("trader_on_restock", on_restock) end	-- GAMMA's, not in plain Anomaly
+end

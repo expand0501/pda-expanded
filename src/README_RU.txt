@@ -1,4 +1,4 @@
-PDA Expanded 2.14.4 by Expand
+PDA Expanded 3.0.0 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике:
@@ -12,9 +12,14 @@ PDA Expanded 2.14.4 by Expand
 - PDA Relations Redesign: понятная вкладка отношений с нашивками группировок, значками или числами.
 - PDA Notes: ваши заметки (клавиша Home, закрыть - Esc). В окне есть ползунок непрозрачности.
 - Expanded Notification Sounds: звук и громкость каждого уведомления КПК.
+- Simplified Personal Adjustable Waypoints (облегчённая версия Personal Adjustable Waypoint от CatsPaw): путевая точка и метки по правому клику на карте КПК.
+  Убрано из оригинала: метки на экране, горячие клавиши, режим картографии, «пинг» карты и прицел автометок. Fair Fast
+  Travel не может перемещаться к новым меткам (быстрые метки, уже лежащие в сохранении, работают). Работает вместе с
+  Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без мода 330 остаются без картинок.
 - Map Zoom: карту КПК можно приближать сильнее, предел настраивается в MCM.
 - Map Labels: названия локаций и около 100 известных мест на карте КПК, с нашивками группировок, которые сейчас там находятся. Задержите курсор на локации, чтобы увидеть там свои задания, тайники, группировки и мутантов.
   Каждая часть выключается в MCM. Ничего не добавляет в сохранение.
+- Map Icons: понятные значки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, мест сна и ящиков на карте КПК и мини-карте, у каждой роли свой цвет.
 - Курсор мыши (по желанию): перерисованный курсор с радиационным знаком от Kanon Team, белая или бронзовая стрелка,
   шесть цветов знака, три размера. Меняет курсор во всей игре; ставьте PDA Expanded ниже других модов на курсор.
 - HD Map: улучшенные карты всех уровней и всей Зоны (увеличенного разрешения, с облаками) или карты не меняются. Дополнительный
@@ -34,13 +39,14 @@ MO2: установите архив и поставьте PDA Expanded ниже модов на доску заданий, Fata
 Чтобы изменить набор частей, установите мод заново.
 Отключите моды, которые он заменяет: HD PDA Icons Overhaul, PDA My Tasks и патчи к нему, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
+330- Personal Adjustable Waypoint (только если вы выбрали Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
 PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
 НАСТРОЙКИ (MCM)
 Один пункт PDA Expanded, в нём страница каждой установленной части: Общие (клавиша, которая опускает КПК, приближение карты, картинки, рамки), Better Tasklist, Better Contacts, Better Taskboard,
-Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, Подписи на карте, PDA Screen Shader. Настройки заменённых модов сохраняются.
+Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, Personal Adjustable Waypoint, Подписи на карте, PDA Screen Shader. Настройки заменённых модов сохраняются.
 Приближение карты действует после перезапуска игры.
 Свои звуки: gamedata/sounds/pda_notif_sounds/custom_1.ogg ... custom_15.ogg.
 Не вставляйте текст в заметки через Ctrl+V.

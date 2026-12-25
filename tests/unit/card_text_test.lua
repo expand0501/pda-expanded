@@ -4,7 +4,7 @@ local T = require("harness")
 -- have no width, empty lines take no space, wrapping at the box width.
 local BIG, SMALL = { w = 6, h = 17 }, { w = 5, h = 14 }
 local STR = {
-	st_location = "Location:", st_pdax_tb_have = "You have:", st_pdax_tb_stashes = "in stashes:", st_pdax_tb_here = "this level",
+	st_location = "Location:", st_pdax_tb_have = "You have:", st_pdax_tb_stashes = "in stashes:", st_pdax_tb_here = "here",
 	st_fetch_count_have = "%$clr_txtYou have %$clr_numberx$count %$clr_txtin your inventory.",
 	st_fetch_count_in_stashes = "%$clr_txtYou have %$clr_numberx$count %$clr_txtin nearby stashes.",
 }
@@ -35,7 +35,7 @@ local env = T.load_script("../../20 Better Taskboard/gamedata/scripts/pdax_card_
 	game = { translate_string = function(s) return STR[s] or s end },
 	vector2 = function() return { set = function(self, x, y) self.x, self.y = x, y return self end } end,
 	GetFontLetterica16Russian = function() return SMALL end,
-	pdax_travel_distance = { text = function(m) return "~" .. m .. " km" end },
+	pdax_travel_distance = { text = function(m, place) if place == "level" then return nil end return place and "here" or "~" .. m .. " km" end },
 })
 
 local function draw(text, card, row)
@@ -58,8 +58,11 @@ T.test("five lines fit as they are, with the distance", function()
 	T.ok(d.text:find("NAME: %c[255,185,188,188]Sanek Dummy", 1, true))
 end)
 T.test("own level, and no distance", function()
-	T.ok(draw("\\nT:\\nLocation: Cordon", { distance = 0, distance_here = true }):find("Cordon (this level)", 1, true))
+	T.ok(draw("\\nT:\\nLocation: Cordon", { distance = 0, distance_place = "near" }):find("Cordon (here)", 1, true))
 	T.eq(draw("\\nT:\\nLocation: Cordon"), "T\\nLocation: Cordon")
+	T.eq(draw("\\nT:\\nMore", { distance = 2, target_level = "Meadow" }), "T\\nLocation: Meadow (~2 km)\\nMore")
+	T.eq(draw("T", { distance = 0, distance_place = "level", target_level = "Meadow" }), "T\\nLocation: Meadow")
+	T.eq(draw("T", { distance = 0, distance_place = "near", target_level = "Meadow" }), "T\\nLocation: Meadow (here)")
 end)
 local FETCH = "\\nFind it:\\nBattery (x2)\\n" .. W .. "You have %c[255,1,1,1]x1 " .. W .. "in your inventory.\\n" .. W .. "You have %c[255,1,1,1]x1 " .. W .. "in nearby stashes."
 T.test("the two count lines become one, green when both together are enough", function()

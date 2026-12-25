@@ -21,6 +21,12 @@
 	<string id="ui_mcm_hpio_hide_disassembly_messages_desc">
 		<text>Скрывает сообщения о том, что получено (или что ничего не получено) после разборки оружия, брони, предмета или патронов. Предупреждения об отсутствии инструмента остаются. Применяется сразу.</text>
 	</string>
+	<string id="ui_mcm_hpio_ude_overhear">
+		<text>UDE: слышать другие группировки</text>
+	</string>
+	<string id="ui_mcm_hpio_ude_overhear_desc">
+		<text>Половина радиопереговоров, которые добавляет UDE, идёт от других группировок: тех, кого ваш КПК может показать на карте (зависит от модели и, с Milspec PDA, от собранных данных о группировке). Выключено, либо нет ни Milspec PDA, ни Fatal Error: говорит только ваша группировка.</text>
+	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Размер портрета в сообщениях</text>
 	</string>
@@ -97,13 +103,13 @@
 		<text>Прицел на цели</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_desc">
-		<text>Прицельная сетка на лице цели на карточках заданий.</text>
+		<text>Показывает цель на карточках заданий через оптический прицел: сетка на лице, вокруг темно.</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_opacity">
 		<text>Непрозрачность прицела (%)</text>
 	</string>
 	<string id="ui_mcm_hpio_crosshair_opacity_desc">
-		<text>Насколько плотная прицельная сетка. Чем больше, тем она заметнее и сильнее закрывает лицо.</text>
+		<text>Насколько плотный прицел. Больше: сетка заметнее, картинка вокруг прицела темнее.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom">
 		<text>Приближение карты</text>
@@ -125,5 +131,17 @@
 	</string>
 	<string id="ui_mcm_hpio_credits">
 		<text>Авторы: HD карты установщика - HD Map от Invertlook.</text>
+	</string>
+	<string id="ui_mcm_hpio_device_title">
+		<text>КПК и карта</text>
+	</string>
+	<string id="ui_mcm_hpio_messages_title">
+		<text>Сообщения на экране</text>
+	</string>
+	<string id="ui_mcm_hpio_pictures_title">
+		<text>Картинки заданий</text>
+	</string>
+	<string id="ui_mcm_hpio_frames_title">
+		<text>Рамки картинок</text>
 	</string>
 </string_table>

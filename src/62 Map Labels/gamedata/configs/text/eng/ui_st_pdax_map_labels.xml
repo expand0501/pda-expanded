@@ -37,7 +37,7 @@
 		<text>Patches follow the PDA</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_patches_follow_pda_desc">
-		<text>A patch shows only if your PDA model could show the squads of that faction: a simple PDA shows none, better ones your faction, neutrals or everyone. Rules of Milspec PDA or Fatal Error, including faction data from hacked PDAs when Milspec PDA requires it. Works on every level. Off, or without these mods: all factions. The level info follows it too: a simple PDA tells no amounts and no mutants, a better one both, the best also which mutants. Off: every PDA tells everything.</text>
+		<text>A patch shows only if your PDA model could show the squads of that faction: a simple PDA shows none, better ones your faction, neutrals or everyone. Rules of Milspec PDA or Fatal Error, including faction data from hacked PDAs when Milspec PDA requires it. Works on every level. Off, or without these mods: all factions. The level info follows it too: a simple PDA tells no amounts, a better one does, the best also which mutants dominate. Off: every PDA tells everything. Whether it knows mutants at all is up to "Mutants need a PDA upgrade"; with that one off, simple PDAs don't.</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_patch_size">
 		<text>Patch size</text>
@@ -95,5 +95,44 @@
 	</string>
 	<string id="pdax_li_people_high">
 		<text>high presence</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_mutants_need_upgrade">
+		<text>Mutants need a PDA upgrade</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_mutants_need_upgrade_desc">
+		<text>The level info tells about mutants only if your PDA has the mutant database. You get the first one for Sakharov's task "Recover the Tracking Device"; after that he sells it. One database upgrades one PDA. The best PDA models then also show which species dominate. Off: no upgrade needed, the PDA model alone decides.</text>
+	</string>
+	<string id="pdax_mutant_database">
+		<text>Mutant tracking database</text>
+	</string>
+	<string id="pdax_mutant_database_descr">
+		<text>A memory stick with data from the trackers that the scientists at Yantar put on mutants. Installed on a PDA, it shows the mutant population of each level on the map; advanced models also show the dominant species. Works for one PDA, the one you have equipped. The stick is used up.</text>
+	</string>
+	<string id="pdax_mf_install">
+		<text>install on PDA</text>
+	</string>
+	<string id="pdax_mf_no_pda">
+		<text>Equip a PDA first.</text>
+	</string>
+	<string id="pdax_mf_has_it">
+		<text>This PDA already has the database.</text>
+	</string>
+	<string id="pdax_mf_installed">
+		<text>Installed. The PDA map now shows the mutant population of each level.</text>
+	</string>
+	<string id="pdax_mf_got">
+		<text>Install it on your PDA from the inventory. Professor Sakharov now sells more of them.</text>
+	</string>
+	<string id="pdax_mf_sold">
+		<text>Professor Sakharov now sells this upgrade for your PDA.</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_levels_title">
+		<text>Levels (map zoomed out)</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_places_title">
+		<text>Places (map zoomed in)</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_patches_title">
+		<text>Factions</text>
 	</string>
 </string_table>

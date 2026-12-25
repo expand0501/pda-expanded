@@ -3,8 +3,11 @@
 	<string id="st_pdax_tb_km">
 		<text>км</text>
 	</string>
+	<string id="st_pdax_tb_m">
+		<text>м</text>
+	</string>
 	<string id="st_pdax_tb_here">
-		<text>эта локация</text>
+		<text>рядом</text>
 	</string>
 	<string id="st_pdax_tb_have">
 		<text>У вас:</text>

@@ -1,0 +1,425 @@
+--[[
+	PDA Expanded 3.0.0 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
+	For UDE, a mod whose dynamic_news_manager.script adds radio conversations between NPCs. Without UDE it does nothing.
+
+	UDE's DynamicNewsManager:TickConversation and GossipAboutPlayer build their speaker lists by calling
+	alife():object(i) for every id 1..65534 in one frame (every 240 s, half of the time), which causes a stutter.
+	This file replaces these two functions. The speaker list is built from the squad index the game already
+	keeps (SIMBOARD.squads), and their members are checked with UDE's exact conditions. Texts, timing and the
+	picking of speakers are UDE's code, used with its author's permission.
+	Our addition (MCM hpio/ude_overhear): half of the conversations come from other factions, those the equipped PDA
+	may show on the map (pdax_pda.faction_rule). UDE has their texts, but only ever plays the player's faction.
+]]
+
+local TAG = "[PDAX UDE]"
+
+local pairs, type, tostring = pairs, type, tostring
+local floor, random, max = math.floor, math.random, math.max
+local table_sort = table.sort
+
+local MIN_DIST_SQR = 150 * 150   -- UDE: speakers must be >= 150 m away or on another level
+
+-- UDE methods the replacement calls; if any is missing, UDE changed and we stay out of the way
+local REQUIRED = {
+	"TickConversation",
+	"NewsToggle",
+	"ShouldFirePlayerRepGossip",
+	"GossipAboutPlayer",
+	"CountGroupConvs",
+	"StartGroupConversation",
+	"PickFreshConvId",
+	"ProcessConversationTurn",
+}
+
+-- UDE has no conversations for Renegades: a Renegade player hears Bandits as their own faction, whatever the PDA
+local STAND_IN = { renegade = "bandit" }
+
+local VALID_RANK = { novice = true, trainee = true, experienced = true }
+
+local function log(fmt, ...)
+	printf(TAG .. " " .. fmt, ...)
+end
+
+-- Living stalkers by faction, from the squad index instead of UDE's 1..65534 loop: { community = { se_obj, ... } }.
+-- wanted(community) -> whether to collect it. Same base filter as UDE's loops: not the actor, stalker, alive, not trader,
+-- in a squad (group_id ~= 65535). UDE only accepts squad members, so walking squads finds all of them.
+local function collect_members(wanted)
+	local members = {}
+	local sim = alife()
+	local board = SIMBOARD
+	local squads = board and board.squads
+	if not (sim and squads) then
+		log("! squad index not available, skipped this time")
+		return members
+	end
+
+	local squad_clsid = clsid.online_offline_group_s
+
+	for squad_id in pairs(squads) do
+		local squad = sim:object(squad_id)
+		if squad and squad:clsid() == squad_clsid then
+			for k in squad:squad_members() do
+				local se_obj = k.object or sim:object(k.id)
+				if se_obj and se_obj.id ~= AC_ID
+				and IsStalker(nil, se_obj:clsid())
+				and se_obj:alive()
+				and se_obj.group_id ~= 65535 then
+					local comm = se_obj:community()
+					if comm ~= "trader" and wanted(comm) then
+						local list = members[comm]
+						if not list then
+							list = {}
+							members[comm] = list
+						end
+						list[#list + 1] = se_obj
+					end
+				end
+			end
+		end
+	end
+	return members
+end
+
+local function text_faction(comm)
+	return comm == "stalker" and "loner" or comm
+end
+
+local function has_text(id)
+	return game.translate_string(id) ~= id
+end
+
+-- wanted() for a conversation: the player's faction, and with the MCM option those the PDA may show. Only factions UDE has
+-- texts for, so a player without any leaves the turn to the others.
+-- Without Milspec PDA and Fatal Error there is no rule, so nothing to earn: the player's faction only.
+local function audible_factions(player_comm)
+	local sees = hpio_mcm.get("ude_overhear") and pdax_pda.faction_rule()
+	local known = {}
+	return function(comm)
+		local heard = known[comm]
+		if heard == nil then
+			local name = text_faction(comm)
+			heard = (comm == player_comm or sees and sees(comm))
+				and (has_text("st_dyn_news_conversation_faction_" .. name .. "_1_turn_1")
+					or has_text("st_dyn_news_" .. name .. "_conversation_msg_1")) and true or false
+			known[comm] = heard
+		end
+		return heard
+	end
+end
+
+-- TickConversation candidates: UDE's extra filters (rank, >= 150 m away or another level) and idle time.
+local function collect_candidates(self, members, current_lvl, actor_pos, current_time)
+	local candidates = {}
+	local sim = alife()
+	local gg = game_graph()
+	if not (sim and gg) then
+		return candidates
+	end
+
+	local last_speaker_time = self.last_speaker_time or {}
+
+	for i = 1, #members do
+		local se_obj = members[i]
+		if VALID_RANK[ranks.get_obj_rank_name(se_obj)] then
+			local is_far = false
+			local npc_lvl = sim:level_name(gg:vertex(se_obj.m_game_vertex_id):level_id())
+			if npc_lvl ~= current_lvl then
+				is_far = true
+			elseif se_obj.position:distance_to_sqr(actor_pos) >= MIN_DIST_SQR then
+				is_far = true
+			end
+
+			if is_far then
+				local last_t = last_speaker_time[se_obj.id]
+				local idle_min = last_t and current_time:diffSec(last_t) / 60 or 9999
+				candidates[#candidates + 1] = { se = se_obj, idle_time = idle_min }
+			end
+		end
+	end
+	return candidates
+end
+
+-- Whose conversation it is: half of the time another faction's (more people = more often), else the player's.
+-- Returns the faction and its candidates, nil when nobody can talk.
+local function pick_faction(self, player_comm, current_lvl, actor_pos, current_time)
+	local own, others, total = nil, {}, 0
+	for comm, members in pairs(collect_members(audible_factions(player_comm))) do
+		local candidates = collect_candidates(self, members, current_lvl, actor_pos, current_time)
+		if #candidates >= 2 then
+			if comm == player_comm then
+				own = candidates
+			else
+				others[#others + 1] = { comm = comm, candidates = candidates }
+				total = total + #candidates
+			end
+		end
+	end
+	if total > 0 and (not own or random(2) == 1) then
+		local roll = random(total)
+		for i = 1, #others do
+			local other = others[i]
+			roll = roll - #other.candidates
+			if roll <= 0 then return other.comm, other.candidates end
+		end
+	end
+	if own then return player_comm, own end
+	return nil
+end
+
+local function by_idle_time(a, b)
+	return a.idle_time > b.idle_time
+end
+
+-- UDE's DynamicNewsManager:TickConversation with the candidate loop replaced by pick_faction().
+local function TickConversation(self)
+	ResetTimeEvent("DynamicNewsManager", "TickConversation", self.conv_timer)
+
+	if self.conv_active then return false end
+	if (random(100) > 50) then return false end
+	if self:NewsToggle() or (not item_device.is_pda_charged(true)) then return false end
+
+	-- 10% chance: fire a player rep gossip burst instead (UDE)
+	if self:ShouldFirePlayerRepGossip() then
+		return self:GossipAboutPlayer()
+	end
+
+	local actor = db.actor
+	if not actor then return false end
+
+	local player_comm  = get_actor_true_community()
+	local current_time = game.get_game_time()
+	local current_lvl  = level.name()
+	local actor_pos    = actor:position()
+
+	local comm, candidates = pick_faction(self, STAND_IN[player_comm] or player_comm, current_lvl, actor_pos, current_time)
+	if not comm then return false end
+
+	table_sort(candidates, by_idle_time)
+
+	local xml_fac_name = text_faction(comm)
+
+	-- Route: 50% group chat, 50% classic 2-NPC dialog (UDE)
+	local try_group = (random(2) == 1) and (#candidates >= 3)
+
+	if try_group then
+		local group_max = self:CountGroupConvs(xml_fac_name)
+		if group_max > 0 then
+			return self:StartGroupConversation(xml_fac_name, candidates, group_max)
+		end
+	end
+
+	-- Classic 2-NPC faction dialog with meta cooldown (UDE)
+	local max_id = 0
+	while true do
+		local probe = "st_dyn_news_conversation_faction_" .. xml_fac_name .. "_" .. (max_id + 1) .. "_turn_1"
+		if game.translate_string(probe) == probe then break end
+		max_id = max_id + 1
+	end
+
+	if max_id == 0 then return false end
+
+	local conv_id = self:PickFreshConvId(xml_fac_name, max_id)
+
+	local top_pool = max(2, floor(#candidates * 0.5))
+	local idx1 = random(1, top_pool)
+	local idx2 = random(1, top_pool)
+	while idx1 == idx2 do idx2 = random(1, top_pool) end
+
+	local se_1 = candidates[idx1].se
+	local se_2 = candidates[idx2].se
+	self.last_speaker_time = self.last_speaker_time or {}
+	self.last_speaker_time[se_1.id] = game.get_game_time()
+	self.last_speaker_time[se_2.id] = game.get_game_time()
+
+	self.conv_active = true
+	self:ProcessConversationTurn(xml_fac_name, conv_id, 1, se_1, se_2)
+
+	return false
+end
+
+local REP_TBL  = { "terrible", "really_bad", "very_bad", "bad", "neutral", "good", "very_good", "really_good", "excellent" }
+local RANK_TBL = { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
+
+-- Speaker still exists and is alive (resolved by id: server objects are not kept across timers)
+local function alive_speaker(id)
+	local sim = alife()
+	local se = sim and sim:object(id)
+	if se and se:alive() then
+		return se
+	end
+	return nil
+end
+
+-- UDE's DynamicNewsManager:GossipAboutPlayer with two changes:
+--   1. speakers come from collect_members() instead of a 1..65534 loop; UDE stopped at the first 6
+--      matches (always the same lowest-id NPCs), here 2 are picked at random from all faction members.
+--   2. speakers are stored by id and looked up again for every delayed turn (UDE kept the server objects).
+-- Message choice, timing, texts and the cooldown stamp are UDE's.
+local function GossipAboutPlayer(self)
+	local actor = db.actor
+	if not actor then return false end
+
+	local player_comm = get_actor_true_community()
+	local xml_fac     = text_faction(player_comm)
+
+	-- Need 2 speakers from the faction
+	local speakers = collect_members(function(comm) return comm == player_comm end)[player_comm] or {}
+	local count = #speakers
+	if count < 2 then return false end
+
+	local i1 = random(1, count)
+	local i2 = random(1, count)
+	while i2 == i1 do i2 = random(1, count) end
+	local sp1_id = speakers[i1].id
+	local sp2_id = speakers[i2].id
+
+	-- Determine rep / rank tier (UDE)
+	local actor_rep  = utils_obj.get_reputation_name(actor:character_reputation())
+	local actor_rank = ranks.get_obj_rank_name(actor)
+	local rep_tier, rank_tier = 2, 2
+
+	for i = 1, #REP_TBL do
+		if string.match(actor_rep, REP_TBL[i]) then
+			if i <= 4 then rep_tier = 1
+			elseif i <= 6 then rep_tier = 2
+			else rep_tier = 3
+			end
+			break
+		end
+	end
+	for i = 1, #RANK_TBL do
+		if string.match(actor_rank, RANK_TBL[i]) then
+			if i <= 2 then rank_tier = 1
+			elseif i <= 4 then rank_tier = 2
+			elseif i <= 6 then rank_tier = 3
+			else rank_tier = 4
+			end
+			break
+		end
+	end
+
+	-- Conversation prefix (UDE)
+	local prefix = (random(2) == 1) and ("rep_" .. rep_tier) or ("rank_" .. rank_tier)
+	local base_id = "st_dyn_news_player_gossip_" .. prefix .. "_conv_"
+
+	local max_conv = 0
+	while true do
+		local probe = base_id .. (max_conv + 1) .. "_1"
+		if game.translate_string(probe) == probe then break end
+		max_conv = max_conv + 1
+	end
+
+	if max_conv == 0 then return false end
+
+	local conv_id = random(1, max_conv)
+
+	local max_turns = 0
+	while true do
+		local probe = base_id .. conv_id .. "_" .. (max_turns + 1)
+		if game.translate_string(probe) == probe then break end
+		max_turns = max_turns + 1
+	end
+
+	local sim = alife()
+	local se_actor = sim and sim:actor()
+	local player_name = se_actor and se_actor:character_name() or actor:character_name()
+	local display_fac = (xml_fac == "loner") and "stalker" or xml_fac
+	local fac_label   = game.translate_string("st_faction_" .. display_fac)
+
+	self.active_conv_events = self.active_conv_events or {}
+
+	-- Plays the conversation back and forth (UDE)
+	local function send_gossip_turn(turn)
+		if turn > max_turns then return end
+
+		local sp_id = (turn % 2 == 1) and sp1_id or sp2_id
+		local sp = alive_speaker(sp_id)
+		if not sp then return end
+
+		local msg_key = base_id .. conv_id .. "_" .. turn
+		local msg = game.translate_string(msg_key)
+
+		if msg == msg_key then return end
+
+		msg = string.gsub(msg, "%%player_name%%", player_name)
+
+		local hdr  = strformat("%s, %s", sp:character_name(), fac_label)
+		local icon = sp:character_icon()
+
+		if turn == 1 then
+			dynamic_news_helper.send_tip(msg, hdr, 0, 10, icon, "news", "npc")
+			send_gossip_turn(turn + 1)
+		else
+			local event_key = "PlayerRepGossip_" .. sp1_id .. "_" .. turn
+			self.active_conv_events[#self.active_conv_events + 1] = event_key
+
+			CreateTimeEvent(event_key, "Next", random(5, 9), function()
+				local events = self.active_conv_events
+				if events then
+					for i = #events, 1, -1 do
+						if events[i] == event_key then
+							table.remove(events, i)
+							break
+						end
+					end
+				end
+
+				if alive_speaker(sp_id) then
+					dynamic_news_helper.send_tip(msg, hdr, 0, 10, icon, "news", "npc")
+				end
+				send_gossip_turn(turn + 1)
+				return true
+			end)
+		end
+	end
+
+	send_gossip_turn(1)
+
+	-- Stamp cooldown (UDE)
+	self.player_rep_gossip_time = game.get_game_time()
+
+	return false
+end
+
+-- Member of a class, or nil. An engine built with luabind's error checks raises a Lua error for a name the class
+-- doesn't have ("no static ... in class"); release builds return nil.
+local function member(cls, name)
+	local ok, value = pcall(function() return cls[name] end)
+	return ok and value or nil
+end
+
+-- vanilla's and base GAMMA's news manager have no conversations
+function has_ude()
+	local dnm = dynamic_news_manager
+	local cls = dnm and dnm.DynamicNewsManager
+	return cls and type(member(cls, "TickConversation")) == "function" or false
+end
+
+local function install()
+	if not has_ude() then return end
+	local cls = dynamic_news_manager.DynamicNewsManager
+	if member(cls, "__ude_perf_patch") then
+		return -- the standalone UDE Perf Patch is still installed
+	end
+	for i = 1, #REQUIRED do
+		if type(member(cls, REQUIRED[i])) ~= "function" then
+			log("this UDE version has no %s, its functions stay unchanged", REQUIRED[i])
+			return
+		end
+	end
+	-- SIMBOARD is created while A-Life loads, possibly after on_game_start: checked in collect_members()
+	if not (clsid and clsid.online_offline_group_s) then
+		log("clsid.online_offline_group_s not found, UDE's functions stay unchanged")
+		return
+	end
+	cls.TickConversation = TickConversation
+	cls.GossipAboutPlayer = GossipAboutPlayer
+	cls.__ude_perf_patch = true
+	log("UDE found: its conversations use the squad index instead of scanning all objects")
+end
+
+-- Patch before UDE creates its news manager (UDE does that ~27 s after the save is loaded and captures
+-- self.TickConversation in its timer at that moment).
+function on_game_start()
+	install()
+end

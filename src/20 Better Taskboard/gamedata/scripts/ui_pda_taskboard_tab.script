@@ -1103,7 +1103,7 @@ end
 local function taskboard_key_value()
 	-- runs on every key release: pda_taskboard reloads config itself on load and on option change
 	local cfg = pda_taskboard and pda_taskboard.config
-	return (cfg and cfg.taskboard_key) or DIK_keys.DIK_J
+	return (cfg and cfg.taskboard_key) or -1 -- not bound
 end
 
 local function is_taskboard_key(key)
