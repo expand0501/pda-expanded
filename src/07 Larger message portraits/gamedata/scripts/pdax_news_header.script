@@ -1,10 +1,14 @@
--- PDA Expanded 3.1.0 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 3.1.1 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, name, faction. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
--- So it is where the sender was when the message was written. Unknown location = row 1 shows the time alone. A location
--- older than PLACE_MS counts as unknown: some scripts build the caption themselves and would show an old one.
--- The game's caption keeps its text and is only hidden: other mods and the message history read it.
+-- So it is where the sender was when the message was written; it is kept for PLACE_MS.
+-- Everything still missing (many mods send the name alone) comes from the living NPC with that name: first the online ones,
+-- then the members of all squads (Expand's OK, 2026-12-26; about 2 ms), unless the MCM option senders_nearby_only is on. A
+-- name nobody in the squads has ("New task") is not searched there again until the next load. Location unknown = row 1
+-- shows the time alone; faction unknown = the game's one row stays.
+-- The game's caption is only hidden: other mods read it ("UI Patches by Expand" measures it). A name alone becomes
+-- "name, faction" in it.
 
 local TAG = "[HPIO]"
 local GAP = 1			-- between the rows
@@ -17,8 +21,11 @@ local FACTIONS = { "stalker", "bandit", "csky", "dolg", "freedom", "killer", "ar
 	"isg", "zombied", "trader" }
 local NO_PATCH = { zombied = true, trader = true }
 
-local places = {}	-- sender's name -> { text = location, time = time_global() }; one per NPC heard of since the last load
+local places = {}	-- sender's name -> { text = location or nil, community, time = time_global() }; one per NPC heard of since the last load
+local distant = {}	-- sender's name .. community of the caption -> { id = server object found in the squads, twin }: the squads are searched once per name
+local missing = {}	-- the same keys: names that no squad member has, or members of different factions
 local trader_faction = {}	-- trader's name -> faction of their squad
+local point_of	-- dynamic_news_helper.GetPointDescription before we wrap it
 local xml
 local logged = {}	-- message format -> true
 
@@ -48,12 +55,12 @@ local function squad_faction(obj)
 	return squad and ini_sys:r_string_ex(squad:section_name(), "faction")
 end
 
-local function remember(obj, place)
+local function remember(obj, place, name)
 	if not (obj and IsStalker(obj)) then return end
-	local name = obj:character_name()
-	local text = type(place) == "string" and as_header(place)
-	places[name] = text and { text = text, time = time_global() } or nil
-	trader_faction[name] = get_object_community(obj) == "trader" and squad_faction(obj) or nil
+	name = name or obj:character_name()
+	local community = get_object_community(obj)
+	places[name] = { text = type(place) == "string" and as_header(place) or nil, community = community, time = time_global() }
+	trader_faction[name] = community == "trader" and squad_faction(obj) or nil
 end
 
 local function install()
@@ -63,6 +70,7 @@ local function install()
 		log_once("dynamic_news_helper has changed, messages show no sender location")
 		return
 	end
+	point_of = point
 	helper.GetPointDescription = function(obj, ...)
 		local place = point(obj, ...)
 		local ok, err = pcall(remember, obj, place)
@@ -79,9 +87,75 @@ local function install()
 	end
 end
 
-local function place_of(name)
+local function remembered(name)
 	local place = places[name]
-	if place and time_global() - place.time <= PLACE_MS then return place.text end
+	if place and time_global() - place.time <= PLACE_MS then return place end
+end
+
+local function place_of(name)
+	local place = remembered(name)
+	return place and place.text
+end
+
+-- hit = { name, community = only this one or nil }: takes obj when it is the sender. Two people of one name: the location
+-- is unknown, with different factions the faction too.
+local function check(hit, obj)
+	if not (obj and IsStalker(obj) and obj:alive()) then return end
+	local own = obj:character_name()
+	-- named characters can have a string id as their name
+	if not own or own ~= hit.name and (own:find(" ", 1, true) or game.translate_string(own) ~= hit.name) then return end
+	local community = get_object_community(obj)
+	if hit.community and community ~= hit.community then return end
+	if hit.obj then
+		hit.twin = true
+		hit.mixed = hit.mixed or community ~= hit.found
+		return
+	end
+	hit.obj, hit.found = obj, community
+end
+
+local function search_online(hit)
+	for _, id in ipairs(db.OnlineStalkers or {}) do
+		local st = db.storage[id]
+		check(hit, st and st.object)
+	end
+end
+
+local function search_squads(hit)
+	pdax_ude_perf.each_squad_member(function(se_obj) check(hit, se_obj) end)
+end
+
+-- What is known of the living person with this name (an entry of `places`), nil when there is none. A location from the
+-- news stays; one from here is read again for every message, the sender may have moved.
+local function find_person(name, community)
+	local place = remembered(name)
+	if place and not place.searched and (not community or place.community == community) then return place end
+	local hit = { name = name, community = community }
+	search_online(hit)
+	local key = name .. "," .. (community or "")
+	local known = distant[key]
+	if not hit.obj and known then
+		check(hit, alife_object(known.id))
+		hit.twin = known.twin
+	end
+	if not hit.obj and not missing[key] and not hpio_mcm.get("senders_nearby_only") then
+		search_squads(hit)
+		if not hit.obj or hit.mixed then
+			missing[key] = true
+		else
+			distant[key] = { id = hit.obj.id, twin = hit.twin }
+		end
+	end
+	if not hit.obj or hit.mixed then return nil end
+	remember(hit.obj, not hit.twin and point_of and point_of(hit.obj) or nil, name)
+	places[name].searched = true
+	return places[name]
+end
+
+local function faction_text(community)
+	local id = "st_dyn_news_comm_" .. community .. "_6"
+	local text = game.translate_string(id)
+	return text ~= id and text or nil
 end
 
 -- "name, faction" -> name, faction text, community; nil for every other caption
@@ -89,16 +163,39 @@ function split(caption)
 	local name, faction = (caption or ""):match("^(.+),%s*([^,]-)%s*$")
 	if not name or faction == "" then return nil end
 	for _, community in ipairs(FACTIONS) do
-		if game.translate_string("st_dyn_news_comm_" .. community .. "_6") == faction then
+		-- UDE's radio conversations use the faction's other name, which can be spelled differently
+		if faction_text(community) == faction or game.translate_string("st_faction_" .. community) == faction then
 			return name, faction, community
 		end
 	end
 end
 
+-- "name, Companion": UDE's messages from companions
+local function companion(caption)
+	local label = game.translate_string("st_dyn_news_sender_companion")
+	local cut = #(caption or "") - #label - 2
+	if cut > 0 and caption:sub(cut + 1) == ", " .. label then return caption:sub(1, cut), label end
+end
+
+-- Sender of a message -> name, text beside it, community; nil when it isn't from a person we know
+local function sender_of(caption)
+	local name, label, community = split(caption)
+	if name then
+		find_person(name, community)
+		return name, label, community
+	end
+	if not caption or caption == "" then return nil end
+	name, label = companion(caption)
+	local person = find_person(name or caption)
+	community = person and person.community
+	label = community and (label or faction_text(community))
+	if label then return name or caption, label, community end
+end
+
 -- Location shown in the first row of a message with this caption, nil when there is none. Read by "UI Patches by Expand"
 -- (dark background behind messages) to measure that row.
 function sender_place(caption)
-	local name = split(caption)
+	local name = split(caption) or companion(caption)
 	return name and place_of(name)
 end
 
@@ -135,8 +232,10 @@ end
 
 -- made: receives every window that is created
 local function build_rows(made, message, time_text, caption_text, color)
-	local name, faction, community = split(caption_text:GetText())
+	local caption = caption_text:GetText()
+	local name, faction, community = sender_of(caption)
 	if not name then return nil end
+	if caption == name then caption_text:SetText(name .. ", " .. faction) end
 	if not xml then
 		xml = CScriptXmlInit()
 		xml:ParseFile("pdax_news_header.xml")
@@ -147,7 +246,7 @@ local function build_rows(made, message, time_text, caption_text, color)
 	local place_wnd = place and line(made, message, caption_text, place, place_x, color)
 
 	if community == "trader" then community = trader_faction[name] or community end
-	local patch = not NO_PATCH[community] and community
+	local patch = has_patch(community) and community
 	caption_text:AdjustHeightToText()
 	local text_h = caption_text:GetHeight()
 	local row2, name_x, patch_wnd = text_h, left, nil
@@ -188,4 +287,7 @@ end
 
 function on_game_start()
 	install()
+	RegisterScriptCallback("on_game_load", function()	-- with -keep_lua the module outlives a load
+		places, trader_faction, distant, missing = {}, {}, {}, {}
+	end)
 end

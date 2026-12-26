@@ -37,9 +37,10 @@ local shared = {
 	bit_or = function(a, b) return a + b end,
 }
 shared.slaxml = T.load_script(DXML .. "slaxml", shared)
-local shift, ui_rework, above = 0, false, false
+local shift, ui_rework, above, nearby_only = 0, false, false, false
 shared.hpio_mcm = { get = function(key) 
 	if key == "message_header_above" then return above end
+	if key == "senders_nearby_only" then return nearby_only end
 	if key == "message_header_brightness" then return 100 end
 	return key == "message_font_size" and shift or 1
 end }
@@ -51,12 +52,19 @@ shared.RegisterScriptCallback = function(name, f)
 end
 shared.GetARGB = function(_, r, g, b) return r .. "," .. g .. "," .. b end
 shared.IsStalker = function(obj) return obj.stalker end
+shared.db = { OnlineStalkers = {}, storage = {} }
+local squad_people, squad_searches = {}, 0
+shared.pdax_ude_perf = { each_squad_member = function(visit)
+	squad_searches = squad_searches + 1
+	for _, obj in ipairs(squad_people) do visit(obj) end
+end }
 shared.get_object_community = function(obj) return obj.community end
 shared.get_object_squad = function(obj) return obj.squad and { section_name = function() return obj.squad end } end
 shared.ini_sys = { r_string_ex = function(_, section) return section == "doctor_squad" and "ecolog" or nil end }
 shared.game = { translate_string = function(id)
 	return ({ st_dyn_news_comm_ecolog_6 = "Ecologist", st_dyn_news_comm_zombied_6 = "Zombie",
-		st_dyn_news_comm_trader_6 = "Trader" })[id] or id
+		st_dyn_news_comm_trader_6 = "Trader",
+		st_faction_ecolog = "Scientists", st_dyn_news_sender_companion = "Companion", garik_name = "Garik" })[id] or id
 end }
 shared.dynamic_news_helper = {
 	GetPointDescription = function(obj) return obj.place end,
@@ -226,6 +234,105 @@ T.test("a trader gets the patch of their squad's faction, none when it is unknow
 		T.eq(made[2].texture, case[2])
 		T.eq(made[#made].text, "Doc, Trader")
 	end
+end)
+
+shared.alife_object = function(id)
+	for _, obj in ipairs(squad_people) do if obj.id == id then return obj end end
+end
+
+local function person(name, community, place, dead)
+	return { id = name .. community, stalker = true, community = community, place = place, character_name = function() return name end,
+		alive = function() return not dead end }
+end
+
+local function world(online, squads)
+	shared.db.OnlineStalkers, shared.db.storage, squad_people, squad_searches = {}, {}, squads or {}, 0
+	for i, obj in ipairs(online) do
+		shared.db.OnlineStalkers[i], shared.db.storage[i] = i, { object = obj }
+	end
+end
+
+T.test("a name alone: faction, patch and location of the online NPC, without the squads", function()
+	world({ person("Other Guy", "zombied", "in Bar"), person("Miroha Dulin", "ecolog", "in Cordon,") },
+		{ person("Miroha Dulin", "zombied", "in Bar") })
+	local w = send("Miroha Dulin")
+	T.eq(made[1].text, "In Cordon")
+	T.eq(made[2].texture, "ui_mm_faction_ecolog")
+	T.eq(made[3].text, "Miroha Dulin, Ecologist")
+	T.eq(w.caption.text, "Miroha Dulin, Ecologist")
+	T.eq(w.caption.hidden, true)
+	T.eq(shared.pdax_news_header.sender_place(w.caption.text), "In Cordon")
+	T.eq(squad_searches, 0)
+end)
+
+T.test("a distant sender comes from the squads, also with a string id as name, not with the switch on", function()
+	world({}, { { alive = function() return true end }, person("garik_name", "ecolog", "in Yantar") })
+	nearby_only = true
+	send("Garik")
+	T.eq(#made, 0)
+	T.eq(squad_searches, 0)
+	nearby_only = false
+	send("Garik")
+	T.eq(made[1].text, "In Yantar")
+	T.eq(made[3].text, "Garik, Ecologist")
+	squad_people[2].place = "in Bar"
+	send("Garik")
+	T.eq(made[1].text, "In Bar")
+	T.eq(squad_searches, 1)
+end)
+
+T.test("nobody has the name, or only a dead NPC: one row, the squads are searched once", function()
+	world({}, { person("Dead Man", "ecolog", "in Bar", true) })
+	for _, caption in ipairs({ "Task done", "Dead Man" }) do
+		squad_searches = 0
+		send(caption)
+		local w = send(caption)
+		T.eq(#made, 0)
+		T.eq(w.caption.text, caption)
+		T.eq(squad_searches, 1)
+	end
+end)
+
+T.test("two people of one name: no location; with different factions one row", function()
+	world({ person("Twin One", "ecolog", "in Bar"), person("Twin One", "ecolog", "in Yantar"),
+		person("Twin Two", "ecolog", "in Bar"), person("Twin Two", "zombied", "in Yantar") })
+	send("Twin One")
+	T.eq(#made, 2)
+	T.eq(made[2].text, "Twin One, Ecologist")
+	send("Twin Two")
+	T.eq(#made, 0)
+	send("Twin Two, Zombie")
+	T.eq(made[1].text, "In Yantar")
+	world({}, { person("Twin Three", "ecolog", "in Bar"), person("Twin Three", "zombied", "in Yantar"),
+		person("Twin Four", "ecolog", "in Bar"), person("Twin Four", "ecolog", "in Yantar") })
+	for _ = 1, 2 do
+		send("Twin Three")
+		T.eq(#made, 0)
+	end
+	T.eq(squad_searches, 1)
+	for _ = 1, 2 do
+		send("Twin Four")
+		T.eq(#made, 2)
+	end
+	T.eq(squad_searches, 2)
+	send("Twin Three, Zombie")
+	T.eq(made[1].text, "In Yantar")
+end)
+
+T.test("UDE: conversations with the faction's other name, companions keep their word", function()
+	world({ person("Talker", "ecolog", "in Bar"), person("Buddy", "ecolog", "near the mill") })
+	send("Talker, Scientists")
+	T.eq(made[1].text, "In Bar")
+	T.eq(made[2].texture, "ui_mm_faction_ecolog")
+	T.eq(made[3].text, "Talker, Scientists")
+	local w = send("Buddy, Companion")
+	T.eq(made[1].text, "Near the mill")
+	T.eq(made[2].texture, "ui_mm_faction_ecolog")
+	T.eq(made[3].text, "Buddy, Companion")
+	T.eq(shared.pdax_news_header.sender_place(w.caption.text), "Near the mill")
+	send("Stranger, Companion")
+	T.eq(#made, 0)
+	world({})
 end)
 
 T.test("no sender: one row as before, only brighter", function()

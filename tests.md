@@ -1,5 +1,12 @@
 # PDA Expanded: in-game test list
 
+## 3.1.1
+
+- [ ] HUD message of AlifePlus (name alone up to 3.1.0): time and location, then patch, name, faction. Also a UDE radio conversation (Clear Sky too) and a message from a companion ("Companion" stays beside the name). "New task" keeps its one row.
+- [ ] No stutter when a message from a distant sender arrives; MCM, Messages, "nearby NPCs only" on: AlifePlus messages still complete.
+- [ ] MCM, Waypoints: no sub-page, every option has its text, the values you had changed are the same; the red round pin off: missing in the pin window.
+- [ ] MCM, Map: "Coloured, no frame" on the map (restart) and on the compass (load a save): the colours of the framed icons; compass symbols have a slight shadow.
+
 ## 3.1.0
 
 - [ ] MCM after the update: 13 tabs (without part 65 or Fatal Error fewer), each name in one row; no raw ids, English and Russian; the settings you had changed on General (zoom, messages, pictures, frames, launcher key) are the same on their new pages.

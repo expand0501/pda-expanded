@@ -51,9 +51,9 @@ T.test("every screen format of the file, no other file", function()
 	T.eq(select(2, read(callback, [[ui\pda_16.xml]])), 0)
 end)
 
-T.test("pale and white: markers with a shadow on the map, the flat ones on a compass", function()
+T.test("symbols without a frame: the shadow of the map on the map, the slight one on a compass", function()
 	local known = ids()
-	for _, style in ipairs({ "pale", "white" }) do
+	for _, style in ipairs({ "plain", "pale", "white" }) do
 		local set, n = read(load(style), [[ui\map_spots_16.xml]])
 		T.eq(n, 18)
 		T.eq(set["ui_pda2_scout_location_spot > texture"], "ui_pdax_map_guide_" .. style)
@@ -65,7 +65,7 @@ T.test("pale and white: markers with a shadow on the map, the flat ones on a com
 			getText = function() return el.t end,
 			setText = function(_, _, text) el.t = text end,
 		})
-		T.eq(el.t, "ui_pdax_map_trader_" .. style .. "_flat")
+		T.eq(el.t, "ui_pdax_map_trader_" .. style .. "_compass")
 		T.eq(known[el.t], true)
 	end
 end)

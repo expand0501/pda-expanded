@@ -22,9 +22,6 @@
 	<string id ="ui_mcm_menu_pawsys">
 		<text>Waypoints</text>
 	</string>
-	<string id ="ui_mcm_menu_pawgen">
-		<text>General Settings</text>
-	</string>
 	<string id ="ui_mcm_menu_pawpins">
 		<text>Map Pins</text>
 	</string>

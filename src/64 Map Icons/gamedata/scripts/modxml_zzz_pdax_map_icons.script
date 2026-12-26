@@ -1,8 +1,9 @@
 -- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
 -- barmen and leaders beside them, on the PDA map and the minimap. Changes only the texture of the game's spots.
--- MCM, page Map: map_icons_style and compass_icons_style ("coloured", "pale", "white"; "game" = the game's own pictures). The
+-- MCM, page Map: map_icons_style and compass_icons_style ("coloured" = framed, "plain" = the same
+-- colours without a frame, "pale", "white"; "game" = the game's own pictures). The
 -- engine reads the spots once, at the first level it loads: a change needs a game restart; D.O.G.M.A reads its list at every load.
--- Pale and white symbols have a shadow on the map; the compass gets them without, D.O.G.M.A draws its own.
+-- Symbols without a frame have a shadow, on the compass a slighter one (D.O.G.M.A adds its own, very thin).
 -- Compass mods with their own list of the game's pictures (D.O.G.M.A) get ours too.
 -- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
 
@@ -31,8 +32,8 @@ local COMPASS = {
 }
 
 -- end of a texture id by style
-local MAP_STYLE = { coloured = "", pale = "_pale", white = "_white" }
-local COMPASS_STYLE = { coloured = "_small", pale = "_pale_flat", white = "_white_flat" }
+local MAP_STYLE = { coloured = "", plain = "_plain", pale = "_pale", white = "_white" }
+local COMPASS_STYLE = { coloured = "_small", plain = "_plain_compass", pale = "_pale_compass", white = "_white_compass" }
 
 local function set_compass(xml_obj, style)
 	for _, el in ipairs(xml_obj:query("texture") or {}) do

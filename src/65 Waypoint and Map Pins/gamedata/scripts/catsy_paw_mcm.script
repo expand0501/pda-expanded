@@ -1,5 +1,6 @@
 -- Waypoint and Map Pins (stripped from Catspaw's Personal Adjustable Waypoint): MCM page
 -- The page id "pawsys" is the original's, so values a player saved there are taken over (hpio_mcm).
+-- Up to 3.1.0 the options were on a sub-page "pawgen": option() keeps their texts and takes those values over too.
 
 -- The pin icons a player can pick, in the order of the chooser. One source: the main script reads this list too.
 -- key: MCM option "icon_<key>" and string ids; spot: map spot (configs\ui\map_spots_paw_pins.xml); tex: its texture.
@@ -26,22 +27,30 @@ for _, ic in ipairs(pin_icons) do
     defaults["icon_" .. ic.key] = true
 end
 
+local function option(id, item)
+    item.id, item.def = id, defaults[id]
+    item.hint = "pawsys_pawgen_" .. id
+    item.moved_from = { "pdax/pawsys/pawgen/" .. id, "pawsys/pawgen/" .. id }
+    return item
+end
+
+local function check(id)
+    return option(id, { type = "check", val = 1 })
+end
+
 function mcm_page()
     local gr = {
         { id = "credits", type = "desc", text = "ui_mcm_pawsys_credits" },
         { id = "about", type = "desc", text = "ui_mcm_pawsys_about" },
-        { id = "wp_clear_dist", type = "track", val = 2, min = 0, max = 50, step = 1, def = defaults.wp_clear_dist },
-        { id = "uisound",       type = "check", val = 1, def = defaults.uisound },
+        option("wp_clear_dist", { type = "track", val = 2, min = 0, max = 50, step = 1 }),
+        check("uisound"),
         { id = "icons_title", type = "title", text = "ui_mcm_pawsys_icons_title", align = "l", clr = { 255, 200, 200, 200 } },
     }
     for _, ic in ipairs(pin_icons) do
-        local id = "icon_" .. ic.key
-        gr[#gr + 1] = { id = id, type = "check", val = 1, def = defaults[id] }
+        gr[#gr + 1] = check("icon_" .. ic.key)
     end
     gr[#gr + 1] = { id = "divider_service", type = "line" }
-    gr[#gr + 1] = { id = "wipe_all",  type = "check", val = 1, def = defaults.wipe_all }
-    gr[#gr + 1] = { id = "debuglogs", type = "check", val = 1, def = defaults.debuglogs }
-    return { id = "pawsys", gr = {
-        { id = "pawgen", sh = true, gr = gr },
-    }}
+    gr[#gr + 1] = check("wipe_all")
+    gr[#gr + 1] = check("debuglogs")
+    return { id = "pawsys", sh = true, gr = gr }
 end

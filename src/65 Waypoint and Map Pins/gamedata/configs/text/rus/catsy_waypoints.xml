@@ -22,9 +22,6 @@
 	<string id ="ui_mcm_menu_pawsys">
 		<text>Метки</text>
 	</string>
-	<string id ="ui_mcm_menu_pawgen">
-		<text>Общие настройки</text>
-	</string>
 	<string id ="ui_mcm_menu_pawpins">
 		<text>Маркеры-булавки для карты</text>
 	</string>

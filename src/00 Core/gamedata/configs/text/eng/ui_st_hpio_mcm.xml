@@ -21,6 +21,12 @@
 	<string id="ui_mcm_hpio_hide_disassembly_messages_desc">
 		<text>Hides the messages that list what you got (or that you got nothing) after taking a weapon, outfit, item or ammo apart. Warnings about a missing tool stay. Applies at once.</text>
 	</string>
+	<string id="ui_mcm_hpio_senders_nearby_only">
+		<text>Message senders: nearby NPCs only</text>
+	</string>
+	<string id="ui_mcm_hpio_senders_nearby_only_desc">
+		<text>For messages that lack them, the header finds the faction and location of the sender: first among the NPCs around you, then in all squads of the Zone. On = only around you: distant senders can stay without faction and location. Turn it on if you have a weak CPU or the game stutters when a PDA message arrives.</text>
+	</string>
 	<string id="ui_mcm_hpio_ude_overhear">
 		<text>UDE: overhear other factions</text>
 	</string>
@@ -229,7 +235,7 @@
 		<text>Icons on the PDA map and minimap (game restart required)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_style_desc">
-		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = framed icons, one colour per role. Pale and White = only the symbol with a soft shadow. Game's own = the markers of the game or of another mod.</text>
+		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = one colour per role, in a frame or only the symbol. Pale and White = only the symbol. Symbols without a frame have a soft shadow. Game's own = the markers of the game or of another mod.</text>
 	</string>
 	<string id="ui_mcm_hpio_compass_icons_style">
 		<text>Icons on the compass</text>
@@ -271,7 +277,10 @@
 		<text>Rectangle</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
-		<text>Coloured</text>
+		<text>Coloured, framed</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_plain">
+		<text>Coloured, no frame</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_pale">
 		<text>Pale</text>
@@ -283,7 +292,10 @@
 		<text>Game's own</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
-		<text>Coloured</text>
+		<text>Coloured, framed</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_plain">
+		<text>Coloured, no frame</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_pale">
 		<text>Pale</text>

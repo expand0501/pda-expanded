@@ -133,7 +133,7 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
 
 ## Waypoint and Map Pins
 
-- 65 (from `paw-lite`, 2.1.0): **MCM** `pawsys/pawgen/`; file names, MCM id and save keys are Catspaw's. Removed on purpose:
+- 65 (from `paw-lite`, 2.1.0): **MCM** `pawsys/` (up to 3.1.0 `pawsys/pawgen/`); file names, MCM id and save keys are Catspaw's. Removed on purpose:
   HUD markers, hotkeys, cartography, ping, autotag. Related: 329 Fair Fast Travel, 413 Milspec PDA, UI Rework (patches
   both windows by control name: keep the hidden `check_*` controls), 287 Massive Text Overhaul. Reviews: `docs/reviews/`.
 - Interaction Dot Marks (452) finds our script by its name and calls `hide_hud_pin`, `marker_dist_shown` and `marker_hint_shown`
@@ -207,6 +207,10 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
   layout starts at letterica16, UI Rework's at arial_14 (so -1 changes nothing there). Below 1024 px screen height the first three are equal.
 - Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
   time and caption are centred on the portrait (**fixed**, gap 3 units).
+- Sender lookup (3.1.1; Expand's OK for the scan, 2026-12-26): a caption without faction or location is completed from the living NPC with that name:
+  `db.OnlineStalkers`, then all squads (`pdax_ude_perf.each_squad_member`; the same walk took 2.0 ms in the UDE test, this lookup is not measured). Names no squad member has are
+  not searched there again until the next load. Two people of one name: no location, with different factions no change. **MCM** `senders_nearby_only` (off).
+  AlifePlus and many quest mods send the name alone; UDE's conversations use `st_faction_*`, companions "name, Companion" (kept).
 - Second row: patch, name, faction (Expand, 2026-12-26, 3.1.0; before: faction, name).
 - Header brightness (`message_header_brightness`): percent of (255, 232, 219); the game's `ui_5` (135, 123, 116) is 53% of it.
 - `pdax_news_header.sender_place(caption)` (3.0.0) is read by "UI Patches by Expand" to size its dark panel: keep the name and the result.
@@ -276,8 +280,8 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 ## Map Icons
 
 - Styles since 3.1.0 (Expand, 2026-12-26): **MCM** `pdax_map_labels/map_icons_style` (map and minimap, game restart) and `compass_icons_style` (D.O.G.M.A
-  parses its list at every load), each coloured / pale / white / game (coloured); the switch `hpio/map_icons` off becomes "game" for both. Pale and white are symbols without a square:
-  with a baked shadow on the map, `_flat` without it for the compass (D.O.G.M.A draws its own shadow and applies its own opacity).
+  parses its list at every load), each coloured (framed) / plain (same colours, no frame; 3.1.1) / pale / white / game (coloured); the switch `hpio/map_icons` off becomes "game" for both. Plain, pale and white are symbols without a square:
+  with a baked shadow on the map, `_compass` with a slight one (Expand, 3.1.1; D.O.G.M.A's own is a copy .5 units off, hardly visible; it applies its own opacity).
 
 Part 64 (Expand, 2026-12-25): pictures for the nine spot types `ui_pda2_{trader,barman,mechanic,medic,scout,quest_npc,special,actor_sleep,actor_box}_location`.
 - Look chosen by Expand: dark square, frame and symbol in one muted colour per role ("F"). Rejected: teal ring, solid badge, shape by group, bright

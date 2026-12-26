@@ -21,6 +21,12 @@
 	<string id="ui_mcm_hpio_hide_disassembly_messages_desc">
 		<text>Скрывает сообщения о том, что получено (или что ничего не получено) после разборки оружия, брони, предмета или патронов. Предупреждения об отсутствии инструмента остаются. Применяется сразу.</text>
 	</string>
+	<string id="ui_mcm_hpio_senders_nearby_only">
+		<text>Отправители сообщений: только NPC рядом</text>
+	</string>
+	<string id="ui_mcm_hpio_senders_nearby_only_desc">
+		<text>Если в сообщении нет группировки и места отправителя, мод ищет их сам: сначала среди NPC вокруг вас, затем во всех отрядах Зоны. Включено = только вокруг вас: у далёких отправителей группировки и места может не быть. Включите, если у вас слабый процессор или игра подтормаживает, когда приходит сообщение КПК.</text>
+	</string>
 	<string id="ui_mcm_hpio_ude_overhear">
 		<text>UDE: слышать другие группировки</text>
 	</string>
@@ -229,7 +235,7 @@
 		<text>Значки на карте КПК и миникарте (нужен перезапуск игры)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_style_desc">
-		<text>Метки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, кроватей и ящиков. Цветные = значки в рамке, у каждой роли свой цвет. Бледные и белые = только символ с мягкой тенью. Из игры = метки игры или другого мода.</text>
+		<text>Метки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, кроватей и ящиков. Цветные = у каждой роли свой цвет, в рамке или только символ. Бледные и белые = только символ. У символов без рамки мягкая тень. Из игры = метки игры или другого мода.</text>
 	</string>
 	<string id="ui_mcm_hpio_compass_icons_style">
 		<text>Значки на компасе</text>
@@ -271,7 +277,10 @@
 		<text>Прямоугольник</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
-		<text>Цветные</text>
+		<text>Цветные в рамке</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_plain">
+		<text>Цветные без рамки</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_pale">
 		<text>Бледные</text>
@@ -283,7 +292,10 @@
 		<text>Из игры</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
-		<text>Цветные</text>
+		<text>Цветные в рамке</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_plain">
+		<text>Цветные без рамки</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_pale">
 		<text>Бледные</text>

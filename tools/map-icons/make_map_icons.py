@@ -2,8 +2,9 @@
   python tools/map-icons/make_map_icons.py
 Every icon has a sprite for the PDA map and one for the minimap, at 2x the 19 and 14 units of the spots. One mip level:
 with mips a low texture quality would shift the rects. Also writes the installer picture. Look chosen by Expand
-(2026-12-25): dark square, frame and symbol in one muted colour per role. Since 3.1.0 also pale and white symbols without a
-square (2026-12-26): with a soft shadow for the map, "_flat" without it for a compass, which draws its own."""
+(2026-12-25): dark square, frame and symbol in one muted colour per role. Since 3.1.0 also symbols without a
+square (2026-12-26): pale, white and (3.1.1) "_plain" in the colours of the framed icons; with a soft shadow for the map,
+"_compass" with a slight one, because the compass draws its own, very thin one."""
 import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -12,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'src', '64 Map Icons', 'gamedata')
 SS = 8                                  # supersampling: the 100x100 field is 800 px
 SPRITES = (('', 38, 6.5, 1), ('_small', 28, 7.5, 1.08))     # id suffix, texels, frame width, symbol scale
-SYMBOLS = (('', 38, True), ('_small', 28, True), ('_flat', 28, False))      # of the pale and white styles: id suffix, texels, shadow
+SYMBOLS = (('', 38, True), ('_small', 28, True), ('_compass', 28, False))   # of the styles without a square: id suffix, texels, shadow of the map
 GAP = 2                                 # texels repeated around a sprite, so that filtering never reaches its neighbour
 SIZE = (512, 512)
 ROLE = dict(trader=(255, 200, 60), barman=(255, 140, 50), mechanic=(190, 205, 215), medic=(255, 62, 62),
@@ -107,11 +108,12 @@ def pale(colour):
     return tuple(.45 * (grey + (c - grey) * .70) + .55 * 215 for c in colour)
 
 
-STYLES = (('_pale', lambda name: pale(ROLE[name])), ('_white', lambda name: (238,) * 3))
+STYLES = (('_plain', lambda name: muted(ROLE[name])), ('_pale', lambda name: pale(ROLE[name])), ('_white', lambda name: (238,) * 3))
 
 
 def symbol(name, colour, shadow):
-    """Premultiplied RGBA of the whole field: the symbol with a thin dark edge; with a shadow it is smaller to make room."""
+    """Premultiplied RGBA of the whole field: the symbol with a thin dark edge. shadow: the map's, below and to the
+    right, with a smaller symbol to make room; otherwise the slight one of the compass, all around."""
     side, small = 100 * SS, (200, 200)
     n = round((75 if shadow else 84) * SS)
     mask = Image.new('L', (side, side), 0)
@@ -123,7 +125,11 @@ def symbol(name, colour, shadow):
         moved = Image.new('L', (side, side), 0)
         moved.paste(mask, (5 * SS, 5 * SS))
         moved = moved.resize(small).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(6)).resize((side, side), Image.BICUBIC)
-        a = a + np.array(moved, float)[..., None] / 255 * (1 - a)
+        strength = 1
+    else:
+        moved = Image.fromarray((a[..., 0] * 255).astype('uint8')).resize(small).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(6)).resize((side, side), Image.BICUBIC)
+        strength = .45
+    a = a + np.array(moved, float)[..., None] / 255 * strength * (1 - a)
     return np.dstack([np.array(colour) * m, a * 255])
 
 

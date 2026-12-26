@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.1.0 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
+	PDA Expanded 3.1.1 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
 	For UDE, a mod whose dynamic_news_manager.script adds radio conversations between NPCs. Without UDE it does nothing.
 
 	UDE's DynamicNewsManager:TickConversation and GossipAboutPlayer build their speaker lists by calling
@@ -41,42 +41,46 @@ local function log(fmt, ...)
 end
 
 -- Living stalkers by faction, from the squad index instead of UDE's 1..65534 loop: { community = { se_obj, ... } }.
--- wanted(community) -> whether to collect it. Same base filter as UDE's loops: not the actor, stalker, alive, not trader,
--- in a squad (group_id ~= 65535). UDE only accepts squad members, so walking squads finds all of them.
-local function collect_members(wanted)
-	local members = {}
+-- Calls visit(server object) for every member of every squad; false when the squads aren't there. Also used by the sender
+-- lookup of the HUD messages (pdax_news_header).
+function each_squad_member(visit)
 	local sim = alife()
-	local board = SIMBOARD
-	local squads = board and board.squads
-	if not (sim and squads) then
-		log("! squad index not available, skipped this time")
-		return members
-	end
-
+	local squads = SIMBOARD and SIMBOARD.squads
+	if not (sim and squads) then return false end
 	local squad_clsid = clsid.online_offline_group_s
-
 	for squad_id in pairs(squads) do
 		local squad = sim:object(squad_id)
 		if squad and squad:clsid() == squad_clsid then
 			for k in squad:squad_members() do
 				local se_obj = k.object or sim:object(k.id)
-				if se_obj and se_obj.id ~= AC_ID
-				and IsStalker(nil, se_obj:clsid())
-				and se_obj:alive()
-				and se_obj.group_id ~= 65535 then
-					local comm = se_obj:community()
-					if comm ~= "trader" and wanted(comm) then
-						local list = members[comm]
-						if not list then
-							list = {}
-							members[comm] = list
-						end
-						list[#list + 1] = se_obj
-					end
-				end
+				if se_obj then visit(se_obj) end
 			end
 		end
 	end
+	return true
+end
+
+-- wanted(community) -> whether to collect it. Same base filter as UDE's loops: not the actor, stalker, alive, not trader,
+-- in a squad (group_id ~= 65535). UDE only accepts squad members, so walking squads finds all of them.
+local function collect_members(wanted)
+	local members = {}
+	local found = each_squad_member(function(se_obj)
+		if se_obj.id ~= AC_ID
+		and IsStalker(nil, se_obj:clsid())
+		and se_obj:alive()
+		and se_obj.group_id ~= 65535 then
+			local comm = se_obj:community()
+			if comm ~= "trader" and wanted(comm) then
+				local list = members[comm]
+				if not list then
+					list = {}
+					members[comm] = list
+				end
+				list[#list + 1] = se_obj
+			end
+		end
+	end)
+	if not found then log("! squad index not available, skipped this time") end
 	return members
 end
 

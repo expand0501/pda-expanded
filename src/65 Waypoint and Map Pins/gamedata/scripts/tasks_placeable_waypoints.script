@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "3.1.0"
+script_version          = "3.1.1"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -849,7 +849,7 @@ end
 
 
 local function load_mcm_default(key)
-    return load_mcm("pawgen/"..key, catsy_paw_mcm.defaults[key])
+    return load_mcm(key, catsy_paw_mcm.defaults[key])
 end
 
 function on_option_change()
@@ -870,7 +870,7 @@ function on_option_change()
         pin_icons_enabled[1] = pin_icon_by_spot[default_mapspot]
     end
     if ui_mcm and load_mcm_default("wipe_all") and pins_loaded then
-        ui_mcm.set("pdax/pawsys/pawgen/wipe_all", false)
+        ui_mcm.set("pdax/pawsys/wipe_all", false)
         dl("MCM: Wiping all pin data per player request")
         func_pn_clr({wipe_all=true})
     end

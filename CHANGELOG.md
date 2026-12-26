@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.1
+
+Not tested in game.
+
+- Map icons: a new style "Coloured, no frame", the symbols alone in the colours of the framed icons, for the map with the minimap and for the compass. "Coloured" is now called "Coloured, framed".
+- Compass icons without a frame (coloured, pale, white) have a slight shadow, so they stand out on a bright sky.
+- PDA messages on the HUD: faction, patch and location of the sender also for messages that give only a name (AlifePlus, many quest mods), for UDE's radio conversations and for companions. They come from the living NPC with that name, first among the NPCs around you, then in all squads. MCM, Messages: "Message senders: nearby NPCs only" (off) skips the squads, for weak CPUs or stutters.
+- MCM: Waypoints has its options on the page itself, without the sub-page "General Settings". Your settings are kept.
+
 ## 3.1.0
 
 Not tested in game.
