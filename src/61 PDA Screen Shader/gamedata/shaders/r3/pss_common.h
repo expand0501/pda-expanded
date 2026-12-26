@@ -7,15 +7,16 @@
 #define PSS_COMMON_H
 
 // ---------------------------------------------------------------------
-//  Bus lane (3 rows):
+//  Bus lane (4 rows):
 //  [0] = (detail, glow, vignette, debug)
 //  [1] = (roughness, reflection, haze, shade detection)
 //  [2] = (PDA on, Vektor on, Promin on, sunlight)
+//  [3] = (dirt, -, -, -)
 //  Row [0].x == 0: the script has not run, the defaults below apply.
 // ---------------------------------------------------------------------
 #if defined(SHADER_BUS) && SHADER_BUS >= 7
 	#define PSS_BUS 1
-	uniform float4 bus_pda_screen_shader[3];
+	uniform float4 bus_pda_screen_shader[4];
 	uniform float4 bus_engine_sun_los;      // x = 1 when nothing blocks the camera from the sun
 	uniform float4 bus_engine_sky_open;     // x = how open the sky is (0..1)
 #endif
@@ -27,6 +28,7 @@
 #define PSS_DEF_REFLECTION  2.0
 #define PSS_DEF_FROST       1.0
 #define PSS_DEF_SUN         0.4     // how much of the sunlight washes out the picture
+#define PSS_DEF_DIRT        1.0     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
 #define PSS_DEVICE_PDA      0
@@ -45,6 +47,15 @@ float pss_sun_strength()
 		return bus_pda_screen_shader[2].w;
 #endif
 	return PSS_DEF_SUN;
+}
+
+float pss_dirt_strength()
+{
+#ifdef PSS_BUS
+	if (bus_pda_screen_shader[0].x > 0.5)
+		return bus_pda_screen_shader[3].x;
+#endif
+	return PSS_DEF_DIRT;
 }
 
 float pss_lum(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }

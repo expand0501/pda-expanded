@@ -25,6 +25,7 @@ T.test("defaults and saved values reach the shader", function()
 	callbacks.actor_on_first_update()
 	T.eq(sent[1][1][1], 400)
 	T.eq(sent[1][1][3], 1)
+	T.eq(table.concat(sent[1][4], ","), "1,0,0,0")
 	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.4")
 	store.use_pda = false
 	callbacks.on_option_change()
@@ -58,7 +59,7 @@ T.test("the shader's own defaults are the MCM ones", function()
 	file:close()
 	local defaults = setup({}).defaults
 	for name, key in pairs({ LINES = "lines", GLOW = "glow", VIGNETTE = "vignette",
-		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", SUN = "sunlight", OCCLUSION = "occlusion" }) do
+		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", SUN = "sunlight", DIRT = "dirt", OCCLUSION = "occlusion" }) do
 		T.eq(tonumber(text:match("#define PSS_DEF_" .. name .. "%s+([%d%.]+)")), defaults[key], name)
 	end
 end)

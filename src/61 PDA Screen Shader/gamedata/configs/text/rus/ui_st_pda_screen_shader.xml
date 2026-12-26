@@ -61,7 +61,13 @@
 		<text>Солнечный свет на экране</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_sunlight_desc">
-		<text>Насколько прямое солнце засвечивает картинку. С Fatal Error также яркая пыль на стекле, даже если эффект выключен. 1 = полная сила, 0 = почти нет.</text>
+		<text>Насколько прямое солнце засвечивает картинку: бледная плёнка, которую пыльное стекло Fatal Error даёт на ярком свету, и солнце на стекле этого эффекта. 1 = полная сила, 0 = почти нет.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_dirt">
+		<text>Грязь на экране</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_dirt_desc">
+		<text>Сила пыли на стекле КПК из Fatal Error, и на солнце, и в тени. Это бледная плёнка поверх всей картинки. 1 = как в Fatal Error, 0 = чистое стекло. Трещины повреждённого экрана остаются.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_roughness">
 		<text>Шероховатость стекла</text>

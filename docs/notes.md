@@ -304,7 +304,8 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 
 - Fatal Error's glass (`pda_screen.ps`, the same file in 1.7.9.6 and 1.8) draws white dust and a lens over the picture, at full strength in bright scenes: that is the haze
   (read from the code, not measured in game). Part 89 has a copy that limits both with `pss_sun_strength()` (Shader Bus row 2 w, **MCM** `pda_screen_shader/sunlight`, 0.4) and
-  caps the blot at UV (0.4375, 0.775). Compare the copy when Fatal Error changes the shader.
+  caps the blot at UV (0.4375, 0.775). Every point of the clean glass texture is white with an alpha of 0.17 to 0.39 (mean 0.29), and Fatal Error draws it twice in the sun:
+  about half of the picture turns white, with or without our effect. **MCM** `dirt` (1; row 3 x, 3.3.2) scales the alpha of white texels only. Compare the copy when Fatal Error changes the shader.
 
 ## Map Icons
 

@@ -61,7 +61,13 @@
 		<text>Sunlight on the screen</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_sunlight_desc">
-		<text>How much direct sun washes out the picture. With Fatal Error also the bright dust on the glass, even when the effect is off. 1 = full strength, 0 = hardly any.</text>
+		<text>How much direct sun washes out the picture: the pale film that Fatal Error's dusty glass gets in bright light, and the sun on the glass of this effect. 1 = full strength, 0 = hardly any.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_dirt">
+		<text>Dirt on the screen</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_dirt_desc">
+		<text>How strong the dust on the glass of Fatal Error's PDAs is, in the sun and in the shade. It is a pale film over the whole picture. 1 = as in Fatal Error, 0 = clean glass. Cracks of a damaged screen stay.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_roughness">
 		<text>Glass roughness</text>

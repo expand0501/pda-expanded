@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.1 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 3.3.2 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 
@@ -36,6 +36,10 @@ function mcm_page()
 	add(track("vignette", 0, 1, 0.01))
 	add({ id = "glass_title", type = "title", text = "ui_mcm_pda_screen_shader_glass_title" })
 	add(track("sunlight", 0, 1, 0.05))
+	-- the dust is Fatal Error's, part 89 draws it; installed together with part 80
+	if getFS():exist("$game_scripts$", "expand_fe_pda_app_access.script") then
+		add(track("dirt", 0, 1, 0.05))
+	end
 	add(track("roughness", 0.05, 1, 0.01))
 	add(track("reflection", 0, 3, 0.05))
 	add(track("frost", 0, 2, 0.05))

@@ -44,13 +44,13 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Contacts (11): `ui_pdax_contacts`, `pdax_contacts`, `pdax_dialog`, `pdax_tasks`; **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit `tools/contacts/phrases.txt`, run `make_lines.py`, never the XML. Suite `pdaxct`. `docs/notes.md`, "Contacts".
 - Active Task Info (13; Expand, 2026-12-26): **MCM** `atue/` (ten switches); installer option, works with or without 10 and 11. `pdax_task_state` (00) is the only rule for the state of a task: `docs/notes.md`, "Active Task Info".
 - Reward hook (`news_manager.relocate_money`, `xr_effects.pmap_compensate_*`: keep those names): `docs/notes.md`, "Kept from CLAUDE.md".
-- 20 (3.3.1): **MCM** `pda_taskboard/taskboard_tab` (off, shown only with part 80): `modxml_pdax_taskboard_tab` makes the hidden button visible, `mac_mcm` (80) drops the icon. A card without details shows the task's `descr`.
+- 20 (3.3.1): **MCM** `pda_taskboard/taskboard_tab` (on; Expand, 2026-12-27; shown only with part 80): `modxml_pdax_taskboard_tab` makes the hidden button visible, `mac_mcm` (80) drops the icon. A card without details shows the task's `descr`.
 - 20: no "Cancel tasks" section (Expand), also without 10 and 11; its backend is gone since 3.0.1. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
 - 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
   `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
   only matters without it. **MCM** `relations_tab` (on; off = the tab below ours), `relations_numbers`, `relations_auto` (off), `relations_colours`; layout **fixed**. Marks: `tools/make_relations_marks.py`.
-- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`; 89 also replaces Fatal Error's glass `pda_screen.ps` (`sunlight`, 0.4). Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
+- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`; 89 also replaces Fatal Error's glass `pda_screen.ps` (`sunlight`, 0.4; `dirt`, 1). Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
 - 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
 - 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/` (`enabled` = main switch); `docs/notes.md`, "Map Labels".
 - Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
@@ -75,6 +75,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Item notifications (00, `pdax_news_items`; Expand) and dialog picture frames (04): **fixed**, no own MCM; `docs/notes.md`, "Kept from CLAUDE.md".
 - "No disassembly messages" (00, `pdax_disassembly_messages`; Expand, 2026-12-23): **MCM** `hpio/hide_disassembly_messages` (on); blocked by string id on `actor_menu.set_item_news`, tool warnings stay.
 - Autolooter's "remote looting disabled" message is hidden (00, `pdax_autolooter`; Expand, 2026-12-25): wraps `news_manager.send_tip`; **fixed**, no MCM.
+- Radio (00, `pdax_radio_keys`; Expand, 2026-12-27): the track keys (kCUSTOM11, 12) also change the station; **fixed**, no MCM.
 - UDE stutter fix (00, `pdax_ude_perf`; Expand, 2026-12-25; the archived `ude-perf-patch`, UDE author's permission given): **fixed**; **MCM** `hpio/ude_overhear` (on, shown only with UDE): also conversations of factions `faction_rule` allows; silent without UDE: `docs/notes.md`, "UDE".
 - HUD messages (07), **MCM** `hpio/message_font_size`, `message_header_above` (on), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
 - **MCM** `pda_taskboard/refresh_speed` (normal; values **fixed** in `pda_taskboard_refresh`), `hpio/verbose_log` (off): the one log switch of 10, 12, 20, 30, 50; 65 has its own (Expand, 2026-12-27).

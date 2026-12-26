@@ -1,5 +1,11 @@
 # PDA Expanded: in-game test list
 
+## 3.3.2
+
+- [ ] MCM, PDA Screen Shader, "Dirt on the screen" 0, 0.5 and 1, in the sun and in the shade: the pale film goes, the text stays sharp; a damaged screen keeps its cracks.
+- [ ] Radio on: next and previous track key change the station, also with the PDA closed; the red marker in the Radio tab follows. From the last station to the first and back. Music player on: the keys change the track as before.
+- [ ] New install: Taskboard is a tab after Area map, no icon in the launcher.
+
 ## 3.3.1
 
 - [ ] MCM, from the main menu and in game: tooltips stand above the cursor and it covers no word, also at the top (box below the cursor) and right edge of the screen, with the 26, 32 and 40 cursor. PDA: tooltips of Statistic, Relations and Contacts stay inside the PDA's screen.

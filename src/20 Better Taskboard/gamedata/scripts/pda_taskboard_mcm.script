@@ -7,7 +7,7 @@ config = {
 	bounty_variant_count = 3,
 	stash_variant_count = 2,
 	refresh_speed = "normal",
-	taskboard_tab = false -- a tab in the bar in place of the icon in Fatal Error's launcher (modxml_pdax_taskboard_tab)
+	taskboard_tab = true -- a tab in the bar in place of the icon in Fatal Error's launcher (modxml_pdax_taskboard_tab)
 }
 
 op = {

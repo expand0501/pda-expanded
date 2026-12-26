@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -16,6 +16,7 @@
     "src/00 Core/gamedata/scripts/pdax_tooltips.script",
     "src/00 Core/gamedata/scripts/pdax_ude_perf.script",
     "src/00 Core/gamedata/scripts/pdax_autolooter.script",
+    "src/00 Core/gamedata/scripts/pdax_radio_keys.script",
     "src/02 Quest item pictures/gamedata/scripts/zzz_quest_item_pictures.script",
     "src/03 Offline portraits fix/gamedata/scripts/trop_offline_portraits.script",
     "src/04 Icon frames/gamedata/scripts/taskboard_icon_frames.script",

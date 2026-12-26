@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.2
+
+Not tested in game.
+
+- Fatal Error, MCM, PDA Screen Shader: new slider "Dirt on the screen" (1 = as in Fatal Error, 0 = clean glass). The dust is a pale film over the whole picture, in the sun and in the shade.
+- The keys "Next track" and "Previous track" also change the radio station while the radio is on.
+- Fatal Error: "Taskboard as a tab of its own" is on by default.
+
 ## 3.3.1
 
 Not tested in game.

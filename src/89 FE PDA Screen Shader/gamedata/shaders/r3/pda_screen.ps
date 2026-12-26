@@ -1,5 +1,6 @@
-// PDA Expanded: the glass over the screen of Fatal Error's PDAs (dust, scratches, cracks). Fatal Error's pda_screen.ps with two changes:
+// PDA Expanded: the glass over the screen of Fatal Error's PDAs (dust, scratches, cracks). Fatal Error's pda_screen.ps with three changes:
 // - MCM "Sunlight on the screen" (pss_common.h): dust and glass are drawn white over the picture, in the sun they hid half of it
+// - MCM "Dirt on the screen" (pss_common.h): strength of the white dust; cracks and scratches of a damaged screen stay
 // - the one large blot of dust at the upper edge is as faint as the dust around it
 
 #include "common.h"
@@ -44,6 +45,7 @@ float4 main(vf I) : SV_Target
 	float2 from_blot = abs(I.tc0 - BLOT_CENTRE) / BLOT_HALF;
 	if (max(from_blot.x, from_blot.y) < 1.0 && glass.g > 0.98)
 		glass.a = min(glass.a, BLOT_ALPHA);
+	glass.a *= lerp(1.0, pss_dirt_strength(), smoothstep(0.85, 0.98, glass.g));
 
 	float3 light = 2 * calc_model_lq_lighting(I.N);
 	float bright = max(pss_lum(light), 0.001);

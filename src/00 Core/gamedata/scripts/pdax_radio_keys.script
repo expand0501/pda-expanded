@@ -1,0 +1,24 @@
+-- PDA Expanded 3.3.2 by Expand: the game's keys "Next track" and "Previous track" also change the station of the radio
+-- The game uses them only for the music player; for the radio it has one key ("Switch channel / playlist"), forward only.
+-- Radio and player never run together, and the game's functions do nothing while their device is off or a click still
+-- sounds. So the player's branch stays the game's, ours only asks for another station. Any number of stations works.
+
+local STEP = { [key_bindings.kCUSTOM11] = 1, [key_bindings.kCUSTOM12] = -1 }
+
+local function on_key_release(key)
+	local step = STEP[dik_to_bind(key)]
+	local radio = ui_pda_radio_tab
+	if not (step and radio and radio.action_radio_ch and radio.get_plyr_param) or radio.get_plyr_param().state then return end
+	-- the tab marks the selected station; none = the radio has only noise yet
+	local marks = radio.get_ui().radio_display_ch
+	if not marks then return end
+	local count, now = #marks, step > 0 and 0 or 1
+	for i = 1, count do
+		if marks[i] then now = i end
+	end
+	if count > 0 then radio.action_radio_ch((now + step - 1) % count + 1) end
+end
+
+function on_game_start()
+	RegisterScriptCallback("on_key_release", on_key_release)
+end

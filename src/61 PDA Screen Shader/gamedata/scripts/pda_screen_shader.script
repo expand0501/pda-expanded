@@ -1,5 +1,5 @@
--- PDA Expanded 3.3.1 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
--- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[3], rows described in pss_common.h). Sun and sky come from
+-- PDA Expanded 3.3.2 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[4], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
 
@@ -18,6 +18,7 @@ defaults = {
 	reflection = 2,
 	frost = 1,
 	sunlight = 0.4,
+	dirt = 1,
 	occlusion = 2,
 	debug = 0,
 }
@@ -71,6 +72,7 @@ local function apply()
 		{ get("lines"), get("glow"), get("vignette"), get("debug") },
 		{ get("roughness"), get("reflection"), get("frost"), get("occlusion") },
 		{ switch("use_pda"), device("vektor"), device("promin"), get("sunlight") },
+		{ get("dirt"), 0, 0, 0 },
 	})
 end
 
