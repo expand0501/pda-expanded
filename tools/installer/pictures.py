@@ -40,8 +40,13 @@ def fit(img, w, h):
     return img.crop((x, y, x + w, y + h))
 
 
+# drawn for parts that are no installer option any more
+DOCS = ('npc_portraits_', 'portraits_')
+
+
 def save(im, name):
-    im.convert('RGB').save(os.path.join(OUT, name + '.jpg'), quality=91)
+    folder = os.path.join(ROOT, 'docs', 'images') if name.startswith(DOCS) else OUT
+    im.convert('RGB').save(os.path.join(folder, name + '.jpg'), quality=91)
 
 
 def dds(path):
@@ -190,11 +195,34 @@ def resolution(l, r):
         save(im, 'icons_%s_%s' % (key, l))
 
 
+def credits(l, r):
+    """Last page: who made the mods the parts are based on (the same people as MCM's Credits page)."""
+    rows = [('Better Tasklist', 'ONLYTILT', 'PDA My Tasks2'), ('Better Taskboard', '1xaxa', 'PDA Taskboard Redesign'),
+            ('', 'iTheon, lizzardman', 'PDA Taskboard'), ('Expanded PDA Statistic', 'qqq', r('co-author', 'соавтор')),
+            (r('Waypoints and pins', 'Метки на карте'), 'Catspaw', 'Personal Adjustable Waypoint'),
+            ('HD Map', 'Invertlook', 'HD Map, IL BetterMaps Grey'), ('', 'DeadEnvoy', 'Global Map Rework'),
+            ('PDA Screen Shader', 'pedrowav', 'PDA Screen Shader'), ('', 'Ascii1457', 'Screen Space Shaders'),
+            (r('Mouse cursor', 'Курсор мыши'), 'Kanon Team, Lord-Infernis, Mad55', r('animated cursor', 'анимированный курсор')),
+            (r('Fatal Error patches', 'Патчи Fatal Error'), 'Ncenka', 'Fatal Error'), ('', 'Kos', r('GRIP tier badges', 'значки тира из GRIP')),
+            (r('Living Devices patch', 'Патч Living Devices'), 'Erandis', 'Living Devices')]
+    im, d = canvas(r('Thank you to the authors', 'Спасибо авторам'), 640)
+    y = 84
+    for part, who, mod in rows:
+        if part:
+            d.line((30, y - 3, W - 30, y - 3), LINE)
+        assert d.textlength(who, font(23, True)) < 400 and d.textlength(mod, font(19)) < 275 and d.textlength(part, font(21)) < 250, (part, who, mod)
+        d.text((30, y + 5), part, DIM, font(21))
+        d.text((285, y + 3), who, GREEN, font(23, True))
+        d.text((700, y + 7), mod, TEXT, font(19))
+        y += 41
+    save(im, 'credits_' + l)
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         language()
     for lang in ('en', 'ru'):
         tr = (lambda en, ru: ru) if lang == 'ru' else (lambda en, ru: en)
-        for draw in (map_res, map_sharp, meadow, npcfix, portraits, choice, milspec, tiers, resolution):
+        for draw in (map_res, map_sharp, meadow, npcfix, portraits, choice, milspec, tiers, resolution, credits):
             if len(sys.argv) < 2 or draw.__name__ in sys.argv[1:]:   # names of pictures to draw, all by default
                 draw(lang, tr)

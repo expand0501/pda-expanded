@@ -111,4 +111,10 @@
 	<string id="ui_mcm_expand_pda_notes_opacity_desc">
 		<text>How solid the background of the notes window is; the text always stays solid. The slider in the window changes the same value.</text>
 	</string>
+	<string id="ui_mcm_expand_pda_notes_enabled">
+		<text>PDA Notes</text>
+	</string>
+	<string id="ui_mcm_expand_pda_notes_enabled_desc">
+		<text>Main switch. Off: the notes window does not open and the launcher app is removed; your notes stay in the save. The category in the Encyclopedia appears or disappears after a save is loaded.</text>
+	</string>
 </string_table>

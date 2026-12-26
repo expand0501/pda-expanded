@@ -7,6 +7,7 @@ function mcm_page()
 		{ id = "socpda_general", sh = true, gr = {
 			{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_socpda_title", size = {512, 50}, spacing = 20 },
 			{ id = "credits", type = "desc", text = "ui_mcm_socpda_credits" },
+			{ id = "about", type = "desc", text = "ui_mcm_socpda_about" },
 			{ id = "debug", type = "check", val = 1, def = d.debug },
 		} },
 		{ id = "socpda_stats", sh = true, gr = {

@@ -29,7 +29,7 @@ function mcm_page()
 	local root = { id = "pda_notif_sounds", gr = {
 		{ id = "pdans_general", sh = true, gr = {
 			{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pda_notif_sounds_title", size = {512, 50}, spacing = 20 },
-			{ id = "credits", type = "desc", text = "ui_mcm_pda_notif_sounds_credits" },
+			{ id = "about", type = "desc", text = "ui_mcm_pda_notif_sounds_credits" },
 			{ id = "enabled", type = "check", val = 1, def = true },
 			{ id = "custom_info", type = "desc", text = "ui_mcm_pda_notif_sounds_custom_info" },
 			{ id = "debug", type = "check", val = 1, def = false },

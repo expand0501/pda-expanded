@@ -7,7 +7,7 @@
 		<text>PDA Screen Shader</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_credits">
-		<text>Glow, vignette and reflecting glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change. By pedrowav.</text>
+		<text>Credits: pedrowav, Ascii1457</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_enabled">
 		<text>Enable effect</text>
@@ -107,5 +107,8 @@
 	</string>
 	<string id="ui_mcm_lst_pss_dbg_angle">
 		<text>Angles</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_about">
+		<text>Glow, vignette and reflecting glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change.</text>
 	</string>
 </string_table>

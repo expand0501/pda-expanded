@@ -49,12 +49,16 @@ end
 T.test("every part is a page of one entry and keeps its string ids", function()
 	local root = setup({}).on_mcm_load()
 	T.eq(root.id, "pdax")
-	T.eq(#root.gr, 11)
+	T.eq(#root.gr, 12)
+	T.eq(root.gr[2].id, "pdax_credits")
 	local all = options(root, "pdax", {})
 	for _, path in ipairs({ "pda_map_tasks/compensation_percent", "pda_taskboard/taskboard_key", "pdax_contacts/nearby_radius",
 		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pawsys/pawgen/uisound", "pda_screen_shader/lines", "pdax_map_labels/patch_size", "pda_apps/big_icons",
 		"hpio/lower_pda_key" }) do
 		T.eq(all["pdax/" .. path] and all["pdax/" .. path].hint, (path:gsub("/", "_")))
+	end
+	for _, page in ipairs({ "pda_map_tasks", "pda_taskboard", "socpda/socpda_general", "pawsys/pawgen", "pda_screen_shader" }) do
+		T.eq(all["pdax/" .. page .. "/credits"].clr[3], 200)
 	end
 	T.eq(all["pdax/pda_taskboard/text_fit_long_name"].hint, "taskboard_text_fit_long_name")
 	T.eq(all["pdax/pda_notif_sounds/pdans_tasks/task_snd"].hint, "pda_notif_sounds_snd")
@@ -101,7 +105,7 @@ T.test("defaults and option counts of the sorted pages", function()
 end)
 
 T.test("another mod's script without our page is skipped", function()
-	T.eq(#setup({}, "mac_mcm").on_mcm_load().gr, 10)
+	T.eq(#setup({}, "mac_mcm").on_mcm_load().gr, 11)
 end)
 
 return T.run()

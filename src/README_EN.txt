@@ -1,8 +1,8 @@
-PDA Expanded 3.0.5 by Expand
+PDA Expanded 3.0.6 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
-One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, picture frames and the
-kill target crosshair are always installed and switched on and off in MCM:
+One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
+pictures, the NPC portraits fix, picture frames and the kill target crosshair are always installed and switched on and off in MCM:
 - Better Tasklist: your tasks on the PDA map tab, with filters, "Show on map", "Turn in" and "Abandon". A task turned in
   from the PDA pays money in place of reward items. The whole reward comes in one message, rounded up to 50.
 - Better Contacts: a Contacts tab with the people who gave you tasks, people you talked to and people nearby. Tasks are turned
@@ -23,7 +23,7 @@ kill target crosshair are always installed and switched on and off in MCM:
   Every part has a switch in MCM. Adds nothing to the save.
 - Map Icons: clearer markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map and the minimap, one colour per role.
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds; about 155 MB of video memory, 510 MB with sharp level maps), or leave the maps alone. An extra
-  checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
+  checkbox on the page "Patches for other mods", Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
   if you use that mod). Needs DirectX 10/11.
 - PDA Screen Shader: CRT lines, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.
   Works on the Fatal Error PDAs too. Needs DirectX 10/11 and Screen Space Shaders 23 or newer (part of GAMMA).
@@ -47,7 +47,7 @@ PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)
-One entry, PDA Expanded, with a page for every installed part: General (key that lowers the PDA, map zoom, pictures, frames), Better Tasklist, Better Contacts, Better Taskboard,
+One entry, PDA Expanded, with a page for every installed part: General (key that lowers the PDA, map zoom, Relations tab, pictures, frames), Credits, Better Tasklist, Better Contacts, Better Taskboard,
 Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds, Personal Adjustable Waypoint, Map Labels, PDA Screen Shader. Settings of the replaced mods are kept.
 Map zoom works after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
 Do not paste text into PDA Notes with Ctrl+V.
@@ -57,9 +57,12 @@ Safe to add; the waypoint, pins, notes and statistics of the replaced mods stay 
 removing it with a picture quest active has not been tested.
 
 CREDITS
+ONLYTILT (PDA My Tasks2): Better Tasklist.
+1xaxa (PDA Taskboard Redesign), iTheon and lizzardman (PDA Taskboard): Better Taskboard.
+qqq (co-author of SoC style PDA statistic window): Expanded PDA Statistic.
 Catspaw (Personal Adjustable Waypoint: scripts, strings and art of the waypoint and pins).
-ONLYTILT (PDA My Tasks2), 1xaxa (PDA Taskboard Redesign), qqq (co-author of SoC style PDA statistic window), Invertlook (HD Map).
-DeadEnvoy (Global Map Rework: the ground of the HD maps). The authors of PDA My Tasks2, PDA Taskboard Redesign,
-IL BetterMaps Grey, Advanced map scale in the PDA and
-S.T.A.L.K.E.R. Anomaly Redux X Meadow. iTheon and lizzardman (PDA Taskboard), Ncenka (Fatal Error),
-Erandis (Living Devices), the author of PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (GRIP tier badges), Kanon Team, Lord-Infernis and Mad55 (mouse cursor). HD pictures and maps: Real-ESRGAN and renders of Anomaly models.
+Invertlook (HD Map, IL BetterMaps Grey), DeadEnvoy (Global Map Rework: the ground of the HD maps).
+pedrowav (PDA Screen Shader), Ascii1457 (Screen Space Shaders).
+Kanon Team, Lord-Infernis and Mad55 (mouse cursor).
+Ncenka (Fatal Error), Kos (GRIP tier badges), Erandis (Living Devices).
+HD pictures and maps: Real-ESRGAN and renders of Anomaly models.

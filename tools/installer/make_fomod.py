@@ -16,6 +16,16 @@ def o(key, default, picture, name, text, *folders):
     return dict(key=key, default=default, picture=picture, name=name, text=text,
                 folders=[f if isinstance(f, tuple) else (f, 0) for f in folders])
 
+# Texts: mods to disable come first, on lines of their own; authors stand in the group name (credits), see the Credits page.
+def off(*mods):
+    return ('Disable: %s.\n\n' % '; '.join(mods), 'Отключите: %s.\n\n' % '; '.join(mods))
+def t(mods, en, ru):
+    a, b = off(*mods) if mods else ('', '')
+    return (a + en, b + ru)
+def credits(en, ru, who):
+    return ('%s - credits: %s' % (en, who), '%s - авторы: %s' % (ru, who))
+LATER = (' Can be switched off later in MCM.', ' Позже можно выключить в MCM.')
+
 # A FOMOD plugin has one picture only (MO2 shows no more), so each option has exactly one.
 
 # Mouse cursor (part 63, folders and previews from tools/cursor/build_cursor.py): one folder per look and size.
@@ -24,14 +34,14 @@ LOOK_COLORS = (('green', 'green sign', 'зелёный знак'), ('gold', 'gol
                ('pink', 'pink sign', 'розовый знак'), ('blue', 'blue sign', 'синий знак'), ('white', 'white sign', 'белый знак'))
 CURSOR_SIZES = ((32, REC, 'Medium (32 px)', 'Средний (32 px)'), (26, OPT, 'Small (26 px, as the original)', 'Маленький (26 px, как в оригинале)'),
                 (40, OPT, 'Large (40 px)', 'Большой (40 px)'))
-CURSOR_TEXT = ('The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.',
-               'Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.')
+CURSOR_TEXT = ('The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.',
+               'Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.')
 CURSOR_KEEP = o('cursor_keep', REC, None, ('Do not change the cursor', 'Не менять курсор'), (
     'You keep the cursor you have now. The size below does not matter.', 'Остаётся ваш нынешний курсор. Размер ниже не важен.'))
 CURSOR_LOOKS = [o('cursor_%s_%s' % (m, c), OPT, 'cursor_%s_%s.png' % (m, c), ('%s, %s' % (men, cen), '%s, %s' % (mru, cru)), CURSOR_TEXT)
                 for m, men, mru in LOOK_METALS for c, cen, cru in LOOK_COLORS]
 CURSOR_PAGE = (('Mouse cursor', 'Курсор мыши'), {}, [
-    ('Cursor', 'Курсор', ONE, [CURSOR_KEEP] + CURSOR_LOOKS),
+    credits('Mouse cursor', 'Курсор мыши', 'Kanon Team, Lord-Infernis, Mad55') + (ONE, [CURSOR_KEEP] + CURSOR_LOOKS),
     ('Size', 'Размер', ONE, [o('cursorsize_%d' % n, default, None, (en, ru), ('Size of the new cursor.', 'Размер нового курсора.'))
                              for n, default, en, ru in CURSOR_SIZES])])
 CURSORS = {('cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cursor %s_%s_%d' % (m, c, n)
@@ -39,111 +49,97 @@ CURSORS = {('cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cursor %s_%s_%d' 
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
-    (('Better Tasklist and Better Contacts', 'Better Tasklist и Better Contacts'), {}, [('Tasks in the PDA', 'Задания в КПК', ANY, [
-        o('tasklist', REC, 'shot_tasklist_a.jpg', ('Better Tasklist', 'Better Tasklist (список заданий)'), (
-            'Adds a list of your tasks to the PDA map tab, with filters. You can make a task active, show it on the map, turn it in or abandon it. With Better Contacts the Turn in and Cancel buttons open the conversation with the giver there; without it they act at once. A task turned in from the PDA pays money in place of reward items: the whole reward comes in one message, rounded up to 50. All patches are included. Based on PDA My Tasks2 by ONLYTILT; disable that mod.',
-            'Добавляет на вкладку карты КПК список ваших заданий с фильтрами. Задание можно сделать активным, показать на карте, сдать или отменить. С Better Contacts кнопки «Сдать» и «Отменить» открывают там разговор с заказчиком, без него срабатывают сразу. При сдаче из КПК вместо предметов выплачиваются деньги: вся награда приходит одним сообщением и округляется вверх до 50. Все патчи уже включены. Основано на PDA My Tasks2 от ONLYTILT, отключите этот мод.'),
-          '10 Better Tasklist', '12 Task Rules'),
+    (('Better Tasklist', 'Better Tasklist: список заданий'), {}, [credits('Better Tasklist', 'Better Tasklist', 'ONLYTILT') + (ANY, [
+        o('tasklist', REC, 'shot_tasklist_a.jpg', ('Better Tasklist', 'Better Tasklist (список заданий)'), t(('PDA My Tasks2',),
+            'Adds a list of your tasks to the PDA map tab, with filters. You can make a task active, show it on the map, turn it in or abandon it. With Better Contacts the Turn in and Cancel buttons open the conversation with the giver there; without it they act at once. A task turned in from the PDA pays money in place of reward items: the whole reward comes in one message, rounded up to 50. All patches are included.',
+            'Добавляет на вкладку карты КПК список ваших заданий с фильтрами. Задание можно сделать активным, показать на карте, сдать или отменить. С Better Contacts кнопки «Сдать» и «Отменить» открывают там разговор с заказчиком, без него срабатывают сразу. При сдаче из КПК вместо предметов выплачиваются деньги: вся награда приходит одним сообщением и округляется вверх до 50. Все патчи уже включены.'),
+          '10 Better Tasklist', '12 Task Rules')])]),
+    (('Better Contacts', 'Better Contacts: контакты'), {}, [('Better Contacts', 'Better Contacts', ANY, [
         o('contacts', REC, 'shot_contacts_list.jpg', ('Better Contacts', 'Better Contacts (контакты)'), (
             'A new Contacts tab: the people who gave you tasks, people you talked to and people nearby, with role, place, reputation and restock time, "Show on map" and pins. Tasks are turned in and cancelled there in a conversation with the NPC, with the lines of the talk in person; storyline tasks ask you to come in person. A task turned in from the PDA pays money in place of reward items, as in Better Tasklist. Works with or without Better Tasklist.',
             'Новая вкладка «Контакты»: те, кто дал вам задания, с кем вы говорили и кто рядом, с ролью, местом, репутацией и временем обновления товара, кнопкой «Показать на карте» и закреплением. Задания сдаются и отменяются там в разговоре с персонажем, его словами, как при личной встрече; по сюжетным заданиям вас просят прийти лично. При сдаче из КПК вместо предметов выплачиваются деньги, как в Better Tasklist. Работает с Better Tasklist и без него.'),
           '11 Better Contacts', '12 Task Rules')])]),
-    (('Better Taskboard', 'Better Taskboard'), {}, [
-        ('Taskboard', 'Доска заданий', ANY, [
-            o('taskboard', REC, 'shot_taskboard.jpg', ('Better Taskboard', 'Better Taskboard (доска заданий)'), (
-                'A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white. Based on PDA Taskboard Redesign 1.3 by 1xaxa; disable that mod and Taskboard Redesign Fixes.',
-                'Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые. Основано на PDA Taskboard Redesign 1.3 от 1xaxa, отключите его и Taskboard Redesign Fixes.'),
+    (('Better Taskboard', 'Better Taskboard: доска заданий'), {}, [
+        credits('Better Taskboard', 'Better Taskboard', '1xaxa, iTheon, lizzardman') + (ANY, [
+            o('taskboard', REC, 'shot_taskboard.jpg', ('Better Taskboard', 'Better Taskboard (доска заданий)'), t(('PDA Taskboard Redesign', 'Taskboard Redesign Fixes'),
+                'A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.',
+                'Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.'),
               '20 Better Taskboard', '05 Black and white targets')])]),
-    (('Expanded PDA Statistic', 'Expanded PDA Statistic'), {}, [('Expanded PDA Statistic', 'Expanded PDA Statistic', ANY, [
-        o('statistic', REC, 'shot_stat_main.jpg', ('Expanded PDA Statistic', 'Expanded PDA Statistic (статистика)'), (
-            'A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. Co-author: qqq (SoC style PDA statistic window). Replaces SoC style PDA statistic window; its saved data is kept.',
-            'Новая вкладка статистики, как в «Тени Чернобыля»: убийства по видам мутантов, группировкам и рангам, смерти, деньги и другое. В справочнике отмечаются прочитанные статьи. Соавтор: qqq (SoC style PDA statistic window). Заменяет SoC style PDA statistic window, накопленные данные сохраняются.'),
+    (('Expanded PDA Statistic', 'Expanded PDA Statistic: статистика'), {}, [credits('Expanded PDA Statistic', 'Expanded PDA Statistic', 'qqq') + (ANY, [
+        o('statistic', REC, 'shot_stat_main.jpg', ('Expanded PDA Statistic', 'Expanded PDA Statistic (статистика)'), t(('SoC style PDA statistic window',),
+            'A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. The data saved by SoC style PDA statistic window is kept.' + LATER[0],
+            'Новая вкладка статистики, как в «Тени Чернобыля»: убийства по видам мутантов, группировкам и рангам, смерти, деньги и другое. В справочнике отмечаются прочитанные статьи. Данные, накопленные в SoC style PDA statistic window, сохраняются.' + LATER[1]),
           '30 Expanded PDA Statistic')])]),
     (('PDA Relations Redesign', 'PDA Relations Redesign: отношения'), {}, [('PDA Relations Redesign', 'PDA Relations Redesign', ANY, [
-        o('relations', REC, 'shot_relations_a.jpg', ('PDA Relations Redesign', 'PDA Relations Redesign (отношения)'), (
-            'A clearer Relations tab: your row with the attitude of the factions to you, faction patches, symbols or numbers, details on hover and your companions.',
-            'Понятная вкладка отношений: ваша строка с отношением группировок к вам, нашивки, значки или числа, подробности при наведении и спутники.'),
+        o('relations', REC, 'shot_relations_a.jpg', ('PDA Relations Redesign', 'PDA Relations Redesign (отношения)'), t(('PDA Relations Redesign, the separate mod',),
+            'A clearer Relations tab: your row with the attitude of the factions to you, faction patches, symbols or numbers, details on hover and your companions.' + LATER[0],
+            'Понятная вкладка отношений: ваша строка с отношением группировок к вам, нашивки, значки или числа, подробности при наведении и спутники.' + LATER[1]),
           '35 PDA Relations Redesign')])]),
     (('PDA Notes', 'PDA Notes: заметки'), {}, [('PDA Notes', 'PDA Notes', ANY, [
-        o('notes', REC, 'shot_notes_window.jpg', ('PDA Notes', 'PDA Notes (заметки)'), (
-            'Write your own notes in sections. The window opens with the Home key (change it in MCM); the notes can also be read in the PDA Encyclopedia. Notes are stored in the save game.',
-            'Пишите свои заметки и раскладывайте их по разделам. Окно открывается клавишей Home (меняется в MCM), прочитать заметки можно и в справочнике КПК. Заметки хранятся в сохранении.'),
+        o('notes', REC, 'shot_notes_window.jpg', ('PDA Notes', 'PDA Notes (заметки)'), t(('PDA Notes, the separate mod',),
+            'Write your own notes in sections. The window opens with the Home key (change it in MCM); the notes can also be read in the PDA Encyclopedia. Notes are stored in the save game.' + LATER[0],
+            'Пишите свои заметки и раскладывайте их по разделам. Окно открывается клавишей Home (меняется в MCM), прочитать заметки можно и в справочнике КПК. Заметки хранятся в сохранении.' + LATER[1]),
           '40 PDA Notes')])]),
     (('Expanded Notification Sounds', 'Expanded Notification Sounds'), {}, [('Expanded Notification Sounds', 'Expanded Notification Sounds', ANY, [
-        o('sounds', REC, 'shot_sounds.jpg', ('Expanded Notification Sounds', 'Expanded Notification Sounds (звуки)'), (
-            'Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound.',
-            'В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними.'),
+        o('sounds', REC, 'shot_sounds.jpg', ('Expanded Notification Sounds', 'Expanded Notification Sounds (звуки)'), t(('PDA Notification Sounds',),
+            'Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound.' + LATER[0],
+            'В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними.' + LATER[1]),
           '50 Expanded Notification Sounds')])]),
-    (('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints: метки на карте'), {}, [('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints', ANY, [
-        o('pins', REC, None, ('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints (метки)'), (
-            'A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw". Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.',
-            'Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw». Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.'),
+    (('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints: метки на карте'), {}, [credits('Waypoints', 'Метки на карте', 'Catspaw') + (ANY, [
+        o('pins', REC, None, ('Simplified Personal Adjustable Waypoints', 'Simplified Personal Adjustable Waypoints (метки)'), t(('330- Personal Adjustable Waypoint - Catspaw', 'Waypoint and Map Pins'),
+            'A lighter version of the mod "Personal Adjustable Waypoint". I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.',
+            'Облегчённая версия мода «Personal Adjustable Waypoint». Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.'),
           '65 Waypoint and Map Pins')])]),
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
-        ('HD Map', 'HD Map', ANY, [
-            o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), (
-                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The next page has sharper level maps for closer zoom. Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.',
-                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. На следующей странице есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.'),
-              '70 HD Map')])]),
-    (('HD Map: sharp level maps', 'HD Map: чёткие карты локаций'), {'map': 1}, [
-        ('Sharp level maps', 'Чёткие карты локаций', ANY, [
-            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Sharp level maps (uses more VRAM: about 510 MB)', 'Чёткие карты локаций (больше видеопамяти: около 510 МБ)'), (
-                'Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.',
-                'Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.'),
-              ('72 HD Map Sharp Levels', 1))])]),
-    (('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), {'map': 1}, [
-        ('Redux × Meadow HD Map', 'Redux × Meadow HD Map', ANY, [
-            o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
-                'The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
-                'HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.'),
-              ('71 HD Map Redux X Meadow', 2))])]),
+        credits('HD Map', 'HD Map', 'Invertlook, DeadEnvoy') + (ONE, [
+            o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
+                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The option below has sharper level maps for closer zoom. Needs DirectX 10/11.',
+                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. В пункте ниже есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11.'),
+              '70 HD Map'),
+            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('HD Map with sharp level maps (uses more VRAM: about 510 MB)', 'HD Map с чёткими картами локаций (больше видеопамяти: около 510 МБ)'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
+                'HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.',
+                'HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.'),
+              '70 HD Map', ('72 HD Map Sharp Levels', 1)),
+            o('keepmap', OPT, None, ('Keep my current maps', 'Оставить мои карты'), (
+                'PDA Expanded does not touch the maps at all.', 'PDA Expanded совсем не трогает карты.'))])]),
     (('HD PDA pictures', 'HD картинки КПК'), {}, [
-        ('Pictures', 'Картинки', ANY, [
-            o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), (
+        ('HD PDA pictures', 'HD картинки КПК', ANY, [
+            o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), t(('HD PDA Icons Overhaul',),
                 "Sharper versions of the game's pictures: notifications, achievements, money, items and tasks.",
                 'Чёткие версии картинок игры: уведомления, достижения, деньги, предметы и задания.'), '01 HD pictures'),
-            o('quest', REC, 'quest_items.jpg', ('Exact quest item pictures', 'Картинки нужных предметов'), (
-                '"Bring item" quests show the exact item, hunting quests show the mutant.',
-                'В заданиях «принеси предмет» показан именно нужный предмет, в заданиях на охоту показан сам мутант.'), '02 Quest item pictures'),
-            o('npcfix', REC, 'npc_portraits_{l}.jpg', ('NPC portraits fix', 'Исправление портретов NPC'), (
-                "NPCs from Dux's Innemurable Characters Kit (base GAMMA) get a face of the same faction instead of an emblem. Works after a game restart.",
-                "NPC из Dux's Innemurable Characters Kit (есть в базовой GAMMA) получают лицо своей группировки вместо эмблемы. Действует после перезапуска игры."), '08 NPC portraits fix')]),
-        ('Picture style', 'Стиль картинок', ANY, [
             o('scanlines', REC, 'scanlines.jpg', ('Scanlines and softer colours', 'Полосы развёртки и мягкие цвета'), (
                 'HD icons, task and quest item pictures get faint scanlines and softer colours, like KVMA Portraits Overhaul. Left: without, right: with it.',
                 'HD иконки, картинки заданий и предметов получают лёгкие полосы развёртки и мягкие цвета, как в KVMA Portraits Overhaul. Слева без эффекта, справа с ним.'), ('09 Scanline style', 1))])]),
-    (('PDA Screen Shader', 'PDA Screen Shader: экран КПК'), {}, [('PDA Screen Shader', 'PDA Screen Shader', ANY, [
-        o('screen', REC, None, ('PDA Screen Shader', 'PDA Screen Shader (экран КПК)'), (
-            'By pedrowav. The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.',
-            'Автор: pedrowav. Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.'),
+    (('PDA Screen Shader', 'PDA Screen Shader: экран КПК'), {}, [credits('PDA Screen Shader', 'PDA Screen Shader', 'pedrowav, Ascii1457') + (ANY, [
+        o('screen', REC, None, ('PDA Screen Shader', 'PDA Screen Shader (экран КПК)'), t(('PDA Screen Shader, the separate mod',),
+            'The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change.',
+            'Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется.'),
           '61 PDA Screen Shader')])]),
     CURSOR_PAGE,
-    (('Fatal Error: do you use it?', 'Fatal Error: он у вас установлен?'), {}, [('Fatal Error 1.7.9.6 by Ncenka', 'Fatal Error 1.7.9.6 от Ncenka', ONE, [
+    (('Patches for other mods', 'Патчи для других модов'), {}, [
+        ('Tick only what you have installed', 'Отметьте только то, что у вас установлено', ANY, [
+            o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
+                'Needs one of the two HD Map options. The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
+                'Нужен один из двух вариантов HD Map. HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.')),
+            o('living', OPT, 'shot_living_after.jpg', ('Living Devices patch', 'Патч для Living Devices'), (
+            'Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.',
+            'Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.'), '100 FE Living Devices Patch')]),
+        ('Fatal Error 1.7.9.6 by Ncenka', 'Fatal Error 1.7.9.6 от Ncenka', ONE, [
         o('nofe', REC, 'skip_{l}.jpg', ('No', 'Нет'), (
-            'Skip the Fatal Error pages.', 'Пропустить страницы Fatal Error.')),
-        o('fe', OPT, 'tiers_limit_{l}.jpg', ('Yes, install the patches', 'Да, установить патчи'), (
-            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.',
-            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.'),
+            'No Fatal Error patches.', 'Без патчей для Fatal Error.')),
+        o('fe', OPT, 'tiers_limit_{l}.jpg', ('Yes, install the patches', 'Да, установить патчи'), t(('Fatal Error Patches and Improvements',),
+            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.',
+            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.'),
           '80 FE PDA App Access', '102 FE Pocket PC Screen', '90 FE Grey Almanac Icon', '98 FE No BIOS Frame')])]),
-    (('Fatal Error: PDA items', 'Fatal Error: предметы КПК'), {'fe': 1}, [
+    (('Fatal Error: PDA icons', 'Fatal Error: иконки КПК'), {'fe': 1}, [
         ('PDA item icons', 'Иконки КПК', ONE, [
-            o('icons', REC, 'tiers-on.png', ('New PDA icons', 'Новые иконки КПК'), (
-                'Rendered icons for every Fatal Error PDA. Badges, size and resolution are on the next page.',
-                'Иконки-рендеры для всех КПК из Fatal Error. Значки, размер и разрешение выбираются на следующей странице.')),
+            o('tier', REC, 'tiers-on.png', ('New icons with tier badges', 'Новые иконки со значками тира'), (
+                'Rendered icons for every Fatal Error PDA. Every PDA shows its tier.', 'Иконки-рендеры для всех КПК из Fatal Error. На каждом КПК виден его тир.')),
+            o('notier', OPT, 'tiers-off.png', ('New icons without tier badges', 'Новые иконки без значков тира'), (
+                'Rendered icons for every Fatal Error PDA. Only the PDA itself.', 'Иконки-рендеры для всех КПК из Fatal Error. Только сам КПК.')),
             o('keepicons', OPT, 'keep_{l}.jpg', ('Keep my current icons', 'Оставить мои иконки'), (
-                'PDA icons stay as Fatal Error or your icon mod sets them.',
-                'Иконки КПК остаются такими, как их задаёт Fatal Error или ваш мод на иконки.'))]),
-        ('PDA names', 'Названия КПК', ANY, [
-            o('names', REC, 'model-names.png', ('Model names', 'Названия моделей'), (
-                'Version 0.1, v2.0 and v3.1 become HP iPAQ h1930, Dell Axim X51v and Juniper Archer Field PC.',
-                'Версии 0.1, 2.0 и 3.1 получают названия HP iPAQ h1930, Dell Axim X51v и Juniper Archer Field PC.'), '85 FE PDA Model Names'),
-            o('milspec', REC, 'milspec_{l}.jpg', ('Milspec PDA names in MCM', 'Названия в MCM Milspec PDA'), (
-                'The Milspec PDA page in MCM uses the same model names.',
-                'На странице Milspec PDA в MCM используются те же названия моделей.'), '91 FE Milspec PDA Model Names')])]),
-    (('Fatal Error: icon style', 'Fatal Error: вид иконок'), {'fe': 1, 'icons': 1}, [
-        ('Tier badges', 'Значки тира', ONE, [
-            o('tier', REC, 'tiers-on.png', ('With tier badges', 'Со значками тира'), ('Every PDA shows its tier.', 'На каждом КПК виден его тир.')),
-            o('notier', OPT, 'tiers-off.png', ('Without tier badges', 'Без значков тира'), ('Only the PDA itself.', 'Только сам КПК.'))]),
+                'PDA icons stay as Fatal Error or your icon mod sets them. The size and resolution below then do not matter.',
+                'Иконки КПК остаются такими, как их задаёт Fatal Error или ваш мод на иконки. Размер и разрешение ниже тогда не важны.'))]),
         ('Icon size', 'Размер иконок', ONE, [
             o('s1', REC, 'size-1x1.png', ('1x1', '1x1'), ('Must match "FE - PDA Icons" in the Fatal Error installer: 1x1.', 'Должен совпадать с пунктом «FE - PDA Icons» в установщике Fatal Error: 1x1.')),
             o('s2', OPT, 'size-2x1.png', ('2x1', '2x1'), ('Must match "FE - PDA Icons" in the Fatal Error installer: 2x1.', 'Должен совпадать с пунктом «FE - PDA Icons» в установщике Fatal Error: 2x1.'))]),
@@ -151,18 +147,23 @@ PAGES = [
             o('r100', REC, 'icons_hd_{l}.jpg', ('HD Icons Framework (100 px)', 'HD Icons Framework (100 px)'), ('For builds with HD Inventory Icons Framework, GAMMA included.', 'Для сборок с HD Inventory Icons Framework, в том числе GAMMA.')),
             o('r50', OPT, 'icons_nonhd_{l}.jpg', ('Standard (50 px)', 'Обычное (50 px)'), ('For builds without HD Inventory Icons Framework.', 'Для сборок без HD Inventory Icons Framework.'))])]),
     (('Fatal Error: other options', 'Fatal Error: другие настройки'), {'fe': 1}, [
-        ('Task board', 'Доска заданий', ANY, [
+        ('Other options', 'Другие настройки', ANY, [
+            o('names', REC, 'model-names.png', ('Model names', 'Названия моделей'), (
+                'Version 0.1, v2.0 and v3.1 become HP iPAQ h1930, Dell Axim X51v and Juniper Archer Field PC.',
+                'Версии 0.1, 2.0 и 3.1 получают названия HP iPAQ h1930, Dell Axim X51v и Juniper Archer Field PC.'), '85 FE PDA Model Names'),
+            o('milspec', REC, 'milspec_{l}.jpg', ('Milspec PDA names in MCM', 'Названия в MCM Milspec PDA'), (
+                'The Milspec PDA page in MCM uses the same model names.',
+                'На странице Milspec PDA в MCM используются те же названия моделей.'), '91 FE Milspec PDA Model Names'),
             o('feboard', REC, 'shot_taskboard.jpg', ('Task board on GETAC, Advantech and Kulon', 'Доска заданий на GETAC, Advantech и «Кулоне»'), (
                 'Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.',
-                'Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.'), '101 FE Taskboard Access')]),
-        ('PDA screen', 'Экран КПК', ANY, [
+                'Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.'), '101 FE Taskboard Access'),
             o('advantech', OPT, 'advantech-zoom-before.jpg', ('Fix Advantech zoom', 'Исправить приближение Advantech'), (
                 'Only for Fatal Error\'s "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.',
                 'Только для варианта «New PDA 3D Models» в Fatal Error с GAMMA. Экран Advantech P37B больше не обрезается при приближении. На картинке вид до исправления.'), '88 FE Advantech Zoom Fix')])]),
-    (('Living Devices', 'Living Devices'), {}, [('Patch for Living Devices v1.6 by Erandis', 'Патч для Living Devices v1.6 от Erandis', ANY, [
-        o('living', OPT, 'shot_living_after.jpg', ('Living Devices patch', 'Патч для Living Devices'), (
-            'Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.',
-            'Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.'), '100 FE Living Devices Patch')])]),
+    (('Credits', 'Авторы'), {}, [('Credits', 'Авторы', ONE, [
+        o('credits', REC, 'credits_{l}.jpg', ('Thank you!', 'Спасибо!'), (
+            'PDA Expanded builds on the work of these authors. There is nothing to choose here: press Install.',
+            'PDA Expanded построен на работе этих авторов. Здесь ничего не нужно выбирать: нажмите «Install».'))])]),
 ]
 
 # icon folders depend on three choices: (badges, size, resolution) -> picture folder, config folder
@@ -223,9 +224,10 @@ def pattern(lang, keys, folders):
     w(3, '</pattern>')
 
 # no option for these: MCM switches them on and off. 99: only a launcher (Fatal Error, MAC) shows this icon
-ALWAYS = ['00 Core', '03 Offline portraits fix', '04 Icon frames', '06 Kill target crosshair', '07 Larger message portraits',
-          '60 Map Zoom', '62 Map Labels', '64 Map Icons', '99 FE Transparent Task Board Icon']
+ALWAYS = ['00 Core', '02 Quest item pictures', '03 Offline portraits fix', '04 Icon frames', '06 Kill target crosshair', '07 Larger message portraits',
+          '08 NPC portraits fix', '60 Map Zoom', '62 Map Labels', '64 Map Icons', '99 FE Transparent Task Board Icon']
 used = set(ALWAYS)
+REPLACED = ('Advanced map scale in the PDA', 'PDA Map Location Labels and Faction Icons')    # mods replaced by parts in ALWAYS, named on the first page
 w(0, '<?xml version="1.0" encoding="UTF-8"?>')
 w(0, '<!-- Written by tools/installer/make_fomod.py: change the table there -->')
 w(0, '<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">')
@@ -239,8 +241,8 @@ for f in ('README_EN.txt', 'README_RU.txt'):
 w(1, '</requiredInstallFiles>')
 w(1, '<installSteps order="Explicit">')
 step('Language / Язык', None, [('Language / Язык', ONE, [
-    ('en', o('', REC, 'lang_en.jpg', ('English',) * 2, ('The installer pages are in English. The mod itself follows the language of the game.',) * 2), ('lang', 'en')),
-    ('ru', o('', OPT, 'lang_ru.jpg', ('Русский',) * 2, ('Страницы установщика будут на русском. Язык самого мода зависит от языка игры.',) * 2), ('lang', 'ru'))])])
+    ('en', o('', REC, 'lang_en.jpg', ('English',) * 2, (off(*REPLACED)[0] + 'The installer pages are in English. The mod itself follows the language of the game.',) * 2), ('lang', 'en')),
+    ('ru', o('', OPT, 'lang_ru.jpg', ('Русский',) * 2, (off(*REPLACED)[1] + 'Страницы установщика будут на русском. Язык самого мода зависит от языка игры.',) * 2), ('lang', 'ru'))])])
 for lang in ('en', 'ru'):
     i = 0 if lang == 'en' else 1
     for names, needs, groups in PAGES:
@@ -254,10 +256,11 @@ for lang in ('en', 'ru'):
                 if opt['folders']:
                     pattern(lang, list(needs) + [opt['key']], opt['folders'])
     for keys, folders in ICONS.items():
-        pattern(lang, ['fe', 'icons'] + list(keys), [(f, 0) for f in folders])
+        pattern(lang, ['fe'] + list(keys), [(f, 0) for f in folders])
     for keys, folder in CURSORS.items():
         pattern(lang, list(keys), [(folder, 0)])
-    pattern(lang, ['map', 'map_sharp', 'map_redux'], [('73 HD Map Sharp Redux X Meadow', 3)])
+    pattern(lang, ['map', 'map_redux'], [('71 HD Map Redux X Meadow', 2)])
+    pattern(lang, ['map_sharp', 'map_redux'], [('73 HD Map Sharp Redux X Meadow', 2)])
     pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')
 w(0, '</config>')
@@ -270,7 +273,7 @@ write('ModuleConfig.xml', '\n'.join(out))
 write('info.xml', '''<?xml version="1.0" encoding="UTF-8"?>
 <fomod>
   <Name>%s</Name>
-  <Author>Expand</Author>
+  <Author>Expand, with work by ONLYTILT, 1xaxa, qqq, Catspaw, Invertlook, pedrowav and others</Author>
   <Version>%s</Version>
 </fomod>''' % (NAME, VERSION))
 left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used

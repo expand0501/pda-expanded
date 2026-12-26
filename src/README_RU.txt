@@ -1,8 +1,8 @@
-PDA Expanded 3.0.5 by Expand
+PDA Expanded 3.0.6 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
-Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, рамки картинок и прицел
-на целях устанавливаются всегда, включаются и выключаются в MCM:
+Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, картинки нужных
+предметов, исправление портретов NPC, рамки картинок и прицел на целях устанавливаются всегда, включаются и выключаются в MCM:
 - Better Tasklist: ваши задания на вкладке карты КПК, с фильтрами и кнопками «Показать на карте», «Сдать», «Отменить».
   При сдаче из КПК вместо предметов выплачиваются деньги. Вся награда приходит одним сообщением и округляется вверх до 50.
 - Better Contacts: вкладка «Контакты» с теми, кто дал вам задания, с кем вы говорили и кто рядом. Задания сдаются
@@ -24,7 +24,7 @@ PDA Expanded 3.0.5 by Expand
 - Курсор мыши (по желанию): перерисованный курсор с радиационным знаком от Kanon Team, белая или бронзовая стрелка,
   шесть цветов знака, три размера. Меняет курсор во всей игре; ставьте PDA Expanded ниже других модов на курсор.
 - HD Map: улучшенные карты всех уровней и всей Зоны (увеличенного разрешения, с облаками; около 155 МБ видеопамяти, 510 МБ с чёткими картами локаций) или карты не меняются. Дополнительный
-  флажок Redux x Meadow HD Map заменяет карту Поляны для мода Redux X Meadow (только вместе с HD Map; выбирайте
+  флажок на странице «Патчи для других модов», Redux x Meadow HD Map заменяет карту Поляны для мода Redux X Meadow (только вместе с HD Map; выбирайте
   его, только если используете этот мод). Нужен DirectX 10/11.
 - PDA Screen Shader: полосы ЭЛТ, свечение и стекло с отражением солнца и неба на экране 3D КПК, настройки в MCM.
   Работает и на КПК из Fatal Error. Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (есть в GAMMA).
@@ -46,7 +46,7 @@ PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
 НАСТРОЙКИ (MCM)
-Один пункт PDA Expanded, в нём страница каждой установленной части: Общие (клавиша, которая опускает КПК, приближение карты, картинки, рамки), Better Tasklist, Better Contacts, Better Taskboard,
+Один пункт PDA Expanded, в нём страница каждой установленной части: Общие (клавиша, которая опускает КПК, приближение карты, вкладка отношений, картинки, рамки), Авторы, Better Tasklist, Better Contacts, Better Taskboard,
 Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, Personal Adjustable Waypoint, Подписи на карте, PDA Screen Shader. Настройки заменённых модов сохраняются.
 Приближение карты действует после перезапуска игры.
 Свои звуки: gamedata/sounds/pda_notif_sounds/custom_1.ogg ... custom_15.ogg.
@@ -57,8 +57,12 @@ Expanded PDA Statistic, Заметки КПК, Expanded Notification Sounds, Personal Adju
 теряются; удаление при активном задании с картинкой не проверялось.
 
 БЛАГОДАРНОСТИ
+ONLYTILT (PDA My Tasks2): Better Tasklist.
+1xaxa (PDA Taskboard Redesign), iTheon и lizzardman (PDA Taskboard): Better Taskboard.
+qqq (соавтор SoC style PDA statistic window): Expanded PDA Statistic.
 Catspaw (Personal Adjustable Waypoint: скрипты, тексты и графика путевой точки и меток).
-ONLYTILT (PDA My Tasks2), 1xaxa (PDA Taskboard Redesign), qqq (соавтор SoC style PDA statistic window), Invertlook (HD Map).
-DeadEnvoy (Global Map Rework: местность на HD картах). Авторы PDA My Tasks2, PDA Taskboard Redesign, IL BetterMaps Grey, Advanced map scale in the PDA и
-S.T.A.L.K.E.R. Anomaly Redux X Meadow. iTheon и lizzardman (PDA Taskboard), Ncenka (Fatal Error),
-Erandis (Living Devices), автор PDA Screen Shader, Ascii1457 (Screen Space Shaders), Kos (значки тиров из GRIP), Kanon Team, Lord-Infernis и Mad55 (курсор мыши). HD картинки и карты: Real-ESRGAN и рендеры моделей Anomaly.
+Invertlook (HD Map, IL BetterMaps Grey), DeadEnvoy (Global Map Rework: местность на HD картах).
+pedrowav (PDA Screen Shader), Ascii1457 (Screen Space Shaders).
+Kanon Team, Lord-Infernis и Mad55 (курсор мыши).
+Ncenka (Fatal Error), Kos (значки тира из GRIP), Erandis (Living Devices).
+HD картинки и карты: Real-ESRGAN и рендеры моделей Anomaly.

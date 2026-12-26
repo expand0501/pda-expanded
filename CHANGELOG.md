@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.6
+
+Not tested in game.
+
+- Installer: one feature per page. Mods you need to disable stand first in the text of each part, the authors in its header. HD Map is one choice of three (normal, sharp level maps, keep my maps); the Redux × Meadow map, Living Devices and the Fatal Error question share the page "Patches for other mods"; Fatal Error has two pages instead of three.
+- Credits page in the installer (the last page) and in MCM (after General); the MCM page of each part starts with its authors.
+- Exact quest item pictures and NPC portraits fix are no longer installer options: always installed, on by default. If you left one out in the installer before, switch it off in MCM, page General.
+- MCM: new switches for PDA Relations Redesign and NPC portraits fix (page General) and a main switch for PDA Notes (its own page).
+- NPC portraits fix does nothing without Dux's Innemurable Characters Kit, where most of its portraits come from. PDA Relations Redesign leaves the tab alone when another mod has replaced the code its companion list needs.
+
 ## 3.0.5
 
 Not tested in game.

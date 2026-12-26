@@ -1,4 +1,4 @@
-# Draws the demo pictures into src/fomod/images (installer) and docs/images (frames, crosshair): python tools/demo.py
+# Draws the demo pictures into src/fomod/images (installer) and docs/images (frames, crosshair, quest items): python tools/demo.py
 # taskboard_shot.png is a game screenshot of the taskboard with the icon frames drawn on it; the black-and-white and
 # crosshair demos apply the mod's own effect to its two kill-target pictures.
 import os, re
@@ -58,7 +58,7 @@ for i, key in enumerate(PICKS):
     pic = Image.new('RGBA', (w, h), BG + (255,))
     pic.alpha_composite(sheet.crop((x, y, x + w, y + h)))
     grid.paste(pic.convert('RGB').resize((W, H), Image.LANCZOS), (GAP + i % 3 * (W + GAP), GAP + i // 3 * (H + GAP)))
-save(grid, 'quest_items')
+save(grid, 'quest_items', DOCS)
 
 # scanlines and softer colours: the same pictures without (left) and with (right) the option
 LOOK = ['vodka', 'dolg_patch', 'hunt_boar', 'af_gold_fish']

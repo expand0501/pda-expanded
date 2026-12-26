@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.5 by Expand: MCM page and settings
+-- PDA Expanded 3.0.6 by Expand: MCM page and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() and has no on_mcm_load of its own.
 
@@ -11,12 +11,14 @@ local defaults = {
 	map_zoom_on = true,
 	map_zoom = 15,
 	map_icons = true,
+	relations_tab = true,
 	portrait_scale = 1,
 	message_font_size = 0,
 	message_header_above = true,
 	message_header_brightness = 85,
 	quest_pictures = true,
 	offline_portraits = true,
+	npc_portraits = true,
 	frames = true,
 	notify_frames = true,
 	notify_frame_style = "bevel",
@@ -41,8 +43,7 @@ local function track(id, min, max, step, prec)
 end
 
 local function general_page()
-	local gr = { { id = "title", type = "title", text = "ui_mcm_hpio_title" },
-		{ id = "credits", type = "desc", text = "ui_mcm_hpio_credits" } }
+	local gr = { { id = "title", type = "title", text = "ui_mcm_hpio_title" } }
 	local function add(option)
 		gr[#gr + 1] = option
 	end
@@ -59,6 +60,7 @@ local function general_page()
 		add(track("map_zoom", 6, 30, 1))
 	end
 	if modxml_zzz_pdax_map_icons then add(check("map_icons")) end
+	if zzz_xpr_pda_relations then add(check("relations_tab")) end
 	section("messages")
 	if modxml_zzz_pdamps_portrait then
 		add(track("portrait_scale", 0.5, 3, 0.25, 1))
@@ -68,9 +70,10 @@ local function general_page()
 	end
 	add(check("hide_disassembly_messages"))
 	if pdax_ude_perf.has_ude() then add(check("ude_overhear")) end
-	if zzz_quest_item_pictures or trop_offline_portraits or zzz_quest_item_pictures_scope then section("pictures") end
+	if zzz_quest_item_pictures or trop_offline_portraits or dux_npc_portraits or zzz_quest_item_pictures_scope then section("pictures") end
 	if zzz_quest_item_pictures then add(check("quest_pictures")) end
 	if trop_offline_portraits then add(check("offline_portraits")) end
+	if dux_npc_portraits then add(check("npc_portraits")) end
 	if zzz_quest_item_pictures_scope then
 		add(check("crosshair"))
 		add(track("crosshair_opacity", 20, 100, 5))
@@ -87,6 +90,19 @@ local function general_page()
 	return { id = "hpio", sh = true, gr = gr }
 end
 
+-- Authors of the mods the parts are based on. The same colour marks the credit line of a part's own page (id "credits").
+local CREDITS_CLR = { 255, 118, 200, 106 }
+local CREDITS = { "tasklist", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
+
+local function credits_page()
+	local gr = { { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pdax_credits_title", size = { 512, 50 }, spacing = 20 } }
+	for _, part in ipairs(CREDITS) do
+		gr[#gr + 1] = { id = part .. "_title", type = "title", text = "ui_mcm_pdax_credits_" .. part .. "_title", align = "l", clr = { 255, 200, 200, 200 } }
+		gr[#gr + 1] = { id = part, type = "desc", text = "ui_mcm_pdax_credits_" .. part, clr = CREDITS_CLR }
+	end
+	return { id = "pdax_credits", sh = true, gr = gr }
+end
+
 -- scripts with the pages of the other parts, in menu order
 local PAGES = {
 	"pda_map_tasks_mcm", "pdax_contacts_mcm", "pda_taskboard_mcm", "socpda_mcm", "expand_pda_notes_mcm",
@@ -100,6 +116,7 @@ local function adopt(group, old_path)
 	local config, copied = axr_main.config, false
 	for _, item in ipairs(group.gr) do
 		local old = old_path .. "/" .. item.id
+		if item.id == "credits" then item.clr = CREDITS_CLR end
 		if item.gr then
 			copied = adopt(item, old) or copied
 		else
@@ -122,7 +139,7 @@ local function adopt(group, old_path)
 end
 
 function on_mcm_load()
-	local root = { id = "pdax", gr = { general_page() } }
+	local root = { id = "pdax", gr = { general_page(), credits_page() } }
 	for _, name in ipairs(PAGES) do
 		local script = _G[name]
 		-- without our part this can be another mod's script, which shows its own entry

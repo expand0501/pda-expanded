@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.5 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.6 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
+    <folder source="02 Quest item pictures\gamedata" destination="gamedata" priority="0" />
     <folder source="03 Offline portraits fix\gamedata" destination="gamedata" priority="0" />
     <folder source="04 Icon frames\gamedata" destination="gamedata" priority="0" />
     <folder source="06 Kill target crosshair\gamedata" destination="gamedata" priority="0" />
     <folder source="07 Larger message portraits\gamedata" destination="gamedata" priority="0" />
+    <folder source="08 NPC portraits fix\gamedata" destination="gamedata" priority="0" />
     <folder source="60 Map Zoom\gamedata" destination="gamedata" priority="0" />
     <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
     <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
@@ -21,13 +23,17 @@
       <optionalFileGroups order="Explicit">
         <group name="Language / Язык" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="English">
-            <description>The installer pages are in English. The mod itself follows the language of the game.</description>
+            <description>Disable: Advanced map scale in the PDA; PDA Map Location Labels and Faction Icons.
+
+The installer pages are in English. The mod itself follows the language of the game.</description>
             <image path="fomod\images\lang_en.jpg" />
             <conditionFlags><flag name="lang">en</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Русский">
-            <description>Страницы установщика будут на русском. Язык самого мода зависит от языка игры.</description>
+            <description>Отключите: Advanced map scale in the PDA; PDA Map Location Labels and Faction Icons.
+
+Страницы установщика будут на русском. Язык самого мода зависит от языка игры.</description>
             <image path="fomod\images\lang_ru.jpg" />
             <conditionFlags><flag name="lang">ru</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -35,20 +41,33 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Better Tasklist and Better Contacts">
+    <installStep name="Better Tasklist">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Tasks in the PDA" type="SelectAny"><plugins order="Explicit">
+        <group name="Better Tasklist - credits: ONLYTILT" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Tasklist">
-            <description>Adds a list of your tasks to the PDA map tab, with filters. You can make a task active, show it on the map, turn it in or abandon it. With Better Contacts the Turn in and Cancel buttons open the conversation with the giver there; without it they act at once. A task turned in from the PDA pays money in place of reward items: the whole reward comes in one message, rounded up to 50. All patches are included. Based on PDA My Tasks2 by ONLYTILT; disable that mod.</description>
+            <description>Disable: PDA My Tasks2.
+
+Adds a list of your tasks to the PDA map tab, with filters. You can make a task active, show it on the map, turn it in or abandon it. With Better Contacts the Turn in and Cancel buttons open the conversation with the giver there; without it they act at once. A task turned in from the PDA pays money in place of reward items: the whole reward comes in one message, rounded up to 50. All patches are included.</description>
             <image path="fomod\images\shot_tasklist_a.jpg" />
             <conditionFlags><flag name="en_tasklist">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Better Contacts">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Better Contacts" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Contacts">
             <description>A new Contacts tab: the people who gave you tasks, people you talked to and people nearby, with role, place, reputation and restock time, "Show on map" and pins. Tasks are turned in and cancelled there in a conversation with the NPC, with the lines of the talk in person; storyline tasks ask you to come in person. A task turned in from the PDA pays money in place of reward items, as in Better Tasklist. Works with or without Better Tasklist.</description>
             <image path="fomod\images\shot_contacts_list.jpg" />
@@ -65,9 +84,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Taskboard" type="SelectAny"><plugins order="Explicit">
+        <group name="Better Taskboard - credits: 1xaxa, iTheon, lizzardman" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Taskboard">
-            <description>A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white. Based on PDA Taskboard Redesign 1.3 by 1xaxa; disable that mod and Taskboard Redesign Fixes.</description>
+            <description>Disable: PDA Taskboard Redesign; Taskboard Redesign Fixes.
+
+A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="en_taskboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -82,9 +103,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Expanded PDA Statistic" type="SelectAny"><plugins order="Explicit">
+        <group name="Expanded PDA Statistic - credits: qqq" type="SelectAny"><plugins order="Explicit">
           <plugin name="Expanded PDA Statistic">
-            <description>A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. Co-author: qqq (SoC style PDA statistic window). Replaces SoC style PDA statistic window; its saved data is kept.</description>
+            <description>Disable: SoC style PDA statistic window.
+
+A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. The data saved by SoC style PDA statistic window is kept. Can be switched off later in MCM.</description>
             <image path="fomod\images\shot_stat_main.jpg" />
             <conditionFlags><flag name="en_statistic">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -101,7 +124,9 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Relations Redesign" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Relations Redesign">
-            <description>A clearer Relations tab: your row with the attitude of the factions to you, faction patches, symbols or numbers, details on hover and your companions.</description>
+            <description>Disable: PDA Relations Redesign, the separate mod.
+
+A clearer Relations tab: your row with the attitude of the factions to you, faction patches, symbols or numbers, details on hover and your companions. Can be switched off later in MCM.</description>
             <image path="fomod\images\shot_relations_a.jpg" />
             <conditionFlags><flag name="en_relations">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -118,7 +143,9 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Notes" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Notes">
-            <description>Write your own notes in sections. The window opens with the Home key (change it in MCM); the notes can also be read in the PDA Encyclopedia. Notes are stored in the save game.</description>
+            <description>Disable: PDA Notes, the separate mod.
+
+Write your own notes in sections. The window opens with the Home key (change it in MCM); the notes can also be read in the PDA Encyclopedia. Notes are stored in the save game. Can be switched off later in MCM.</description>
             <image path="fomod\images\shot_notes_window.jpg" />
             <conditionFlags><flag name="en_notes">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -135,7 +162,9 @@
       <optionalFileGroups order="Explicit">
         <group name="Expanded Notification Sounds" type="SelectAny"><plugins order="Explicit">
           <plugin name="Expanded Notification Sounds">
-            <description>Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound.</description>
+            <description>Disable: PDA Notification Sounds.
+
+Choose the sound and volume of every type of PDA notification in MCM, or mute it. 11 new sounds and 15 slots for your own. Nothing changes until you pick a sound. Can be switched off later in MCM.</description>
             <image path="fomod\images\shot_sounds.jpg" />
             <conditionFlags><flag name="en_sounds">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -150,9 +179,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Simplified Personal Adjustable Waypoints" type="SelectAny"><plugins order="Explicit">
+        <group name="Waypoints - credits: Catspaw" type="SelectAny"><plugins order="Explicit">
           <plugin name="Simplified Personal Adjustable Waypoints">
-            <description>A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw". Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.</description>
+            <description>Disable: 330- Personal Adjustable Waypoint - Catspaw; Waypoint and Map Pins.
+
+A lighter version of the mod "Personal Adjustable Waypoint". I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.</description>
             <conditionFlags><flag name="en_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -166,47 +197,26 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="HD Map" type="SelectAny"><plugins order="Explicit">
+        <group name="HD Map - credits: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="HD Map">
-            <description>Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The next page has sharper level maps for closer zoom. Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.</description>
+            <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The option below has sharper level maps for closer zoom. Needs DirectX 10/11.</description>
             <image path="fomod\images\map_res_en.jpg" />
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="HD Map: sharp level maps">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Sharp level maps" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Sharp level maps (uses more VRAM: about 510 MB)">
-            <description>Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.</description>
+          <plugin name="HD Map with sharp level maps (uses more VRAM: about 510 MB)">
+            <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.</description>
             <image path="fomod\images\map_sharp_en.jpg" />
             <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Redux × Meadow HD Map">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Redux × Meadow HD Map" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Redux × Meadow HD Map">
-            <description>The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
-            <image path="fomod\images\meadow_en.jpg" />
-            <conditionFlags><flag name="en_map_redux">on</flag></conditionFlags>
+          <plugin name="Keep my current maps">
+            <description>PDA Expanded does not touch the maps at all.</description>
+            <conditionFlags><flag name="en_keepmap">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -219,27 +229,15 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Pictures" type="SelectAny"><plugins order="Explicit">
+        <group name="HD PDA pictures" type="SelectAny"><plugins order="Explicit">
           <plugin name="HD icons and task pictures">
-            <description>Sharper versions of the game's pictures: notifications, achievements, money, items and tasks.</description>
+            <description>Disable: HD PDA Icons Overhaul.
+
+Sharper versions of the game's pictures: notifications, achievements, money, items and tasks.</description>
             <image path="fomod\images\hd.jpg" />
             <conditionFlags><flag name="en_hd">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Exact quest item pictures">
-            <description>"Bring item" quests show the exact item, hunting quests show the mutant.</description>
-            <image path="fomod\images\quest_items.jpg" />
-            <conditionFlags><flag name="en_quest">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="NPC portraits fix">
-            <description>NPCs from Dux's Innemurable Characters Kit (base GAMMA) get a face of the same faction instead of an emblem. Works after a game restart.</description>
-            <image path="fomod\images\npc_portraits_en.jpg" />
-            <conditionFlags><flag name="en_npcfix">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-        <group name="Picture style" type="SelectAny"><plugins order="Explicit">
           <plugin name="Scanlines and softer colours">
             <description>HD icons, task and quest item pictures get faint scanlines and softer colours, like KVMA Portraits Overhaul. Left: without, right: with it.</description>
             <image path="fomod\images\scanlines.jpg" />
@@ -256,9 +254,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="PDA Screen Shader" type="SelectAny"><plugins order="Explicit">
+        <group name="PDA Screen Shader - credits: pedrowav, Ascii1457" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Screen Shader">
-            <description>By pedrowav. The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change. Replaces PDA Screen Shader; disable that mod.</description>
+            <description>Disable: PDA Screen Shader, the separate mod.
+
+The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change.</description>
             <conditionFlags><flag name="en_screen">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -272,80 +272,80 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Cursor" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Mouse cursor - credits: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Do not change the cursor">
             <description>You keep the cursor you have now. The size below does not matter.</description>
             <conditionFlags><flag name="en_cursor_keep">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, green sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_green.png" />
             <conditionFlags><flag name="en_cursor_white_green">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, gold sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_gold.png" />
             <conditionFlags><flag name="en_cursor_white_gold">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, red sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_red.png" />
             <conditionFlags><flag name="en_cursor_white_red">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, pink sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_pink.png" />
             <conditionFlags><flag name="en_cursor_white_pink">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, blue sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_blue.png" />
             <conditionFlags><flag name="en_cursor_white_blue">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="White arrow, white sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_white_white.png" />
             <conditionFlags><flag name="en_cursor_white_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, green sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_green.png" />
             <conditionFlags><flag name="en_cursor_bronze_green">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, gold sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_gold.png" />
             <conditionFlags><flag name="en_cursor_bronze_gold">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, red sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_red.png" />
             <conditionFlags><flag name="en_cursor_bronze_red">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, pink sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_pink.png" />
             <conditionFlags><flag name="en_cursor_bronze_pink">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, blue sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_blue.png" />
             <conditionFlags><flag name="en_cursor_bronze_blue">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Bronze arrow, white sign">
-            <description>The animated radiation cursor of Kanon Team, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. Credits: Kanon Team, Lord-Infernis, Mad55. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
             <image path="fomod\images\cursor_bronze_white.png" />
             <conditionFlags><flag name="en_cursor_bronze_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -370,22 +370,38 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: do you use it?">
+    <installStep name="Patches for other mods">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
+        <group name="Tick only what you have installed" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Redux × Meadow HD Map">
+            <description>Needs one of the two HD Map options. The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
+            <image path="fomod\images\meadow_en.jpg" />
+            <conditionFlags><flag name="en_map_redux">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Living Devices patch">
+            <description>Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.</description>
+            <image path="fomod\images\shot_living_after.jpg" />
+            <conditionFlags><flag name="en_living">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
         <group name="Fatal Error 1.7.9.6 by Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="No">
-            <description>Skip the Fatal Error pages.</description>
+            <description>No Fatal Error patches.</description>
             <image path="fomod\images\skip_en.jpg" />
             <conditionFlags><flag name="en_nofe">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Yes, install the patches">
-            <description>Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.</description>
+            <description>Disable: Fatal Error Patches and Improvements.
+
+Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.</description>
             <image path="fomod\images\tiers_limit_en.jpg" />
             <conditionFlags><flag name="en_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -393,7 +409,7 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: PDA items">
+    <installStep name="Fatal Error: PDA icons">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
@@ -402,55 +418,22 @@
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="PDA item icons" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="New PDA icons">
-            <description>Rendered icons for every Fatal Error PDA. Badges, size and resolution are on the next page.</description>
-            <image path="fomod\images\tiers-on.png" />
-            <conditionFlags><flag name="en_icons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Keep my current icons">
-            <description>PDA icons stay as Fatal Error or your icon mod sets them.</description>
-            <image path="fomod\images\keep_en.jpg" />
-            <conditionFlags><flag name="en_keepicons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-        <group name="PDA names" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Model names">
-            <description>Version 0.1, v2.0 and v3.1 become HP iPAQ h1930, Dell Axim X51v and Juniper Archer Field PC.</description>
-            <image path="fomod\images\model-names.png" />
-            <conditionFlags><flag name="en_names">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Milspec PDA names in MCM">
-            <description>The Milspec PDA page in MCM uses the same model names.</description>
-            <image path="fomod\images\milspec_en.jpg" />
-            <conditionFlags><flag name="en_milspec">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Fatal Error: icon style">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Tier badges" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="With tier badges">
-            <description>Every PDA shows its tier.</description>
+          <plugin name="New icons with tier badges">
+            <description>Rendered icons for every Fatal Error PDA. Every PDA shows its tier.</description>
             <image path="fomod\images\tiers-on.png" />
             <conditionFlags><flag name="en_tier">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Without tier badges">
-            <description>Only the PDA itself.</description>
+          <plugin name="New icons without tier badges">
+            <description>Rendered icons for every Fatal Error PDA. Only the PDA itself.</description>
             <image path="fomod\images\tiers-off.png" />
             <conditionFlags><flag name="en_notier">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Keep my current icons">
+            <description>PDA icons stay as Fatal Error or your icon mod sets them. The size and resolution below then do not matter.</description>
+            <image path="fomod\images\keep_en.jpg" />
+            <conditionFlags><flag name="en_keepicons">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -492,15 +475,25 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Task board" type="SelectAny"><plugins order="Explicit">
+        <group name="Other options" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Model names">
+            <description>Version 0.1, v2.0 and v3.1 become HP iPAQ h1930, Dell Axim X51v and Juniper Archer Field PC.</description>
+            <image path="fomod\images\model-names.png" />
+            <conditionFlags><flag name="en_names">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Milspec PDA names in MCM">
+            <description>The Milspec PDA page in MCM uses the same model names.</description>
+            <image path="fomod\images\milspec_en.jpg" />
+            <conditionFlags><flag name="en_milspec">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
           <plugin name="Task board on GETAC, Advantech and Kulon">
             <description>Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-        <group name="PDA screen" type="SelectAny"><plugins order="Explicit">
           <plugin name="Fix Advantech zoom">
             <description>Only for Fatal Error's "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.</description>
             <image path="fomod\images\advantech-zoom-before.jpg" />
@@ -510,37 +503,50 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Living Devices">
+    <installStep name="Credits">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Patch for Living Devices v1.6 by Erandis" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Living Devices patch">
-            <description>Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.</description>
-            <image path="fomod\images\shot_living_after.jpg" />
-            <conditionFlags><flag name="en_living">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
+        <group name="Credits" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Thank you!">
+            <description>PDA Expanded builds on the work of these authors. There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Better Tasklist и Better Contacts">
+    <installStep name="Better Tasklist: список заданий">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Задания в КПК" type="SelectAny"><plugins order="Explicit">
+        <group name="Better Tasklist - авторы: ONLYTILT" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Tasklist (список заданий)">
-            <description>Добавляет на вкладку карты КПК список ваших заданий с фильтрами. Задание можно сделать активным, показать на карте, сдать или отменить. С Better Contacts кнопки «Сдать» и «Отменить» открывают там разговор с заказчиком, без него срабатывают сразу. При сдаче из КПК вместо предметов выплачиваются деньги: вся награда приходит одним сообщением и округляется вверх до 50. Все патчи уже включены. Основано на PDA My Tasks2 от ONLYTILT, отключите этот мод.</description>
+            <description>Отключите: PDA My Tasks2.
+
+Добавляет на вкладку карты КПК список ваших заданий с фильтрами. Задание можно сделать активным, показать на карте, сдать или отменить. С Better Contacts кнопки «Сдать» и «Отменить» открывают там разговор с заказчиком, без него срабатывают сразу. При сдаче из КПК вместо предметов выплачиваются деньги: вся награда приходит одним сообщением и округляется вверх до 50. Все патчи уже включены.</description>
             <image path="fomod\images\shot_tasklist_a.jpg" />
             <conditionFlags><flag name="ru_tasklist">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Better Contacts: контакты">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Better Contacts" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Contacts (контакты)">
             <description>Новая вкладка «Контакты»: те, кто дал вам задания, с кем вы говорили и кто рядом, с ролью, местом, репутацией и временем обновления товара, кнопкой «Показать на карте» и закреплением. Задания сдаются и отменяются там в разговоре с персонажем, его словами, как при личной встрече; по сюжетным заданиям вас просят прийти лично. При сдаче из КПК вместо предметов выплачиваются деньги, как в Better Tasklist. Работает с Better Tasklist и без него.</description>
             <image path="fomod\images\shot_contacts_list.jpg" />
@@ -550,16 +556,18 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Better Taskboard">
+    <installStep name="Better Taskboard: доска заданий">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Доска заданий" type="SelectAny"><plugins order="Explicit">
+        <group name="Better Taskboard - авторы: 1xaxa, iTheon, lizzardman" type="SelectAny"><plugins order="Explicit">
           <plugin name="Better Taskboard (доска заданий)">
-            <description>Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые. Основано на PDA Taskboard Redesign 1.3 от 1xaxa, отключите его и Taskboard Redesign Fixes.</description>
+            <description>Отключите: PDA Taskboard Redesign; Taskboard Redesign Fixes.
+
+Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="ru_taskboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -567,16 +575,18 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Expanded PDA Statistic">
+    <installStep name="Expanded PDA Statistic: статистика">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Expanded PDA Statistic" type="SelectAny"><plugins order="Explicit">
+        <group name="Expanded PDA Statistic - авторы: qqq" type="SelectAny"><plugins order="Explicit">
           <plugin name="Expanded PDA Statistic (статистика)">
-            <description>Новая вкладка статистики, как в «Тени Чернобыля»: убийства по видам мутантов, группировкам и рангам, смерти, деньги и другое. В справочнике отмечаются прочитанные статьи. Соавтор: qqq (SoC style PDA statistic window). Заменяет SoC style PDA statistic window, накопленные данные сохраняются.</description>
+            <description>Отключите: SoC style PDA statistic window.
+
+Новая вкладка статистики, как в «Тени Чернобыля»: убийства по видам мутантов, группировкам и рангам, смерти, деньги и другое. В справочнике отмечаются прочитанные статьи. Данные, накопленные в SoC style PDA statistic window, сохраняются. Позже можно выключить в MCM.</description>
             <image path="fomod\images\shot_stat_main.jpg" />
             <conditionFlags><flag name="ru_statistic">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -593,7 +603,9 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Relations Redesign" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Relations Redesign (отношения)">
-            <description>Понятная вкладка отношений: ваша строка с отношением группировок к вам, нашивки, значки или числа, подробности при наведении и спутники.</description>
+            <description>Отключите: PDA Relations Redesign, the separate mod.
+
+Понятная вкладка отношений: ваша строка с отношением группировок к вам, нашивки, значки или числа, подробности при наведении и спутники. Позже можно выключить в MCM.</description>
             <image path="fomod\images\shot_relations_a.jpg" />
             <conditionFlags><flag name="ru_relations">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -610,7 +622,9 @@
       <optionalFileGroups order="Explicit">
         <group name="PDA Notes" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Notes (заметки)">
-            <description>Пишите свои заметки и раскладывайте их по разделам. Окно открывается клавишей Home (меняется в MCM), прочитать заметки можно и в справочнике КПК. Заметки хранятся в сохранении.</description>
+            <description>Отключите: PDA Notes, the separate mod.
+
+Пишите свои заметки и раскладывайте их по разделам. Окно открывается клавишей Home (меняется в MCM), прочитать заметки можно и в справочнике КПК. Заметки хранятся в сохранении. Позже можно выключить в MCM.</description>
             <image path="fomod\images\shot_notes_window.jpg" />
             <conditionFlags><flag name="ru_notes">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -627,7 +641,9 @@
       <optionalFileGroups order="Explicit">
         <group name="Expanded Notification Sounds" type="SelectAny"><plugins order="Explicit">
           <plugin name="Expanded Notification Sounds (звуки)">
-            <description>В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними.</description>
+            <description>Отключите: PDA Notification Sounds.
+
+В MCM можно выбрать звук и громкость для каждого типа уведомлений КПК или выключить его. 11 новых звуков и 15 мест для своих. Пока вы ничего не выбрали, звуки остаются прежними. Позже можно выключить в MCM.</description>
             <image path="fomod\images\shot_sounds.jpg" />
             <conditionFlags><flag name="ru_sounds">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -642,9 +658,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Simplified Personal Adjustable Waypoints" type="SelectAny"><plugins order="Explicit">
+        <group name="Метки на карте - авторы: Catspaw" type="SelectAny"><plugins order="Explicit">
           <plugin name="Simplified Personal Adjustable Waypoints (метки)">
-            <description>Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw». Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.</description>
+            <description>Отключите: 330- Personal Adjustable Waypoint - Catspaw; Waypoint and Map Pins.
+
+Облегчённая версия мода «Personal Adjustable Waypoint». Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.</description>
             <conditionFlags><flag name="ru_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -658,47 +676,26 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="HD Map" type="SelectAny"><plugins order="Explicit">
+        <group name="HD Map - авторы: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="HD Map">
-            <description>Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. На следующей странице есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.</description>
+            <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. В пункте ниже есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11.</description>
             <image path="fomod\images\map_res_ru.jpg" />
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="HD Map: чёткие карты локаций">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Чёткие карты локаций" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Чёткие карты локаций (больше видеопамяти: около 510 МБ)">
-            <description>Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.</description>
+          <plugin name="HD Map с чёткими картами локаций (больше видеопамяти: около 510 МБ)">
+            <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.</description>
             <image path="fomod\images\map_sharp_ru.jpg" />
             <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Redux × Meadow HD Map">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Redux × Meadow HD Map" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Redux × Meadow HD Map">
-            <description>HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
-            <image path="fomod\images\meadow_ru.jpg" />
-            <conditionFlags><flag name="ru_map_redux">on</flag></conditionFlags>
+          <plugin name="Оставить мои карты">
+            <description>PDA Expanded совсем не трогает карты.</description>
+            <conditionFlags><flag name="ru_keepmap">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -711,27 +708,15 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Картинки" type="SelectAny"><plugins order="Explicit">
+        <group name="HD картинки КПК" type="SelectAny"><plugins order="Explicit">
           <plugin name="HD иконки и картинки заданий">
-            <description>Чёткие версии картинок игры: уведомления, достижения, деньги, предметы и задания.</description>
+            <description>Отключите: HD PDA Icons Overhaul.
+
+Чёткие версии картинок игры: уведомления, достижения, деньги, предметы и задания.</description>
             <image path="fomod\images\hd.jpg" />
             <conditionFlags><flag name="ru_hd">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Картинки нужных предметов">
-            <description>В заданиях «принеси предмет» показан именно нужный предмет, в заданиях на охоту показан сам мутант.</description>
-            <image path="fomod\images\quest_items.jpg" />
-            <conditionFlags><flag name="ru_quest">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Исправление портретов NPC">
-            <description>NPC из Dux's Innemurable Characters Kit (есть в базовой GAMMA) получают лицо своей группировки вместо эмблемы. Действует после перезапуска игры.</description>
-            <image path="fomod\images\npc_portraits_ru.jpg" />
-            <conditionFlags><flag name="ru_npcfix">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-        <group name="Стиль картинок" type="SelectAny"><plugins order="Explicit">
           <plugin name="Полосы развёртки и мягкие цвета">
             <description>HD иконки, картинки заданий и предметов получают лёгкие полосы развёртки и мягкие цвета, как в KVMA Portraits Overhaul. Слева без эффекта, справа с ним.</description>
             <image path="fomod\images\scanlines.jpg" />
@@ -748,9 +733,11 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="PDA Screen Shader" type="SelectAny"><plugins order="Explicit">
+        <group name="PDA Screen Shader - авторы: pedrowav, Ascii1457" type="SelectAny"><plugins order="Explicit">
           <plugin name="PDA Screen Shader (экран КПК)">
-            <description>Автор: pedrowav. Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется. Заменяет PDA Screen Shader, отключите этот мод.</description>
+            <description>Отключите: PDA Screen Shader, the separate mod.
+
+Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется.</description>
             <conditionFlags><flag name="ru_screen">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -764,80 +751,80 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Курсор" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Курсор мыши - авторы: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Не менять курсор">
             <description>Остаётся ваш нынешний курсор. Размер ниже не важен.</description>
             <conditionFlags><flag name="ru_cursor_keep">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, зелёный знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_green.png" />
             <conditionFlags><flag name="ru_cursor_white_green">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, золотой знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_gold.png" />
             <conditionFlags><flag name="ru_cursor_white_gold">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, красный знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_red.png" />
             <conditionFlags><flag name="ru_cursor_white_red">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, розовый знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_pink.png" />
             <conditionFlags><flag name="ru_cursor_white_pink">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, синий знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_blue.png" />
             <conditionFlags><flag name="ru_cursor_white_blue">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Белая стрелка, белый знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_white_white.png" />
             <conditionFlags><flag name="ru_cursor_white_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, зелёный знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_green.png" />
             <conditionFlags><flag name="ru_cursor_bronze_green">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, золотой знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_gold.png" />
             <conditionFlags><flag name="ru_cursor_bronze_gold">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, красный знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_red.png" />
             <conditionFlags><flag name="ru_cursor_bronze_red">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, розовый знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_pink.png" />
             <conditionFlags><flag name="ru_cursor_bronze_pink">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, синий знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_blue.png" />
             <conditionFlags><flag name="ru_cursor_bronze_blue">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Бронзовая стрелка, белый знак">
-            <description>Анимированный курсор с радиационным знаком от Kanon Team, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. Авторы оригинала: Kanon Team, Lord-Infernis, Mad55. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
             <image path="fomod\images\cursor_bronze_white.png" />
             <conditionFlags><flag name="ru_cursor_bronze_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -862,22 +849,38 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: он у вас установлен?">
+    <installStep name="Патчи для других модов">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
+        <group name="Отметьте только то, что у вас установлено" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Redux × Meadow HD Map">
+            <description>Нужен один из двух вариантов HD Map. HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
+            <image path="fomod\images\meadow_ru.jpg" />
+            <conditionFlags><flag name="ru_map_redux">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Патч для Living Devices">
+            <description>Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.</description>
+            <image path="fomod\images\shot_living_after.jpg" />
+            <conditionFlags><flag name="ru_living">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
         <group name="Fatal Error 1.7.9.6 от Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Нет">
-            <description>Пропустить страницы Fatal Error.</description>
+            <description>Без патчей для Fatal Error.</description>
             <image path="fomod\images\skip_ru.jpg" />
             <conditionFlags><flag name="ru_nofe">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Да, установить патчи">
-            <description>Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.</description>
+            <description>Отключите: Fatal Error Patches and Improvements.
+
+Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.</description>
             <image path="fomod\images\tiers_limit_ru.jpg" />
             <conditionFlags><flag name="ru_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -885,7 +888,7 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Fatal Error: предметы КПК">
+    <installStep name="Fatal Error: иконки КПК">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
@@ -894,55 +897,22 @@
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="Иконки КПК" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Новые иконки КПК">
-            <description>Иконки-рендеры для всех КПК из Fatal Error. Значки, размер и разрешение выбираются на следующей странице.</description>
-            <image path="fomod\images\tiers-on.png" />
-            <conditionFlags><flag name="ru_icons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Оставить мои иконки">
-            <description>Иконки КПК остаются такими, как их задаёт Fatal Error или ваш мод на иконки.</description>
-            <image path="fomod\images\keep_ru.jpg" />
-            <conditionFlags><flag name="ru_keepicons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-        <group name="Названия КПК" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Названия моделей">
-            <description>Версии 0.1, 2.0 и 3.1 получают названия HP iPAQ h1930, Dell Axim X51v и Juniper Archer Field PC.</description>
-            <image path="fomod\images\model-names.png" />
-            <conditionFlags><flag name="ru_names">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Названия в MCM Milspec PDA">
-            <description>На странице Milspec PDA в MCM используются те же названия моделей.</description>
-            <image path="fomod\images\milspec_ru.jpg" />
-            <conditionFlags><flag name="ru_milspec">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Fatal Error: вид иконок">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Значки тира" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Со значками тира">
-            <description>На каждом КПК виден его тир.</description>
+          <plugin name="Новые иконки со значками тира">
+            <description>Иконки-рендеры для всех КПК из Fatal Error. На каждом КПК виден его тир.</description>
             <image path="fomod\images\tiers-on.png" />
             <conditionFlags><flag name="ru_tier">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Без значков тира">
-            <description>Только сам КПК.</description>
+          <plugin name="Новые иконки без значков тира">
+            <description>Иконки-рендеры для всех КПК из Fatal Error. Только сам КПК.</description>
             <image path="fomod\images\tiers-off.png" />
             <conditionFlags><flag name="ru_notier">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Оставить мои иконки">
+            <description>Иконки КПК остаются такими, как их задаёт Fatal Error или ваш мод на иконки. Размер и разрешение ниже тогда не важны.</description>
+            <image path="fomod\images\keep_ru.jpg" />
+            <conditionFlags><flag name="ru_keepicons">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -984,15 +954,25 @@
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Доска заданий" type="SelectAny"><plugins order="Explicit">
+        <group name="Другие настройки" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Названия моделей">
+            <description>Версии 0.1, 2.0 и 3.1 получают названия HP iPAQ h1930, Dell Axim X51v и Juniper Archer Field PC.</description>
+            <image path="fomod\images\model-names.png" />
+            <conditionFlags><flag name="ru_names">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Названия в MCM Milspec PDA">
+            <description>На странице Milspec PDA в MCM используются те же названия моделей.</description>
+            <image path="fomod\images\milspec_ru.jpg" />
+            <conditionFlags><flag name="ru_milspec">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
           <plugin name="Доска заданий на GETAC, Advantech и «Кулоне»">
             <description>Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-        </plugins></group>
-        <group name="Экран КПК" type="SelectAny"><plugins order="Explicit">
           <plugin name="Исправить приближение Advantech">
             <description>Только для варианта «New PDA 3D Models» в Fatal Error с GAMMA. Экран Advantech P37B больше не обрезается при приближении. На картинке вид до исправления.</description>
             <image path="fomod\images\advantech-zoom-before.jpg" />
@@ -1002,19 +982,19 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Living Devices">
+    <installStep name="Авторы">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Патч для Living Devices v1.6 от Erandis" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Патч для Living Devices">
-            <description>Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.</description>
-            <image path="fomod\images\shot_living_after.jpg" />
-            <conditionFlags><flag name="ru_living">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
+        <group name="Авторы" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="Спасибо!">
+            <description>PDA Expanded построен на работе этих авторов. Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -1108,21 +1088,11 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
           <flagDependency flag="en_map_sharp" value="on" />
         </dependencies>
         <files>
+          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
           <folder source="72 HD Map Sharp Levels\gamedata" destination="gamedata" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
-          <flagDependency flag="en_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>
@@ -1132,24 +1102,6 @@
         </dependencies>
         <files>
           <folder source="01 HD pictures\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_quest" value="on" />
-        </dependencies>
-        <files>
-          <folder source="02 Quest item pictures\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_npcfix" value="on" />
-        </dependencies>
-        <files>
-          <folder source="08 NPC portraits fix\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1168,6 +1120,15 @@
         </dependencies>
         <files>
           <folder source="61 PDA Screen Shader\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_living" value="on" />
+        </dependencies>
+        <files>
+          <folder source="100 FE Living Devices Patch\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1225,17 +1186,7 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_living" value="on" />
-        </dependencies>
-        <files>
-          <folder source="100 FE Living Devices Patch\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_notier" value="on" />
           <flagDependency flag="en_s1" value="on" />
           <flagDependency flag="en_r100" value="on" />
@@ -1249,7 +1200,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_notier" value="on" />
           <flagDependency flag="en_s2" value="on" />
           <flagDependency flag="en_r100" value="on" />
@@ -1263,7 +1213,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_tier" value="on" />
           <flagDependency flag="en_s1" value="on" />
           <flagDependency flag="en_r100" value="on" />
@@ -1277,7 +1226,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_tier" value="on" />
           <flagDependency flag="en_s2" value="on" />
           <flagDependency flag="en_r100" value="on" />
@@ -1291,7 +1239,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_notier" value="on" />
           <flagDependency flag="en_s1" value="on" />
           <flagDependency flag="en_r50" value="on" />
@@ -1305,7 +1252,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_notier" value="on" />
           <flagDependency flag="en_s2" value="on" />
           <flagDependency flag="en_r50" value="on" />
@@ -1319,7 +1265,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_tier" value="on" />
           <flagDependency flag="en_s1" value="on" />
           <flagDependency flag="en_r50" value="on" />
@@ -1333,7 +1278,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
-          <flagDependency flag="en_icons" value="on" />
           <flagDependency flag="en_tier" value="on" />
           <flagDependency flag="en_s2" value="on" />
           <flagDependency flag="en_r50" value="on" />
@@ -1707,11 +1651,20 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_map" value="on" />
+          <flagDependency flag="en_map_redux" value="on" />
+        </dependencies>
+        <files>
+          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_map_sharp" value="on" />
           <flagDependency flag="en_map_redux" value="on" />
         </dependencies>
         <files>
-          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="3" />
+          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>
@@ -1811,21 +1764,11 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
           <flagDependency flag="ru_map_sharp" value="on" />
         </dependencies>
         <files>
+          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
           <folder source="72 HD Map Sharp Levels\gamedata" destination="gamedata" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
-          <flagDependency flag="ru_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>
@@ -1835,24 +1778,6 @@
         </dependencies>
         <files>
           <folder source="01 HD pictures\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_quest" value="on" />
-        </dependencies>
-        <files>
-          <folder source="02 Quest item pictures\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_npcfix" value="on" />
-        </dependencies>
-        <files>
-          <folder source="08 NPC portraits fix\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1871,6 +1796,15 @@
         </dependencies>
         <files>
           <folder source="61 PDA Screen Shader\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_living" value="on" />
+        </dependencies>
+        <files>
+          <folder source="100 FE Living Devices Patch\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1928,17 +1862,7 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_living" value="on" />
-        </dependencies>
-        <files>
-          <folder source="100 FE Living Devices Patch\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_notier" value="on" />
           <flagDependency flag="ru_s1" value="on" />
           <flagDependency flag="ru_r100" value="on" />
@@ -1952,7 +1876,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_notier" value="on" />
           <flagDependency flag="ru_s2" value="on" />
           <flagDependency flag="ru_r100" value="on" />
@@ -1966,7 +1889,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_tier" value="on" />
           <flagDependency flag="ru_s1" value="on" />
           <flagDependency flag="ru_r100" value="on" />
@@ -1980,7 +1902,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_tier" value="on" />
           <flagDependency flag="ru_s2" value="on" />
           <flagDependency flag="ru_r100" value="on" />
@@ -1994,7 +1915,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_notier" value="on" />
           <flagDependency flag="ru_s1" value="on" />
           <flagDependency flag="ru_r50" value="on" />
@@ -2008,7 +1928,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_notier" value="on" />
           <flagDependency flag="ru_s2" value="on" />
           <flagDependency flag="ru_r50" value="on" />
@@ -2022,7 +1941,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_tier" value="on" />
           <flagDependency flag="ru_s1" value="on" />
           <flagDependency flag="ru_r50" value="on" />
@@ -2036,7 +1954,6 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_fe" value="on" />
-          <flagDependency flag="ru_icons" value="on" />
           <flagDependency flag="ru_tier" value="on" />
           <flagDependency flag="ru_s2" value="on" />
           <flagDependency flag="ru_r50" value="on" />
@@ -2410,11 +2327,20 @@
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_map" value="on" />
+          <flagDependency flag="ru_map_redux" value="on" />
+        </dependencies>
+        <files>
+          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_map_sharp" value="on" />
           <flagDependency flag="ru_map_redux" value="on" />
         </dependencies>
         <files>
-          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="3" />
+          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>

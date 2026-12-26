@@ -6,7 +6,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Decisions (Expand, 2026-12-16)
 
 - Installer page order, conditions, credits: `docs/notes.md`, "Installer pages". Part 65 is an option again since 3.0.0
-  (hidden 2.8.2 to 2.14.4). Always installed, no option: 03, 04, 06, 07, 60, 62, 64 (MCM switches; Expand, 2026-12-26).
+  (hidden 2.8.2 to 2.14.4). Always installed, no option: 02, 03, 04, 06, 07, 08, 60, 62, 64 (MCM switches; Expand, 2026-12-26).
 - All authors gave permission for the merged parts (Expand, 2026-12-16), Catspaw (65) and DeadEnvoy (map ground, 70-71) included. PDA Screen Shader (61) is by pedrowav: credit them; permission granted (2026-12-23).
 - Reward: only tasks turned in from the PDA. **MCM** `pda_map_tasks/compensation_percent` (50); **fixed**: one message,
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
@@ -17,8 +17,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
 - MCM: one entry `pdax` (2.1.3). Option paths in this file are written without that prefix. `hpio_mcm` collects the parts' `mcm_page()`,
-  keeps the old string ids through `hint` and copies values saved under the old paths once. Living Devices keeps its own page (its own mod).
-- Notes: **MCM** `expand_pda_notes/opacity` 30-100 (85), backgrounds only, also a slider in the window. No X: the exes always
+  keeps the old string ids through `hint` and copies values saved under the old paths once, builds the page Credits and colours every part's `credits` line. Living Devices keeps its own page (its own mod).
+- Notes: **MCM** `expand_pda_notes/enabled` (main switch), `opacity` 30-100 (85), backgrounds only, also a slider in the window. No X: the exes always
   draw it in a title bar, so the window has none.
 - The RF receiver exists only with MAC (Fatal Error ships it); it never touches the Radio tab. MAC is not bundled, no page for it.
 - Always installed, no option: black and white targets (05, with 20), launcher icon fixes (99 always; 90 and 98 with Fatal Error: Yes).
@@ -46,7 +46,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
   `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
-  only matters without it. Layout and colours **fixed**; no MCM. Marks: `tools/make_relations_marks.py`.
+  only matters without it. **MCM** `hpio/relations_tab` (on; off = the tab below ours); layout and colours **fixed**. Marks: `tools/make_relations_marks.py`.
 - 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`. Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
 - 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
 - 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/` (`enabled` = main switch); `docs/notes.md`, "Map Labels".
@@ -91,7 +91,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Dependencies and conflicts
 
-- 03, 05, 06 need 20. 08 needs `29- Dux's Innemurable Characters Kit`. 80-99, 101, 102 need Fatal Error 1.7.9.6.
+- 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6.
 - Replaces the mods listed in the readmes. Load below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
 
 ## Related installed mods

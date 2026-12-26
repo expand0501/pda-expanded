@@ -1,6 +1,7 @@
--- PDA Expanded 3.0.5 by Expand: PDA Notes, settings
+-- PDA Expanded 3.0.6 by Expand: PDA Notes, settings
 
 defaults = {
+	enabled = true,
 	hotkey = DIK_keys.DIK_HOME,
 	mac_app = true,
 	encyclopedia = true,
@@ -8,7 +9,12 @@ defaults = {
 	opacity = 85,
 }
 
+local PARTS_OF_SWITCH = { mac_app = true, encyclopedia = true }	-- off together with the main switch
+
 function get(key)
+	if PARTS_OF_SWITCH[key] and not get("enabled") then
+		return false
+	end
 	local v
 	if ui_mcm then
 		v = ui_mcm.get("pdax/expand_pda_notes/" .. key)
@@ -32,6 +38,7 @@ function mcm_page()
 		sh = true,
 		gr = {
 			{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_expand_pda_notes_title", size = { 512, 50 }, spacing = 20 },
+			{ id = "enabled", type = "check", val = 1, def = defaults.enabled },
 			{ id = "hotkey", type = "key_bind", val = 2, def = defaults.hotkey },
 			{ id = "mac_app", type = "check", val = 1, def = defaults.mac_app },
 			{ id = "encyclopedia", type = "check", val = 1, def = defaults.encyclopedia },

@@ -111,4 +111,10 @@
 	<string id="ui_mcm_expand_pda_notes_opacity_desc">
 		<text>Насколько плотный фон у окна заметок; текст всегда остаётся чётким. Ползунок в самом окне меняет то же значение.</text>
 	</string>
+	<string id="ui_mcm_expand_pda_notes_enabled">
+		<text>Заметки КПК</text>
+	</string>
+	<string id="ui_mcm_expand_pda_notes_enabled_desc">
+		<text>Главный выключатель. Выключено: окно заметок не открывается, приложение в меню КПК убрано; сами заметки остаются в сохранении. Раздел в энциклопедии появляется или исчезает после загрузки сохранения.</text>
+	</string>
 </string_table>

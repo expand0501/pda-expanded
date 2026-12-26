@@ -141,9 +141,6 @@
 	<string id="ui_mcm_hpio_lower_pda_key_alone_desc">
 		<text>Клавиша опускания нажимает за вас клавишу перезарядки игры. Вкл.: клавиши, которые другие моды посылают в ответ на это нажатие, отбрасываются, потому что некоторые отвечают на него клавишей Escape, а она убирает КПК. Выкл.: эти клавиши проходят как обычно.</text>
 	</string>
-	<string id="ui_mcm_hpio_credits">
-		<text>Авторы: HD карты установщика - HD Map от Invertlook.</text>
-	</string>
 	<string id="ui_mcm_hpio_device_title">
 		<text>КПК и карта</text>
 	</string>
@@ -155,5 +152,77 @@
 	</string>
 	<string id="ui_mcm_hpio_frames_title">
 		<text>Рамки картинок</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_credits">
+		<text>Авторы</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_title">
+		<text>Авторы: спасибо за ваши моды</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_tasklist_title">
+		<text>Better Tasklist</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_tasklist">
+		<text>ONLYTILT (PDA My Tasks2)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_taskboard_title">
+		<text>Better Taskboard</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_taskboard">
+		<text>1xaxa (PDA Taskboard Redesign), iTheon и lizzardman (PDA Taskboard)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_statistic_title">
+		<text>Expanded PDA Statistic</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_statistic">
+		<text>qqq (соавтор)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_waypoints_title">
+		<text>Simplified Personal Adjustable Waypoints</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_waypoints">
+		<text>Catspaw (Personal Adjustable Waypoint)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_map_title">
+		<text>HD Map</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_map">
+		<text>Invertlook (HD Map, IL BetterMaps Grey), DeadEnvoy (Global Map Rework)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_screen_title">
+		<text>PDA Screen Shader</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_screen">
+		<text>pedrowav (PDA Screen Shader), Ascii1457 (Screen Space Shaders)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_cursor_title">
+		<text>Курсор мыши</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_cursor">
+		<text>Kanon Team, Lord-Infernis, Mad55</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_fatal_error_title">
+		<text>Патчи для Fatal Error</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_fatal_error">
+		<text>Ncenka (Fatal Error), Kos (значки тира из GRIP)</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_living_devices_title">
+		<text>Патч для Living Devices</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_living_devices">
+		<text>Erandis (Living Devices)</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_tab">
+		<text>PDA Relations Redesign</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_tab_desc">
+		<text>Наша вкладка отношений. Выключено: вкладка игры или другого мода. Действует при следующем открытии вкладки.</text>
+	</string>
+	<string id="ui_mcm_hpio_npc_portraits">
+		<text>Исправление портретов NPC</text>
+	</string>
+	<string id="ui_mcm_hpio_npc_portraits_desc">
+		<text>NPC из мода Dux's Innemurable Characters Kit, у которых вместо лица эмблема группировки, получают лицо из той же группировки. Без этого мода ничего не делает. Действует после перезапуска игры.</text>
 	</string>
 </string_table>

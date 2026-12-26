@@ -1,6 +1,6 @@
--- PDA Expanded 3.0.5 by Expand: PDA Relations Redesign
--- Own layout for the PDA "Relations" tab. Only ui_pda_relations_tab.get_ui is replaced; the companion
--- update and tooltips are the stock ones.
+-- PDA Expanded 3.0.6 by Expand: PDA Relations Redesign
+-- Own layout for the PDA "Relations" tab while MCM pdax/hpio/relations_tab is on. Only ui_pda_relations_tab.get_ui is
+-- replaced; the companion update and tooltips are the stock ones.
 
 local TAG = "[XPR-REL]"
 
@@ -389,18 +389,24 @@ function xpr_pda_relations_tab:Update()
 end
 
 local SINGLETON = nil
-local function get_ui()
+local stock_get_ui
+local function get_ui(...)
+	if not hpio_mcm.get("relations_tab") then
+		return stock_get_ui(...)
+	end
 	SINGLETON = SINGLETON or xpr_pda_relations_tab()
 	SINGLETON:Reset()
 	return SINGLETON
 end
 
 function on_game_start()
-	if not (ui_pda_relations_tab and ui_pda_relations_tab.get_ui and ui_pda_relations_tab.pda_relations_tab) then
+	-- autoupdate: a mod with a tab of its own may have dropped it, and our companion list needs it
+	local class_table = ui_pda_relations_tab and ui_pda_relations_tab.get_ui and ui_pda_relations_tab.pda_relations_tab
+	if not (class_table and class_table.autoupdate) then
 		printf("%s stock relations tab not found, nothing replaced", TAG)
 		return
 	end
-	-- the stock get_ui is deliberately not called: this screen replaces it
+	stock_get_ui = ui_pda_relations_tab.get_ui
 	ui_pda_relations_tab.get_ui = get_ui
 	-- the window keeps the texts it was created with
 	RegisterScriptCallback("on_localization_change", function() SINGLETON = nil end)

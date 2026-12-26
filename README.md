@@ -36,7 +36,7 @@ All settings are in MCM under one entry, **PDA Expanded**, with a page for every
 
 | Map Zoom | HD Map | Exact quest item pictures |
 |---|---|---|
-| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_res_en.jpg) | ![Quest items](src/fomod/images/quest_items.jpg) |
+| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_res_en.jpg) | ![Quest items](docs/images/quest_items.jpg) |
 
 ## Install / remove
 
@@ -61,9 +61,18 @@ Open an [issue](../../issues) and attach:
 
 ## Credits
 
-By Expand. Catspaw (Personal Adjustable Waypoint), DeadEnvoy (Global Map Rework: the ground of the HD maps), the authors of
-PDA My Tasks2, PDA Taskboard Redesign, IL BetterMaps Grey, Advanced map scale in the PDA and Redux X Meadow, iTheon and
-lizzardman (PDA Taskboard), Ncenka (Fatal Error), Erandis (Living Devices), Kos (GRIP tier badges), pedrowav (PDA Screen Shader), Kanon Team, Lord-Infernis and Mad55 (mouse cursor). Full credits are in the instructions.
+By Expand, built on the work of:
+
+| Part | Authors |
+|---|---|
+| Better Tasklist | **ONLYTILT** (PDA My Tasks2) |
+| Better Taskboard | **1xaxa** (PDA Taskboard Redesign), **iTheon** and **lizzardman** (PDA Taskboard) |
+| Expanded PDA Statistic | **qqq** (co-author) |
+| Waypoint and pins | **Catspaw** (Personal Adjustable Waypoint) |
+| HD Map | **Invertlook** (HD Map, IL BetterMaps Grey), **DeadEnvoy** (Global Map Rework) |
+| PDA Screen Shader | **pedrowav** (PDA Screen Shader), **Ascii1457** (Screen Space Shaders) |
+| Mouse cursor | **Kanon Team**, **Lord-Infernis**, **Mad55** |
+| Patches | **Ncenka** (Fatal Error), **Kos** (GRIP tier badges), **Erandis** (Living Devices) |
 
 ---
 

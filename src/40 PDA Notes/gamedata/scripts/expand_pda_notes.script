@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.5 by Expand: PDA Notes, note storage and the ImGui notes window
+-- PDA Expanded 3.0.6 by Expand: PDA Notes, note storage and the ImGui notes window
 --
 -- Lua cannot close the engine's ImGui overlay (modded exes MT-TEST_2026.11.27), so the
 -- hotkey only opens the window and the player closes it with Esc.
@@ -204,7 +204,7 @@ end
 
 -- note_id is optional; new_note creates one before showing
 function open(note_id, new_note)
-	if not (db.actor and db.actor:alive()) then
+	if not (db.actor and db.actor:alive() and expand_pda_notes_mcm.get("enabled")) then
 		return
 	end
 	load_texts()

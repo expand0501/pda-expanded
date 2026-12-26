@@ -45,7 +45,7 @@
 		<text>Включить режим отладки</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_credits">
-		<text>Better Taskboard от Expand. Основано на PDA Taskboard Redesign от 1xaxa.</text>
+		<text>Авторы: 1xaxa, iTheon, lizzardman</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_variants_title">
 		<text>Выбор цели</text>

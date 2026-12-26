@@ -45,7 +45,7 @@
 		<text>Enable debug mode</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_credits">
-		<text>Better Taskboard by Expand. Based on PDA Taskboard Redesign by 1xaxa.</text>
+		<text>Credits: 1xaxa, iTheon, lizzardman</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_variants_title">
 		<text>Choice of targets</text>

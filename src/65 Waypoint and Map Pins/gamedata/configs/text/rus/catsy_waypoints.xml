@@ -696,9 +696,12 @@
 		<text>$clr_tgrБольше не показывайте это сообщение</text>
 	</string>
 	<string id="ui_mcm_pawsys_credits">
-		<text>Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Оставлены только путевая точка и метки на карте.</text>
+		<text>Авторы: Catspaw</text>
 	</string>
 	<string id="ui_mcm_pawsys_icons_title">
 		<text>Значки меток на выбор</text>
+	</string>
+	<string id="ui_mcm_pawsys_about">
+		<text>Облегчённая версия мода «Personal Adjustable Waypoint». Оставлены только путевая точка и метки на карте.</text>
 	</string>
 </string_table>
