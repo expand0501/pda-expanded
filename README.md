@@ -15,6 +15,8 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **Expanded Notification Sounds**: sound and volume of every PDA notification, MCM configurable.
 - **Waypoint and Map Pins**: set them by right-clicking the PDA map (a cut-down Personal Adjustable Waypoint).
 - **Map**: closer zoom (limit MCM configurable) and HD maps of all levels and the whole Zone (upscaled, with clouds; optional extra map for Redux × Meadow, choose it only with that mod) (DirectX 10/11; three qualities with about 135, 245 or 510 MB of video memory). The HD maps have mip levels: the game option `texture_lod` of 2 or more loads them at half size or less.
+- **Map Icons**: clearer markers for traders, technicians, medics and other important places, in several styles, separately for the map and the compass (MCM configurable).
+- **Messages on the HUD**: name, faction, patch and location of the sender, also for most mods that send only a name.
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
 - A key lowers the raised 3D PDA so you can walk (R by default, MCM configurable).
 - No disassembly messages: hides the result messages of taking items apart (MCM, off by default).
@@ -96,6 +98,8 @@ By Expand, built on the work of:
 - **Expanded Notification Sounds**: звук и громкость каждого уведомления КПК, настраивается в MCM.
 - **Путевая точка и метки**: ставятся правым кликом по карте (из Personal Adjustable Waypoint).
 - **Карта**: более сильное приближение (предел настраивается в MCM) и HD карты всех уровней и всей Зоны (увеличенное разрешение, с облаками; дополнительная карта для Redux × Meadow, выбирайте её только с этим модом) (DirectX 10/11; три варианта качества: около 135, 245 или 510 МБ видеопамяти).
+- **Map Icons**: понятные значки торговцев, техников, медиков и других важных мест, в нескольких стилях, отдельно для карты и компаса (настраивается в MCM).
+- **Сообщения на экране**: имя, группировка, нашивка и место отправителя, в том числе для большинства модов, которые передают только имя.
 - **HD картинки**: иконки, картинки заданий и предметов, портреты, рамки; уведомления «Получен / потерян предмет» показывают иконку предмета.
 - Клавиша опускает поднятый 3D КПК, чтобы можно было идти (по умолчанию R, настраивается в MCM).
 - Патчи для Fatal Error 1.7.9.6 и Living Devices v1.6.
