@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.3
+
+Not tested in game.
+
+- HD Map: the full-size level maps are back as an option in the installer, "Sharp level maps": clearly sharper when zoomed in a lot, about 470 MB of video memory in total instead of 155 MB. Off by default. 3.0.2 said the smaller maps look almost the same; that is not true at a close zoom.
+- Fatal Error, "Pocket PC" PDA (the first one): everything on its screen looked 17% too tall. The screen now has the right proportions, like on the other PDAs; its frame is wider above and below it.
+- Map Icons: leaders have an exclamation point instead of a crown.
+- Map Icons: the compass of D.O.G.M.A shows the new icons too.
+
 ## 3.0.2
 
 Not tested in game.

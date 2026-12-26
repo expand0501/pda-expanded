@@ -52,4 +52,27 @@ T.test("a marker the file doesn't have is skipped", function()
 	T.eq(select(2, read(load(), [[ui\map_spots.xml]], "ui_pda2_barman_")), 16)
 end)
 
+T.test("a compass with its own list gets our small pictures, other pictures stay", function()
+	local els = { { t = "ui_inGame2_PDA_icon_Stalker_Trader" }, { t = " ui_inGame2_PDA_icon_Stalker_machanik\r\n" },
+		{ t = "ui_inGame2_PDA_icon_Stalker_Special_small" }, { t = "ui_inGame2_PDA_icon_Place_to_rest" }, { t = "ui_mm_faction_stalker" }, {} }
+	local xml = {
+		query = function(_, q) T.eq(q, "texture"); return els end,
+		getText = function(_, el) return el.t end,
+		setText = function(_, el, text) el.t = text end,
+	}
+	local callback = load()
+	callback([[ui\ui_dogma_gui_compass_markers_16.xml]], xml)
+	T.eq(els[1].t, "ui_pdax_map_trader_small")
+	T.eq(els[2].t, "ui_pdax_map_mechanic_small")
+	T.eq(els[3].t, "ui_pdax_map_special_small")
+	T.eq(els[4].t, "ui_pdax_map_bed_small")
+	T.eq(els[5].t, "ui_mm_faction_stalker")
+	local known = ids()
+	for i = 1, 4 do T.eq(known[els[i].t], true) end
+end)
+
+T.test("texture descriptions of a compass are left alone", function()
+	load()([[ui\textures_descr\ui_dogma_gui_compass_markers.xml]], { query = function() error("queried") end })
+end)
+
 return T.run()

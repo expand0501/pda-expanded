@@ -1,5 +1,11 @@
 # PDA Expanded: in-game test list
 
+## 3.0.3
+
+- [ ] Fatal Error, Pocket PC PDA: circles on the map are round, the metal above and below the screen has no gaps, flicker or wrong light; the cursor reaches every button.
+- [ ] Sharp level maps on: zoom into a few levels at zoom 10 and 15; sharper than before, no empty maps. Watch the video memory.
+- [ ] Leaders: exclamation point on the map, the minimap and the compass of D.O.G.M.A. The compass also shows our traders, mechanics, medics, guides and beds.
+
 ## 3.0.2
 
 - [ ] HD Map on: open the global map and a few level maps, zoom to 6 and to the limit (15): sharp enough, no wrong colours or empty maps.

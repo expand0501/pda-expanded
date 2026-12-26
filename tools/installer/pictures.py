@@ -95,6 +95,17 @@ def map_res(l, r):
     pair(r('HD Map', 'HD Map'), zone, level, r('The whole Zone', 'Вся Зона'), r('A level, zoomed in', 'Локация, приближение'), 'map_res_' + l)
 
 
+def map_sharp(l, r):
+    """Rookie Village at map zoom 10, half and full size"""
+    def village(folder):
+        m = dds(SRC + '/' + folder + '/gamedata/textures/map/map_escape.dds').convert('RGB')
+        k = m.width / 2048
+        x, y, w, h = (int(v * k) for v in (270, 2690, 330, 396))
+        return m.crop((x, y, x + w, y + h)).resize((660, 660), Image.BILINEAR)
+    pair(r('Level maps, zoomed in', 'Карты локаций вблизи'), village('70 HD Map'), village('72 HD Map Sharp Levels'),
+         r('HD Map', 'HD Map'), r('Sharp level maps', 'Чёткие карты'), 'map_sharp_' + l)
+
+
 def meadow(l, r):
     def mid(folder):
         m = dds(SRC + '/' + folder + '/gamedata/textures/map/map_y04_pole.dds')
@@ -184,6 +195,6 @@ if __name__ == '__main__':
         language()
     for lang in ('en', 'ru'):
         tr = (lambda en, ru: ru) if lang == 'ru' else (lambda en, ru: en)
-        for draw in (map_res, meadow, npcfix, portraits, choice, milspec, tiers, resolution):
+        for draw in (map_res, map_sharp, meadow, npcfix, portraits, choice, milspec, tiers, resolution):
             if len(sys.argv) < 2 or draw.__name__ in sys.argv[1:]:   # names of pictures to draw, all by default
                 draw(lang, tr)

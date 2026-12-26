@@ -272,6 +272,8 @@ Part 64 (Expand, 2026-12-25): pictures for the nine spot types `ui_pda2_{trader,
 - Texture and description: `tools/map-icons/make_map_icons.py`, never by hand. Sprites are 2x the 19 and 14 units of the spots, one mip level.
 - `modxml_zzz_pdax_map_icons` sets only the texture names. DXML callbacks run in the order of the script names, so it comes after AlphaLion's
   (`modxml_AL_MapSpots*`, base GAMMA), which sets the same nodes.
+- Leaders (`special`): exclamation point since 3.0.3 (Expand), in place of a crown.
+- Minimaps (SquareDOV, Modular Compass Minimap) use the game's spots, so they need nothing. D.O.G.M.A's compass names the pictures itself.
 - No star as a symbol: it is AlphaLion's squad leader. The engine's filter "Important objects" doesn't hide barmen and `special` (`UITaskWnd.cpp`).
 - Not changed: companion, player mine, the contact marker of part 11 (game's VIP picture).
 
@@ -354,6 +356,12 @@ creates `script_zone` objects for its extra labels and forgets them after a load
   recompression). Seen at 1920x1080: no difference at zoom 2, slightly softer at 6, clearly softer at 15 (`example_half.py`). The full-size
   package is `reports/HD-Map-0.3.1` (also in git, 3.0.1).
 - Detector glow (part 100): the four dimmed textures of Living Devices ship at 1024 px, made by `tools/dds_small.py` (85 MB less to 5 MB).
+
+## Pocket PC screen (102, 3.0.3)
+
+- Fatal Error's `dev_pda_0_hud.ogf` shows the 16:9 PDA picture with an aspect of 1.52, its other PDAs with 1.77 (measured from size and UV of the screen quad). Seen as a
+  map circle 17% too tall. The tool lowers the screen and adds two metal bars in the frame; case, hands and animations unchanged. Ncenka is too busy to change it (Expand, 2026-12-26).
+- Built from 1.8 hotfix 2 (same screen in hotfix 1; 1.7.9.6 not compared). Build it again when Fatal Error changes the model.
 
 ## Distance to a task (20, `pdax_travel_distance.script`, 2026-12-23)
 

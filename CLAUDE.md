@@ -12,7 +12,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
 - Map zoom: **MCM** `hpio/map_zoom` 6-30 (15).
 - HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
-  `tools/hdmap/import_maps.py`, never edit by hand. Half size only since 3.0.2 (Expand; 155 MB of video memory in place of 595). Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
+  `tools/hdmap/import_maps.py`, never edit by hand. Half size since 3.0.2 (155 MB of video memory in place of 595); full-size levels are an option since 3.0.3 (72, 73; 467 MB; the global map stays half, it has no more detail) (Expand). Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
@@ -30,8 +30,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Parts (`src/<folder>/gamedata`)
 
 00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 20 Better Taskboard,
-30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 80-99 Fatal Error,
-100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on). Numbers are not the page order.
+30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size levels, 80-99 Fatal Error,
+100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). Numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
   after a version change; `tools/installer/pictures.py` draws the pictures.
@@ -51,7 +51,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
 - 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/`; `docs/notes.md`, "Map Labels".
 - Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
-- 64: textures of the "Important objects" markers, **fixed**, no MCM; `docs/notes.md`, "Map Icons".
+- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **fixed**, no MCM; `docs/notes.md`, "Map Icons".
 - 65: **MCM** `pawsys/pawgen/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
@@ -91,7 +91,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Dependencies and conflicts
 
-- 03, 05, 06 need 20. 08 needs `29- Dux's Innemurable Characters Kit`. 80-99, 101 need Fatal Error 1.7.9.6.
+- 03, 05, 06 need 20. 08 needs `29- Dux's Innemurable Characters Kit`. 80-99, 101, 102 need Fatal Error 1.7.9.6.
 - Replaces the mods listed in the readmes. Load below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
 
 ## Related installed mods

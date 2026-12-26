@@ -17,7 +17,8 @@ LEFT_OUT = ('65 ',                                  # Waypoint and Map Pins: an 
             '81 ', '82 ', '84 ', '87 ',             # Fatal Error icons: Expand has 1x1 with tier, HD (83, 86)
             '92 ', '93 ', '94 ', '95 ', '96 ', '97 ')
 # (later part, earlier part) that may have another version of the same file; the later one wins
-REPLACES = {('09', '00'), ('09', '01'), ('09', '02'), ('71', '70')}      # scanlines over the pictures; Redux X Meadow over HD Map
+REPLACES = {('09', '00'), ('09', '01'), ('09', '02'), ('71', '70'),
+            ('72', '70'), ('72', '71'), ('73', '72')}    # scanlines over the pictures; Redux X Meadow over HD Map; the sharp maps over both
 
 
 def parts():

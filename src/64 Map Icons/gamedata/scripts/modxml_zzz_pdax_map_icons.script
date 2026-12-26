@@ -1,5 +1,6 @@
 -- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
 -- barmen and leaders beside them, on the PDA map and the minimap. Changes only the texture of the game's spots.
+-- Compass mods with their own list of the game's pictures (D.O.G.M.A) get ours too.
 -- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
 
 local ICONS = {
@@ -14,6 +15,28 @@ local ICONS = {
 	actor_box = "box",
 }
 
+-- the game's pictures (lower case) that a compass names itself
+local COMPASS = {
+	ui_ingame2_pda_icon_stalker_trader = "trader",
+	ui_ingame2_pda_icon_stalker_barman = "barman",
+	ui_ingame2_pda_icon_stalker_machanik = "mechanic",
+	ui_ingame2_pda_icon_stalker_medic = "medic",
+	ui_ingame2_pda_icon_stalker_guide = "guide",
+	ui_ingame2_pda_icon_stalker_vip = "person",
+	ui_ingame2_pda_icon_stalker_special = "special",
+	ui_ingame2_pda_icon_place_to_rest = "bed",
+}
+
+local function set_compass(xml_obj)
+	for _, el in ipairs(xml_obj:query("texture") or {}) do
+		local name = xml_obj:getText(el)
+		local icon = name and COMPASS[name:lower():match("^%s*(.-)%s*$"):gsub("_small$", "")]
+		if icon then
+			xml_obj:setText(el, "ui_pdax_map_" .. icon .. "_small")
+		end
+	end
+end
+
 local function set_texture(xml_obj, spot, texture)
 	local el = xml_obj:query(spot .. " > texture")[1]
 	if el then
@@ -23,8 +46,10 @@ end
 
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		local file = xml_file_name:lower()
+		if file:find("^ui\\[^\\]*compass[^\\]*%.xml$") then return set_compass(xml_obj) end
 		-- map_spots.xml, _16 and _21 (screen formats)
-		if not xml_file_name:lower():find("^ui\\map_spots_?%d*%.xml$") then return end
+		if not file:find("^ui\\map_spots_?%d*%.xml$") then return end
 		for spot, icon in pairs(ICONS) do
 			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon)
 			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. "_small")

@@ -65,8 +65,8 @@ def glyph(name):
     elif name == 'person':                                  # head and shoulders
         p.disc(50, 29, 22)
         p.disc(50, 94, 40); p.rect(0, 92, 100, 100, 0, 0)
-    elif name == 'special':                                 # crown; a star is the squad leader's marker on this map
-        p.poly([(12, 72), (4, 26), (29, 46), (50, 12), (71, 46), (96, 26), (88, 72)]); p.rect(12, 78, 88, 91, 3)
+    elif name == 'special':                                 # exclamation point (Expand); a star is the squad leader's marker on this map
+        p.poly([(36, 4), (64, 4), (58, 64), (42, 64)]); p.disc(50, 83, 12)
     elif name == 'bed':
         p.rect(4, 20, 16, 86, 3); p.rect(4, 58, 96, 73, 3); p.rect(84, 46, 96, 86, 3)
         p.rect(42, 34, 96, 60, 8); p.disc(29, 44, 11)

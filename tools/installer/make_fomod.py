@@ -104,15 +104,21 @@ PAGES = [
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
         ('HD Map', 'HD Map', ANY, [
             o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), (
-                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Sharp when you zoom in. Uses about 155 MB of video memory (595 MB in older versions, with almost the same picture). Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.',
-                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Чёткие при приближении. Занимают около 155 МБ видеопамяти (в старых версиях 595 МБ при почти такой же картинке). Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.'),
+                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The next page has sharper level maps for closer zoom. Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.',
+                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. На следующей странице есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.'),
               '70 HD Map')])]),
+    (('HD Map: sharp level maps', 'HD Map: чёткие карты локаций'), {'map': 1}, [
+        ('Sharp level maps', 'Чёткие карты локаций', ANY, [
+            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Sharp level maps', 'Чёткие карты локаций'), (
+                'Level maps in full size, up to 4096 px. Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 470 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.',
+                'Карты локаций в полном размере, до 4096 px. Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 470 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.'),
+              ('72 HD Map Sharp Levels', 1))])]),
     (('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), {'map': 1}, [
         ('Redux × Meadow HD Map', 'Redux × Meadow HD Map', ANY, [
             o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
                 'The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
                 'HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.'),
-              ('71 HD Map Redux X Meadow', 1))])]),
+              ('71 HD Map Redux X Meadow', 2))])]),
     (('HD PDA pictures', 'HD картинки КПК'), {}, [
         ('Pictures', 'Картинки', ANY, [
             o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), (
@@ -138,9 +144,9 @@ PAGES = [
         o('nofe', REC, 'skip_{l}.jpg', ('No', 'Нет'), (
             'Skip the Fatal Error pages.', 'Пропустить страницы Fatal Error.')),
         o('fe', OPT, 'tiers_limit_{l}.jpg', ('Yes, install the patches', 'Да, установить патчи'), (
-            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, and gives the launcher icons one style. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.',
-            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике и приводит иконки меню приложений к одному виду. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.'),
-          '80 FE PDA App Access', '90 FE Grey Almanac Icon', '98 FE No BIOS Frame')])]),
+            'Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required. Replaces Fatal Error Patches and Improvements.',
+            'Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен. Заменяет Fatal Error Patches and Improvements.'),
+          '80 FE PDA App Access', '102 FE Pocket PC Screen', '90 FE Grey Almanac Icon', '98 FE No BIOS Frame')])]),
     (('Fatal Error: PDA items', 'Fatal Error: предметы КПК'), {'fe': 1}, [
         ('PDA item icons', 'Иконки КПК', ONE, [
             o('icons', REC, 'tiers-on.png', ('New PDA icons', 'Новые иконки КПК'), (
@@ -271,6 +277,7 @@ for lang in ('en', 'ru'):
         pattern(lang, ['fe', 'icons'] + list(keys), [(f, 0) for f in folders])
     for keys, folder in CURSORS.items():
         pattern(lang, list(keys), [(folder, 0)])
+    pattern(lang, ['map', 'map_sharp', 'map_redux'], [('73 HD Map Sharp Redux X Meadow', 3)])
     pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')
 w(0, '</config>')
