@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.2 by Expand: Better Taskboard, a tab button in the PDA where the game has none
+-- PDA Expanded 3.3.3 by Expand: Better Taskboard, a tab button in the PDA where the game has none
 -- GAMMA has the button, Fatal Error a hidden one for its launcher, plain Anomaly none. It is added after the map tab and the
 -- buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
 -- MCM pda_taskboard/taskboard_tab (on, only with the launcher): the hidden button is replaced by a visible one.
@@ -17,7 +17,7 @@ moved_from_launcher = false
 
 local BUTTON = '<button x="%s" y="%s" width="%s" height="%s" id="' .. TAB_ID .. '" frame_mode="0">'
 	.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_taskboard</text>'
-	.. '<texture>ui_inGame2_pda_button</texture>'
+	.. '<texture>%s</texture>'
 	.. '<text_color><t r="255" g="255" b="255"/><d r="255" g="255" b="255"/><e r="200" g="200" b="200"/><h r="170" g="170" b="170"/></text_color>'
 	.. '</button>'
 
@@ -81,11 +81,14 @@ local function add_button(xml_obj)
 	-- a button outside its parent gets no clicks
 	local width, used = tonumber((xml_obj:getElementAttr(tab) or {}).width), first.x + new_step * (#row + 1) + overlap
 	if width and width < used then xml_obj:setElementAttr(tab, { width = used }) end
+	-- Fatal Error has a button texture per PDA model: the one of the map tab
+	local texture = xml_obj:query("texture", first.el)[1]
+	texture = texture and xml_obj:getText(texture) or "ui_inGame2_pda_button"
 	local at
 	for i, el in ipairs(tab.kids) do
 		if el == first.el then at = i + 1 end
 	end
-	xml_obj:insertFromXMLString(BUTTON:format(first.x + new_step, first.y, new_step + overlap, first.h), tab, at)
+	xml_obj:insertFromXMLString(BUTTON:format(first.x + new_step, first.y, new_step + overlap, first.h, texture), tab, at)
 end
 
 function on_xml_read()

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.3
+
+Not tested in game.
+
+- Fixed: crash when a map pin with a name was placed or shown on the map (since 3.3.1).
+- Fatal Error: the Taskboard tab has the colour of the other tabs on every PDA model.
+
 ## 3.3.2
 
 Not tested in game.

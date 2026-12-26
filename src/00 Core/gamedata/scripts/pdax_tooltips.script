@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.2 by Expand: tooltips of MCM (utils_ui.UIHint) stand above the mouse cursor instead of under it
+-- PDA Expanded 3.3.3 by Expand: tooltips of MCM (utils_ui.UIHint) stand above the mouse cursor instead of under it
 -- The game puts the corner of the box at the tip of the arrow, so the arrow covers the first words. The place is set by the
 -- function itself on every frame, no layout file or callback reaches it: Update is wrapped.
 

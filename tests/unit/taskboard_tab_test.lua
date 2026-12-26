@@ -19,12 +19,14 @@ local function read(tab, file, wanted)
 	})
 	env.on_xml_read()
 	callback(file or [[ui\pda_16.xml]], {
-		query = function(_, q)
+		query = function(_, q, where)
+			if q == "texture" then return { where.texture and { text = where.texture } } end
 			if q == "tab" then return { tab } end
 			local out = {}
 			for _, k in ipairs(tab.kids) do if k.id then out[#out + 1] = k end end
 			return out
 		end,
+		getText = function(_, el) return el.text end,
 		getElementAttr = function(_, el) return el end,
 		setElementAttr = function(_, el, attr) for k, v in pairs(attr) do el[k] = v end end,
 		removeElement = function(_, el) for i, k in ipairs(tab.kids) do if k == el then table.remove(tab.kids, i) end end end,
@@ -82,6 +84,14 @@ T.test("MCM taskboard_tab: the launcher's hidden button becomes a visible one th
 		T.eq(tab.kids[16].x, 496)
 		T.eq(tab.width, 569)
 	end
+end)
+
+T.test("the button has the texture of the map tab, GAMMA's when that has none", function()
+	local tab = bar(GAME, 78, 89)
+	T.ok(read(tab).xml:find("<texture>ui_inGame2_pda_button</texture>", 1, true))
+	tab = bar(GAME, 78, 89)
+	tab.kids[2].texture = "ui_inGame3_pda_button"
+	T.ok(read(tab).xml:find("<texture>ui_inGame3_pda_button</texture>", 1, true))
 end)
 
 return T.run()

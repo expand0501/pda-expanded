@@ -1,11 +1,11 @@
-<!-- Name label above a pin on the map. -->
+<!-- Name label above a pin on the map. No part may be called "text": the game reads that as the caption of the label itself and crashes without a font. -->
 <w>
 	<paw_pin_label x="0" y="0" width="200" height="18" stretch="1">
-		<text_sh x="1" y="1" width="200" height="18">
+		<name_sh x="1" y="1" width="200" height="18">
 			<text font="letterica18" align="c" vert_align="c" r="0" g="0" b="0"/>
-		</text_sh>
-		<text x="0" y="0" width="200" height="18">
+		</name_sh>
+		<name x="0" y="0" width="200" height="18">
 			<text font="letterica18" align="c" vert_align="c" r="220" g="220" b="220"/>
-		</text>
+		</name>
 	</paw_pin_label>
 </w>
