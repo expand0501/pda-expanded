@@ -53,14 +53,7 @@ PAGES = [
             o('taskboard', REC, 'shot_taskboard.jpg', ('Better Taskboard', 'Better Taskboard (доска заданий)'), (
                 'A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white. Based on PDA Taskboard Redesign 1.3 by 1xaxa; disable that mod and Taskboard Redesign Fixes.',
                 'Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые. Основано на PDA Taskboard Redesign 1.3 от 1xaxa, отключите его и Taskboard Redesign Fixes.'),
-              '20 Better Taskboard', '05 Black and white targets')]),
-        ('Task cards', 'Карточки заданий', ANY, [
-            o('frames', REC, 'frames.jpg', ('Icon frames', 'Рамки для картинок'), (
-                'A thin frame with a cut corner around portraits and pictures on task cards, PDA notifications, the Contacts tab and the Encyclopedia.',
-                'Тонкая рамка со срезанным углом вокруг портретов и картинок на карточках заданий, в уведомлениях КПК, на вкладке «Контакты» и в справочнике.'), '04 Icon frames'),
-            o('crosshair', REC, 'crosshair.jpg', ('Kill target crosshair', 'Прицел на цели'), (
-                'A sniper crosshair over the face of a kill target. Needs Better Taskboard.',
-                'Прицельная сетка на лице цели в заказах на убийство. Нужен Better Taskboard.'), '06 Kill target crosshair')])]),
+              '20 Better Taskboard', '05 Black and white targets')])]),
     (('Expanded PDA Statistic', 'Expanded PDA Statistic'), {}, [('Expanded PDA Statistic', 'Expanded PDA Statistic', ANY, [
         o('statistic', REC, 'shot_stat_main.jpg', ('Expanded PDA Statistic', 'Expanded PDA Statistic (статистика)'), (
             'A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. Co-author: qqq (SoC style PDA statistic window). Replaces SoC style PDA statistic window; its saved data is kept.',
@@ -86,21 +79,6 @@ PAGES = [
             'A lighter version of the mod "Personal Adjustable Waypoint" by CatsPaw (original mod: CatsPaw). I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Disable "330- Personal Adjustable Waypoint - Catspaw". Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.',
             'Облегчённая версия мода «Personal Adjustable Waypoint» от CatsPaw (оригинальный мод: CatsPaw). Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Отключите «330- Personal Adjustable Waypoint - Catspaw». Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.'),
           '65 Waypoint and Map Pins')])]),
-    (('Map Zoom', 'Map Zoom: приближение карты'), {}, [('Map Zoom', 'Map Zoom', ANY, [
-        o('zoom', REC, 'shot_map_zoom.jpg', ('Map Zoom', 'Map Zoom (приближение карты)'), (
-            'Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 15 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.',
-            'Карту КПК можно приближать намного сильнее. Предел настраивается в MCM на странице PDA Expanded: от 6 (как в игре) до 30, по умолчанию 15. Изменение действует после перезапуска игры. Заменяет Advanced map scale in the PDA.'),
-          '60 Map Zoom')])]),
-    (('Map Labels', 'Map Labels: подписи на карте'), {}, [('Map Labels', 'Map Labels', ANY, [
-        o('labels', REC, 'shot_map_labels.jpg', ('Map Labels', 'Map Labels (подписи на карте)'), (
-            'Names on the PDA map: levels when zoomed out, about 100 known places when you zoom in, with the patches of the factions that are there now. Every part can be switched off in MCM; an option shows only the places you have visited. Creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.',
-            'Названия на карте КПК: локации на общем плане, около 100 известных мест при приближении и нашивки группировок, которые сейчас там находятся. Каждую часть можно выключить в MCM, есть вариант показывать только посещённые места. Не создаёт игровых объектов и ничего не добавляет в сохранение. Заменяет PDA Map Location Labels and Faction Icons, отключите этот мод.'),
-          '62 Map Labels')])]),
-    (('Map Icons', 'Map Icons: значки на карте'), {}, [('Map Icons', 'Map Icons', ANY, [
-        o('mapicons', REC, 'map_icons.jpg', ('Map Icons', 'Map Icons (значки на карте)'), (
-            'New markers for "Important Objects" on the PDA map and the minimap: traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. One colour per role on a dark square, readable on bright ground too. Guides and quest characters no longer look the same.',
-            'Новые значки для «Важных объектов» на карте КПК и мини-карте: торговцы, бармены, техники, медики, проводники, квестовые персонажи, лидеры, места сна и ящики. У каждой роли свой цвет на тёмном квадрате, значки видны и на светлом фоне. Проводники и квестовые персонажи больше не выглядят одинаково.'),
-          '64 Map Icons')])]),
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
         ('HD Map', 'HD Map', ANY, [
             o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), (
@@ -109,7 +87,7 @@ PAGES = [
               '70 HD Map')])]),
     (('HD Map: sharp level maps', 'HD Map: чёткие карты локаций'), {'map': 1}, [
         ('Sharp level maps', 'Чёткие карты локаций', ANY, [
-            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Sharp level maps', 'Чёткие карты локаций'), (
+            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Sharp level maps (uses more VRAM: about 510 MB)', 'Чёткие карты локаций (больше видеопамяти: около 510 МБ)'), (
                 'Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.',
                 'Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.'),
               ('72 HD Map Sharp Levels', 1))])]),
@@ -244,7 +222,9 @@ def pattern(lang, keys, folders):
     w(4, '</files>')
     w(3, '</pattern>')
 
-ALWAYS = ['00 Core', '03 Offline portraits fix', '07 Larger message portraits', '99 FE Transparent Task Board Icon']    # 03, 07: always (MCM sets them); 99: only a launcher (Fatal Error, MAC) shows this icon
+# no option for these: MCM switches them on and off. 99: only a launcher (Fatal Error, MAC) shows this icon
+ALWAYS = ['00 Core', '03 Offline portraits fix', '04 Icon frames', '06 Kill target crosshair', '07 Larger message portraits',
+          '60 Map Zoom', '62 Map Labels', '64 Map Icons', '99 FE Transparent Task Board Icon']
 used = set(ALWAYS)
 w(0, '<?xml version="1.0" encoding="UTF-8"?>')
 w(0, '<!-- Written by tools/installer/make_fomod.py: change the table there -->')

@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.4 by Expand: PDA map zoom limit
+-- PDA Expanded 3.0.5 by Expand: PDA map zoom limit
 -- The engine reads the limit only from game.ltx, loaded when the game starts. The MCM value is therefore written
 -- to our DLTX file (game.ltx is never changed at runtime) and works after a game restart.
 
@@ -16,7 +16,9 @@ end
 local function sync()
 	local zoom = tonumber(hpio_mcm.get("map_zoom"))
 	if not zoom then return end
-	local text = string.format("![global_map]\r\nmax_zoom = %.1f\r\n", zoom)
+	local on = hpio_mcm.get("map_zoom_on")
+	-- off: no value of ours, so the game's or another mod's limit counts
+	local text = on and string.format("![global_map]\r\nmax_zoom = %.1f\r\n", zoom) or "; Map Zoom is off in MCM\r\n"
 	local path = getFS():update_path("$game_config$", FILE)
 	if read(path) == text then return end
 
@@ -27,7 +29,7 @@ local function sync()
 	end
 	file:write(text)
 	file:close()
-	printf("%s map zoom %s saved, works after a game restart", TAG, zoom)
+	printf("%s map zoom %s saved, works after a game restart", TAG, on and zoom or "off")
 end
 
 -- Also called from the MCM page, so a change made in the main menu is saved too

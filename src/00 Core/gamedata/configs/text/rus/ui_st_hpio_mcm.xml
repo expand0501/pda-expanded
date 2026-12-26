@@ -111,6 +111,18 @@
 	<string id="ui_mcm_hpio_crosshair_opacity_desc">
 		<text>Насколько плотный прицел. Больше: сетка заметнее, картинка вокруг прицела темнее.</text>
 	</string>
+	<string id="ui_mcm_hpio_map_zoom_on">
+		<text>Map Zoom</text>
+	</string>
+	<string id="ui_mcm_hpio_map_zoom_on_desc">
+		<text>Карту КПК можно приближать сильнее, чем в обычной игре. Выключено: действует предел игры или другого мода. Действует после перезапуска игры.</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons">
+		<text>Map Icons</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_desc">
+		<text>Свои значки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, мест сна и ящиков на карте КПК, мини-карте и компасе. Выключено: значки игры или другого мода. Действует после перезапуска игры.</text>
+	</string>
 	<string id="ui_mcm_hpio_map_zoom">
 		<text>Приближение карты</text>
 	</string>

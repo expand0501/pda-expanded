@@ -1,7 +1,8 @@
-PDA Expanded 3.0.4 by Expand
+PDA Expanded 3.0.5 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
-One mod for the PDA. Pick the parts in the installer:
+One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, picture frames and the
+kill target crosshair are always installed and switched on and off in MCM:
 - Better Tasklist: your tasks on the PDA map tab, with filters, "Show on map", "Turn in" and "Abandon". A task turned in
   from the PDA pays money in place of reward items. The whole reward comes in one message, rounded up to 50.
 - Better Contacts: a Contacts tab with the people who gave you tasks, people you talked to and people nearby. Tasks are turned

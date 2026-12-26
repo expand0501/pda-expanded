@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.4 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.5 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
     <folder source="03 Offline portraits fix\gamedata" destination="gamedata" priority="0" />
+    <folder source="04 Icon frames\gamedata" destination="gamedata" priority="0" />
+    <folder source="06 Kill target crosshair\gamedata" destination="gamedata" priority="0" />
     <folder source="07 Larger message portraits\gamedata" destination="gamedata" priority="0" />
+    <folder source="60 Map Zoom\gamedata" destination="gamedata" priority="0" />
+    <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
+    <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
     <folder source="99 FE Transparent Task Board Icon\gamedata" destination="gamedata" priority="0" />
     <file source="README_EN.txt" destination="README_EN.txt" priority="0" />
     <file source="README_RU.txt" destination="README_RU.txt" priority="0" />
@@ -65,20 +70,6 @@
             <description>A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white. Based on PDA Taskboard Redesign 1.3 by 1xaxa; disable that mod and Taskboard Redesign Fixes.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="en_taskboard">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-        <group name="Task cards" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Icon frames">
-            <description>A thin frame with a cut corner around portraits and pictures on task cards, PDA notifications, the Contacts tab and the Encyclopedia.</description>
-            <image path="fomod\images\frames.jpg" />
-            <conditionFlags><flag name="en_frames">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Kill target crosshair">
-            <description>A sniper crosshair over the face of a kill target. Needs Better Taskboard.</description>
-            <image path="fomod\images\crosshair.jpg" />
-            <conditionFlags><flag name="en_crosshair">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -168,57 +159,6 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Map Zoom">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Zoom" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Zoom">
-            <description>Lets you zoom the PDA map in much closer. The limit is set in MCM, page PDA Expanded, from 6 (unmodded) to 30; 15 by default. A change works after a game restart. Replaces Advanced map scale in the PDA.</description>
-            <image path="fomod\images\shot_map_zoom.jpg" />
-            <conditionFlags><flag name="en_zoom">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Map Labels">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Labels">
-            <description>Names on the PDA map: levels when zoomed out, about 100 known places when you zoom in, with the patches of the factions that are there now. Every part can be switched off in MCM; an option shows only the places you have visited. Creates no game objects and adds nothing to the save. Replaces PDA Map Location Labels and Faction Icons; disable that mod.</description>
-            <image path="fomod\images\shot_map_labels.jpg" />
-            <conditionFlags><flag name="en_labels">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Map Icons">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Icons" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Icons">
-            <description>New markers for "Important Objects" on the PDA map and the minimap: traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. One colour per role on a dark square, readable on bright ground too. Guides and quest characters no longer look the same.</description>
-            <image path="fomod\images\map_icons.jpg" />
-            <conditionFlags><flag name="en_mapicons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
     <installStep name="HD Map">
       <visible>
         <dependencies operator="And">
@@ -245,7 +185,7 @@
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="Sharp level maps" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Sharp level maps">
+          <plugin name="Sharp level maps (uses more VRAM: about 510 MB)">
             <description>Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.</description>
             <image path="fomod\images\map_sharp_en.jpg" />
             <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
@@ -625,20 +565,6 @@
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
-        <group name="Карточки заданий" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Рамки для картинок">
-            <description>Тонкая рамка со срезанным углом вокруг портретов и картинок на карточках заданий, в уведомлениях КПК, на вкладке «Контакты» и в справочнике.</description>
-            <image path="fomod\images\frames.jpg" />
-            <conditionFlags><flag name="ru_frames">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Прицел на цели">
-            <description>Прицельная сетка на лице цели в заказах на убийство. Нужен Better Taskboard.</description>
-            <image path="fomod\images\crosshair.jpg" />
-            <conditionFlags><flag name="ru_crosshair">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
       </optionalFileGroups>
     </installStep>
     <installStep name="Expanded PDA Statistic">
@@ -725,57 +651,6 @@
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Map Zoom: приближение карты">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Zoom" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Zoom (приближение карты)">
-            <description>Карту КПК можно приближать намного сильнее. Предел настраивается в MCM на странице PDA Expanded: от 6 (как в игре) до 30, по умолчанию 15. Изменение действует после перезапуска игры. Заменяет Advanced map scale in the PDA.</description>
-            <image path="fomod\images\shot_map_zoom.jpg" />
-            <conditionFlags><flag name="ru_zoom">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Map Labels: подписи на карте">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Labels" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Labels (подписи на карте)">
-            <description>Названия на карте КПК: локации на общем плане, около 100 известных мест при приближении и нашивки группировок, которые сейчас там находятся. Каждую часть можно выключить в MCM, есть вариант показывать только посещённые места. Не создаёт игровых объектов и ничего не добавляет в сохранение. Заменяет PDA Map Location Labels and Faction Icons, отключите этот мод.</description>
-            <image path="fomod\images\shot_map_labels.jpg" />
-            <conditionFlags><flag name="ru_labels">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="Map Icons: значки на карте">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="Map Icons" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Map Icons (значки на карте)">
-            <description>Новые значки для «Важных объектов» на карте КПК и мини-карте: торговцы, бармены, техники, медики, проводники, квестовые персонажи, лидеры, места сна и ящики. У каждой роли свой цвет на тёмном квадрате, значки видны и на светлом фоне. Проводники и квестовые персонажи больше не выглядят одинаково.</description>
-            <image path="fomod\images\map_icons.jpg" />
-            <conditionFlags><flag name="ru_mapicons">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
     <installStep name="HD Map: карта высокого качества">
       <visible>
         <dependencies operator="And">
@@ -802,7 +677,7 @@
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="Чёткие карты локаций" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Чёткие карты локаций">
+          <plugin name="Чёткие карты локаций (больше видеопамяти: около 510 МБ)">
             <description>Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.</description>
             <image path="fomod\images\map_sharp_ru.jpg" />
             <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
@@ -1179,24 +1054,6 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_frames" value="on" />
-        </dependencies>
-        <files>
-          <folder source="04 Icon frames\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_crosshair" value="on" />
-        </dependencies>
-        <files>
-          <folder source="06 Kill target crosshair\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_statistic" value="on" />
         </dependencies>
         <files>
@@ -1237,33 +1094,6 @@
         </dependencies>
         <files>
           <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_zoom" value="on" />
-        </dependencies>
-        <files>
-          <folder source="60 Map Zoom\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_labels" value="on" />
-        </dependencies>
-        <files>
-          <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_mapicons" value="on" />
-        </dependencies>
-        <files>
-          <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1927,24 +1757,6 @@
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_frames" value="on" />
-        </dependencies>
-        <files>
-          <folder source="04 Icon frames\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_crosshair" value="on" />
-        </dependencies>
-        <files>
-          <folder source="06 Kill target crosshair\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_statistic" value="on" />
         </dependencies>
         <files>
@@ -1985,33 +1797,6 @@
         </dependencies>
         <files>
           <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_zoom" value="on" />
-        </dependencies>
-        <files>
-          <folder source="60 Map Zoom\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_labels" value="on" />
-        </dependencies>
-        <files>
-          <folder source="62 Map Labels\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_mapicons" value="on" />
-        </dependencies>
-        <files>
-          <folder source="64 Map Icons\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

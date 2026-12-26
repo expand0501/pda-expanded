@@ -1,10 +1,11 @@
 local T = require("harness")
 
 T.test("the file is written only when the value changed", function()
+	local on = true
 	local disk, writes, value = "![global_map]\r\nmax_zoom = 27.0\r\n", 0, 27
 	local callbacks = {}
 	local env = T.load_script("../../60 Map Zoom/gamedata/scripts/pdax_map_zoom", {
-		hpio_mcm = { get = function() return value end },
+		hpio_mcm = { get = function(key) if key == "map_zoom_on" then return on end return value end },
 		getFS = function() return { update_path = function(_, _, name) return name end } end,
 		RegisterScriptCallback = function(name, fn) callbacks[name] = fn end,
 		printf = function() end,
@@ -21,6 +22,12 @@ T.test("the file is written only when the value changed", function()
 	T.eq(disk, "![global_map]\r\nmax_zoom = 12.0\r\n")
 	callbacks.on_option_change()
 	T.eq(writes, 1)
+	on = false
+	callbacks.on_option_change()
+	T.eq(disk:find("global_map", 1, true), nil)
+	on = true
+	callbacks.on_option_change()
+	T.eq(disk, "![global_map]\r\nmax_zoom = 12.0\r\n")
 end)
 
 return T.run()

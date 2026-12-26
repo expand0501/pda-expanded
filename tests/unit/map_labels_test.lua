@@ -254,6 +254,21 @@ T.test("MCM: the level names command is sent only when that option changed", fun
 	T.eq(w.commands[1], "pda_show_map_labels 0")
 end)
 
+T.test("MCM: the main switch turns every part off, and on again as set", function()
+	local options = { enabled = false, area_names = true }
+	local w = setup(options)
+	w.callbacks.mcm_option_change({ ["pdax/pdax_map_labels/enabled"] = true })
+	T.eq(w.commands[1], "pda_show_map_labels 0")
+	for _, key in ipairs({ "area_names", "level_info", "location_names", "patches", "mutants_need_upgrade" }) do T.eq(w.env.get(key), false) end
+	T.eq(w.env.get("text_opacity"), 90)
+	w.info("ui_pda")
+	T.eq(w.count(), 0)
+	options.enabled = true
+	w.callbacks.mcm_option_change({ ["pdax/pdax_map_labels/enabled"] = true })
+	T.eq(w.commands[2], "pda_show_map_labels 1")
+	T.eq(w.env.get("level_info"), true)
+end)
+
 T.test("an error removes the labels and is logged", function()
 	local w = setup()
 	w.info("ui_pda")

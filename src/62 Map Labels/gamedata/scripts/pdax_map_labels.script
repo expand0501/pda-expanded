@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.4 by Expand: names of places and faction patches on the PDA map
+-- PDA Expanded 3.0.5 by Expand: names of places and faction patches on the PDA map
 -- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
 -- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
 -- only while the PDA is open, because the engine updates every map spot in every frame.
@@ -23,6 +23,7 @@ local SCORCHED = { l10_radar = true, l10_red_forest = true }
 local PSI_PROOF = { monolith = true, greh = true }
 
 defaults = {
+	enabled = true,
 	area_names = true,
 	level_info = true,
 	mutants_need_upgrade = true,
@@ -41,10 +42,16 @@ local xml
 local logged = false
 local hidden = {}	-- circles whose pop-up is off: id -> its text
 
-function get(key)
+local function value(key)
 	local v = ui_mcm and ui_mcm.get(PATH .. key)
 	if v == nil then return defaults[key] end
 	return v
+end
+
+-- With the main switch off every other switch counts as off
+function get(key)
+	if type(defaults[key]) == "boolean" and not value("enabled") then return false end
+	return value(key)
 end
 
 -- Which factions the equipped PDA may show (pdax_pda.faction_rule), asked once per faction and PDA opening. nil = every faction.
@@ -354,7 +361,7 @@ end
 -- Switching the level names is the engine's own setting, which the modded exes also have in their options: it is sent only
 -- when our option was changed, so the two never overwrite each other at a load.
 local function on_mcm_change(changes)
-	if changes and changes[PATH .. "area_names"] then
+	if changes and (changes[PATH .. "area_names"] or changes[PATH .. "enabled"]) then
 		exec_console_cmd("pda_show_map_labels " .. (get("area_names") and 1 or 0))
 	end
 	if opened then fill() end

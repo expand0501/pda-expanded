@@ -1,5 +1,11 @@
 # PDA Expanded: in-game test list
 
+## 3.0.5
+
+- [ ] MCM, General: "Map Zoom" and "Map Icons" off, restart the game: zoom limit and markers of the game (or of another mod); on again, restart: ours.
+- [ ] MCM, Map Labels: main switch off with the PDA closed and open: no level names, places, patches or pop-up of a level; on again: all back, "Level names" as it was set.
+- [ ] Installer: no pages for Map Zoom, Map Labels and Map Icons, no group "Task cards".
+
 ## 3.0.4
 
 - [ ] PDA map at zoom 10 and 15 between levels: finer ground, no pattern that repeats, no hard edge where a level map begins, clean water and clouds. Zoomed out: no flicker.

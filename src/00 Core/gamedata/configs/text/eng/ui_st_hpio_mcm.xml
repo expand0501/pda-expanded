@@ -111,6 +111,18 @@
 	<string id="ui_mcm_hpio_crosshair_opacity_desc">
 		<text>How solid the scope is. Higher: clearer crosshair and a darker picture around the scope.</text>
 	</string>
+	<string id="ui_mcm_hpio_map_zoom_on">
+		<text>Map Zoom</text>
+	</string>
+	<string id="ui_mcm_hpio_map_zoom_on_desc">
+		<text>Lets you zoom the PDA map in closer than the game does. Off: the limit of the game or of another mod. Applies after a game restart.</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons">
+		<text>Map Icons</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_desc">
+		<text>Our own markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map, minimap and compass. Off: the markers of the game or of another mod. Applies after a game restart.</text>
+	</string>
 	<string id="ui_mcm_hpio_map_zoom">
 		<text>Map zoom</text>
 	</string>

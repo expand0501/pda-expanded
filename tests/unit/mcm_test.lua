@@ -96,7 +96,7 @@ T.test("defaults and option counts of the sorted pages", function()
 		end
 	end
 	T.eq(counts.pda_taskboard, 18)
-	T.eq(counts.pdax_map_labels, 9)
+	T.eq(counts.pdax_map_labels, 10)
 	T.eq(counts.pawsys, 14)
 end)
 

@@ -3,10 +3,11 @@ local T = require("harness")
 
 local PART = "../../64 Map Icons/gamedata/"
 
-local function load()
+local function load(off)
 	local callback
 	local env = T.load_script(PART .. "scripts/modxml_zzz_pdax_map_icons", {
 		RegisterScriptCallback = function(_, f) callback = f end,
+		hpio_mcm = { get = function(key) return key == "map_icons" and not off end },
 	})
 	env.on_xml_read()
 	return callback
@@ -46,6 +47,11 @@ T.test("every screen format of the file, no other file", function()
 	end
 	T.eq(select(2, read(callback, [[ui\map_spots_paw.xml]])), 0)
 	T.eq(select(2, read(callback, [[ui\pda_16.xml]])), 0)
+end)
+
+T.test("switched off in MCM: spots and compass stay as they are", function()
+	T.eq(select(2, read(load(true), [[ui\map_spots_16.xml]])), 0)
+	T.eq(select(2, read(load(true), [[ui\ui_dogma_gui_compass_markers_16.xml]])), 0)
 end)
 
 T.test("a marker the file doesn't have is skipped", function()

@@ -1,4 +1,4 @@
-# Draws the installer's demo pictures into src/fomod/images: python tools/demo.py
+# Draws the demo pictures into src/fomod/images (installer) and docs/images (frames, crosshair): python tools/demo.py
 # taskboard_shot.png is a game screenshot of the taskboard with the icon frames drawn on it; the black-and-white and
 # crosshair demos apply the mod's own effect to its two kill-target pictures.
 import os, re
@@ -10,6 +10,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'src', 'fomod', 'images')
 QIP = os.path.join(ROOT, 'src', '02 Quest item pictures', 'gamedata')
 SCOPE = os.path.join(ROOT, 'src', '06 Kill target crosshair', 'gamedata', 'textures', 'ui', 'qip_scope.dds')
+DOCS = os.path.join(ROOT, 'docs', 'images')
 BG = (30, 32, 33)
 
 shot = Image.open(os.path.join(os.path.dirname(__file__), 'taskboard_shot.png')).convert('RGB')
@@ -17,8 +18,8 @@ for box in ((1140, 615, 1180, 664), (1152, 664, 1180, 690)):  # the mouse cursor
     ImageDraw.Draw(shot).rectangle(box, fill=shot.getpixel((1100, 725)))
 TARGETS = [(400, 549, 678, 696), (400, 811, 678, 959)]  # kill-target pictures in the screenshot
 
-def save(img, name):
-    img.save(os.path.join(OUT, name + '.jpg'), quality=92)
+def save(img, name, out=OUT):
+    img.save(os.path.join(out, name + '.jpg'), quality=92)
 
 def rows(img, top, bottom):
     return img.crop((0, top, 1180, bottom))
@@ -26,7 +27,7 @@ def rows(img, top, bottom):
 # Icon frames: a current 1920x1080 game screenshot (HD pictures), cropped to five cards; the mouse cursor is painted over
 frames_shot = Image.open(os.path.join(os.path.dirname(__file__), 'frames_shot.png')).convert('RGB')
 ImageDraw.Draw(frames_shot).rectangle((1150, 568, 1195, 612), fill=frames_shot.getpixel((1250, 600)))
-save(frames_shot.crop((475, 160, 1445, 808)), 'frames')
+save(frames_shot.crop((475, 160, 1445, 808)), 'frames', DOCS)
 
 gray = shot.copy()
 for box in TARGETS:  # same weights as shaders/r3/hud_tbif_gray.ps (PIL's "L" is ITU-R 601)
@@ -41,7 +42,7 @@ for x1, y1, x2, y2 in TARGETS:  # inside the frame's line, and not over its cut 
     part = scope.resize((w, h), Image.LANCZOS)
     ImageDraw.Draw(part).polygon([(w, h - 24), (w, h), (w - 22, h)], fill=(0, 0, 0, 0))
     cross.alpha_composite(part, (x1 + 2, y1 + 2))
-save(rows(cross.convert('RGB'), 525, 1000), 'crosshair')
+save(rows(cross.convert('RGB'), 525, 1000), 'crosshair', DOCS)
 
 # quest item pictures: a few of the mod's own pictures from its sheet
 xml = open(os.path.join(QIP, 'configs', 'ui', 'textures_descr', 'zzzz_qip_icons.xml'), encoding='utf-8').read()

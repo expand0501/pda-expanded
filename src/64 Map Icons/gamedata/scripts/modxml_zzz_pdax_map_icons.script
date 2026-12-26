@@ -1,5 +1,6 @@
 -- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
 -- barmen and leaders beside them, on the PDA map and the minimap. Changes only the texture of the game's spots.
+-- MCM: hpio/map_icons. The engine reads the spots once, at the first level it loads: a change needs a game restart.
 -- Compass mods with their own list of the game's pictures (D.O.G.M.A) get ours too.
 -- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
 
@@ -27,6 +28,10 @@ local COMPASS = {
 	ui_ingame2_pda_icon_place_to_rest = "bed",
 }
 
+local function enabled()
+	return hpio_mcm.get("map_icons")
+end
+
 local function set_compass(xml_obj)
 	for _, el in ipairs(xml_obj:query("texture") or {}) do
 		local name = xml_obj:getText(el)
@@ -47,9 +52,12 @@ end
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		local file = xml_file_name:lower()
-		if file:find("^ui\\[^\\]*compass[^\\]*%.xml$") then return set_compass(xml_obj) end
+		if file:find("^ui\\[^\\]*compass[^\\]*%.xml$") then
+			if enabled() then set_compass(xml_obj) end
+			return
+		end
 		-- map_spots.xml, _16 and _21 (screen formats)
-		if not file:find("^ui\\map_spots_?%d*%.xml$") then return end
+		if not file:find("^ui\\map_spots_?%d*%.xml$") or not enabled() then return end
 		for spot, icon in pairs(ICONS) do
 			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon)
 			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. "_small")

@@ -126,7 +126,7 @@ def main():
         a = icon(name, *SPRITES[0][2:])
         im = Image.fromarray(np.dstack([a[..., :3], np.full(a.shape[:2], 255)]).clip(0, 255).astype('uint8')).convert('RGB')
         picture.paste(im.resize((150, 150), Image.LANCZOS), (45 + i % 3 * 200, 45 + i // 3 * 200))
-    picture.save(os.path.join(ROOT, 'src', 'fomod', 'images', 'map_icons.jpg'), quality=92)
+    picture.save(os.path.join(ROOT, 'docs', 'images', 'map_icons.jpg'), quality=92)
 
 
 if __name__ == '__main__':

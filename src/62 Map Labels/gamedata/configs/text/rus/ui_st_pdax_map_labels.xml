@@ -9,6 +9,12 @@
 	<string id="ui_mcm_pdax_map_labels_about">
 		<text>Названия на карте КПК. На общем плане видны названия локаций, при приближении видны места и группировки в них.</text>
 	</string>
+	<string id="ui_mcm_pdax_map_labels_enabled">
+		<text>Подписи на карте</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_enabled_desc">
+		<text>Главный выключатель. Выключено: на карте нет названий, нашивок и сведений о локациях; настройки ниже сохраняются, но не действуют, а Сахаров не продаёт базу данных мутантов.</text>
+	</string>
 	<string id="ui_mcm_pdax_map_labels_area_names">
 		<text>Названия локаций</text>
 	</string>

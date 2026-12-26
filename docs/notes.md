@@ -169,7 +169,7 @@ less grain and sharpness at 30% strength; worn roads, concrete and
 ## Installer pages
 
 - Page order: Language, Better Tasklist, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes,
-  Expanded Notification Sounds, Simplified Personal Adjustable Waypoints (part 65), Map Zoom, Map Labels, Map Icons, HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, Mouse cursor, then the Fatal Error pages and Living Devices. Every option has text and one picture (65 has none). Part 65 was hidden from the installer from 2.8.2 to 2.14.4 because of the Interaction Dot Marks crash. Always installed, no option: 03 Offline portraits fix and 07 Larger message portraits (MCM sets them). Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
+  Expanded Notification Sounds, Simplified Personal Adjustable Waypoints (part 65), HD Map, Redux × Meadow HD Map, HD pictures, PDA Screen Shader, Mouse cursor, then the Fatal Error pages and Living Devices. Every option has text and one picture (65 has none). Part 65 was hidden from the installer from 2.8.2 to 2.14.4 because of the Interaction Dot Marks crash. Always installed, no option: 03, 04, 06, 07, 60, 62, 64 (MCM switches them; since 3.0.5 for 04, 06, 60, 62, 64). Pictures of the former options: `docs/images`. Credits in the FOMOD text, README and MCM: ONLYTILT (Better Tasklist), 1xaxa (Better Taskboard), qqq (Statistic co-author), Invertlook (HD Map), CatsPaw (65).
 - Pages exist once per language; files install through conditions that check language + option, so a hidden page installs nothing.
 
 ## Installer pictures

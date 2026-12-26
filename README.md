@@ -36,7 +36,7 @@ All settings are in MCM under one entry, **PDA Expanded**, with a page for every
 
 | Map Zoom | HD Map | Exact quest item pictures |
 |---|---|---|
-| ![Map Zoom](src/fomod/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_res_en.jpg) | ![Quest items](src/fomod/images/quest_items.jpg) |
+| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_res_en.jpg) | ![Quest items](src/fomod/images/quest_items.jpg) |
 
 ## Install / remove
 

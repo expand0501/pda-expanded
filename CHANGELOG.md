@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.5
+
+Not tested in game.
+
+- Installer: Icon frames, Kill target crosshair, Map Zoom, Map Labels and Map Icons are no longer options. They are always installed and on by default; MCM switches them off. If you left one out in the installer before, switch it off there now.
+- MCM: new switches for Map Zoom and Map Icons (page General, both work after a game restart) and a main switch for Map Labels (its own page). Frames and crosshair already had theirs.
+- Installer: the name of "Sharp level maps" says that it uses more video memory.
+
 ## 3.0.4
 
 Not tested in game.
