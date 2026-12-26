@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.2
+
+Not tested in game.
+
+- HD Map: the maps need about 155 MB of video memory instead of 595 MB. Level maps are now up to 2048 px, the global map 4096x8192. They look almost the same, only softer when zoomed in very far. The full-size maps are gone.
+- Living Devices patch: the dimmed glow textures of detectors need about 5 MB instead of 85 MB.
+- The download is much smaller.
+
 ## 3.0.1
 
 Not tested in game (offline unit tests only).

@@ -349,6 +349,11 @@ creates `script_zone` objects for its extra labels and forgets them after a load
   `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
   Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
   the stock Meadow map). Dropped: other resolutions, no clouds, "None".
+- Half size since 3.0.2 (Expand, 2026-12-26): levels up to 2048 px, the global map 4096x8192. The engine loads all level maps and the global map
+  together and keeps them (its texture list: 573 MB with the full maps). `import_maps.py` drops the largest mip level (`tools/dds_small.py`, no
+  recompression). Seen at 1920x1080: no difference at zoom 2, slightly softer at 6, clearly softer at 15 (`example_half.py`). The full-size
+  package is `reports/HD-Map-0.3.1` (also in git, 3.0.1).
+- Detector glow (part 100): the four dimmed textures of Living Devices ship at 1024 px, made by `tools/dds_small.py` (85 MB less to 5 MB).
 
 ## Distance to a task (20, `pdax_travel_distance.script`, 2026-12-23)
 

@@ -104,8 +104,8 @@ PAGES = [
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
         ('HD Map', 'HD Map', ANY, [
             o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), (
-                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 4096 px, the global map 8192x16384. Sharp when you zoom in, takes about five times the video memory of the game\'s maps. Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.',
-                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 4096 px, общая карта 8192x16384. Чёткие при приближении, занимают примерно впятеро больше видеопамяти, чем карты игры. Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.'),
+                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Sharp when you zoom in. Uses about 155 MB of video memory (595 MB in older versions, with almost the same picture). Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.',
+                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Чёткие при приближении. Занимают около 155 МБ видеопамяти (в старых версиях 595 МБ при почти такой же картинке). Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.'),
               '70 HD Map')])]),
     (('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), {'map': 1}, [
         ('Redux × Meadow HD Map', 'Redux × Meadow HD Map', ANY, [

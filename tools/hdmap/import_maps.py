@@ -3,8 +3,11 @@
 <package> holds "Sharp - <Default|Redux> - Clouds/gamedata/textures" (HD-Map 0.2.4 and later). Only the
 upscaled ("Sharp") maps with clouds ship: "Sharp - Default - Clouds" goes whole into 70 HD Map (Meadow of GAMMA included);
 the files of "Sharp - Redux - Clouds" that differ from it (the Meadow of Redux X Meadow) go into 71 HD Map Redux X Meadow,
-which the installer lays over 70."""
+which the installer lays over 70.
+Since 3.0.2 the maps ship at half size (video memory): the copies lose their largest mip level."""
 import filecmp, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/..')
+from dds_small import smaller
 
 SRC = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../src')
 package = sys.argv[1]
@@ -25,7 +28,9 @@ for name in files:
         if folder.startswith('70') or changed:
             out = os.path.join(SRC, folder, 'gamedata', 'textures', name)
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            shutil.copy2(os.path.join(root, name), out)
+            with open(os.path.join(root, name), 'rb') as f: data = f.read()
+            # levels 2048 px, the global map 4096x8192; maps that are smaller already stay as they are
+            with open(out, 'wb') as f: f.write(smaller(data, 8192 if 'ui_global_map' in name else 2048))
 for folder in ('70 HD Map', '71 HD Map Redux X Meadow'):
     found = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(SRC, folder)) for f in fs]
     print(folder, len(found), 'files', sum(map(os.path.getsize, found)) >> 20, 'MB')

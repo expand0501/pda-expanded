@@ -12,7 +12,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
 - Map zoom: **MCM** `hpio/map_zoom` 6-30 (15).
 - HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
-  `tools/hdmap/import_maps.py`, never edit by hand. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
+  `tools/hdmap/import_maps.py`, never edit by hand. Half size only since 3.0.2 (Expand; 155 MB of video memory in place of 595). Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".

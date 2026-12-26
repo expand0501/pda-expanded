@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.1 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
+-- PDA Expanded 3.0.2 by Expand: the pop-up of a level on the zoomed out PDA map (part of Map Labels)
 -- Replaces the engine's pop-up with the level's name. Runs only while the PDA is open: the engine tells scripts neither the
 -- zoom nor the level under the cursor, so both are worked out here (Expand's OK, 2026-12-24).
 -- No level is named here: the list, the places on the map and the texts come from the game's own configs and simulation.

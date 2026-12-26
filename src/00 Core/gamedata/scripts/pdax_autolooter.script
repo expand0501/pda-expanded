@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.1 by Expand: hides Autolooter's "Remote looting disabled" message (iTheon's Autolooter sends it on
+-- PDA Expanded 3.0.2 by Expand: hides Autolooter's "Remote looting disabled" message (iTheon's Autolooter sends it on
 -- every looter key press at a body or box while its remote looting distance is 0). "Too far" and the rest stay.
 
 local patched = false

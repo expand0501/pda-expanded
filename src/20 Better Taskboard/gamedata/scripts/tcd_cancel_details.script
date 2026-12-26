@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.1 by Expand: Better Taskboard, popup size
+-- PDA Expanded 3.0.2 by Expand: Better Taskboard, popup size
 -- The "i" popup grows with its text (it was a fixed box that cut long descriptions).
 -- Hooks: ShowDetailsPopup / HideDetailsPopup of the pda_taskboard_tab class. The originals always run first; our part
 -- runs under pcall.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.1 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.2 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -228,7 +228,7 @@
       <optionalFileGroups order="Explicit">
         <group name="HD Map" type="SelectAny"><plugins order="Explicit">
           <plugin name="HD Map">
-            <description>Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 4096 px, the global map 8192x16384. Sharp when you zoom in, takes about five times the video memory of the game's maps. Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.</description>
+            <description>Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Sharp when you zoom in. Uses about 155 MB of video memory (595 MB in older versions, with almost the same picture). Needs DirectX 10/11. Leave it off and PDA Expanded does not touch the maps at all. HD Map by Invertlook.</description>
             <image path="fomod\images\map_res_en.jpg" />
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -767,7 +767,7 @@
       <optionalFileGroups order="Explicit">
         <group name="HD Map" type="SelectAny"><plugins order="Explicit">
           <plugin name="HD Map">
-            <description>Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 4096 px, общая карта 8192x16384. Чёткие при приближении, занимают примерно впятеро больше видеопамяти, чем карты игры. Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.</description>
+            <description>Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Чёткие при приближении. Занимают около 155 МБ видеопамяти (в старых версиях 595 МБ при почти такой же картинке). Нужен DirectX 10/11. Если не выбрать, PDA Expanded не трогает карты совсем. HD Map: Invertlook.</description>
             <image path="fomod\images\map_res_ru.jpg" />
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>

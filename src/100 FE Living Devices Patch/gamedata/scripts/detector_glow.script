@@ -396,7 +396,7 @@ local function variants_present(base)
 end
 
 -- The engine drops a texture when nothing uses it and reads it from disk again for the next set_shader. The dimmed globe
--- textures are 22 MB each. A window that is never shown keeps each of them loaded from its first use until the level is left.
+-- textures come with this patch at 1024 px, 1.3 MB each (tools/dds_small.py). A window that is never shown keeps each of them loaded from its first use until the level is left.
 local held_textures = {}
 
 local function hold_texture(tex)

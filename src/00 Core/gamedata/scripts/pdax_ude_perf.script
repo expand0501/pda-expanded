@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.0.1 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
+	PDA Expanded 3.0.2 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
 	For UDE, a mod whose dynamic_news_manager.script adds radio conversations between NPCs. Without UDE it does nothing.
 
 	UDE's DynamicNewsManager:TickConversation and GossipAboutPlayer build their speaker lists by calling

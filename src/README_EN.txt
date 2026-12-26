@@ -1,4 +1,4 @@
-PDA Expanded 3.0.1 by Expand
+PDA Expanded 3.0.2 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer:
@@ -21,7 +21,7 @@ One mod for the PDA. Pick the parts in the installer:
 - Map Labels: names of levels and about 100 known places on the PDA map, with patches of the factions that are there now. Rest the cursor on a level to see your tasks, stashes, factions and mutants there.
   Every part has a switch in MCM. Adds nothing to the save.
 - Map Icons: clearer markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map and the minimap, one colour per role.
-- HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds), or leave the maps alone. An extra
+- HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds; about 155 MB of video memory), or leave the maps alone. An extra
   checkbox, Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
   if you use that mod). Needs DirectX 10/11.
 - PDA Screen Shader: CRT lines, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.

@@ -1,5 +1,10 @@
 # PDA Expanded: in-game test list
 
+## 3.0.2
+
+- [ ] HD Map on: open the global map and a few level maps, zoom to 6 and to the limit (15): sharp enough, no wrong colours or empty maps.
+- [ ] Living Devices patch: Echo, Bear and Veles away from artefacts: the globe fades without a jump in colour or a changed screen.
+
 ## 3.0.1
 
 - [ ] Part 65 installed, 330 disabled: add a pin, edit it, change its icon, delete it. Also with UI Rework.
