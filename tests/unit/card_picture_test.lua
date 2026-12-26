@@ -14,7 +14,6 @@ local function card_icon(captured, from_ltx)
 		task_ini_value = function(_, key) return key == "title" and "Shipment" or nil end,
 		captured_legacy_details = function() return { task_icon = captured } end,
 		task_icon = function() return from_ltx end,
-		hide_variants = true,
 	})
 	return card.icon
 end

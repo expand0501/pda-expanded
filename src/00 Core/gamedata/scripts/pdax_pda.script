@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.0 by Expand: small changes to the PDA itself
+-- PDA Expanded 3.0.1 by Expand: small changes to the PDA itself
 -- 1. MCM pdax/hpio/lower_pda_key: lowers a raised 3D PDA. The game's own reload key does it without us; this key is for
 -- setups where a mod (AmmoCheck One Key) owns R and the game's reload action sits on another key.
 -- 2. Relations tab: the button that switches between words and numbers has no caption.
@@ -62,9 +62,15 @@ local function lower()
 	return true
 end
 
--- The key is not eaten: it can be a letter typed into a window above the PDA
+-- A window with text fields is open above the PDA (Waypoint and Map Pins). The engine calls the key callbacks before that
+-- window gets the key, so keys that lower or close the PDA must be letters of the text there.
+function is_typing()
+	return Check_UI("UIPinSettingsWnd") or Check_UI("UIWPSettings")
+end
+
+-- The key is not eaten: other windows above the PDA need it too
 local function on_before_key_press(key)
-	if key ~= hpio_mcm.get("lower_pda_key") or not raised_pda() then
+	if key ~= hpio_mcm.get("lower_pda_key") or not raised_pda() or is_typing() then
 		return
 	end
 	local game_key = lower_key()

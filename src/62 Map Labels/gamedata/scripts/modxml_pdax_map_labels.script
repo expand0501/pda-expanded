@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.0 by Expand: Map Labels, the spot type of a label
+-- PDA Expanded 3.0.1 by Expand: Map Labels, the spot type of a label
 -- An invisible point; pdax_map_labels adds the text and the patches. Below the other markers (location_level), not on the
 -- minimap, and only from the zoom at which the level names disappear (label_scale_max in mod_game_pdax_map_labels.ltx).
 -- pdax_map_anchor: covers the whole map, without any picture; pdax_level_info finds the map with it and keeps the engine's

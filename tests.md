@@ -1,5 +1,15 @@
 # PDA Expanded: in-game test list
 
+## 3.0.1
+
+- [ ] Part 65 installed, 330 disabled: add a pin, edit it, change its icon, delete it. Also with UI Rework.
+- [ ] Hide all pins, add one and edit one: nothing shows. Show all pins: each shows once.
+- [ ] Set a waypoint on a stalker, open "Waypoint settings", turn it off with the checkbox. Set one and walk to it: it ends.
+- [ ] Bind the task board to a letter (MCM) and type that letter into a pin's name: the PDA stays open.
+- [ ] Change the game's language, open the task board: new language. Refresh, hover the "i": the pop-up fits its text.
+- [ ] Take out an Echo or Bear detector away from artefacts for a minute: the globe still fades, no stutter. Change the level with it, take it out again.
+- [ ] Load an old save, save, load again: waypoint and pins are kept, no line with `!` and our tags in the log.
+
 ## 2.11.0 to 3.0.0 (one pass)
 
 None of this was tested by Expand yet. Build: 3.0.0 (the live link "PDA Expanded (Claude live)", or the zip with every part and "Fatal Error: Yes").

@@ -7,8 +7,8 @@ local function title_from_functor(task_info, title_key, task_ini_value)
 	if not functor_name then return nil end
 	if not task_functor or not task_functor[functor_name] then return nil end
 
-	local fake_task = (task_info and task_info.active_task) or {
-		stage = (task_info and task_info.task_stage) or 0,
+	local fake_task = {
+		stage = 0,
 		task_giver_id = task_info and task_info.npc_id
 	}
 
@@ -125,11 +125,7 @@ function build_task_card(task_info, opts)
 	local npc_icon = safe_icon(task_info and task_info.npc_icon, nil)
 		or call_icon(function() return npc and npc:character_icon() end, default_icon)
 	local blocked = task_is_blocked(npc)
-	if opts.force_unblocked == true then blocked = false end
-	local variant_info = nil
-	if opts.hide_variants ~= true then
-		variant_info = task_variant_info(task_info, task_ini_value)
-	end
+	local variant_info = task_variant_info(task_info, task_ini_value)
 
 	local reward_text, reward_value = nil, nil
 	if opts.reward_details then reward_text, reward_value = opts.reward_details(task_info) end

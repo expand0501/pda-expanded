@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "3.0.0"
+script_version          = "3.0.1"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -76,9 +76,7 @@ local next_gc_check         = 0
 local wp_clear_dist         = 5
 local ping_lifetime         = 60 -- 10 game seconds, lifetime of an unused right-click marker
 placed_waypoint             = nil
-last_waypoint               = nil
 -- ======================================================================
-waypoint_is_scriptzone      = false
 -- ======================================================================
 enable_wp_proxcheck         = true
 show_pins                   = true
@@ -338,14 +336,10 @@ end
 function set_current_waypoint(se_obj)
     if not se_obj then return end
     local id            = se_obj.id
-    local new_target           = not is_current_waypoint(id)
+    local old           = get_current_waypoint()
     set_pingspot_persistence(id)
-    if new_target and waypoint_active then
-        local old = get_current_waypoint()
-        if old and not pins[old] then
-            set_pingspot_persistence(old,false)
-        end
-        last_waypoint   = placed_waypoint
+    if old and old ~= id and not pins[old] then
+        set_pingspot_persistence(old,false)
     end
     placed_waypoint = {
         id = id,
@@ -353,6 +347,10 @@ function set_current_waypoint(se_obj)
     }
     waypoint_active     = true
     waypoint_canceling  = false
+end
+
+function default_waypoint_name()
+    return ts("st_paw_placed_waypoint")..": "..(placed_waypoint and placed_waypoint.name or "")
 end
 
 -- == TASK FUNCTORS =====================================================
@@ -380,7 +378,7 @@ task_functor.waypoint_task_text_functor = function (task_id,field,p,tsk)
     -- vl("waypoint_task_text_functor called with task_id %s | field %s",task_id,field)
     if (field == "title") then
         -- vl("custom_name: %s")
-        return custom_name or ts("st_paw_placed_waypoint")..(": "..placed_waypoint.name or "")
+        return custom_name or default_waypoint_name()
     elseif (field == "descr") then
         -- vl("custom_desc: %s")
         return custom_desc or ts("st_paw_proceed")
@@ -614,7 +612,6 @@ end
 function func_wp_del()
     -- PAW Action: Remove Current Waypoint
     end_waypoint_task()
-    last_waypoint = nil
 end
 -- ======================================================================
 function func_pn_add(args)
@@ -831,27 +828,6 @@ function execute_context_menu_option(property_ui, id, level_name, prop)
 end
 
 
-function toggle_waypoint(force)
-    dl("toggle_waypoint action called")
-    if (force ~= nil) then
-        waypoint_active = not force
-    end
-    if not waypoint_active then
-        if last_waypoint then
-            placed_waypoint = last_waypoint
-            local se_obj = alife_object(placed_waypoint.id)
-            if not se_obj then return end
-            do_paw_action("wp_set",se_obj)
-        else
-            dotip("st_paw_no_last_wp")
-        end
-    else
-        last_waypoint = placed_waypoint
-        end_waypoint_task()
-    end
-end
-
-
 function show_all_pins(onoff)
     show_pins = onoff
     if onoff then
@@ -921,12 +897,20 @@ local function fix_saved_pins()
     end
 end
 
--- Runs before the engine deletes the object's map spots (and our label, a child of the spot): drop the pin and its label.
+-- Runs before the engine deletes the object's map spots (and our label, a child of the spot): drop the pin and its label,
+-- and the waypoint, or it would follow the next object that gets this id. No map calls here: it also runs for every object
+-- while a level is unloaded. Not called when a squad goes offline.
 local function on_entity_unregister(se_obj)
     local id = se_obj and se_obj.id
-    if id and pins[id] then
+    if not id then return end
+    if pins[id] then
         destroy_pin_label(id)
         pins[id] = nil
+    end
+    if is_current_waypoint(id) then
+        tm.task_info[task_id] = nil
+        placed_waypoint = nil
+        waypoint_active = false
     end
 end
 
@@ -937,7 +921,7 @@ function check_waypoint_proximity(id)
     local szpos = se_obj.position
     local dist = szpos:distance_to(db.actor:position()) or 0
     if dist <= wp_clear_dist then
-        toggle_waypoint(false)
+        end_waypoint_task()
     end
 end
 
@@ -975,9 +959,8 @@ GUI_WP = nil
 
 function open_waypoint_settings()
     dl("open_waypoint_settings called")
-    tex = texdef or tex_defs
-    args = args or {}
-    
+    if not placed_waypoint then return end -- it ended while the map menu was open
+
     if not GUI_WP then GUI_WP = UIWPSettings() end
     
     if GUI_WP and not GUI_WP:IsShown() then
@@ -998,17 +981,10 @@ end
 class "UIWPSettings" (CUIScriptWnd)
 
 function UIWPSettings:__init() super()
-    vl("UIWPSettings:__init:\nTitle: %s\nIcon: %s\nExisting text: %s",title_txt,icon_tex,prepop)
     self.init_time  = tostring(get_time_elapsed())
-    self.init_wp    = placed_waypoint
-    self.init_state = waypoint_active
-    self.def_wpname = custom_name or ts("st_paw_placed_waypoint")..(": "..placed_waypoint.name or "")
+    self.def_wpname = custom_name or default_waypoint_name()
     self.def_wpdesc = custom_desc or ts("st_paw_proceed")
-    self.pin_text   = title_txt
     self.icon_tex   = "ui_inGame2_PDA_icon_Secondary_mission"
-    self.prepop     = prepop
-    self.func       = func
-    self.args       = args
     self.cap        = {}
 
     self:InitControls()
@@ -1107,7 +1083,7 @@ function UIWPSettings:InitControls()
         end
     end
 
-    function setup_button(button,pos_x,pos_y,xmlnode)
+    local function setup_button(button,pos_x,pos_y,xmlnode)
         local buttonx = "btn_"..button
         vl("Initializing button %s (%s) at %s,%s",buttonx,button,pos_x,pos_y)
         self[buttonx] = xml:Init3tButton(xmlnode,self.dialog)
@@ -1115,9 +1091,8 @@ function UIWPSettings:InitControls()
         self[buttonx]:SetWndPos(vector2():set(pos_x,pos_y))
     end
 
-    setup_checkbox( "wpactive",         15,     152,     ts("st_paw_wp_active"), waypoint_active )
+    setup_checkbox( "wpactive",         15,     152,     ts("st_paw_wp_active"), true )
     setup_checkbox( "wphud",            15,     178,     "", false )
-    self.check_wpactive:SetCheck(self.init_state)
     -- hidden, not removed: "UI Rework G.A.M.M.A. Style" repositions this control by name
     self.check_wphud:Show(false)
 
@@ -1160,7 +1135,7 @@ function UIWPSettings:Reset()
     --self.icon:InitTexture(self.icon_tex)
     custom_name = nil
     custom_desc = nil
-    self.def_wpname = ts("st_paw_placed_waypoint")..": "..(placed_waypoint and placed_waypoint.name or "")
+    self.def_wpname = default_waypoint_name()
     self.def_wpdesc = ts("st_paw_proceed")
     self.wpname:SetText(self.def_wpname)
     self.wpdesc:SetText(self.def_wpdesc)
@@ -1169,6 +1144,10 @@ function UIWPSettings:Reset()
 
 function UIWPSettings:Update()
     CUIScriptWnd.Update(self)
+    if not placed_waypoint then
+        self:Close() -- reached, or its target is gone
+        return
+    end
     self.hint       = nil
     for ctrl,enable in pairs(self.control_hints) do
         if enable and self[ctrl] and self[ctrl]:IsCursorOverWindow() then
@@ -1193,9 +1172,8 @@ function UIWPSettings:OnAccept()
         custom_desc = new_wpdesc
     end
 
-    local new_wpstate = self.check_wpactive:GetCheck()
-    if self.init_state ~= new_wpstate then
-        toggle_waypoint()
+    if not self.check_wpactive:GetCheck() then
+        end_waypoint_task()
     end
 
     dl("UIWPSettings:OnAccept | custom_name: %s | custom_desc: %s",custom_name,custom_desc)
@@ -1302,7 +1280,7 @@ function UIPinSettingsWnd:InitControls()
     self.icon_preview = xml:InitStatic(root.."icon_preview", self.dialog)
     self.btn_icon   = xml:Init3tButton(root.."btn_icon", self.dialog)
     self:Register(self.btn_icon, "btn_icon")
-    self.btn_icon:SetText(ts("st_paw_lite_pin_icon"))
+    self.btn_icon:TextControl():SetText(ts("st_paw_lite_pin_icon"))
 
     self.btn_delete = xml:Init3tButton(root.."btn_delete", self.dialog)
     self:Register(self.btn_delete, "btn_delete")
@@ -1382,7 +1360,9 @@ function UIPinSettingsWnd:OnAccept()
     if pin then
         local old_icon = pin.icon
         pin.name, pin.text, pin.icon = name, desc, icon
-        if old_icon ~= icon then
+        if not show_pins then
+            -- "show all pins" adds the spot
+        elseif old_icon ~= icon then
             change_mapspot(desc,id,icon,old_icon)
         else
             level.map_change_spot_hint(id,icon,desc)
@@ -1390,7 +1370,7 @@ function UIPinSettingsWnd:OnAccept()
         end
     elseif self.is_new then
         init_new_pin(id,name,desc,icon)
-        if pins[id] then add_mapspot(desc,id,icon) end
+        if pins[id] and show_pins then add_mapspot(desc,id,icon) end
     end
     pawdata.last_icon = icon
     play_ui_sound(snd_place_pin)
@@ -1563,8 +1543,6 @@ function load_state(data)
     local pd = data.pawdata
     if ps then
         placed_waypoint = ps.current_waypoint
-        last_waypoint = ps.last_waypoint
-        waypoint_is_scriptzone = ps.is_scriptzone
         custom_name = ps.custom_name
         custom_desc = ps.custom_desc
         pins = ps.pins or pins
@@ -1591,8 +1569,6 @@ function save_state(data)
     
     data.pawsys = {}
     data.pawsys.current_waypoint    = placed_waypoint
-    data.pawsys.last_waypoint       = last_waypoint
-    data.pawsys.is_scriptzone       = waypoint_is_scriptzone
     data.pawsys.custom_name         = custom_name
     data.pawsys.custom_desc         = custom_desc
     data.pawsys.pins = {}
@@ -1643,9 +1619,7 @@ function on_loading_screen_dismissed()
     if not (paw_enabled and waypoint_active and placed_waypoint) then return end
     local se_obj = alife_object(placed_waypoint.id)
     if not se_obj then return end
-    local savelast = last_waypoint
     do_paw_action("wp_mov",se_obj)
-    last_waypoint = savelast
 end
 
 

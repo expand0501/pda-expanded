@@ -70,9 +70,6 @@
 	<string id="ui_mcm_lst_pawsys_pg_faves">
 		<text>Favorites</text>
 	</string>
-	<string id="st_paw_no_last_wp">
-		<text>There is no previous or active waypoint to toggle</text>
-	</string>
 	<string id="ui_mcm_lst_paw_pin_redround32">
 		<text>Red Round Pin</text>
 	</string>

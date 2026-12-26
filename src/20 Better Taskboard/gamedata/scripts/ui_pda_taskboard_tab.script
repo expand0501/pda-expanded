@@ -43,13 +43,7 @@ local function clean_header_text(value)
 	if not text then return nil end
 
 	-- Remove only empty trailing separators. Inner separators are meaningful.
-	text = string.gsub(text, "%s*%-%s*$", "")
-	text = string.gsub(text, "%s*–%s*$", "")
-	text = string.gsub(text, "%s*—%s*$", "")
-	text = string.gsub(text, "%s*−%s*$", "")
-	text = string.gsub(text, "%s*―%s*$", "")
-	text = string.gsub(text, "%s*‐%s*$", "")
-	text = string.gsub(text, "%s*‑%s*$", "")
+	text = string.gsub(text, "%s*[%-\150\151]%s*$", "") -- also the long dashes of Windows-1251
 
 	return compact_text(text)
 end
@@ -68,7 +62,7 @@ end
 
 local function header_with_colon(text)
 	if not text then return nil end
-	if string.match(text, "[:：]%s*$") then
+	if string.match(text, ":%s*$") then
 		return text
 	end
 
@@ -371,13 +365,8 @@ function pda_taskboard_tab:__init(backend)
 	self:InitControls()
 end
 
+-- Runs late, when Lua collects the window: gui may already be the next one, so nothing is reset here (forget_window does)
 function pda_taskboard_tab:__finalize()
-	self.destroyed = true
-	self.refresh_token = (self.refresh_token or 0) + 1
-	if self.backend and self.backend.cancel_refresh_async then
-		self.backend.cancel_refresh_async()
-	end
-	gui = nil
 end
 
 function pda_taskboard_tab:InitControls()
@@ -794,25 +783,7 @@ function pda_taskboard_tab:InfoIconHovered(item)
 end
 
 function pda_taskboard_tab:WindowHovered(window)
-	if not window then return false end
-
-	local methods = {
-		"CursorOverWindow",
-		"IsCursorOverWindow",
-		"cursor_over_window"
-	}
-
-	for _, method_name in ipairs(methods) do
-		local method = window[method_name]
-		if method then
-			local ok, result = pcall(method, window)
-			if ok and result then
-				return true
-			end
-		end
-	end
-
-	return false
+	return window ~= nil and window:IsCursorOverWindow()
 end
 
 function pda_taskboard_tab:VariantControlHovered(item)
@@ -850,14 +821,6 @@ function pda_taskboard_tab:PopupBody(card)
 		-- The popup text window handles real newlines more predictably.
 		text = string.gsub(text, "\\n", "\n")
 		text = string.gsub(text, "\r", "")
-		text = string.gsub(text, "\r", "")
-
-		-- Keep inventory/stash counters on separate lines if a task text glued them
-		-- to the preceding sentence or item name.
-		text = string.gsub(text, "%s*(%%c%[[^%]]+%][xх]%d+%s+в%s+инвентаре)", "\n%1")
-		text = string.gsub(text, "%s*(%%c%[[^%]]+%][xх]%d+%s+в%s+тайниках)", "\n%1")
-		text = string.gsub(text, "%s*([xх]%d+%s+в%s+инвентаре)", "\n%1")
-		text = string.gsub(text, "%s*([xх]%d+%s+в%s+тайниках)", "\n%1")
 
 		-- Remove accidental duplicate adjacent lines after normalization.
 		local result = {}
@@ -945,7 +908,7 @@ function pda_taskboard_tab:UpdateDetailsPopup()
 
 	if hovered_item then
 		self:ShowDetailsPopup(hovered_item.card)
-	else
+	elseif self.popup_card_id then
 		self:HideDetailsPopup()
 	end
 end
@@ -1136,6 +1099,7 @@ end
 
 function on_key_release(key)
 	if not is_taskboard_key(key) then return end
+	if pdax_pda and pdax_pda.is_typing() then return end -- a letter of a pin's name
 
 	local pda_menu = ActorMenu and ActorMenu.get_pda_menu and ActorMenu.get_pda_menu()
 	if not pda_menu then return end
@@ -1171,7 +1135,17 @@ local function load_state(m_data)
 	sort_mode = (saved == "reward" or saved == "distance") and saved or "default"
 end
 
+-- The window keeps the texts it was created with
+local function forget_window()
+	if not gui then return end
+	gui.destroyed = true
+	gui.refresh_token = gui.refresh_token + 1
+	gui.backend.cancel_refresh_async()
+	gui = nil
+end
+
 function on_game_start()
+	RegisterScriptCallback("on_localization_change", forget_window)
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)
 	RegisterScriptCallback("on_key_release", on_key_release)

@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.1
+
+Not tested in game (offline unit tests only).
+
+- Simplified Personal Adjustable Waypoints: fixed a crash when you add a pin or open its settings (`attempt to call method 'SetText'`).
+- Waypoints: "Waypoint settings" no longer crashes when the waypoint has just ended, and the window closes by itself when the waypoint is reached.
+- Waypoints: when the target of a waypoint is removed from the game, the waypoint ends. Before, it could jump to another object.
+- Pins: a pin made or changed while pins are hidden stays hidden.
+- Typing a pin's name or description no longer closes or lowers the PDA when the task board key or the "lower PDA" key is a letter.
+- Better Taskboard: changes its language together with the game, without loading a save.
+- Better Taskboard: less work per frame while the board is open. Code of the old cancel list is removed.
+- PDA Statistic: an error in another mod's achievement no longer breaks the tab.
+- Living Devices patch: the fading glow of detectors swapped a 22 MB texture almost every frame and may have read it from disk each time. Now about ten swaps per fade in and out, and the textures stay loaded. The fading is a little less smooth.
+
 ## 3.0.0
 
 Not tested in game as a whole (offline unit tests only).

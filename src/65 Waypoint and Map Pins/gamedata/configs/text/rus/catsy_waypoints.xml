@@ -70,9 +70,6 @@
 	<string id="ui_mcm_lst_pawsys_pg_faves">
 		<text>Избранное</text>
 	</string>
-	<string id="st_paw_no_last_wp">
-		<text>Здесь нет предыдущей или активной точки маршрута для переключения.</text>
-	</string>
 	<string id="ui_mcm_lst_paw_pin_redround32">
 		<text>Маркер "Красный круглый шарик с булавкой"</text>
 	</string>

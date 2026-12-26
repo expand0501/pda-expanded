@@ -102,7 +102,6 @@ local DEFAULTS = {
     blink          = true,
     veles_beeps    = false,
     dimtex         = true,
-    smooth         = true,
     screen         = 1.0,
     flicker        = true,
     psi_screen     = true,
@@ -116,7 +115,7 @@ local DEFAULTS = {
 }
 local cfg = {}
 
-local NOT_IN_MCM = { predict = true, attached = true, textures = true, dimtex = true, smooth = true }
+local NOT_IN_MCM = { predict = true, attached = true, textures = true, dimtex = true }
 
 local function load_settings()
     for k, def in pairs(DEFAULTS) do
@@ -370,7 +369,6 @@ local function set_vis(det, bone, on)
 end
 
 local DIM_STEPS = { 100, 85, 70, 55, 40 }
-local blend_acc = 0
 local dim_ok_cache = {}
 
 local function norm_tex(t)
@@ -395,6 +393,20 @@ local function variants_present(base)
     dim_ok_cache[base] = ok
     dbg("globe dimming textures for " .. base .. ": " .. (ok and "found" or "not installed"))
     return ok
+end
+
+-- The engine drops a texture when nothing uses it and reads it from disk again for the next set_shader. The dimmed globe
+-- textures are 22 MB each. A window that is never shown keeps each of them loaded from its first use until the level is left.
+local held_textures = {}
+
+local function hold_texture(tex)
+    if held_textures[tex] ~= nil then return end
+    held_textures[tex] = false
+    pcall(function()
+        local wnd = CUIStatic()
+        wnd:InitTexture(tex)
+        held_textures[tex] = wnd
+    end)
 end
 
 local function find_glow_pieces(det)
@@ -444,8 +456,13 @@ local function set_glow_level(det, lvl)
     if not (cur and cur.glow) then return end
     for _, p in ipairs(cur.glow) do
         if p.lvl ~= lvl then
-            local ok = pcall(function() det:set_shader(p.id, nil, variant(p.base, lvl), true) end)
-            if ok then p.lvl = lvl end
+            local tex = variant(p.base, lvl)
+            hold_texture(p.base)
+            local ok = pcall(function() det:set_shader(p.id, nil, tex, true) end)
+            if ok then
+                p.lvl = lvl
+                hold_texture(tex)
+            end
         end
     end
 end
@@ -865,29 +882,11 @@ local function on_update()
         local lvl = 100
         if not (cfg.blink and beeps_on and cfg.activity and activity_p > 0.001) then
             local want = clamp(breathe_mul, DIM_STEPS[#DIM_STEPS] / 100, 1) * 100
-            if cfg.smooth then
-
-                local hi, lo = 100, 100
-                for i = 1, #DIM_STEPS - 1 do
-                    if want <= DIM_STEPS[i] and want >= DIM_STEPS[i + 1] then
-                        hi, lo = DIM_STEPS[i], DIM_STEPS[i + 1]
-                        break
-                    end
-                end
-                local frac = (hi > lo) and (want - lo) / (hi - lo) or 1
-                blend_acc = blend_acc + frac
-                if blend_acc >= 1 then
-                    blend_acc = blend_acc - 1
-                    lvl = hi
-                else
-                    lvl = lo
-                end
-            else
-                local bd = 9
-                for _, s in ipairs(DIM_STEPS) do
-                    local d = math.abs(s - want)
-                    if d < bd then lvl, bd = s, d end
-                end
+            -- the nearest step: about ten changes per breath. Blending two steps changed the texture in every frame.
+            local bd = 9
+            for _, s in ipairs(DIM_STEPS) do
+                local d = math.abs(s - want)
+                if d < bd then lvl, bd = s, d end
             end
         end
         if hud_state ~= 2 then set_glow_level(det, lvl) end
@@ -1027,6 +1026,7 @@ end
 local function reset()
     save_ui_values()
     kill_lights()
+    held_textures = {}
     last_ms = nil
 end
 

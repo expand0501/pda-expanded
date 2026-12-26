@@ -398,8 +398,8 @@ local function replace_task_details(task_info, details)
 	return task_info.details_id
 end
 
-local function task_card_options(overrides)
-	local options = {
+local function task_card_options()
+	return {
 		default_icon = DEFAULT_TASK_ICON,
 		task_ini_value = task_ini_value,
 		task_icon = task_icon,
@@ -408,8 +408,6 @@ local function task_card_options(overrides)
 		reward_details = reward_extra_details,
 		distance = task_distance
 	}
-	for key, value in pairs(overrides or {}) do options[key] = value end
-	return options
 end
 
 local function is_stash_task(task_info)
@@ -422,117 +420,6 @@ function get_task_card(task_info)
 	-- Build on demand. The list is small, and this avoids stale fallback cards if
 	-- zero-delay legacy details arrive slightly later than expected.
 	return pda_taskboard_cards.build_task_card(task_info, task_card_options())
-end
-
-local function build_cancel_task_card(task_info)
-	if not task_info then return nil end
-	return pda_taskboard_cards.build_task_card(task_info, task_card_options({
-		force_unblocked = true,
-		hide_variants = true
-	}))
-end
-
-function get_cancelable_tasks()
-	if not (pda_taskboard_cancel and pda_taskboard_cancel.get_cancelable_tasks) then return {} end
-	local tasks = pda_taskboard_cancel.get_cancelable_tasks()
-	local visible = {}
-	for _, task_info in ipairs(tasks) do
-		if not task_info.task_description then
-			local ok, description = pcall(get_long_task_description, task_info)
-			if ok then task_info.task_description = description end
-		end
-		local ok, card = pcall(build_cancel_task_card, task_info)
-		if ok and card then
-			task_info.cancel_card = card
-			table.insert(visible, task_info)
-		end
-	end
-	return visible
-end
-
-function get_cancel_task_card(task_info)
-	if not task_info then return nil end
-	return task_info.cancel_card or build_cancel_task_card(task_info)
-end
-
-function cancel_repeatable_task(task_id)
-	if not (pda_taskboard_cancel and pda_taskboard_cancel.cancel_repeatable_task) then
-		return false, "cancel_backend_unavailable"
-	end
-	return pda_taskboard_cancel.cancel_repeatable_task(task_id)
-end
-
-function get_cancel_status(task_id)
-	if not (pda_taskboard_cancel and pda_taskboard_cancel.get_cancel_status) then return nil end
-	return pda_taskboard_cancel.get_cancel_status(task_id)
-end
-
-function restore_cancelled_offer(task_id, giver_id)
-	if not (task_id and giver_id and pda_taskboard_cancel and pda_taskboard_cancel.get_cancel_status) then
-		return "ineligible"
-	end
-	local status, mode, saved_giver = pda_taskboard_cancel.get_cancel_status(task_id)
-	if status ~= "complete" or mode ~= "reoffer" or saved_giver ~= giver_id then
-		return "ineligible"
-	end
-
-	local tm = task_manager and task_manager.get_task_manager and task_manager.get_task_manager()
-	if tm and tm.task_info and tm.task_info[task_id] then return "deferred" end
-
-	local giver = nil
-	for _, npc in ipairs(get_nearby_npcs()) do
-		if npc:id() == giver_id then
-			giver = npc
-			break
-		end
-	end
-	if not giver then return "deferred" end
-
-	generate_available_tasks_for_npc(giver)
-	local available = axr_task_manager.available_tasks[giver_id] or {}
-	local found = false
-	for _, available_id in pairs(available) do
-		if available_id == task_id then
-			found = true
-			break
-		end
-	end
-	if not found or excluded_tasks_lookup[task_id]
-		or (blacklist_helper and blacklist_helper.TaskBlacklist
-			and blacklist_helper.TaskBlacklist[task_id] == true)
-	then
-		return "ineligible"
-	end
-
-	for _, tasks in pairs(prepared_tasks_data) do
-		for _, task_info in ipairs(tasks) do
-			if task_info.task_id == task_id then return "restored" end
-		end
-	end
-
-	local category, has_details = get_task_effect(task_id)
-	local task_info = {
-		npc_id = giver_id,
-		task_id = task_id,
-		category = category,
-		has_details = has_details
-	}
-	local ok, err
-	z_taskboard_overrides.StartOverride()
-	ok, err = pcall(function()
-		prepare_task(task_info)
-		task_info.details_id = z_taskboard_overrides.GetID()
-	end)
-	z_taskboard_overrides.StopOverride()
-	if not ok then
-		if printe then printe("! PDA Taskboard restore offer failed: " .. tostring(err)) end
-		return "ineligible"
-	end
-
-	prepared_tasks_data[category] = prepared_tasks_data[category] or {}
-	table.insert(prepared_tasks_data[category], task_info)
-	sort_fetch_tasks(prepared_tasks_data)
-	return "restored"
 end
 
 -- Compatibility adapter for older UI code. New UI should use get_task_card().

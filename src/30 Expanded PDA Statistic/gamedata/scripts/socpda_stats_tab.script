@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.0.0 by Expand: Expanded PDA Statistic
+	PDA Expanded 3.0.1 by Expand: Expanded PDA Statistic
 	Own "Statistics" PDA tab (replaces the engine's CUIRankingWnd while MCM "pdax/socpda/socpda_stats/stats_tab" is on).
 
 	How it is shown
@@ -362,7 +362,13 @@ function socpda_stats_tab:RefreshAchievements()
 		if not (a.shown and not a.repeatable) then
 			local ok = false
 			if a.functor then
-				ok = a.functor() and true or false
+				-- functions of the game and of other mods: a failing one hides its achievement, not the tab
+				local ran, result = pcall(a.functor)
+				ok = ran and result and true or false
+				if not ran and not a.failed then
+					a.failed = true
+					printf("! [SOCPDA] an achievement can't be checked, it stays hidden: %s", tostring(result))
+				end
 			end
 			if ok ~= a.shown then
 				a.shown = ok

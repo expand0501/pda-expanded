@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.0 by Expand: names of places and faction patches on the PDA map
+-- PDA Expanded 3.0.1 by Expand: names of places and faction patches on the PDA map
 -- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
 -- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
 -- only while the PDA is open, because the engine updates every map spot in every frame.

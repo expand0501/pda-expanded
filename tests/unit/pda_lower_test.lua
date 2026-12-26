@@ -18,6 +18,7 @@ local function setup(o)
 		db = { actor = { active_slot = function() return o.slot or 14 end } },
 		ActorMenu = { get_pda_menu = function() return menu end },
 		printf = function() end,
+		Check_UI = function(name) return name == o.window end,
 		time_global = function() return 0 end,
 		CreateTimeEvent = function(_, name, _, f) if name == "lower_pda" then w.events[#w.events + 1] = f end end,
 		RegisterScriptCallback = function(name, f) w.callbacks[name] = f end,
@@ -87,6 +88,12 @@ T.test("other keys, a weapon in hands, and R as the game's own reload key do not
 	T.eq(setup({ slot = 2 }).key(R), 0)
 	T.eq(setup({ reload_key = R }).key(R), 0)
 	T.eq(setup({ key = -1 }).key(R), 0)
+end)
+
+T.test("a letter typed into the pin or waypoint window does not lower the PDA", function()
+	T.eq(setup({ window = "UIPinSettingsWnd" }).key(R), 0)
+	T.eq(setup({ window = "UIWPSettings" }).key(R), 0)
+	T.eq(setup({ window = "UIInventory" }).key(R), 1)
 end)
 
 return T.run()

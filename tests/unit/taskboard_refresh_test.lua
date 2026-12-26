@@ -59,7 +59,7 @@ T.test("async refresh: an NPC gone between two steps is skipped, the others are 
 end)
 
 T.test("taskboard key: opens only with a free HUD, always closes", function()
-	local free, alive, shown, opened = true, true, false, 0
+	local free, alive, shown, opened, typing = true, true, false, 0, false
 	local stubs = { DIK_keys = { DIK_J = 36 } }
 	stubs.class = function(name) stubs[name] = {} return function() end end
 	local menu = {
@@ -72,6 +72,7 @@ T.test("taskboard key: opens only with a free HUD, always closes", function()
 	stubs.db = { actor = { item_in_slot = function() return {} end, alive = function() return alive end } }
 	stubs.actor_menu = { is_hud_free = function() return free end }
 	stubs.pda_taskboard = { config = { taskboard_key = 36 } }
+	stubs.pdax_pda = { is_typing = function() return typing end }
 	local env = T.load_script(DIR .. "ui_pda_taskboard_tab", stubs)
 	free = false
 	env.on_key_release(36)
@@ -81,7 +82,10 @@ T.test("taskboard key: opens only with a free HUD, always closes", function()
 	alive = true
 	env.on_key_release(36)
 	T.eq(opened, 1)
-	free = false	-- the open PDA itself makes the HUD busy
+	free, typing = false, true	-- a letter in the name of a pin
+	env.on_key_release(36)
+	T.eq(shown, true)
+	typing = false	-- the open PDA itself makes the HUD busy
 	env.on_key_release(36)
 	T.eq(shown, false)
 end)

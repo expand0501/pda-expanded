@@ -30,14 +30,8 @@ function clean_title(value, options)
 	if not title then return nil end
 
 	-- Remove only an empty trailing separator. Meaningful inner separators stay intact:
-	-- "Идти в науку - значит терпеть муку" remains unchanged.
-	title = string.gsub(title, "%s*%-%s*$", "")
-	title = string.gsub(title, "%s*–%s*$", "")
-	title = string.gsub(title, "%s*—%s*$", "")
-	title = string.gsub(title, "%s*−%s*$", "")
-	title = string.gsub(title, "%s*―%s*$", "")
-	title = string.gsub(title, "%s*‐%s*$", "")
-	title = string.gsub(title, "%s*‑%s*$", "")
+	-- "A - B" remains unchanged.
+	title = string.gsub(title, "%s*[%-\150\151]%s*$", "") -- also the long dashes of Windows-1251
 	title = compact_text(title)
 
 	if not title then return nil end
@@ -116,11 +110,7 @@ function looks_like_counter_text(value)
 	local text = compact_text(value)
 	if not text then return false end
 
-	if string.match(text, "^[xх]%d+") then return true end
-	if string.find(text, "в инвентаре") then return true end
-	if string.find(text, "в тайниках") then return true end
-
-	return false
+	return string.match(text, "^[x\245]%d+") ~= nil -- 245: the Cyrillic letter
 end
 
 function split_legacy_details(value)
