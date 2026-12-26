@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.3 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.4 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -246,7 +246,7 @@
       <optionalFileGroups order="Explicit">
         <group name="Sharp level maps" type="SelectAny"><plugins order="Explicit">
           <plugin name="Sharp level maps">
-            <description>Level maps in full size, up to 4096 px. Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 470 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.</description>
+            <description>Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.</description>
             <image path="fomod\images\map_sharp_en.jpg" />
             <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -803,7 +803,7 @@
       <optionalFileGroups order="Explicit">
         <group name="Чёткие карты локаций" type="SelectAny"><plugins order="Explicit">
           <plugin name="Чёткие карты локаций">
-            <description>Карты локаций в полном размере, до 4096 px. Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 470 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.</description>
+            <description>Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.</description>
             <image path="fomod\images\map_sharp_ru.jpg" />
             <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.4
+
+Not tested in game.
+
+- HD Map: the map of the whole Zone has finer ground (grass, trees, soil) between the levels. The original picture has little detail there, so it is texture taken from our level maps; roads, fields and clouds stay as they were. Same video memory as before.
+- Sharp level maps: also a full-size map of the whole Zone (8192x16384) with even finer ground. Now about 510 MB of video memory in total instead of 470 MB.
+
 ## 3.0.3
 
 Not tested in game.

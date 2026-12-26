@@ -1,5 +1,9 @@
 # PDA Expanded: in-game test list
 
+## 3.0.4
+
+- [ ] PDA map at zoom 10 and 15 between levels: finer ground, no pattern that repeats, no hard edge where a level map begins, clean water and clouds. Zoomed out: no flicker.
+
 ## 3.0.3
 
 - [ ] Fatal Error, Pocket PC PDA: circles on the map are round, the metal above and below the screen has no gaps, flicker or wrong light; the cursor reaches every button.

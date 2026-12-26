@@ -110,8 +110,8 @@ PAGES = [
     (('HD Map: sharp level maps', 'HD Map: чёткие карты локаций'), {'map': 1}, [
         ('Sharp level maps', 'Чёткие карты локаций', ANY, [
             o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Sharp level maps', 'Чёткие карты локаций'), (
-                'Level maps in full size, up to 4096 px. Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 470 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.',
-                'Карты локаций в полном размере, до 4096 px. Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 470 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.'),
+                'Level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Leave it off with a graphics card of 8 GB or less.',
+                'Карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Не выбирайте, если у видеокарты 8 ГБ памяти или меньше.'),
               ('72 HD Map Sharp Levels', 1))])]),
     (('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), {'map': 1}, [
         ('Redux × Meadow HD Map', 'Redux × Meadow HD Map', ANY, [

@@ -12,7 +12,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
 - Map zoom: **MCM** `hpio/map_zoom` 6-30 (15).
 - HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
-  `tools/hdmap/import_maps.py`, never edit by hand. Half size since 3.0.2 (155 MB of video memory in place of 595); full-size levels are an option since 3.0.3 (72, 73; 467 MB; the global map stays half, it has no more detail) (Expand). Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
+  `tools/hdmap/import_maps.py`, never edit by hand. Half size since 3.0.2 (155 MB of video memory in place of 595); full-size levels are an option since 3.0.3 (72, 73; about 510 MB) (Expand). The global map has added ground texture since 3.0.4: run `tools/hdmap/ground_detail.py` after `import_maps.py`. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
 - HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
@@ -30,7 +30,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 ## Parts (`src/<folder>/gamedata`)
 
 00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 20 Better Taskboard,
-30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size levels, 80-99 Fatal Error,
+30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size maps, 80-99 Fatal Error,
 100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). Numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again

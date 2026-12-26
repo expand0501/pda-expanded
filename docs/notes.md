@@ -355,6 +355,8 @@ creates `script_zone` objects for its extra labels and forgets them after a load
   together and keeps them (its texture list: 573 MB with the full maps). `import_maps.py` drops the largest mip level (`tools/dds_small.py`, no
   recompression). Seen at 1920x1080: no difference at zoom 2, slightly softer at 6, clearly softer at 15 (`example_half.py`). The full-size
   package is `reports/HD-Map-0.3.1` (also in git, 3.0.1).
+- Ground between levels (3.0.4; Expand, 2026-12-26): the global map comes from a 4096x8192 picture, its 8192x16384 version was only enlarged. `ground_detail.py` adds the grain of
+  our level maps, piece by piece where the coarse shape fits (brightness only, strength **fixed** .8), not on water and clouds, less on concrete. 70: 4096x8192 BC7 (43 MB); 72: 8192x16384 BC1 (85 MB).
 - Detector glow (part 100): the four dimmed textures of Living Devices ship at 1024 px, made by `tools/dds_small.py` (85 MB less to 5 MB).
 
 ## Pocket PC screen (102, 3.0.3)

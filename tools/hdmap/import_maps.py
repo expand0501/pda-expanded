@@ -5,8 +5,8 @@ upscaled ("Sharp") maps with clouds ship: "Sharp - Default - Clouds" goes whole 
 the files of "Sharp - Redux - Clouds" that differ from it (the Meadow of Redux X Meadow) go into 71 HD Map Redux X Meadow,
 which the installer lays over 70.
 Since 3.0.2 these ship at half size (video memory): the copies lose their largest mip level. 72 HD Map Sharp Levels and
-73 (the Meadow of Redux X Meadow) hold the full-size level maps, an option since 3.0.3; the global map has no more detail
-in full size, so it isn't in there."""
+73 (the Meadow of Redux X Meadow) hold the full-size level maps, an option since 3.0.3.
+Run ground_detail.py afterwards: it makes the global map of 70 and 72."""
 import filecmp, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/..')
 from dds_small import smaller
