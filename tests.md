@@ -1,6 +1,20 @@
 # PDA Expanded: in-game test list
 
+## 3.3.1
+
+- [ ] MCM, from the main menu and in game: tooltips stand above the cursor and it covers no word, also at the top (box below the cursor) and right edge of the screen, with the 26, 32 and 40 cursor. PDA: tooltips of Statistic, Relations and Contacts stay inside the PDA's screen.
+- [ ] h1930 in the hands: metal above and below the screen even, no grey rectangle, the picture is not covered at its edges. Compare with the h1945.
+- [ ] 3D PDA in direct sun and in shade: readable, the glare still there; no stain between Contacts and Encyclopedia; MCM slider 0 and 1.
+- [ ] Relations: diagonal line in the cells of a faction with itself, with symbols and with numbers.
+- [ ] Map: frame round the active task's picture, gone without an active task and with MCM "frames" off. Icon size 100 and 150 after a restart, map and minimap, framed and not.
+- [ ] Pin with a short and a long name: centred at every zoom. Type h, Alt+H and other bound letters in the pin and waypoint windows: only text. Esc closes; hotkeys work again after closing.
+- [ ] Taskboard: "The Final Signal" and other Cities of Ghosts tasks show their objective; the "i" pop-up as before.
+- [ ] MCM "Taskboard as a tab of its own" on, load a save: tab after Area map, all nine names readable (Russian too), no icon in the launcher, also after a change of the PDA model; h1930: Fatal Error's "not supported" page. Off, load: as before.
+- [ ] RF tuner opens from the launcher on h1945, GETAC and the others that have it.
+
 ## 3.3.0
+
+Automatic: suite `pdax33` (`tools/autotest/suites/pdax33.md` of the workspace), not run yet.
 
 - [ ] PDA map: picture and title of the active task at the left, the counter at the right end, nothing overlaps, also with a very long title. English and Russian.
 - [ ] Click the title: the map centres on the target, also on another level; the hint shows. Clicks on the filter buttons below still work.

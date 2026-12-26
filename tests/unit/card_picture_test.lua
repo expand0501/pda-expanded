@@ -29,4 +29,28 @@ T.test("other pictures stay", function()
 	T.eq(card_icon(nil, nil), "ui\\ui_noise")
 end)
 
+-- After 3.3.0: "The Final Signal" of Cities of Ghosts sends no message with details
+T.test("a task without details shows its objective, unless that needs a running task", function()
+	local function body(ini, subtitle)
+		local cards = T.load_script("../../20 Better Taskboard/gamedata/scripts/pda_taskboard_cards", {
+			level = { object_by_id = function() return nil end },
+			game = { translate_string = function(s) return ({ q_text = "Go there.", q_var = "Kill $who" })[s] or s end },
+			pda_taskboard_fetch = { find_fetch_item = function() end },
+			pda_taskboard_utils = {
+				split_legacy_details = function() return subtitle end,
+				clean_title = function(s) return s end,
+				normalize_formatted_text = function(s) return s end,
+			},
+		})
+		return cards.build_task_card({ task_id = "q", npc_id = 1, npc_community = "stalker" },
+			{ task_ini_value = function(_, key) return key == "title" and "T" or ini[key] end }).body
+	end
+	T.eq(body({ descr = "q_text" }), "Go there.")
+	T.eq(body({ descr = "q_text" }, "Name: X"), nil)
+	T.eq(body({ descr = "q_var" }), nil)
+	T.eq(body({ descr = "no_string" }), nil)
+	T.eq(body({ descr = "q_text", descr_functor = "f" }), nil)
+	T.eq(body({}), nil)
+end)
+
 return T.run()

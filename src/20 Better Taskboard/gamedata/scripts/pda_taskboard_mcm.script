@@ -6,7 +6,8 @@ config = {
 	show_reward = true,
 	bounty_variant_count = 3,
 	stash_variant_count = 2,
-	refresh_speed = "normal"
+	refresh_speed = "normal",
+	taskboard_tab = false -- a tab in the bar in place of the icon in Fatal Error's launcher (modxml_pdax_taskboard_tab)
 }
 
 op = {
@@ -26,11 +27,20 @@ op = {
 	}
 }
 
+-- taskboard_tab needs our copy of Fatal Error's launcher (part 80): only that one drops its icon
+function has_our_launcher()
+	return getFS():exist("$game_scripts$", "expand_fe_pda_app_access.script")
+end
+
 function mcm_page()
 	local page = { id = op.id, sh = op.sh, gr = {} }
+	local has_launcher = has_our_launcher()
 	for _, part in ipairs({ op.gr, taskboard_text_fit_mcm.options() }) do
 		for _, item in ipairs(part) do
 			page.gr[#page.gr + 1] = item
+			if item.id == "taskboard_key" and has_launcher then
+				page.gr[#page.gr + 1] = { id = "taskboard_tab", type = "check", val = 1, def = config.taskboard_tab }
+			end
 		end
 	end
 	return page

@@ -10,7 +10,7 @@
 //  Bus lane (3 rows):
 //  [0] = (detail, glow, vignette, debug)
 //  [1] = (roughness, reflection, haze, shade detection)
-//  [2] = (PDA on, Vektor on, Promin on, -)
+//  [2] = (PDA on, Vektor on, Promin on, sunlight)
 //  Row [0].x == 0: the script has not run, the defaults below apply.
 // ---------------------------------------------------------------------
 #if defined(SHADER_BUS) && SHADER_BUS >= 7
@@ -26,6 +26,7 @@
 #define PSS_DEF_ROUGHNESS   0.2
 #define PSS_DEF_REFLECTION  2.0
 #define PSS_DEF_FROST       1.0
+#define PSS_DEF_SUN         0.4     // how much of the sunlight washes out the picture
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
 #define PSS_DEVICE_PDA      0
@@ -36,6 +37,15 @@
 #define PSS_GLASS_WASHOUT   0.6     // how much glare washes out the contrast
 
 static const float PSS_PI  = 3.1415926;
+
+float pss_sun_strength()
+{
+#ifdef PSS_BUS
+	if (bus_pda_screen_shader[0].x > 0.5)
+		return bus_pda_screen_shader[2].w;
+#endif
+	return PSS_DEF_SUN;
+}
 
 float pss_lum(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }
 
@@ -186,7 +196,7 @@ float3 pss_glass(pss_cfg c, float3 N, float3 V, float3 L, float sun_vis, float s
 	float3 env_refl  = env * F * c.refl * 0.4 * with_sky;
 	float3 env_frost = env * c.frost * c.rough * (0.04 + 0.30 * pow(1.0 - ndv, 3.0));
 
-	float3 glass = sun_spec + sun_frost + env_refl + env_frost;
+	float3 glass = (sun_spec + sun_frost) * pss_sun_strength() + env_refl + env_frost;
 	return (1.0 - exp(-glass)) * c.on;     // avoids clipping
 }
 

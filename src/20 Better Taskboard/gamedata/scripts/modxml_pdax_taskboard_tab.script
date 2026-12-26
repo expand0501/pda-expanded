@@ -1,9 +1,19 @@
--- PDA Expanded 3.3.0 by Expand: Better Taskboard, a tab button in the PDA where the game has none
--- GAMMA and Fatal Error have the button (a hidden one for the launcher); plain Anomaly doesn't. It is added after the map
--- tab and the buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
+-- PDA Expanded 3.3.1 by Expand: Better Taskboard, a tab button in the PDA where the game has none
+-- GAMMA has the button, Fatal Error a hidden one for its launcher, plain Anomaly none. It is added after the map tab and the
+-- buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
+-- MCM pda_taskboard/taskboard_tab (off, only with the launcher): the hidden button is replaced by a visible one.
 
 local TAG = "[Taskboard]"
 local TAB_ID = "eptTaskboard"
+-- Fatal Error 1.8 has a file per PDA model
+local FILES = {}
+for _, name in ipairs({ "pda", "pda_zero", "pda_one", "pda_two" }) do
+	FILES["ui\\" .. name .. ".xml"], FILES["ui\\" .. name .. "_16.xml"] = true, true
+end
+local MORE_ROOM = 14 -- free space between the last button and the battery
+
+-- true: our visible button took the place of the launcher's icon (mac_mcm asks)
+moved_from_launcher = false
 
 local BUTTON = '<button x="%s" y="%s" width="%s" height="%s" id="' .. TAB_ID .. '" frame_mode="0">'
 	.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_taskboard</text>'
@@ -30,12 +40,25 @@ local function read_row(xml_obj, buttons)
 	return row[1].id == "eptTasks" and row or nil, step
 end
 
+local function tab_wanted()
+	if not pda_taskboard_mcm.has_our_launcher() then return false end
+	local on = ui_mcm and ui_mcm.get("pdax/pda_taskboard/taskboard_tab")
+	if on == nil then on = pda_taskboard_mcm.config.taskboard_tab end
+	return on
+end
+
 local function add_button(xml_obj)
+	moved_from_launcher = false
 	local tab = xml_obj:query("tab")[1]
 	if not tab then return end
 	local buttons = xml_obj:query("tab > button")
+	local hidden
 	for _, el in ipairs(buttons) do
-		if (xml_obj:getElementAttr(el) or {}).id == TAB_ID then return end
+		local a = xml_obj:getElementAttr(el) or {}
+		if a.id == TAB_ID then
+			if (tonumber(a.width) or 1) > 0 or not tab_wanted() then return end
+			hidden = el
+		end
 	end
 	local row, step = read_row(xml_obj, buttons)
 	if not row then
@@ -43,13 +66,21 @@ local function add_button(xml_obj)
 		return
 	end
 
-	-- The bar keeps its length and the buttons their overlap
+	-- The bar keeps its length (almost: nine captions need every bit of room) and the buttons their overlap
 	local first = row[1]
 	local overlap = first.w - step
-	local new_step = math.floor(step * #row / (#row + 1))
+	local more = #row > 7 and MORE_ROOM or 0
+	local new_step = math.floor((step * #row + more) / (#row + 1))
 	for i, b in ipairs(row) do
 		xml_obj:setElementAttr(b.el, { x = first.x + new_step * (i == 1 and 0 or i), width = new_step + overlap })
 	end
+	if hidden then
+		xml_obj:removeElement(hidden)
+		moved_from_launcher = true
+	end
+	-- a button outside its parent gets no clicks
+	local width, used = tonumber((xml_obj:getElementAttr(tab) or {}).width), first.x + new_step * (#row + 1) + overlap
+	if width and width < used then xml_obj:setElementAttr(tab, { width = used }) end
 	local at
 	for i, el in ipairs(tab.kids) do
 		if el == first.el then at = i + 1 end
@@ -60,7 +91,7 @@ end
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		local name = xml_file_name:lower()
-		if name == [[ui\pda.xml]] or name == [[ui\pda_16.xml]] then
+		if FILES[name] then
 			local ok, err = pcall(add_button, xml_obj)
 			if not ok then printf("! %s %s: no Taskboard button: %s", TAG, xml_file_name, tostring(err)) end
 		end

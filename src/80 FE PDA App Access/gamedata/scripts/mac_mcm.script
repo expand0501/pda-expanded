@@ -2,6 +2,7 @@
 local SINGLETON = nil
 local selected_app = 0
 local advanced_apps_visible
+local taskboard_in_bar -- MCM: the taskboard has a tab of its own, so no icon here
 local grey_almanac
 local tier_limited_apps = { almanac = true, app_rf_tuner = true }
 local tier_limited_tabs = { eptAlmanac = true, eptRfTuner = true }
@@ -159,8 +160,10 @@ end
 
 function get_ui()
     local allowed = expand_fe_pda_app_access.supported_pda()
-    if advanced_apps_visible ~= allowed then
+    local own_tab = modxml_pdax_taskboard_tab ~= nil and modxml_pdax_taskboard_tab.moved_from_launcher
+    if advanced_apps_visible ~= allowed or taskboard_in_bar ~= own_tab then
         advanced_apps_visible = allowed
+        taskboard_in_bar = own_tab
         SINGLETON = nil
         selected_app = 0
     end
@@ -199,7 +202,7 @@ function pda_laucher_tab:InitControls()
     local spacing_y = 80 * icon_size
 
     for app_id, app_data in pairs(PDA_APPS) do
-        if advanced_apps_visible or not tier_limited_apps[app_id] then
+        if (advanced_apps_visible or not tier_limited_apps[app_id]) and not (taskboard_in_bar and app_id == "app_taskboard") then
             local row = math.floor((app_index - 1) / apps_per_row)
             local col = (app_index - 1) % apps_per_row
 

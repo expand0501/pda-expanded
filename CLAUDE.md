@@ -44,16 +44,17 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Contacts (11): `ui_pdax_contacts`, `pdax_contacts`, `pdax_dialog`, `pdax_tasks`; **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit `tools/contacts/phrases.txt`, run `make_lines.py`, never the XML. Suite `pdaxct`. `docs/notes.md`, "Contacts".
 - Active Task Info (13; Expand, 2026-12-26): **MCM** `atue/` (ten switches); installer option, works with or without 10 and 11. `pdax_task_state` (00) is the only rule for the state of a task: `docs/notes.md`, "Active Task Info".
 - Reward hook (`news_manager.relocate_money`, `xr_effects.pmap_compensate_*`: keep those names): `docs/notes.md`, "Kept from CLAUDE.md".
+- 20 (3.3.1): **MCM** `pda_taskboard/taskboard_tab` (off, shown only with part 80): `modxml_pdax_taskboard_tab` makes the hidden button visible, `mac_mcm` (80) drops the icon. A card without details shows the task's `descr`.
 - 20: no "Cancel tasks" section (Expand), also without 10 and 11; its backend is gone since 3.0.1. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
 - 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
   `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
   only matters without it. **MCM** `relations_tab` (on; off = the tab below ours), `relations_numbers`, `relations_auto` (off), `relations_colours`; layout **fixed**. Marks: `tools/make_relations_marks.py`.
-- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`. Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
+- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`; 89 also replaces Fatal Error's glass `pda_screen.ps` (`sunlight`, 0.4). Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
 - 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
 - 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/` (`enabled` = main switch); `docs/notes.md`, "Map Labels".
 - Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
-- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **MCM** `map_icons_style`, `compass_icons_style`; `docs/notes.md`, "Map Icons".
+- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **MCM** `map_icons_style`, `map_icons_size` (100; ×1.15 without a frame), `compass_icons_style`; `docs/notes.md`, "Map Icons".
 - 65: **MCM** `pawsys/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".

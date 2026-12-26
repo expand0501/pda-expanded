@@ -104,4 +104,12 @@ T.test("the location a message names", function()
 	T.eq(env.location_of(nil), nil)
 end)
 
+-- After 3.3.0: a task with only its objective (Cities of Ghosts) had an empty card; a long sentence is cut at a word
+T.test("a sentence that is too tall loses its last words, not all of them", function()
+	local text = draw("\\nThe Final Signal\\n" .. string.rep("word ", 90) .. "end.")
+	T.ok(text:find("^The Final Signal\\n"))
+	T.ok(text:find("word%.%.%.$"))
+	T.ok(#text > 150)
+end)
+
 return T.run()

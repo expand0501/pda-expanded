@@ -1,8 +1,9 @@
--- PDA Expanded 3.3.0 by Expand: small changes to the PDA itself
+-- PDA Expanded 3.3.1 by Expand: small changes to the PDA itself
 -- 1. MCM pdax/hpio/lower_pda_key: lowers a raised 3D PDA. The game's own reload key does it without us; this key is for
 -- setups where a mod (AmmoCheck One Key) owns R and the game's reload action sits on another key.
 -- 2. Relations tab: the button that switches between words and numbers has no caption.
--- 3. faction_rule: which factions the equipped PDA may show on the map (Map Labels, Better Contacts).
+-- 3. While a name is typed in a window of Waypoint and Map Pins, hotkeys of other mods don't answer.
+-- 4. faction_rule: which factions the equipped PDA may show on the map (Map Labels, Better Contacts).
 
 local TAG = "[PDAX]"
 local PDA_SLOTS = { [8] = true, [14] = true } -- PDA_SLOT, and the slot of the 3D PDA items
@@ -68,6 +69,24 @@ function is_typing()
 	return Check_UI("UIPinSettingsWnd") or Check_UI("UIWPSettings")
 end
 
+-- KEYS_UNLOCK (Register_UI) already silences on_key_press then, but not on_before_key_press and its hold: a letter opened
+-- other mods' windows. No callback comes earlier, and flags.ret_value = false would also keep the letter from the text field, so
+-- the function that sends the callback is wrapped. false = the engine goes on and gives the key to the window. Releases pass, or a
+-- modifier held while the window opened would stay "down" in MCM. Quick save and load keep their way.
+local function quiet_while_typing(name)
+	local original = level_input[name]
+	if type(original) ~= "function" then
+		printf("! %s level_input.%s not found, hotkeys of other mods answer while a pin is named", TAG, name)
+		return
+	end
+	level_input[name] = function(dik, bind, ...)
+		if is_typing() and bind ~= key_bindings.kQUICK_SAVE and bind ~= key_bindings.kQUICK_LOAD then
+			return false
+		end
+		return original(dik, bind, ...)
+	end
+end
+
 -- The key is not eaten: other windows above the PDA need it too
 local function on_before_key_press(key)
 	if key ~= hpio_mcm.get("lower_pda_key") or not raised_pda() or is_typing() then
@@ -121,5 +140,7 @@ end
 
 function on_game_start()
 	patch_relations()
+	quiet_while_typing("on_key_press")
+	quiet_while_typing("on_key_hold")
 	RegisterScriptCallback("on_before_key_press", on_before_key_press)
 end

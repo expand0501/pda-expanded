@@ -151,8 +151,8 @@ T.test("defaults and option counts of the sorted pages", function()
 			counts[page] = (counts[page] or 0) + 1
 		end
 	end
-	T.eq(counts.pda_taskboard, 13)
-	T.eq(counts.pdax_map_labels, 15)
+	T.eq(counts.pda_taskboard, 14)
+	T.eq(counts.pdax_map_labels, 16)
 	T.eq(counts.hpio, 6)
 	T.eq(counts.pdax_messages, 7)
 	T.eq(counts.pdax_pictures, 10)
@@ -173,7 +173,7 @@ T.test("every setting of the taskboard is read by it, the verbose log comes from
 	T.eq(board.config.debug_mode, true)
 	for path, item in pairs(page) do
 		local key = path:match("^pdax/pda_taskboard/([^/]+)$")
-		if key and item.val and not key:find("^text_fit") then
+		if key and item.val and not key:find("^text_fit") and key ~= "taskboard_tab" then -- modxml_pdax_taskboard_tab reads that one
 			T.eq(board.config[key] ~= nil, true, key)
 		end
 	end

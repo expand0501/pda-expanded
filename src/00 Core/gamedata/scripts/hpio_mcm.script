@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.0 by Expand: MCM entry and settings
+-- PDA Expanded 3.3.1 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -14,6 +14,7 @@ local defaults = {
 	map_zoom = 15,
 	map_task_title = "title",
 	map_icons_style = "coloured",
+	map_icons_size = 100,
 	compass_icons_style = "coloured",
 	relations_tab = true,
 	relations_numbers = false,
@@ -38,7 +39,7 @@ local defaults = {
 -- Options that are not on the page General ("hpio"): option -> page. Up to 3.0.8 all of them were on it.
 local PAGE_OF = {}
 for page, keys in pairs({
-	pdax_map_labels = { "map_task_title", "map_zoom_on", "map_zoom", "map_icons_style", "compass_icons_style" },
+	pdax_map_labels = { "map_task_title", "map_zoom_on", "map_zoom", "map_icons_style", "map_icons_size", "compass_icons_style" },
 	pdax_messages = { "portrait_scale", "message_font_size", "message_header_above", "message_header_brightness",
 		"hide_disassembly_messages", "ude_overhear", "senders_nearby_only" },
 	pdax_pictures = { "quest_pictures", "offline_portraits", "npc_portraits", "crosshair", "crosshair_opacity", "frames",
@@ -136,6 +137,7 @@ local function map_page()
 	end
 	if modxml_zzz_pdax_map_icons then
 		add(icon_styles("map_icons_style"))
+		add(track("map_icons_size", 50, 200, 5))
 		add(icon_styles("compass_icons_style"))
 	end
 	if pdax_map_labels_mcm then
@@ -238,6 +240,7 @@ local function adopt(group, old_path)
 end
 
 function on_mcm_load()
+	pdax_tooltips.watch_menu()
 	local root = { id = "pdax", gr = {} }
 	for _, build in ipairs(PAGES) do
 		root.gr[#root.gr + 1] = build() or nil

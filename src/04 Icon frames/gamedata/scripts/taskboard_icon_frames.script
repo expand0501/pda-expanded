@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.0 by Expand: icon frames
+-- PDA Expanded 3.3.1 by Expand: icon frames
 -- Draws a thin frame with a bevelled bottom-right corner around the giver portrait and the task picture of every
 -- task card of "PDA Taskboard Redesign", and around the icon of every HUD PDA notification (there MCM can choose a plain one)
 -- (callback on_news_received). The taskboard part wraps pda_taskboard_tab:DrawTaskList and
@@ -284,6 +284,21 @@ local function frame_my_task(row)
 	add_frame(row, row.task_icon, "task", PAD, corner, line)
 end
 
+-- Active task above the map (pda_map_tasks_active): a plain frame, the picture is too small for the cut corner. Sync runs
+-- whenever the map is shown.
+local function frame_active_task(active)
+	local icon = active.icon
+	local on = hpio_mcm and hpio_mcm.get("frames")
+	if on and not active.hpio_frame then
+		load_xml()
+		active.hpio_frame = add_rect(icon, 0, 0, icon:GetWidth(), icon:GetHeight(), line_color())
+	end
+	for _, s in ipairs(active.hpio_frame or {}) do
+		s:Show(on)
+		s:SetTextureColor(line_color())
+	end
+end
+
 -- Wraps cls[method]: the original first with all arguments, all its results returned, then ours (after(self, first argument)).
 local function wrap(cls, method, after)
 	local orig = cls[method]
@@ -352,6 +367,8 @@ local function install()
 	local mt = ui_pda_map_tasks
 	if type(mt) == "table" and mt.pda_map_tasks_row then
 		wrap(mt.pda_map_tasks_row, "Fill", frame_my_task)
+		-- not in the standalone PDA My Tasks2
+		if mt.pda_map_tasks_active then wrap(mt.pda_map_tasks_active, "Sync", frame_active_task) end
 	else
 		log("PDA My Tasks not found, My Tasks frames off")
 	end

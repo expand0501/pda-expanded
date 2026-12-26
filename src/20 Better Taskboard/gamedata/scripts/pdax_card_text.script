@@ -181,9 +181,16 @@ function set(row, card, text)
 		if small then wnd:SetFont(small) end
 		if not join_until_fits() then
 			while not fits() and #lines > 1 do
-				remove(lines)
 				local last = lines[#lines]
-				last[#last] = { last[#last][1], gsub(last[#last][2], "%.%.%.$", "") .. "..." }
+				local shorter = #last == 1 and match(last[1][2], "^(.*%S)%s+%S+$")
+				if shorter then
+					-- a sentence loses its last word
+					last[1] = { last[1][1], gsub(shorter, "[%.,;:]+$", "") .. "..." }
+				else
+					remove(lines)
+					last = lines[#lines]
+					last[#last] = { last[#last][1], gsub(last[#last][2], "%.%.%.$", "") .. "..." }
+				end
 			end
 		end
 	end

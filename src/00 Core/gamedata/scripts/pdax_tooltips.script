@@ -1,0 +1,46 @@
+-- PDA Expanded 3.3.1 by Expand: tooltips of MCM (utils_ui.UIHint) stand above the mouse cursor instead of under it
+-- The game puts the corner of the box at the tip of the arrow, so the arrow covers the first words. The place is set by the
+-- function itself on every frame, no layout file or callback reaches it: Update is wrapped.
+
+local SCREEN_HEIGHT = 768
+local PDA_TOP = 39						-- upper edge of the PDA's screen (cursor box in the engine's UIPdaWnd.cpp)
+local ARROW = 26						-- height of the game's own arrow
+local FILE = "plugins\\pdax_cursor.ltx"	-- part 63 (tools/cursor/build_cursor.py): height of the chosen cursor
+
+local installed = false
+
+local function arrow_height()
+	if not getFS():exist("$game_config$", FILE) then return ARROW end
+	return ini_file(FILE):r_float_ex("cursor", "size") or ARROW
+end
+
+local function top_edge()
+	local pda = db.actor and ActorMenu.get_pda_menu()
+	return pda and pda:IsShown() and PDA_TOP or 0
+end
+
+local function install()
+	if installed then return end
+	installed = true
+	local hint = utils_ui.UIHint
+	local update, arrow = hint.Update, arrow_height()
+	hint.Update = function(self, txt)
+		update(self, txt)
+		if not (txt and txt == self.txt) then return end
+		local box, tip = self.dialog, GetCursorPosition().y
+		local height = box:GetHeight()
+		local y = tip - height
+		-- no room above: below the arrow, but never outside the screen
+		if y < top_edge() then y = math.max(math.min(tip + arrow, SCREEN_HEIGHT - height), 0) end
+		box:SetWndPos(vector2():set(box:GetWndPos().x, y))
+	end
+end
+
+-- MCM is also open in the main menu, before any on_game_start. Called by hpio_mcm; the menu sends its callback after that.
+function watch_menu()
+	RegisterScriptCallback("main_menu_on_init", install)
+end
+
+function on_game_start()
+	install()
+end

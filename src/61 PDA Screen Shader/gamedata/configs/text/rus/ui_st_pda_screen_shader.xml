@@ -57,6 +57,12 @@
 	<string id="ui_mcm_pda_screen_shader_glass_title">
 		<text>Стекло экрана</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_sunlight">
+		<text>Солнечный свет на экране</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_sunlight_desc">
+		<text>Насколько прямое солнце засвечивает картинку. С Fatal Error также яркая пыль на стекле, даже если эффект выключен. 1 = полная сила, 0 = почти нет.</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_roughness">
 		<text>Шероховатость стекла</text>
 	</string>

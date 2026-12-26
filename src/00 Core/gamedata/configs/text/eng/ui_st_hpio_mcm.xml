@@ -243,6 +243,12 @@
 	<string id="ui_mcm_hpio_map_icons_style_desc">
 		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = one colour per role, in a frame or only the symbol. Pale and White = only the symbol. Symbols without a frame have a soft shadow. Game's own = the markers of the game or of another mod.</text>
 	</string>
+	<string id="ui_mcm_hpio_map_icons_size">
+		<text>Size of these icons, % (game restart required)</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_size_desc">
+		<text>Size of the markers above on the PDA map and minimap; 100 = the size of the game's markers. Symbols without a frame are 15% bigger than framed ones at the same value. No effect with Game's own.</text>
+	</string>
 	<string id="ui_mcm_hpio_compass_icons_style">
 		<text>Icons on the compass</text>
 	</string>

@@ -25,13 +25,13 @@ T.test("defaults and saved values reach the shader", function()
 	callbacks.actor_on_first_update()
 	T.eq(sent[1][1][1], 400)
 	T.eq(sent[1][1][3], 1)
-	T.eq(table.concat(sent[1][3], ","), "1,1,1,0")
+	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.4")
 	store.use_pda = false
 	callbacks.on_option_change()
-	T.eq(table.concat(sent[2][3], ","), "0,1,1,0")
+	T.eq(table.concat(sent[2][3], ","), "0,1,1,0.4")
 	store.use_pda, store.enabled = nil, false
 	callbacks.on_option_change()
-	T.eq(table.concat(sent[3][3], ","), "0,0,0,0")
+	T.eq(table.concat(sent[3][3], ","), "0,0,0,0.4")
 end)
 
 T.test("a registered device follows its own switch", function()
@@ -39,7 +39,7 @@ T.test("a registered device follows its own switch", function()
 	T.eq(env.register_device("vektor"), true)
 	T.eq(env.register_device("toaster"), false)
 	callbacks.actor_on_first_update()
-	T.eq(table.concat(sent[1][3], ","), "1,0,1,0")
+	T.eq(table.concat(sent[1][3], ","), "1,0,1,0.4")
 end)
 
 T.test("no Shader Bus or a taken lane: one log line, no error", function()
@@ -58,7 +58,7 @@ T.test("the shader's own defaults are the MCM ones", function()
 	file:close()
 	local defaults = setup({}).defaults
 	for name, key in pairs({ LINES = "lines", GLOW = "glow", VIGNETTE = "vignette",
-		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", OCCLUSION = "occlusion" }) do
+		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", SUN = "sunlight", OCCLUSION = "occlusion" }) do
 		T.eq(tonumber(text:match("#define PSS_DEF_" .. name .. "%s+([%d%.]+)")), defaults[key], name)
 	end
 end)

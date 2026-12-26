@@ -130,6 +130,7 @@ end)
 T.test("a pin made or changed while pins are hidden stays hidden, and shows with the others later", function()
 	for _, shown in ipairs({ false, true }) do
 		local paw, spots = with_waypoint()
+		paw.get_mapspot_static = function() return { GetWidth = function() return 15 end } end
 		paw.show_pins = shown
 		paw.init_new_pin = function(id) paw.pins[id] = { id = id, name = "", text = "", icon = "a" } end
 		local function edit(new, icon)

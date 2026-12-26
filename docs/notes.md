@@ -152,6 +152,10 @@ leftover standalone mod is overridden.
 
 ## Waypoint and Map Pins
 
+- Typing (3.3.1): `pdax_pda` wraps `level_input.on_key_press` and `on_key_hold`; while `is_typing()` no `on_before_key_press` is sent. Example of what it stops:
+  GAMMA Overhaul for Attachable Tacticoolness, "Attachment view: Close other menus first". `on_key_press` is already silenced by `KEYS_UNLOCK`.
+- The name label uses text windows: a static ignores font and alignment of its node.
+
 - 65 (from `paw-lite`, 2.1.0): **MCM** `pawsys/` (up to 3.1.0 `pawsys/pawgen/`); file names, MCM id and save keys are Catspaw's. Removed on purpose:
   HUD markers, hotkeys, cartography, ping, autotag. Related: 329 Fair Fast Travel, 413 Milspec PDA, UI Rework (patches
   both windows by control name: keep the hidden `check_*` controls), 287 Massive Text Overhaul. Reviews: `docs/reviews/`.
@@ -296,7 +300,15 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
 
+### Dirt and sunlight (3.3.1)
+
+- Fatal Error's glass (`pda_screen.ps`, the same file in 1.7.9.6 and 1.8) draws white dust and a lens over the picture, at full strength in bright scenes: that is the haze
+  (read from the code, not measured in game). Part 89 has a copy that limits both with `pss_sun_strength()` (Shader Bus row 2 w, **MCM** `pda_screen_shader/sunlight`, 0.4) and
+  caps the blot at UV (0.4375, 0.775). Compare the copy when Fatal Error changes the shader.
+
 ## Map Icons
+
+- **MCM** `pdax_map_labels/map_icons_size` 50-200 (100), map and minimap, read once per game start; ×1.15 without a frame is **fixed**.
 
 - Styles since 3.1.0 (Expand, 2026-12-26): **MCM** `pdax_map_labels/map_icons_style` (map and minimap, game restart) and `compass_icons_style` (D.O.G.M.A
   parses its list at every load), each coloured (framed) / plain (same colours, no frame; 3.1.1) / pale / white / game (coloured); the switch `hpio/map_icons` off becomes "game" for both. Plain, pale and white are symbols without a square:
@@ -401,8 +413,10 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 ## Pocket PC screen (102, 3.0.3)
 
 - Fatal Error's `dev_pda_0_hud.ogf` shows the 16:9 PDA picture with an aspect of 1.52, its other PDAs with 1.77 (measured from size and UV of the screen quad). Seen as a
-  map circle 17% too tall. The tool lowers the screen and adds two metal bars in the frame; case, hands and animations unchanged. Ncenka is too busy to change it (Expand, 2026-12-26).
+  map circle 17% too tall. The tool lowers the screen and closes the gaps with two flat plates; case, hands and animations unchanged. Ncenka is too busy to change it (Expand, 2026-12-26).
 - Built from 1.8 hotfix 2 (same screen in hotfix 1; 1.7.9.6 not compared). Build it again when Fatal Error changes the model.
+- 3.3.1: the glass is scaled with the display's factor, not by its own texture (that halved it: a grey rectangle in the middle). The plates use clean metal of the case texture;
+  the old bars showed the mirrored logo of the bump map. They reach from the flat front of the case over its chipped edge to the screen.
 
 ## Distance to a task (20, `pdax_travel_distance.script`, 2026-12-23)
 
@@ -458,6 +472,8 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - Frames: 64x64 uncompressed DDS, 36, 19 fps, the sign turns 10 degrees per frame.
 - Credits: Kanon Team, Lord-Infernis, Mad55 (ModDB lists the addon as Public Domain, the uploader's label).
 - Must win over other cursor mods (`cursor_kanon_team_more_variants arrow`).
+- MCM tooltips (00, `pdax_tooltips`, 3.3.1): `utils_ui.UIHint` puts its box at the tip of the arrow (text from 15, 20 on: 26 barely touches it, 32 and 40 cover letters); we move it above (Expand, 2026-12-27). No room above (in the PDA: y under 39): below, by the size in `configs/plugins/pdax_cursor.ltx`
+  of the installed cursor, 26 without part 63. **Fixed**, no MCM. Every `UIHint` box is moved, item cards and the engine's own hints are not.
 
 ## UDE (00, `pdax_ude_perf.script`, 3.0.0)
 

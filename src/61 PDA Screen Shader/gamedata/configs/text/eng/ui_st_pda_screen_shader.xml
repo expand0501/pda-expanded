@@ -57,6 +57,12 @@
 	<string id="ui_mcm_pda_screen_shader_glass_title">
 		<text>Screen glass</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_sunlight">
+		<text>Sunlight on the screen</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_sunlight_desc">
+		<text>How much direct sun washes out the picture. With Fatal Error also the bright dust on the glass, even when the effect is off. 1 = full strength, 0 = hardly any.</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_roughness">
 		<text>Glass roughness</text>
 	</string>

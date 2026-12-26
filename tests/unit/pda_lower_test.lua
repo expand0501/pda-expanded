@@ -5,12 +5,15 @@ local RELOAD = 11
 
 local function setup(o)
 	local w = { callbacks = {}, pressed = {}, events = {}, quit = false }
-	local input = { on_key_press = function() return false end }
-	w.input, w.original = input, input.on_key_press
+	local input = {}
+	for _, name in ipairs({ "on_key_press", "on_key_hold", "on_key_release" }) do
+		input[name] = function(key) w.sent = name .. key return o.handled or false end
+	end
+	w.input = input
 	local menu = { on = true, IsShown = function() return true end, IsEnabled = function(self) return self.on end }
 	T.load_script("../../00 Core/gamedata/scripts/pdax_pda", {
 		hpio_mcm = { get = function(k) if k == "lower_pda_key_alone" then return o.alone ~= false end return o.key or R end },
-		key_bindings = { kWPN_RELOAD = RELOAD, kWPN_FUNC = 12 },
+		key_bindings = { kWPN_RELOAD = RELOAD, kWPN_FUNC = 12, kQUICK_SAVE = 13, kQUICK_LOAD = 14 },
 		get_console_cmd = function() return true end,
 		exec_console_cmd = function() end,
 		bind_to_dik = function() return o.reload_key or F10 end,
@@ -31,6 +34,7 @@ local function setup(o)
 				menu.on = false
 			end, release_action = function() if o.release_fails then error("release") end end },
 	}).on_game_start()
+	w.original = input.on_key_press
 	w.menu = menu
 	w.key = function(key)
 		local flags = { ret_value = true }
@@ -94,6 +98,24 @@ T.test("a letter typed into the pin or waypoint window does not lower the PDA", 
 	T.eq(setup({ window = "UIPinSettingsWnd" }).key(R), 0)
 	T.eq(setup({ window = "UIWPSettings" }).key(R), 0)
 	T.eq(setup({ window = "UIInventory" }).key(R), 1)
+end)
+
+-- After 3.3.0: typing a pin's name opened windows of mods that listen to on_before_key_press
+T.test("while a pin is named other mods don't get the letters, the window does", function()
+	local w = setup({ window = "UIPinSettingsWnd" })
+	T.eq(w.input.on_key_press(35, 0, false), false)
+	T.eq(w.input.on_key_hold(35, 0, false), false)
+	T.eq(w.sent, nil)
+	w.input.on_key_release(56, 0, false)
+	T.eq(w.sent, "on_key_release56")
+	w.input.on_key_press(63, 13, false)
+	T.eq(w.sent, "on_key_press63")
+end)
+
+T.test("without such a window the keys go their usual way", function()
+	local w = setup({ handled = true })
+	T.eq(w.input.on_key_press(35, 0, false), true)
+	T.eq(w.sent, "on_key_press35")
 end)
 
 return T.run()

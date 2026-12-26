@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "3.3.0"
+script_version          = "3.3.1"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -528,21 +528,17 @@ local function init_mapspot_label_wnd(text,anchor)
     if not (using_modded_exes and anchor and text and text ~= "") then return end
     local xml       = CScriptXmlInit()
     xml:ParseFile("paw_ui_elements.xml")
-    local w         = clamp(#text * 7, 20, 260)
+    local w         = clamp(#text * 11, 40, 400)
     local cap       = {}
     cap.box         = xml:InitStatic("paw_pin_label",anchor)
-    cap.box:SetWndSize(vector2():set(w,16))
-    cap.box:SetWndPos(vector2():set(10 - w / 2,-16))
-    cap.text_sh     = xml:InitStatic("paw_pin_label:text_sh",cap.box)
-    cap.text_sh:SetWndSize(vector2():set(w,16))
-    cap.text_sh:TextControl():SetFont(GetFontSmall())
-    cap.text_sh:TextControl():SetText(text)
-    cap.text_sh:TextControl():SetTextColor(GetARGB(220,0,0,0))
-    cap.text        = xml:InitStatic("paw_pin_label:text",cap.box)
-    cap.text:SetWndSize(vector2():set(w,16))
-    cap.text:TextControl():SetFont(GetFontSmall())
-    cap.text:TextControl():SetText(text)
-    cap.text:TextControl():SetTextColor(GetARGB(220,220,220,220))
+    cap.box:SetWndSize(vector2():set(w,18))
+    -- the engine narrows the spot on wide screens and scales it by up to 1.2 with the map: its width now, not the one in the XML
+    cap.box:SetWndPos(vector2():set(anchor:GetWidth() / 2 - w / 2,-18))
+    for _,name in ipairs({"text_sh","text"}) do
+        cap[name]   = xml:InitTextWnd("paw_pin_label:"..name,cap.box)
+        cap[name]:SetWndSize(vector2():set(w,18))
+        cap[name]:SetText(text)
+    end
     return cap
 end
 

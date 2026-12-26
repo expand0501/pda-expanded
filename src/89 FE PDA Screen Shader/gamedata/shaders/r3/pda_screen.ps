@@ -1,0 +1,56 @@
+// PDA Expanded: the glass over the screen of Fatal Error's PDAs (dust, scratches, cracks). Fatal Error's pda_screen.ps with two changes:
+// - MCM "Sunlight on the screen" (pss_common.h): dust and glass are drawn white over the picture, in the sun they hid half of it
+// - the one large blot of dust at the upper edge is as faint as the dust around it
+
+#include "common.h"
+#include "pss_common.h"
+
+#define DUST_SHADE		0.35	// dust up to this brightness (shade, night) keeps Fatal Error's look
+#define BLOT_ALPHA		0.36	// dust around the blot
+#define BLOT_CENTRE		float2(0.4375, 0.775)	// place of the blot in item_pda_glass*.dds
+#define BLOT_HALF		float2(0.0725, 0.055)
+
+struct vf
+{
+	float4 hpos	: SV_Position;
+	float2 tc0	: TEXCOORD0;
+	float3 T	: TEXCOORD1;
+	float3 B	: TEXCOORD2;
+	float3 N	: TEXCOORD3;
+	float3 P	: TEXCOORD4;
+};
+
+float current_lum()
+{
+	float lum_min = 0.50;
+	float lum_max = 3;
+	float lum = s_tonemap.Load(int3(0, 0, 0)).x;
+	return clamp(1 - (lum - lum_min) / (lum_max - lum_min), 0, 1);
+}
+
+float4 rgba_blend(float4 b, float4 a)
+{
+	float na = a.a + b.a * (1 - a.a);
+	float3 nc = na > 0 ? (a.rgb * a.a + b.rgb * b.a * (1 - a.a)) / na : float3(0, 0, 0);
+	return float4(nc, na);
+}
+
+float4 main(vf I) : SV_Target
+{
+	float sun = pss_sun_strength();
+	float4 glass = s_base.Sample(smp_rtlinear, I.tc0);
+
+	// white dust only: cracks of a damaged screen are darker and stay
+	float2 from_blot = abs(I.tc0 - BLOT_CENTRE) / BLOT_HALF;
+	if (max(from_blot.x, from_blot.y) < 1.0 && glass.g > 0.98)
+		glass.a = min(glass.a, BLOT_ALPHA);
+
+	float3 light = 2 * calc_model_lq_lighting(I.N);
+	float bright = max(pss_lum(light), 0.001);
+	float over = max(bright - DUST_SHADE, 0.0);
+	float limited = min(bright, DUST_SHADE) + (1.0 - DUST_SHADE) * (1.0 - exp(-over)) * sun;
+
+	float4 lens = float4(glass.rgb, glass.a * current_lum() * sun);
+	float4 dirt = float4(glass.rgb * light * (limited / bright), glass.a);
+	return rgba_blend(lens, dirt);
+}

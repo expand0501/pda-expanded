@@ -3,12 +3,13 @@ local T = require("harness")
 
 local PART = "../../64 Map Icons/gamedata/"
 
-local function load(style, compass_style)
+local function load(style, compass_style, size)
 	local callback
 	local env = T.load_script(PART .. "scripts/modxml_zzz_pdax_map_icons", {
 		RegisterScriptCallback = function(_, f) callback = f end,
 		hpio_mcm = { get = function(key)
-			return ({ map_icons_style = style or "coloured", compass_icons_style = compass_style or style or "coloured" })[key]
+			return ({ map_icons_style = style or "coloured", compass_icons_style = compass_style or style or "coloured",
+				map_icons_size = size or 100 })[key]
 		end },
 	})
 	env.on_xml_read()
@@ -17,12 +18,14 @@ end
 
 -- runs the callback on a file where the spots in `missing` don't exist; returns query -> new texture
 local function read(callback, file, missing)
-	local set, n = {}, 0
+	local set, n, sizes = {}, 0, {}
 	callback(file, {
 		query = function(_, q) return missing and q:find(missing, 1, true) and {} or { { q = q } } end,
 		setText = function(_, el, text) set[el.q] = text; n = n + 1 end,
+		getElementAttr = function() return { width = "20", height = "10" } end,
+		setElementAttr = function(_, el, a) sizes[el.q] = a.width .. "x" .. a.height end,
 	})
-	return set, n
+	return set, n, sizes
 end
 
 local function ids()
@@ -105,6 +108,18 @@ end)
 
 T.test("texture descriptions of a compass are left alone", function()
 	load()([[ui\textures_descr\ui_dogma_gui_compass_markers.xml]], { query = function() error("queried") end })
+end)
+
+T.test("size: the slider for all, 15% more without a frame", function()
+	local function size(style, percent)
+		local _, _, sizes = read(load(style, nil, percent), [[ui\map_spots_16.xml]])
+		T.eq(sizes["ui_pda2_scout_location_mini_spot"], sizes["ui_pda2_scout_location_spot"])
+		return sizes["ui_pda2_scout_location_spot"]
+	end
+	T.eq(size("coloured", 100), "20x10")
+	T.eq(size("plain", 100), "23x11.5")
+	T.eq(size("coloured", 150), "30x15")
+	T.eq(size("game", 150), nil)
 end)
 
 return T.run()

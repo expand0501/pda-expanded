@@ -67,6 +67,12 @@ def write_set(folder, frames, size):
         f.write('%d\n' % FPS)
         f.writelines('ui\\ui_ani_cursor_%02d\n' % (n + 1) for n in range(FRAMES))
 
+    # read by pdax_tooltips (00): how far below the tip a tooltip has to stand
+    conf = os.path.join(folder, 'gamedata', 'configs', 'plugins')
+    os.makedirs(conf, exist_ok=True)
+    with open(os.path.join(conf, 'pdax_cursor.ltx'), 'w', newline='\r\n') as f:
+        f.write('[cursor]\nsize = %d\n' % size)
+
 
 for mid, metal in METALS.items():
     for cid, color in COLORS.items():

@@ -10,6 +10,12 @@
 	<string id="ui_mcm_pda_taskboard_scanning_range">
 		<text>Scanning range, m</text>
 	</string>
+	<string id="ui_mcm_pda_taskboard_taskboard_tab">
+		<text>Taskboard as a tab of its own</text>
+	</string>
+	<string id="ui_mcm_pda_taskboard_taskboard_tab_desc">
+		<text>On: Taskboard is a tab in the PDA's top bar, after Area map, and its icon leaves the launcher. The tabs get a little narrower. Applies after loading a save.</text>
+	</string>
 	<string id="ui_mcm_pda_taskboard_taskboard_key">
 		<text>Taskboard PDA shortcut</text>
 	</string>

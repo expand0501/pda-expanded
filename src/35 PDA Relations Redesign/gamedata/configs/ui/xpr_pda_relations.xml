@@ -20,6 +20,9 @@
 	<mark x="0" y="0" width="16" height="16" stretch="1">
 		<texture>ui_xpr_rel_cross</texture>
 	</mark>
+	<same x="0" y="0" width="16" height="16" stretch="1">
+		<texture>ui_xpr_rel_same</texture>
+	</same>
 	<fill x="0" y="0" width="16" height="16" stretch="1">
 		<texture>ui_xpr_rel_fill</texture>
 	</fill>

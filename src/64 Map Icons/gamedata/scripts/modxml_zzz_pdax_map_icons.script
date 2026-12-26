@@ -1,8 +1,9 @@
 -- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
--- barmen and leaders beside them, on the PDA map and the minimap. Changes only the texture of the game's spots.
+-- barmen and leaders beside them, on the PDA map and the minimap. Changes the texture and the size of the game's spots.
 -- MCM, page Map: map_icons_style and compass_icons_style ("coloured" = framed, "plain" = the same
 -- colours without a frame, "pale", "white"; "game" = the game's own pictures). The
 -- engine reads the spots once, at the first level it loads: a change needs a game restart; D.O.G.M.A reads its list at every load.
+-- MCM map_icons_size: percent of the game's size; symbols without a frame are 15% bigger on top of that.
 -- Symbols without a frame have a shadow, on the compass a slighter one (D.O.G.M.A adds its own, very thin).
 -- Compass mods with their own list of the game's pictures (D.O.G.M.A) get ours too.
 -- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
@@ -35,6 +36,8 @@ local COMPASS = {
 local MAP_STYLE = { coloured = "", plain = "_plain", pale = "_pale", white = "_white" }
 local COMPASS_STYLE = { coloured = "_small", plain = "_plain_compass", pale = "_pale_compass", white = "_white_compass" }
 
+local PLAIN_SCALE = 1.15
+
 local function set_compass(xml_obj, style)
 	for _, el in ipairs(xml_obj:query("texture") or {}) do
 		local name = xml_obj:getText(el)
@@ -45,10 +48,16 @@ local function set_compass(xml_obj, style)
 	end
 end
 
-local function set_texture(xml_obj, spot, texture)
+local function set_spot(xml_obj, spot, texture, scale)
 	local el = xml_obj:query(spot .. " > texture")[1]
-	if el then
-		xml_obj:setText(el, texture)
+	if not el then return end
+	xml_obj:setText(el, texture)
+	-- the spots are centred on their place (alignment "c"), so only the size changes
+	local node = xml_obj:query(spot)[1]
+	local size = node and xml_obj:getElementAttr(node)
+	local w, h = tonumber(size and size.width), tonumber(size and size.height)
+	if w and h then
+		xml_obj:setElementAttr(node, { width = w * scale, height = h * scale })
 	end
 end
 
@@ -64,9 +73,10 @@ function on_xml_read()
 		if not file:find("^ui\\map_spots_?%d*%.xml$") then return end
 		local style = MAP_STYLE[hpio_mcm.get("map_icons_style")]
 		if not style then return end
+		local scale = hpio_mcm.get("map_icons_size") / 100 * (style == MAP_STYLE.coloured and 1 or PLAIN_SCALE)
 		for spot, icon in pairs(ICONS) do
-			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon .. style)
-			set_texture(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. style .. "_small")
+			set_spot(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon .. style, scale)
+			set_spot(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. style .. "_small", scale)
 		end
 	end)
 end

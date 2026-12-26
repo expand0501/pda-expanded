@@ -5,6 +5,12 @@
 
 local TAB_ID = "eptRfTuner"
 
+-- Fatal Error 1.8 has a file per PDA model
+local FILES = {}
+for _, name in ipairs({ "pda", "pda_zero", "pda_one", "pda_two" }) do
+	FILES["ui\\" .. name .. ".xml"], FILES["ui\\" .. name .. "_16.xml"] = true, true
+end
+
 local function hidden_button()
 	return '<button x="1000" y="0" width="0" height="0" id="' .. TAB_ID .. '" frame_mode="0">'
 		.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_rf_tuner</text>'
@@ -30,7 +36,7 @@ end
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		local name = xml_file_name:lower()
-		if name == [[ui\pda.xml]] or name == [[ui\pda_16.xml]] then
+		if FILES[name] then
 			if getFS():exist("$game_scripts$", "mac_mcm.script") then
 				add_tab_button(xml_file_name, xml_obj)
 			end

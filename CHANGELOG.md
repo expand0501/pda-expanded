@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.3.1
+
+Not tested in game.
+
+- MCM and PDA: tooltips stand above the mouse cursor, which covered their first letters (most with the 32 and 40 cursors). Without room above they stand below it.
+- Fatal Error, HP iPAQ h1930: the metal above and below the screen is even and clean, and the grey rectangle in the middle of the screen is gone. Both were faults of this mod since 3.0.3.
+- Fatal Error: the stain on the screen between the Contacts and Encyclopedia tabs is gone, and direct sunlight washes the picture out less. MCM, PDA Screen Shader: new slider for the sunlight.
+- Relations: the cell of a faction with itself has a thin diagonal line instead of being empty.
+- Map: the picture of the active task has a frame. MCM, Map: a slider for the size of the map icons (game restart); icons without a frame are 15% bigger than before.
+- Map pins: the name above a pin is larger and centred on it. Typing in the pin or waypoint window no longer triggers hotkeys of other mods.
+- Taskboard: tasks that give no details beforehand, such as "The Final Signal" of Cities of Ghosts, show their objective on the card. A text that is too long is cut at a word.
+- MCM, Better Taskboard: "Taskboard as a tab of its own" (off, only with "Fatal Error: Yes" in the installer) moves the taskboard from the launcher to the top bar of the PDA.
+- Fatal Error 1.8: the RF tuner's tab is also added on the PDA models that have a screen layout of their own.
+
 ## 3.3.0
 
 Not tested in game.

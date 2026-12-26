@@ -4,8 +4,9 @@ python -B tools/fatal-error/pocket_pc_screen.py <Fatal Error mod folder>
 writes dev_pda_0_hud.ogf into src/102 FE Pocket PC Screen.
 
 Fatal Error's model shows the PDA picture on a screen that is 1.52 wide for a 1.78 picture: everything looks 17% too tall.
-Its other PDAs have 1.78. Here the screen gets lower, and two bars of the same metal fill the frame above and below it. The
-case, the hands and the animations stay as they are. The model lies on its side: x = height of the screen, z = width."""
+Its other PDAs have 1.78. Here the screen and the glass over it get lower, and two plates of the same metal lie on the frame above
+and below them, up to the screen as on the h1945. They cover the worn edge of the old opening. The case, the hands and the
+animations stay as they are. The model lies on its side: x = height of the screen, z = width."""
 import os, struct, sys
 import numpy as np
 
@@ -13,10 +14,13 @@ MODEL = 'gamedata/meshes/dynamics/devices/dev_pda/dev_pda_0_hud.ogf'
 ASPECT = 16 / 9             # of the whole PDA picture
 HOLE_X = (-.0409, .0427)    # the opening in the case, metres
 HOLE_Z = (-.0489, .0581)
-BAR_TOP = .0188             # between the case (.0193) and the screen (.0180): a small step
-BAR_LOW = .0170
-TUCK = .0004                # how far the bars reach under the case
-METAL = (1330, 1745, 180)   # clean metal in dar_pda_0.dds: texel columns from, to, first row
+PLATE_X = (-.0426, .0444)   # outer edge of the plates: inside the flat front of the case, past the chipped edge of the opening
+PLATE_TOP = .0194           # .1 mm over the front of the case (.0193)
+PLATE_LOW = .0170           # below the screen (.0180)
+TUCK = .0004                # how far the plates reach over the case at their ends
+METAL = ((1310, 1712, 408), (1675, 1285, 126))    # clean metal in dar_pda_0.dds for the lower and the upper plate: texel column where
+                            # the mirrored rest joins (plain there), last column, first row. Rows 219-380 have a Windows logo in the bump map
+LOGO = (215, 384)
 TEXEL = 6400                # texels per metre of the case
 
 
@@ -38,14 +42,10 @@ def vertices(data):
     return form, np.frombuffer(data, '<f4', offset=8).reshape(count, 15).copy()      # position, normal, T, B, uv, bone
 
 
-def screen(v):
-    """scale the four corners across the screen; returns the new edges"""
+def screen_scale(v):
     uv, p = v[:, 12:14], v[:, :3]
     m = np.linalg.lstsq(np.c_[uv, np.ones(len(v))], p, rcond=None)[0]
-    scale = np.linalg.norm(m[0]) / np.linalg.norm(m[1]) / ASPECT
-    middle = (v[:, 0].min() + v[:, 0].max()) / 2
-    v[:, 0] = middle + (v[:, 0] - middle) * scale
-    return v[:, 0].min(), v[:, 0].max(), scale
+    return np.linalg.norm(m[0]) / np.linalg.norm(m[1]) / ASPECT
 
 
 def quad(corners, normal, uv):
@@ -60,20 +60,22 @@ def quad(corners, normal, uv):
     return v, faces
 
 
-def bars(edges):
+def plates(edges):
     out = []
-    middle = sum(HOLE_Z) / 2
-    for side, (hole, edge) in enumerate(zip(HOLE_X, edges)):
-        out_x = hole + (TUCK if side else -TUCK)
-        row = METAL[2] + side * 120
-        rows = [row, row + abs(edge - out_x) * TEXEL, row + abs(edge - out_x) * TEXEL + (BAR_TOP - BAR_LOW) * TEXEL]
-        for end in (0, 1):                    # two halves, mirrored in the middle: the piece of metal is shorter than the bar
-            z = HOLE_Z[end] + (TUCK if end else -TUCK)
-            cols = [METAL[0], METAL[0] + abs(z - middle) * TEXEL]
-            assert cols[1] < METAL[1], 'bar longer than the metal'
-            out.append(quad([(out_x, BAR_TOP, middle), (edge, BAR_TOP, middle), (edge, BAR_TOP, z), (out_x, BAR_TOP, z)], (0, 1, 0),
+    z0, z1 = HOLE_Z[0] - TUCK, HOLE_Z[1] + TUCK
+    for side, (outer, edge, (first, last, row)) in enumerate(zip(PLATE_X, edges, METAL)):
+        rows = [row, row + abs(edge - outer) * TEXEL]
+        rows.append(rows[1] + (PLATE_TOP - PLATE_LOW) * TEXEL)
+        assert rows[2] < LOGO[0] or row > LOGO[1], 'the logo would show'
+        # the piece of metal is shorter than the plate: the rest is mirrored, on the other end of each plate
+        long = abs(last - first) / TEXEL
+        assert z1 - z0 < 2 * long
+        join = z0 + long if side else z1 - long
+        for z in (z0, z1):
+            cols = [first, first + abs(z - join) * TEXEL * (1 if last > first else -1)]
+            out.append(quad([(outer, PLATE_TOP, join), (edge, PLATE_TOP, join), (edge, PLATE_TOP, z), (outer, PLATE_TOP, z)], (0, 1, 0),
                             [(cols[0], rows[0]), (cols[0], rows[1]), (cols[1], rows[1]), (cols[1], rows[0])]))
-            out.append(quad([(edge, BAR_TOP, middle), (edge, BAR_LOW, middle), (edge, BAR_LOW, z), (edge, BAR_TOP, z)], (-1 if side else 1, 0, 0),
+            out.append(quad([(edge, PLATE_TOP, join), (edge, PLATE_LOW, join), (edge, PLATE_LOW, z), (edge, PLATE_TOP, z)], (-1 if side else 1, 0, 0),
                             [(cols[0], rows[1]), (cols[0], rows[2]), (cols[1], rows[2]), (cols[1], rows[1])]))
     return out
 
@@ -82,18 +84,21 @@ def convert(data):
     top = list(chunks(data))
     meshes = [(n, list(chunks(d))) for n, d in chunks(dict(top)[9])]
     texture = lambda parts: dict(parts)[2].split(b'\0')[0].decode()
-    edges = None
+    # the glass has another cut of its texture, so only the display tells the scale; both get the same one (3.0.3 to 3.3.0
+    # scaled the glass by its own texture: a grey box in the middle of the screen)
+    display = next(vertices(dict(parts)[3])[1] for _, parts in meshes if 'screendisplay' in texture(parts))
+    scale = screen_scale(display)
+    middle = (display[:, 0].min() + display[:, 0].max()) / 2
+    edges = [middle + (x - middle) * scale for x in (display[:, 0].min(), display[:, 0].max())]
+    print('screen %.4f of its height' % scale)
     for number, parts in meshes:
         if 'item_pda2' not in texture(parts):
             continue
         for i, (n, d) in enumerate(parts):
             if n == 3:
                 form, v = vertices(d)
-                low, high, scale = screen(v)
+                v[:, 0] = middle + (v[:, 0] - middle) * scale
                 parts[i] = (n, struct.pack('<II', form, len(v)) + v.tobytes())
-                if 'screendisplay' in texture(parts):
-                    edges = (low, high)
-                    print('screen %.4f of its height' % scale)
         assert dict(parts)[1][0] == 4
     for number, parts in meshes:
         if 'item_pda2' in texture(parts):
@@ -101,7 +106,7 @@ def convert(data):
         d = dict(parts)
         form, v = vertices(d[3])
         f = np.frombuffer(d[4], '<u2', offset=4).reshape(-1, 3)
-        for nv, nf in bars(edges):
+        for nv, nf in plates(edges):
             f = np.vstack([f, nf + len(v)])
             v = np.vstack([v, nv])
         assert len(v) < 65536
