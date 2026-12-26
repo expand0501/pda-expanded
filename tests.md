@@ -1,6 +1,6 @@
 # PDA Expanded: in-game test list
 
-## 3.0.7
+## 3.0.8
 
 - [ ] MO2 installer, English and Russian: the author line and the long headers (Mouse cursor, Better Taskboard) fit; "Disable: ..." stands on its own line; pages Fatal Error only after "Yes"; Credits is the last page, one grey line per part. Mouse cursor: no scroll bar; "Do not change" skips the sign page; going back from white to bronze installs bronze.
 - [ ] MCM: page Credits after General; green credit lines on the pages of Tasklist, Taskboard, Statistic, Waypoints and Screen Shader; no raw ids, English and Russian.

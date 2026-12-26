@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.7 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.8 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -206,7 +206,7 @@ Improved PDA maps of all levels and of the whole Zone, with clouds over parts of
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Ultra HD Map (uses about 500 MB more VRAM)">
+          <plugin name="Ultra HD Map (uses 510 MB VRAM instead of 155 MB)">
             <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
 
 HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.</description>
@@ -787,7 +787,7 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Ultra HD Map (+500 МБ видеопамяти)">
+          <plugin name="Ultra HD Map (510 МБ видеопамяти вместо 155 МБ)">
             <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
 
 HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.</description>

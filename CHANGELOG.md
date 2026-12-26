@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.8
+
+Not tested in game.
+
+- Installer: the name of "Ultra HD Map" gives its video memory: 510 MB instead of 155 MB.
+
 ## 3.0.7
 
 Not tested in game.
