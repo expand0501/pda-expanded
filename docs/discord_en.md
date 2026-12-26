@@ -16,7 +16,7 @@ All my PDA mods in one package for **G.A.M.M.A.**, with one MO2 installer (Engli
 - **Simplified Personal Adjustable Waypoints** (a lighter version of the mod by CatsPaw): right-click the PDA map to set, move or cancel a waypoint, or add a pin with an optional name, an optional description and one of ten icons (each icon MCM configurable).
 - **Map Zoom**: zoom the PDA map much closer (on/off and limit MCM configurable, 6 to 30, default 15; works after a restart).
 - **Map Icons**: clearer markers for traders, technicians, medics, beds and other important objects, one colour per role (on/off MCM configurable).
-- **HD Map** (by Invertlook): sharp maps of all levels and of the whole Zone, with clouds. Needs DirectX 10/11 and about 155 MB of video memory; optional sharper level maps need about 510 MB. Choose *Keep my current maps* and the mod does not touch them. The HD map for the mod *Redux X Meadow* is on the installer page *Patches for other mods*.
+- **HD Map** (by Invertlook): sharp maps of all levels and of the whole Zone, with clouds. Needs DirectX 10/11 and about 155 MB of video memory; the optional *Ultra HD Map* (sharper when zoomed in) needs about 510 MB. Choose *Keep my current maps* and the mod does not touch them. The HD map for the mod *Redux X Meadow* is on the installer page *Patches for other mods*.
 
 ## Pictures
 - HD icons, notifications, achievements, money, items and task pictures.

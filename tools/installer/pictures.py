@@ -108,7 +108,7 @@ def map_sharp(l, r):
         x, y, w, h = (int(v * k) for v in (270, 2690, 330, 396))
         return m.crop((x, y, x + w, y + h)).resize((660, 660), Image.BILINEAR)
     pair(r('Level maps, zoomed in', 'Карты локаций вблизи'), village('70 HD Map'), village('72 HD Map Sharp Levels'),
-         r('HD Map', 'HD Map'), r('Sharp level maps', 'Чёткие карты'), 'map_sharp_' + l)
+         r('HD Map', 'HD Map'), 'Ultra HD Map', 'map_sharp_' + l)
 
 
 def meadow(l, r):

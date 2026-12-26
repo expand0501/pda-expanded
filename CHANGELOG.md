@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.7
+
+Not tested in game.
+
+- Installer: "HD Map with sharp level maps" is now called "Ultra HD Map".
+- Installer: the mouse cursor is chosen on two short pages without a scroll bar: arrow and size, then the colour of the sign (skipped when you keep your cursor).
+- Installer: the Credits page lists the authors of every part as lines of their own.
+- Installer: "Fix Advantech zoom" says that it is only for those who have the zoom bug.
+
 ## 3.0.6
 
 Not tested in game.

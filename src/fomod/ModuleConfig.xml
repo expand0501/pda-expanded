@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.6 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.0.7 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -206,7 +206,7 @@ Improved PDA maps of all levels and of the whole Zone, with clouds over parts of
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="HD Map with sharp level maps (uses more VRAM: about 510 MB)">
+          <plugin name="Ultra HD Map (uses about 500 MB more VRAM)">
             <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
 
 HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.</description>
@@ -272,82 +272,22 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Mouse cursor - credits: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Cursor - credits: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Do not change the cursor">
             <description>You keep the cursor you have now. The size below does not matter.</description>
             <conditionFlags><flag name="en_cursor_keep">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="White arrow, green sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+          <plugin name="White arrow">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods. You choose the colour of the sign on the next page.</description>
             <image path="fomod\images\cursor_white_green.png" />
-            <conditionFlags><flag name="en_cursor_white_green">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_arrow_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-          <plugin name="White arrow, gold sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_white_gold.png" />
-            <conditionFlags><flag name="en_cursor_white_gold">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="White arrow, red sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_white_red.png" />
-            <conditionFlags><flag name="en_cursor_white_red">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="White arrow, pink sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_white_pink.png" />
-            <conditionFlags><flag name="en_cursor_white_pink">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="White arrow, blue sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_white_blue.png" />
-            <conditionFlags><flag name="en_cursor_white_blue">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="White arrow, white sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_white_white.png" />
-            <conditionFlags><flag name="en_cursor_white_white">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, green sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+          <plugin name="Bronze arrow">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods. You choose the colour of the sign on the next page.</description>
             <image path="fomod\images\cursor_bronze_green.png" />
-            <conditionFlags><flag name="en_cursor_bronze_green">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, gold sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_bronze_gold.png" />
-            <conditionFlags><flag name="en_cursor_bronze_gold">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, red sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_bronze_red.png" />
-            <conditionFlags><flag name="en_cursor_bronze_red">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, pink sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_bronze_pink.png" />
-            <conditionFlags><flag name="en_cursor_bronze_pink">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, blue sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_bronze_blue.png" />
-            <conditionFlags><flag name="en_cursor_bronze_blue">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Bronze arrow, white sign">
-            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
-            <image path="fomod\images\cursor_bronze_white.png" />
-            <conditionFlags><flag name="en_cursor_bronze_white">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_arrow_bronze">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -365,6 +305,102 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
           <plugin name="Large (40 px)">
             <description>Size of the new cursor.</description>
             <conditionFlags><flag name="en_cursorsize_40">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Mouse cursor: sign">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="White arrow" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="green sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_green.png" />
+            <conditionFlags><flag name="en_cursor_white_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="gold sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_gold.png" />
+            <conditionFlags><flag name="en_cursor_white_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="red sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_red.png" />
+            <conditionFlags><flag name="en_cursor_white_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="pink sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_pink.png" />
+            <conditionFlags><flag name="en_cursor_white_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="blue sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_blue.png" />
+            <conditionFlags><flag name="en_cursor_white_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="white sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_white_white.png" />
+            <conditionFlags><flag name="en_cursor_white_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Mouse cursor: sign">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Bronze arrow" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="green sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_green.png" />
+            <conditionFlags><flag name="en_cursor_bronze_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="gold sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_gold.png" />
+            <conditionFlags><flag name="en_cursor_bronze_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="red sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_red.png" />
+            <conditionFlags><flag name="en_cursor_bronze_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="pink sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_pink.png" />
+            <conditionFlags><flag name="en_cursor_bronze_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="blue sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_blue.png" />
+            <conditionFlags><flag name="en_cursor_bronze_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="white sign">
+            <description>The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.</description>
+            <image path="fomod\images\cursor_bronze_white.png" />
+            <conditionFlags><flag name="en_cursor_bronze_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -494,7 +530,7 @@ Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limit
             <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Fix Advantech zoom">
+          <plugin name="Fix Advantech zoom (only if you have zoom bug)">
             <description>Only for Fatal Error's "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.</description>
             <image path="fomod\images\advantech-zoom-before.jpg" />
             <conditionFlags><flag name="en_advantech">on</flag></conditionFlags>
@@ -510,12 +546,78 @@ Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limit
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Credits" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Thank you!">
-            <description>PDA Expanded builds on the work of these authors. There is nothing to choose here: press Install.</description>
+        <group name="Thank you to the authors!" type="SelectAll"><plugins order="Explicit">
+          <plugin name="Better Tasklist: ONLYTILT">
+            <description>PDA My Tasks2 by ONLYTILT.
+
+There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            <conditionFlags><flag name="en_credits_0">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Better Taskboard: 1xaxa, iTheon, lizzardman">
+            <description>PDA Taskboard Redesign by 1xaxa, PDA Taskboard by iTheon and lizzardman.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_1">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Expanded PDA Statistic: qqq">
+            <description>Co-author: qqq.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_2">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Waypoints: Catspaw">
+            <description>Personal Adjustable Waypoint by Catspaw.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_3">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="HD Map: Invertlook, DeadEnvoy">
+            <description>HD Map and IL BetterMaps Grey by Invertlook, Global Map Rework by DeadEnvoy.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_4">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
+            <description>PDA Screen Shader by pedrowav, Screen Space Shaders by Ascii1457.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_5">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Cursor: Kanon Team, Lord-Infernis, Mad55">
+            <description>The animated cursor by Kanon Team, Lord-Infernis and Mad55.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_6">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Fatal Error patches: Ncenka, Kos">
+            <description>Fatal Error by Ncenka, GRIP tier badges by Kos.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_7">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Living Devices patch: Erandis">
+            <description>Living Devices by Erandis.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_8">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -685,7 +787,7 @@ Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limit
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="HD Map с чёткими картами локаций (больше видеопамяти: около 510 МБ)">
+          <plugin name="Ultra HD Map (+500 МБ видеопамяти)">
             <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
 
 HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.</description>
@@ -751,82 +853,22 @@ HD Map, но карты локаций в полном размере, до 4096
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Курсор мыши - авторы: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Курсор - авторы: Kanon Team, Lord-Infernis, Mad55" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Не менять курсор">
             <description>Остаётся ваш нынешний курсор. Размер ниже не важен.</description>
             <conditionFlags><flag name="ru_cursor_keep">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Белая стрелка, зелёный знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+          <plugin name="Белая стрелка">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор. Цвет знака выбирается на следующей странице.</description>
             <image path="fomod\images\cursor_white_green.png" />
-            <conditionFlags><flag name="ru_cursor_white_green">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_arrow_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-          <plugin name="Белая стрелка, золотой знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_white_gold.png" />
-            <conditionFlags><flag name="ru_cursor_white_gold">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Белая стрелка, красный знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_white_red.png" />
-            <conditionFlags><flag name="ru_cursor_white_red">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Белая стрелка, розовый знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_white_pink.png" />
-            <conditionFlags><flag name="ru_cursor_white_pink">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Белая стрелка, синий знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_white_blue.png" />
-            <conditionFlags><flag name="ru_cursor_white_blue">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Белая стрелка, белый знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_white_white.png" />
-            <conditionFlags><flag name="ru_cursor_white_white">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, зелёный знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+          <plugin name="Бронзовая стрелка">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор. Цвет знака выбирается на следующей странице.</description>
             <image path="fomod\images\cursor_bronze_green.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_green">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, золотой знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_bronze_gold.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_gold">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, красный знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_bronze_red.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_red">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, розовый знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_bronze_pink.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_pink">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, синий знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_bronze_blue.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_blue">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Бронзовая стрелка, белый знак">
-            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
-            <image path="fomod\images\cursor_bronze_white.png" />
-            <conditionFlags><flag name="ru_cursor_bronze_white">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_arrow_bronze">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -844,6 +886,102 @@ HD Map, но карты локаций в полном размере, до 4096
           <plugin name="Большой (40 px)">
             <description>Размер нового курсора.</description>
             <conditionFlags><flag name="ru_cursorsize_40">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Курсор мыши: знак">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Белая стрелка" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="зелёный знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_green.png" />
+            <conditionFlags><flag name="ru_cursor_white_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="золотой знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_gold.png" />
+            <conditionFlags><flag name="ru_cursor_white_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="красный знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_red.png" />
+            <conditionFlags><flag name="ru_cursor_white_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="розовый знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_pink.png" />
+            <conditionFlags><flag name="ru_cursor_white_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="синий знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_blue.png" />
+            <conditionFlags><flag name="ru_cursor_white_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="белый знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_white_white.png" />
+            <conditionFlags><flag name="ru_cursor_white_white">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Курсор мыши: знак">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Бронзовая стрелка" type="SelectExactlyOne"><plugins order="Explicit">
+          <plugin name="зелёный знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_green.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_green">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="золотой знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_gold.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_gold">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="красный знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_red.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_red">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="розовый знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_pink.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_pink">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="синий знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_blue.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_blue">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="белый знак">
+            <description>Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.</description>
+            <image path="fomod\images\cursor_bronze_white.png" />
+            <conditionFlags><flag name="ru_cursor_bronze_white">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -973,7 +1111,7 @@ HD Map, но карты локаций в полном размере, до 4096
             <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Исправить приближение Advantech">
+          <plugin name="Приближение Advantech (только если есть баг)">
             <description>Только для варианта «New PDA 3D Models» в Fatal Error с GAMMA. Экран Advantech P37B больше не обрезается при приближении. На картинке вид до исправления.</description>
             <image path="fomod\images\advantech-zoom-before.jpg" />
             <conditionFlags><flag name="ru_advantech">on</flag></conditionFlags>
@@ -989,12 +1127,78 @@ HD Map, но карты локаций в полном размере, до 4096
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Авторы" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Спасибо!">
-            <description>PDA Expanded построен на работе этих авторов. Здесь ничего не нужно выбирать: нажмите «Install».</description>
+        <group name="Спасибо авторам!" type="SelectAll"><plugins order="Explicit">
+          <plugin name="Better Tasklist: ONLYTILT">
+            <description>PDA My Tasks2 от ONLYTILT.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+            <conditionFlags><flag name="ru_credits_0">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Better Taskboard: 1xaxa, iTheon, lizzardman">
+            <description>PDA Taskboard Redesign от 1xaxa, PDA Taskboard от iTheon и lizzardman.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_1">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Expanded PDA Statistic: qqq">
+            <description>Соавтор: qqq.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_2">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Путевые точки: Catspaw">
+            <description>Personal Adjustable Waypoint от Catspaw.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_3">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="HD Map: Invertlook, DeadEnvoy">
+            <description>HD Map и IL BetterMaps Grey от Invertlook, Global Map Rework от DeadEnvoy.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_4">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
+            <description>PDA Screen Shader от pedrowav, Screen Space Shaders от Ascii1457.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_5">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Курсор: Kanon Team, Lord-Infernis, Mad55">
+            <description>Анимированный курсор от Kanon Team, Lord-Infernis и Mad55.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_6">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Патчи Fatal Error: Ncenka, Kos">
+            <description>Fatal Error от Ncenka, значки уровней GRIP от Kos.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_7">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
+          <plugin name="Патч Living Devices: Erandis">
+            <description>Living Devices от Erandis.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_8">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -1290,6 +1494,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_green" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1300,6 +1505,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_green" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1310,6 +1516,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_green" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1320,6 +1527,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_gold" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1330,6 +1538,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_gold" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1340,6 +1549,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_gold" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1350,6 +1560,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_red" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1360,6 +1571,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_red" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1370,6 +1582,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_red" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1380,6 +1593,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_pink" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1390,6 +1604,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_pink" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1400,6 +1615,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_pink" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1410,6 +1626,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_blue" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1420,6 +1637,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_blue" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1430,6 +1648,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_blue" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1440,6 +1659,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_white" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1450,6 +1670,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_white" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1460,6 +1681,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_white" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1470,6 +1692,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_green" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1480,6 +1703,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_green" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1490,6 +1714,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_green" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1500,6 +1725,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_gold" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1510,6 +1736,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_gold" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1520,6 +1747,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_gold" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1530,6 +1758,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_red" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1540,6 +1769,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_red" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1550,6 +1780,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_red" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1560,6 +1791,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_pink" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1570,6 +1802,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_pink" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1580,6 +1813,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_pink" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1590,6 +1824,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_blue" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1600,6 +1835,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_blue" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1610,6 +1846,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_blue" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1620,6 +1857,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_white" value="on" />
           <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
@@ -1630,6 +1868,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_white" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
@@ -1640,6 +1879,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_white" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
@@ -1966,6 +2206,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_green" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -1976,6 +2217,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_green" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -1986,6 +2228,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_green" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -1996,6 +2239,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_gold" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2006,6 +2250,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_gold" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2016,6 +2261,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_gold" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2026,6 +2272,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_red" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2036,6 +2283,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_red" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2046,6 +2294,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_red" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2056,6 +2305,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_pink" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2066,6 +2316,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_pink" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2076,6 +2327,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_pink" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2086,6 +2338,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_blue" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2096,6 +2349,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_blue" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2106,6 +2360,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_blue" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2116,6 +2371,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_white" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2126,6 +2382,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_white" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2136,6 +2393,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_white" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2146,6 +2404,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_green" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2156,6 +2415,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_green" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2166,6 +2426,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_green" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2176,6 +2437,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_gold" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2186,6 +2448,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_gold" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2196,6 +2459,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_gold" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2206,6 +2470,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_red" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2216,6 +2481,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_red" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2226,6 +2492,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_red" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2236,6 +2503,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_pink" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2246,6 +2514,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_pink" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2256,6 +2525,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_pink" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2266,6 +2536,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_blue" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2276,6 +2547,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_blue" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2286,6 +2558,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_blue" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
@@ -2296,6 +2569,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_white" value="on" />
           <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
@@ -2306,6 +2580,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_white" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
@@ -2316,6 +2591,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_white" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>

@@ -36,16 +36,42 @@ CURSOR_SIZES = ((32, REC, 'Medium (32 px)', 'Средний (32 px)'), (26, OPT,
                 (40, OPT, 'Large (40 px)', 'Большой (40 px)'))
 CURSOR_TEXT = ('The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.',
                'Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.')
-CURSOR_KEEP = o('cursor_keep', REC, None, ('Do not change the cursor', 'Не менять курсор'), (
-    'You keep the cursor you have now. The size below does not matter.', 'Остаётся ваш нынешний курсор. Размер ниже не важен.'))
-CURSOR_LOOKS = [o('cursor_%s_%s' % (m, c), OPT, 'cursor_%s_%s.png' % (m, c), ('%s, %s' % (men, cen), '%s, %s' % (mru, cru)), CURSOR_TEXT)
-                for m, men, mru in LOOK_METALS for c, cen, cru in LOOK_COLORS]
-CURSOR_PAGE = (('Mouse cursor', 'Курсор мыши'), {}, [
-    credits('Mouse cursor', 'Курсор мыши', 'Kanon Team, Lord-Infernis, Mad55') + (ONE, [CURSOR_KEEP] + CURSOR_LOOKS),
+# Two pages, so that neither needs a scroll bar in MO2 (about 10 rows, a group name counts as one and a half): arrow and size, then
+# the sign, once per arrow because the pictures differ. "Do not change" skips the second page.
+CURSOR_PAGES = [(('Mouse cursor', 'Курсор мыши'), {}, [
+    credits('Cursor', 'Курсор', 'Kanon Team, Lord-Infernis, Mad55') + (ONE, [
+        o('cursor_keep', REC, None, ('Do not change the cursor', 'Не менять курсор'), (
+            'You keep the cursor you have now. The size below does not matter.', 'Остаётся ваш нынешний курсор. Размер ниже не важен.'))] + [
+        o('arrow_' + m, OPT, 'cursor_%s_green.png' % m, (men, mru), (CURSOR_TEXT[0] + ' You choose the colour of the sign on the next page.',
+                                                                    CURSOR_TEXT[1] + ' Цвет знака выбирается на следующей странице.'))
+        for m, men, mru in LOOK_METALS]),
     ('Size', 'Размер', ONE, [o('cursorsize_%d' % n, default, None, (en, ru), ('Size of the new cursor.', 'Размер нового курсора.'))
-                             for n, default, en, ru in CURSOR_SIZES])])
-CURSORS = {('cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cursor %s_%s_%d' % (m, c, n)
+                             for n, default, en, ru in CURSOR_SIZES])])] + [
+    (('Mouse cursor: sign', 'Курсор мыши: знак'), {'arrow_' + m: 1}, [
+        (men, mru, ONE, [o('cursor_%s_%s' % (m, c), REC if c == 'green' else OPT, 'cursor_%s_%s.png' % (m, c), (cen, cru), CURSOR_TEXT)
+                         for c, cen, cru in LOOK_COLORS])])
+    for m, men, mru in LOOK_METALS]
+CURSORS = {('arrow_' + m, 'cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cursor %s_%s_%d' % (m, c, n)
            for m, _, _ in LOOK_METALS for c, _, _ in LOOK_COLORS for n, _, _, _ in CURSOR_SIZES}
+
+# Credits page: one greyed out line per part (the same names as in the group names above)
+THANKS = [(('Better Tasklist',) * 2, 'ONLYTILT', ('PDA My Tasks2 by ONLYTILT.', 'PDA My Tasks2 от ONLYTILT.')),
+          (('Better Taskboard',) * 2, '1xaxa, iTheon, lizzardman', ('PDA Taskboard Redesign by 1xaxa, PDA Taskboard by iTheon and lizzardman.',
+                                                                   'PDA Taskboard Redesign от 1xaxa, PDA Taskboard от iTheon и lizzardman.')),
+          (('Expanded PDA Statistic',) * 2, 'qqq', ('Co-author: qqq.', 'Соавтор: qqq.')),
+          (('Waypoints', 'Путевые точки'), 'Catspaw', ('Personal Adjustable Waypoint by Catspaw.', 'Personal Adjustable Waypoint от Catspaw.')),
+          (('HD Map',) * 2, 'Invertlook, DeadEnvoy', ('HD Map and IL BetterMaps Grey by Invertlook, Global Map Rework by DeadEnvoy.',
+                                                     'HD Map и IL BetterMaps Grey от Invertlook, Global Map Rework от DeadEnvoy.')),
+          (('PDA Screen Shader',) * 2, 'pedrowav, Ascii1457', ('PDA Screen Shader by pedrowav, Screen Space Shaders by Ascii1457.',
+                                                              'PDA Screen Shader от pedrowav, Screen Space Shaders от Ascii1457.')),
+          (('Cursor', 'Курсор'), 'Kanon Team, Lord-Infernis, Mad55', ('The animated cursor by Kanon Team, Lord-Infernis and Mad55.',
+                                                                    'Анимированный курсор от Kanon Team, Lord-Infernis и Mad55.')),
+          (('Fatal Error patches', 'Патчи Fatal Error'), 'Ncenka, Kos', ('Fatal Error by Ncenka, GRIP tier badges by Kos.', 'Fatal Error от Ncenka, значки уровней GRIP от Kos.')),
+          (('Living Devices patch', 'Патч Living Devices'), 'Erandis', ('Living Devices by Erandis.', 'Living Devices от Erandis.'))]
+CREDITS_PAGE = (('Credits', 'Авторы'), {}, [('Thank you to the authors!', 'Спасибо авторам!', ALL, [
+    o('credits_%d' % i, REQ, 'credits_{l}.jpg', tuple('%s: %s' % (n, who) for n in names),
+      (text[0] + '\n\nThere is nothing to choose here: press Install.', text[1] + '\n\nЗдесь ничего не нужно выбирать: нажмите «Install».'))
+    for i, (names, who, text) in enumerate(THANKS)])])
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
@@ -96,7 +122,7 @@ PAGES = [
                 'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The option below has sharper level maps for closer zoom. Needs DirectX 10/11.',
                 'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. В пункте ниже есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11.'),
               '70 HD Map'),
-            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('HD Map with sharp level maps (uses more VRAM: about 510 MB)', 'HD Map с чёткими картами локаций (больше видеопамяти: около 510 МБ)'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
+            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Ultra HD Map (uses about 500 MB more VRAM)', 'Ultra HD Map (+500 МБ видеопамяти)'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
                 'HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.',
                 'HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.'),
               '70 HD Map', ('72 HD Map Sharp Levels', 1)),
@@ -115,7 +141,7 @@ PAGES = [
             'The screen of the 3D PDA looks like a real one: glow, vignette and glass that reflects the sun and the sky. Every effect has its own setting in MCM. Works on the Fatal Error PDAs too, with their own glitches (say Yes on the Fatal Error page). Needs DirectX 10/11 and Screen Space Shaders 23 or newer (GAMMA has it): without them the game may not start. The 2D PDA does not change.',
             'Экран 3D КПК выглядит как настоящий: свечение, виньетка и стекло, в котором отражаются солнце и небо. Каждый эффект настраивается в MCM. Работает и на КПК из Fatal Error, с их собственными помехами (выберите «Да» на странице Fatal Error). Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (в GAMMA они есть): без них игра может не запуститься. 2D КПК не меняется.'),
           '61 PDA Screen Shader')])]),
-    CURSOR_PAGE,
+    *CURSOR_PAGES,
     (('Patches for other mods', 'Патчи для других модов'), {}, [
         ('Tick only what you have installed', 'Отметьте только то, что у вас установлено', ANY, [
             o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
@@ -157,13 +183,10 @@ PAGES = [
             o('feboard', REC, 'shot_taskboard.jpg', ('Task board on GETAC, Advantech and Kulon', 'Доска заданий на GETAC, Advantech и «Кулоне»'), (
                 'Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.',
                 'Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.'), '101 FE Taskboard Access'),
-            o('advantech', OPT, 'advantech-zoom-before.jpg', ('Fix Advantech zoom', 'Исправить приближение Advantech'), (
+            o('advantech', OPT, 'advantech-zoom-before.jpg', ('Fix Advantech zoom (only if you have zoom bug)', 'Приближение Advantech (только если есть баг)'), (
                 'Only for Fatal Error\'s "New PDA 3D Models" in GAMMA. The Advantech P37B screen is no longer cut off when zoomed in. The picture shows it before the fix.',
                 'Только для варианта «New PDA 3D Models» в Fatal Error с GAMMA. Экран Advantech P37B больше не обрезается при приближении. На картинке вид до исправления.'), '88 FE Advantech Zoom Fix')])]),
-    (('Credits', 'Авторы'), {}, [('Credits', 'Авторы', ONE, [
-        o('credits', REC, 'credits_{l}.jpg', ('Thank you!', 'Спасибо!'), (
-            'PDA Expanded builds on the work of these authors. There is nothing to choose here: press Install.',
-            'PDA Expanded построен на работе этих авторов. Здесь ничего не нужно выбирать: нажмите «Install».'))])]),
+    CREDITS_PAGE,
 ]
 
 # icon folders depend on three choices: (badges, size, resolution) -> picture folder, config folder
