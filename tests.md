@@ -1,5 +1,17 @@
 # PDA Expanded: in-game test list
 
+## 3.3.0
+
+- [ ] PDA map: picture and title of the active task at the left, the counter at the right end, nothing overlaps, also with a very long title. English and Russian.
+- [ ] Click the title: the map centres on the target, also on another level; the hint shows. Clicks on the filter buttons below still work.
+- [ ] MCM, Map, "Active task on the map": distance on this level counts down while walking (3D PDA), level name and km for another level; Off hides the line, the counter stays. No active task: only the text.
+- [ ] Task list: "Taken tasks" at the left, the counter at the right.
+- [ ] Hand in a [COMPLETE] task: the message "Task completed" has the plain title.
+- [ ] Taskboard in a busy camp: opens without a freeze, tasks appear shortly after; Smooth and Fast. All tasks are there each time.
+- [ ] MCM, General, "Verbose log" on: lines of [Better Tasklist], [PDANotifSounds] and the statistic in the log, loading times on the taskboard; off: none.
+- [ ] Plain Anomaly with the modded exes: Taskboard tab between Map and Statistic, all tab names fit; take a bounty and a stash task.
+- [ ] GAMMA and Fatal Error: tab bar and launcher unchanged.
+
 ## 3.2.0
 
 - [ ] MCM, page Active Task Info: your old values are there (counter off if it was off). Names and hints in English and Russian.

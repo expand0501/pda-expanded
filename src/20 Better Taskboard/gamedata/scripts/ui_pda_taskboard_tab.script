@@ -483,7 +483,7 @@ function pda_taskboard_tab:UpdateDebugPanel()
 		"Backend: " .. format_ms(stats.last_backend_ms) .. " ms" .. row_newline() ..
 		"Active: " .. format_ms(stats.last_backend_active_ms) .. " ms" .. row_newline() ..
 		"Draw: " .. format_ms(stats.last_draw_ms) .. " ms" .. row_newline() ..
-		"Async: " .. tostring(stats.async_enabled == true) .. " d:" .. tostring(stats.async_step_delay_ms or 0) .. " lim:" .. tostring(stats.async_budget_ms or 0) .. " n:" .. tostring(stats.async_npc_per_tick or 0) .. " t:" .. tostring(stats.async_tasks_per_tick or 0) .. row_newline() ..
+		"Speed: " .. tostring(stats.speed) .. row_newline() ..
 		"B: near " .. format_ms(stats.profile_nearby_ms) .. " gen " .. format_ms(stats.profile_generate_ms) .. row_newline() ..
 		"B: get " .. format_ms(stats.profile_collect_ms) .. " prep " .. format_ms(stats.profile_prepare_ms) .. row_newline() ..
 		"NPCs: " .. tostring(stats.last_npc_count or 0) .. " R:" .. tostring(stats.scan_range or 0) .. row_newline() ..
@@ -573,34 +573,19 @@ function pda_taskboard_tab:OnBtnRefreshClicked()
 			end)
 		end
 
-		if self.backend.refresh_tasks_async then
-			local ok, err = pcall(function()
-				self.backend.refresh_tasks_async(function()
-					if self.destroyed or refresh_token ~= self.refresh_token then return end
-					draw_after_refresh()
-				end, function(async_err)
-					if self.destroyed or refresh_token ~= self.refresh_token then return end
-					fail_refresh(async_err)
-				end, refresh_token)
-			end)
-
-			if not ok then
-				fail_refresh(err)
-			end
-
-			return true
-		end
-
 		local ok, err = pcall(function()
-			self.backend.refresh_tasks()
+			self.backend.refresh_tasks_async(function()
+				if self.destroyed or refresh_token ~= self.refresh_token then return end
+				draw_after_refresh()
+			end, function(async_err)
+				if self.destroyed or refresh_token ~= self.refresh_token then return end
+				fail_refresh(async_err)
+			end, refresh_token)
 		end)
 
 		if not ok then
 			fail_refresh(err)
-			return true
 		end
-
-		draw_after_refresh()
 
 		return true
 	end)

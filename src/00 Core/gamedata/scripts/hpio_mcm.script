@@ -1,4 +1,4 @@
--- PDA Expanded 3.2.0 by Expand: MCM entry and settings
+-- PDA Expanded 3.3.0 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -6,11 +6,13 @@ local defaults = {
 	lower_pda_key = DIK_keys.DIK_R,
 	lower_pda_key_alone = true,
 	sun_glare_fix = true,
+	verbose_log = false,
 	hide_disassembly_messages = true,
 	ude_overhear = true,
 	senders_nearby_only = false,
 	map_zoom_on = true,
 	map_zoom = 15,
+	map_task_title = "title",
 	map_icons_style = "coloured",
 	compass_icons_style = "coloured",
 	relations_tab = true,
@@ -36,7 +38,7 @@ local defaults = {
 -- Options that are not on the page General ("hpio"): option -> page. Up to 3.0.8 all of them were on it.
 local PAGE_OF = {}
 for page, keys in pairs({
-	pdax_map_labels = { "map_zoom_on", "map_zoom", "map_icons_style", "compass_icons_style" },
+	pdax_map_labels = { "map_task_title", "map_zoom_on", "map_zoom", "map_icons_style", "compass_icons_style" },
 	pdax_messages = { "portrait_scale", "message_font_size", "message_header_above", "message_header_brightness",
 		"hide_disassembly_messages", "ude_overhear", "senders_nearby_only" },
 	pdax_pictures = { "quest_pictures", "offline_portraits", "npc_portraits", "crosshair", "crosshair_opacity", "frames",
@@ -95,6 +97,7 @@ local function general_page()
 	add(option("lower_pda_key", { type = "key_bind", val = 2 }))
 	add(check("lower_pda_key_alone"))
 	add(check("sun_glare_fix"))
+	add(check("verbose_log"))
 	-- without part 80 this can be Fatal Error's own launcher, which shows its own entry
 	if mac_mcm and mac_mcm.mcm_options then
 		add(heading("launcher"))
@@ -122,6 +125,10 @@ end
 
 local function map_page()
 	local page, add = new_page("pdax_map_labels")	-- the id keeps the values saved for Map Labels
+	-- by its file: asking for the script itself would run it before the game is loaded
+	if getFS():exist("$game_scripts$", "ui_pda_map_tasks.script") then
+		add(list("map_task_title", "title", "distance", "off"))
+	end
 	if pdax_map_zoom then
 		pdax_map_zoom.register()
 		add(check("map_zoom_on"))

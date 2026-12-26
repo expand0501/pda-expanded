@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 3.2.0 by Expand: Expanded Notification Sounds -->
+<!-- PDA Expanded 3.3.0 by Expand: Expanded Notification Sounds -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>Notification Sounds</text>
@@ -33,12 +33,6 @@
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_custom_info">
 		<text>Own sounds: put .ogg files (Ogg Vorbis, mono) at gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_15.ogg, then pick Custom 1-15 for any notification. If a file is missing, the game's own sound plays.</text>
-	</string>
-	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug">
-		<text>Debug log</text>
-	</string>
-	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug_desc">
-		<text>Writes every handled PDA sound and its category to the game log (tag [PDANotifSounds]). Only for bug reports.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_pdans_tasks_info">
 		<text>Sounds of task notices and of story radio messages.</text>

@@ -1,4 +1,4 @@
--- PDA Expanded 3.2.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.3.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- Shows what a taken task needs next: "ready to hand in" or "package in hand" in its title, who to return to, the target, collected
 -- items and the reward, and a green marker at the giver of a finished task. Better Tasklist (10) draws the texts in its own rows
 -- (row_info); without it they go into the game's task list. The state of a task comes from pdax_task_state (00).
@@ -755,6 +755,20 @@ local function on_task_end(t, result)
 	if rec.descr then t:set_description(rec.descr) end
 end
 
+-- The game's messages "Task completed" and "Task failed" show the title of the engine's task. They are sent before the callback
+-- above (bind_stalker_ext, task_manager.task_callback) and no other one comes earlier, so the task's own title is put back here.
+local message_hook = false
+local function hook_messages()
+	if message_hook then return end
+	message_hook = true
+	local send_task = news_manager.send_task
+	news_manager.send_task = function(actor, kind, t, ...)
+		local rec = t and (kind == "complete" or kind == "fail") and dressed[t:get_id()]
+		if rec then t:set_title(tr(rec.title or "")) end
+		return send_task(actor, kind, t, ...)
+	end
+end
+
 -- The engine calls save_state before it writes the tasks and map markers (alife_storage_manager.cpp)
 local function on_save()
 	for id, task in pairs(tasks()) do
@@ -773,6 +787,7 @@ function on_game_start()
 	local dogma = zzzz_dogma_gui_compass_02_defs
 	if dogma and dogma.spot_categories then dogma.spot_categories[RETURN_SPOT] = "secondary" end
 	read_config()
+	hook_messages()
 	RegisterScriptCallback("actor_on_update", on_update)
 	RegisterScriptCallback("on_option_change", on_option_change)
 	RegisterScriptCallback("on_localization_change", rebuild)

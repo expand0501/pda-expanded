@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.2.0 by Expand: Expanded Notification Sounds
+	PDA Expanded 3.3.0 by Expand: Expanded Notification Sounds
 	Choose, mute or change the volume of the sound of each type of PDA notification (MCM).
 
 	How it works
@@ -183,7 +183,6 @@ local THEME_PATH = {
 -- Built-in defaults (used without MCM). Keep in sync with pda_notif_sounds_mcm.script.
 local DEFAULTS = {
 	enabled = true,
-	debug   = false,
 	snd     = "default",
 	vol     = 100,
 }
@@ -197,7 +196,7 @@ for i = 1, #SOUND_CHOICES do
 end
 
 local enabled   = DEFAULTS.enabled
-local debug_log = DEFAULTS.debug
+local debug_log = false	-- MCM General, Verbose log
 local cfg       = {}    -- category -> { snd = key, vol = 0..VOL_MAX, pass = default at 100 % }
 for i = 1, #CATEGORIES do
 	local snd = CATEGORIES[i][3] or DEFAULTS.snd
@@ -222,7 +221,7 @@ end
 function load_settings()
 	settings_loaded = true
 	enabled   = mcm_get("pdans_general/enabled", DEFAULTS.enabled) and true or false
-	debug_log = mcm_get("pdans_general/debug", DEFAULTS.debug) and true or false
+	debug_log = hpio_mcm.get("verbose_log")
 
 	for i = 1, #CATEGORIES do
 		local id, page = CATEGORIES[i][1], CATEGORIES[i][2]

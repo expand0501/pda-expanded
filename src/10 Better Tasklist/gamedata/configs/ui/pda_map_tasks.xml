@@ -33,11 +33,22 @@
 		</text_color>
 	</toggle_btn_on>
 
-	<!-- In place of the hidden storyline task row. Tasks: count of taken tasks, map: the active task -->
-	<info x="238" y="96" width="544" height="27"/>
-	<info_text x="0" y="0" width="544" height="27">
-		<text font="letterica16" complex_mode="0" vert_align="c" align="r" r="200" g="200" b="200"/>
+	<!-- In place of the hidden storyline task row. Tasks: count of taken tasks -->
+	<info x="43" y="96" width="544" height="27"/>
+	<info_text x="4" y="0" width="540" height="27">
+		<text font="letterica16" complex_mode="0" vert_align="c" align="l" r="200" g="200" b="200"/>
 	</info_text>
+
+	<!-- Map: the active task, laid out as the storyline task row. Widths are set by the script -->
+	<active x="43" y="96" width="739" height="27"/>
+	<active_btn x="0" y="2" width="739" height="25" hint="ui_task_btn_focus_center"/>
+	<active_icon x="4" y="4" width="32" height="23" stretch="1"/>
+	<active_title x="40" y="2" width="600" height="26">
+		<text font="letterica18" complex_mode="0" vert_align="c" align="l" r="220" g="220" b="220"/>
+	</active_title>
+	<active_distance x="0" y="2" width="200" height="26">
+		<text font="letterica16" complex_mode="0" vert_align="c" align="l" r="160" g="166" b="170"/>
+	</active_distance>
 
 	<!-- ================= LEFT PANEL: two windows ================= -->
 

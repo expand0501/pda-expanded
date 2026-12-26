@@ -80,7 +80,15 @@ local function target_icon(task_id, se_target)
 	return safe_icon(icon, fallback)
 end
 
+-- blacklist_helper is from GAMMA (463- Tasks QoL Pack); plain Anomaly has no blacklist
+local function set_blacklisted(task_id, value)
+	if blacklist_helper and blacklist_helper.TaskBlacklist then
+		blacklist_helper.TaskBlacklist[task_id] = value
+	end
+end
+
 local function selected_blacklist()
+	if not blacklist_helper then return nil end
 	local northern = blacklist_helper.GetNorthernMaps()
 	if blacklist_helper.ShouldBlacklistNorth() then
 		return northern
@@ -461,11 +469,11 @@ local function install_bounty_patch()
 		if not (list and #list > 0) then
 			clear_selected(task_id)
 			printf("! %s - no target found for task", task_id)
-			blacklist_helper.TaskBlacklist[task_id] = true
+			set_blacklisted(task_id, true)
 			return
 		end
 
-		blacklist_helper.TaskBlacklist[task_id] = nil
+		set_blacklisted(task_id, nil)
 		local index = bounty_selected[task_id] or 1
 		local count = math.min(#list, visible_variant_limit())
 		if index > count then index = count end

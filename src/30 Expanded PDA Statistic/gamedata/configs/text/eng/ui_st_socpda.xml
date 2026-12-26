@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 3.2.0 by Expand: Expanded PDA Statistic -->
+<!-- PDA Expanded 3.3.0 by Expand: Expanded PDA Statistic -->
 <string_table>
 	<string id="ui_mcm_menu_socpda">
 		<text>Better Statistic</text>
@@ -18,12 +18,6 @@
 	</string>
 	<string id="ui_mcm_socpda_credits">
 		<text>Credits: qqq</text>
-	</string>
-	<string id="ui_mcm_socpda_socpda_general_debug">
-		<text>Debug log</text>
-	</string>
-	<string id="ui_mcm_socpda_socpda_general_debug_desc">
-		<text>Writes kills, deaths and the playthrough id to the game log (xray_*.log). Only for bug reports.</text>
 	</string>
 	<string id="ui_mcm_socpda_stats_info">
 		<text>The PDA Statistics tab of this mod shows the same data as the standard one, plus the death counter. The arrows next to the killed mutants and stalkers open detailed lists. Kills are counted from the moment the mod is installed.</text>

@@ -6,12 +6,7 @@ config = {
 	show_reward = true,
 	bounty_variant_count = 3,
 	stash_variant_count = 2,
-	debug_mode = false,
-	async_refresh = true,
-	async_step_delay_ms = 15,
-	async_budget_ms = 3,
-	async_npc_per_tick = 1,
-	async_tasks_per_tick = 10
+	refresh_speed = "normal"
 }
 
 op = {
@@ -22,6 +17,7 @@ op = {
 		{id = "taskboard_key", type = "key_bind", val = 2, def = config.taskboard_key},
 		{id = "companions_give_tasks"	, type = "check", val = 1, def = config.companions_give_tasks},
 		{id = "show_reward"	, type = "check", val = 1, def = config.show_reward},
+		{id = "refresh_speed", type = "list", val = 0, def = config.refresh_speed, content = {{"smooth", "smooth"}, {"normal", "normal"}, {"fast", "fast"}}},
 
 		{id = "divider_variants", type = "line"},
 		{id = "variants_title", type = "title", text = "ui_mcm_pda_taskboard_variants_title", align = "l", clr = {255, 200, 200, 200}},
@@ -30,22 +26,9 @@ op = {
 	}
 }
 
--- after the text fit options: how the board works in the background
-local technical = {
-	{id = "divider_async", type = "line"},
-	{id = "async_title", type = "title", text = "ui_mcm_pda_taskboard_async_title", align = "l", clr = {255, 200, 200, 200}},
-	{id = "async_refresh"	, type = "check", val = 1, def = config.async_refresh},
-	{id = "async_step_delay_ms", type = "track", val = 2, min = 0, max = 100, step = 5, def = config.async_step_delay_ms},
-	{id = "async_budget_ms", type = "track", val = 2, min = 1, max = 20, step = 1, def = config.async_budget_ms},
-	{id = "async_npc_per_tick", type = "track", val = 2, min = 1, max = 5, step = 1, def = config.async_npc_per_tick},
-	{id = "async_tasks_per_tick", type = "track", val = 2, min = 1, max = 20, step = 1, def = config.async_tasks_per_tick},
-
-	{id = "debug_mode"	, type = "check", val = 1, def = config.debug_mode},
-}
-
 function mcm_page()
 	local page = { id = op.id, sh = op.sh, gr = {} }
-	for _, part in ipairs({ op.gr, taskboard_text_fit_mcm.options(), technical }) do
+	for _, part in ipairs({ op.gr, taskboard_text_fit_mcm.options() }) do
 		for _, item in ipairs(part) do
 			page.gr[#page.gr + 1] = item
 		end

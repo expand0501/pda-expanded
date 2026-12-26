@@ -76,6 +76,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Autolooter's "remote looting disabled" message is hidden (00, `pdax_autolooter`; Expand, 2026-12-25): wraps `news_manager.send_tip`; **fixed**, no MCM.
 - UDE stutter fix (00, `pdax_ude_perf`; Expand, 2026-12-25; the archived `ude-perf-patch`, UDE author's permission given): **fixed**; **MCM** `hpio/ude_overhear` (on, shown only with UDE): also conversations of factions `faction_rule` allows; silent without UDE: `docs/notes.md`, "UDE".
 - HUD messages (07), **MCM** `hpio/message_font_size`, `message_header_above` (on), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
+- **MCM** `pda_taskboard/refresh_speed` (normal; values **fixed** in `pda_taskboard_refresh`), `hpio/verbose_log` (off): the one log switch of 10, 12, 20, 30, 50; 65 has its own (Expand, 2026-12-27).
 - Tests: `tests/unit` (offline; run by `lua-test.ps1`).
 - **Live link** (Expand, 2026-12-24): one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by
   `tools/live.py`. Run it after every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
@@ -111,6 +112,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Open items
 
+- Plain Anomaly: Better Taskboard fixed in 3.3.0 (tab, `blacklist_helper`), not run there; the shader stays GAMMA-only: `docs/reviews/2026-12-26-plain-anomaly-compatibility.md`.
 - PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels; the shader has no installer picture.
 - Level info runs on Quark 1.5.5 since 2.14.2 through map spots (seen in game by Claude, not by Expand): `docs/notes.md`, "Level info and circles". To run again: `pdaxmap` `follow`, `saveload`; `pdaxnew`.
 - In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 3.0.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".

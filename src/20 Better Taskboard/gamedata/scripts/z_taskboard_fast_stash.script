@@ -22,6 +22,7 @@ local function stash_level(se_obj)
 end
 
 local function selected_blacklist(level_task)
+	if not blacklist_helper then return nil end -- GAMMA's; plain Anomaly has no blacklist
 	local northern = blacklist_helper.GetNorthernMaps()
 	if blacklist_helper.ShouldBlacklistNorth() then
 		return northern

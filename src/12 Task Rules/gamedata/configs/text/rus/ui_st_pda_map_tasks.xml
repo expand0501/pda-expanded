@@ -6,9 +6,6 @@
 	<string id="st_pmap_btn_map">
 		<text>Карта</text>
 	</string>
-	<string id="st_pmap_active_task">
-		<text>Активное: %s</text>
-	</string>
 	<string id="st_pmap_no_active_task">
 		<text>Нет активного задания</text>
 	</string>
@@ -66,12 +63,6 @@
 	<string id="st_pmap_show_map">
 		<text>Показать на карте</text>
 	</string>
-	<string id="ui_mcm_pda_map_tasks_debug_log">
-		<text>Подробный лог</text>
-	</string>
-	<string id="ui_mcm_pda_map_tasks_debug_log_desc">
-		<text>Писать в лог игры подробные сообщения мода с префиксом [Better Tasklist]. Ошибки пишутся всегда.</text>
-	</string>
 	<string id="st_pmap_cancel">
 		<text>Отказаться</text>
 	</string>
@@ -122,5 +113,8 @@
 	</string>
 	<string id="ui_mcm_pda_map_tasks_credits">
 		<text>Авторы: ONLYTILT</text>
+	</string>
+	<string id="st_pmap_metres">
+		<text>%s м</text>
 	</string>
 </string_table>

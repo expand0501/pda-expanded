@@ -247,6 +247,12 @@ local function to_object(se_obj, level_id)
 	return pos and to_point(level_id, pos.x, pos.y, pos.z)
 end
 
+-- Metres to a server object, nil when there is no way to it. For the active task on the map (Better Tasklist).
+function to_server_object(se_obj)
+	local level_id = level_of(se_obj.m_game_vertex_id)
+	return level_id and prepare() and to_object(se_obj, level_id) or nil
+end
+
 -- What to_task returns for a known spot
 local function found(metres, level_id)
 	return metres, level_id == origin.level and "near" or nil, alife():level_name(level_id)

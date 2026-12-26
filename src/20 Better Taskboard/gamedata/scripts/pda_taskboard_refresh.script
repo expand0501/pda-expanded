@@ -2,28 +2,13 @@
 
 local async_refresh_job = nil
 
-local function number_setting(config, id, default_value, min_value, max_value)
-	local value = tonumber(config and config[id]) or default_value
-	if min_value and value < min_value then value = min_value end
-	if max_value and value > max_value then value = max_value end
-	return value
-end
-
-local function async_step_delay(ctx)
-	return number_setting(ctx.config(), "async_step_delay_ms", ctx.async_default_step_delay_ms, 0, 500) / 1000
-end
-
-local function async_budget_ms(ctx)
-	return number_setting(ctx.config(), "async_budget_ms", ctx.async_default_budget_ms, 1, 100)
-end
-
-local function async_npc_per_tick(ctx)
-	return math.floor(number_setting(ctx.config(), "async_npc_per_tick", ctx.async_default_npc_per_tick, 1, 20))
-end
-
-local function async_tasks_per_tick(ctx)
-	return math.floor(number_setting(ctx.config(), "async_tasks_per_tick", ctx.async_default_tasks_per_tick, 1, 50))
-end
+-- MCM refresh_speed: the board is prepared in steps while the game runs on, so opening it doesn't freeze the game.
+-- delay = pause in seconds after a step that took budget_ms or longer; npcs, tasks = most of them in one step
+local SPEEDS = {
+	smooth = { delay = 0.04, budget_ms = 2, npcs = 1, tasks = 5 },
+	normal = { delay = 0.015, budget_ms = 3, npcs = 1, tasks = 10 },
+	fast = { delay = 0, budget_ms = 15, npcs = 5, tasks = 20 },
+}
 
 -- The engine deletes an NPC's script object when it goes offline, so the async job keeps ids, never objects,
 -- and asks again in each step. nil when the NPC is gone (or its id now belongs to something else).
@@ -66,110 +51,6 @@ local function finish_refresh_stats(ctx, refresh_start)
 	debug_stats.last_category_count = ctx.table_count(prepared_tasks_data)
 	debug_stats.reward_cache_entries = reward_count
 	debug_stats.route_cache_entries = route_count
-end
-
-local function update_async_debug_stats(ctx, enabled)
-	local debug_stats = ctx.debug_stats
-	local config = ctx.config()
-	debug_stats.async_enabled = enabled == true
-	debug_stats.async_step_delay_ms = math.floor(number_setting(config, "async_step_delay_ms", ctx.async_default_step_delay_ms, 0, 500))
-	debug_stats.async_budget_ms = math.floor(async_budget_ms(ctx))
-	debug_stats.async_npc_per_tick = async_npc_per_tick(ctx)
-	debug_stats.async_tasks_per_tick = async_tasks_per_tick(ctx)
-end
-
-function async_refresh_enabled(ctx)
-	return ctx.option_enabled(ctx.config() and ctx.config().async_refresh)
-end
-
-local function refresh_tasks_unprotected(ctx)
-	local refresh_start = ctx.now_ms()
-	local debug_profile = ctx.debug_mode_enabled()
-	local debug_stats = ctx.debug_stats
-	local config = ctx.config()
-	debug_stats.last_error = nil
-	debug_stats.scan_range = config.scanning_range or 0
-	debug_stats.profile_nearby_ms = 0
-	debug_stats.profile_generate_ms = 0
-	debug_stats.profile_collect_ms = 0
-	debug_stats.profile_filter_ms = 0
-	debug_stats.profile_prepare_ms = 0
-	debug_stats.profile_blacklist_ms = 0
-	debug_stats.last_backend_active_ms = 0
-	debug_stats.slowest_prepare_ms = 0
-	debug_stats.slowest_prepare_task_id = nil
-	debug_stats.slowest_prepare_category = nil
-	debug_stats.slowest_prepare_on_job_descr = nil
-	debug_stats.slowest_prepare_npc = nil
-	debug_stats.slowest_generate_ms = 0
-	debug_stats.slowest_generate_npc = nil
-	debug_stats.slowest_generate_npc_id = nil
-
-	ctx.clear_tasks_details()
-	ctx.set_prepared_tasks_data({})
-
-	local stage_start = ctx.now_ms()
-	local npc_list = ctx.get_nearby_npcs()
-	if debug_profile then debug_stats.profile_nearby_ms = ctx.now_ms() - stage_start end
-	debug_stats.last_npc_count = #npc_list
-
-	stage_start = ctx.now_ms()
-	ctx.trigger_generate_available_tasks(npc_list)
-	if debug_profile then debug_stats.profile_generate_ms = ctx.now_ms() - stage_start end
-
-	stage_start = ctx.now_ms()
-	ctx.set_prepared_tasks_data(ctx.get_prepared_task_data(npc_list))
-	if debug_profile then debug_stats.profile_collect_ms = ctx.now_ms() - stage_start end
-
-	stage_start = ctx.now_ms()
-	ctx.remove_already_accepted_tasks(ctx.get_prepared_tasks_data())
-	ctx.set_prepared_tasks_data(ctx.deduplicate_tasks_by_id(ctx.get_prepared_tasks_data()))
-	if debug_profile then debug_stats.profile_filter_ms = ctx.now_ms() - stage_start end
-
-	local prepared_tasks_data = ctx.get_prepared_tasks_data()
-	local sorted_keys = ctx.get_sorted_keys(prepared_tasks_data)
-
-	stage_start = ctx.now_ms()
-	z_taskboard_overrides.StartOverride()
-	local prepare_ok, prepare_err = pcall(function()
-		for _, task_effect in ipairs(sorted_keys) do
-			for _, task in ipairs(prepared_tasks_data[task_effect]) do
-				local task_start = debug_profile and ctx.now_ms() or 0
-				ctx.prepare_task(task)
-				if debug_profile then
-					local task_elapsed = ctx.now_ms() - task_start
-					if task_elapsed > (debug_stats.slowest_prepare_ms or 0) then
-						debug_stats.slowest_prepare_ms = task_elapsed
-						debug_stats.slowest_prepare_task_id = task.task_id
-						debug_stats.slowest_prepare_category = task.category
-						debug_stats.slowest_prepare_on_job_descr = ctx.task_ini_value(task.task_id, "on_job_descr")
-						debug_stats.slowest_prepare_npc = ctx.npc_debug_name(task.npc_id)
-					end
-				end
-				task.details_id = z_taskboard_overrides.GetID()
-			end
-		end
-	end)
-	z_taskboard_overrides.StopOverride()
-	if not prepare_ok then error(prepare_err) end
-	if debug_profile then debug_stats.profile_prepare_ms = ctx.now_ms() - stage_start end
-	ctx.sort_fetch_tasks(prepared_tasks_data)
-
-	stage_start = ctx.now_ms()
-	ctx.remove_blacklisted_tasks(prepared_tasks_data)
-	if debug_profile then debug_stats.profile_blacklist_ms = ctx.now_ms() - stage_start end
-
-	finish_refresh_stats(ctx, refresh_start)
-end
-
--- An error must not leave the NPC being processed set: while it is, z_taskboard_overrides answers get_speaker,
--- GetTalkingNpc and is_talking for that NPC in the player's real dialogs (the async path resets it after every step).
-function refresh_tasks(ctx)
-	local ok, err = pcall(refresh_tasks_unprotected, ctx)
-	if not ok then
-		ctx.set_currently_processed_npc_id(nil)
-		error(err, 0)
-	end
 end
 
 local function async_refresh_schedule(ctx, job)
@@ -357,17 +238,6 @@ function async_refresh_step(ctx, job)
 end
 
 function refresh_tasks_async(ctx, on_done, on_error, token)
-	if not async_refresh_enabled(ctx) then
-		local ok, err = pcall(function() refresh_tasks(ctx) end)
-		if ok then
-			update_async_debug_stats(ctx, false)
-			if on_done then on_done() end
-		elseif on_error then
-			on_error(err)
-		end
-		return
-	end
-
 	if async_refresh_job and async_refresh_job.override_started then
 		if z_taskboard_overrides.CancelOverride then
 			z_taskboard_overrides.CancelOverride()
@@ -377,11 +247,13 @@ function refresh_tasks_async(ctx, on_done, on_error, token)
 	end
 
 	reset_refresh_debug(ctx)
-	update_async_debug_stats(ctx, true)
 	ctx.clear_tasks_details()
 	ctx.set_prepared_tasks_data({})
 	ctx.set_currently_processed_npc_id(nil)
 
+	local name = ctx.config().refresh_speed
+	local speed = SPEEDS[name] or SPEEDS.normal
+	ctx.debug_stats.speed = name
 	async_refresh_job = {
 		stage = "nearby",
 		token = token or ctx.now_ms(),
@@ -390,12 +262,12 @@ function refresh_tasks_async(ctx, on_done, on_error, token)
 		refresh_start = ctx.now_ms(),
 		debug_profile = ctx.debug_mode_enabled(),
 		event_index = 0,
-		step_delay = async_step_delay(ctx),
-		budget_ms = async_budget_ms(ctx),
+		step_delay = speed.delay,
+		budget_ms = speed.budget_ms,
 		active_ms = 0,
 		next_delay = 0,
-		npc_per_tick = async_npc_per_tick(ctx),
-		tasks_per_tick = async_tasks_per_tick(ctx)
+		npc_per_tick = speed.npcs,
+		tasks_per_tick = speed.tasks
 	}
 
 	async_refresh_schedule(ctx, async_refresh_job)

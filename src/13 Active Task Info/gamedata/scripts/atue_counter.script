@@ -1,13 +1,14 @@
--- PDA Expanded 3.2.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.3.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- "3 ACTIVE / 1 COMPLETE" on the task tab of the PDA. The text is a child of the PDA window, a HUD window would be behind the PDA.
 
 local INTERVAL = 100		-- ms between two looks whether the task tab is open
 local RECOUNT = 1000		-- ms between two updates of the text while it is
 local X, Y = 602, 70						-- game's own task tab: right end of the row of the selected task
-local LIST_X, LIST_Y = 43, 101				-- with Better Tasklist: free left end of its info line
+local LIST_RIGHT, LIST_Y = 782, 101			-- with Better Tasklist: right end of its line with the active task
+local LIST_WIDTH = 360
 local RETRY = 5000
 
-local text, pda, shown, last_line
+local text, pda, shown, last_line, list
 local next_look, next_count = 0, 0
 
 local function forget()
@@ -25,10 +26,23 @@ local function attach()
 		next_look = time_global() + RETRY
 		return false
 	end
-	local list = getFS():exist("$game_scripts$", "ui_pda_map_tasks.script")
-	text:SetWndPos(vector2():set(list and LIST_X or X, list and LIST_Y or Y))
+	list = getFS():exist("$game_scripts$", "ui_pda_map_tasks.script")
+	text:SetWndPos(vector2():set(X, list and LIST_Y or Y))
 	text:Show(false)
 	return true
+end
+
+-- The engine can't align a line of several colours to the right: its width is measured without the colour codes
+local function set_line(line)
+	if list then
+		text:SetTextComplexMode(false)
+		text:SetText((line:gsub("%%c%[.-%]", "")))
+		text:AdjustWidthToText()
+		text:SetWndPos(vector2():set(LIST_RIGHT - text:GetWidth(), LIST_Y))
+		text:SetWndSize(vector2():set(LIST_WIDTH, text:GetHeight()))
+		text:SetTextComplexMode(true)
+	end
+	text:SetText(line)
 end
 
 local function on_update()
@@ -47,7 +61,7 @@ local function on_update()
 			.. ready .. " " .. tr("st_atue_counter_complete")
 		if line ~= last_line then
 			last_line = line
-			text:SetText(line)
+			set_line(line)
 		end
 	end
 	if open ~= shown then

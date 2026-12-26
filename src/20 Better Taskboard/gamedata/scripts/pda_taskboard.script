@@ -8,10 +8,6 @@ local prepared_tasks_data = {}
 local tasks_details = {}
 local tasks_details_capture_next = false
 local currently_processed_npc_id = nil
-local ASYNC_DEFAULT_STEP_DELAY_MS = 30
-local ASYNC_DEFAULT_BUDGET_MS = 3
-local ASYNC_DEFAULT_NPC_PER_TICK = 1
-local ASYNC_DEFAULT_TASKS_PER_TICK = 10
 
 debug_stats = {
 	last_refresh_ms = 0,
@@ -41,11 +37,7 @@ debug_stats = {
 	slowest_generate_ms = 0,
 	slowest_generate_npc = nil,
 	slowest_generate_npc_id = nil,
-	async_enabled = false,
-	async_step_delay_ms = 0,
-	async_budget_ms = 0,
-	async_npc_per_tick = 0,
-	async_tasks_per_tick = 0
+	speed = "normal"
 }
 
 local excluded_npc_sections = {
@@ -120,6 +112,7 @@ function load_settings()
 			end
 		end
 	end
+	config.debug_mode = hpio_mcm.get("verbose_log")
 end
 
 -- Public on purpose: UI reads pda_taskboard.config.taskboard_key.
@@ -135,7 +128,6 @@ local safe_translate = pda_taskboard_utils.safe_translate
 local now_ms = pda_taskboard_utils.now_ms
 local table_count = pda_taskboard_utils.table_count
 local task_count = pda_taskboard_utils.task_count
-local option_enabled = pda_taskboard_utils.option_enabled
 
 -- -----------------------------------------------------------------------------
 -- Task ini helpers
@@ -430,24 +422,18 @@ end
 local function refresh_context()
 	return {
 		debug_stats = debug_stats,
-		async_default_step_delay_ms = ASYNC_DEFAULT_STEP_DELAY_MS,
-		async_default_budget_ms = ASYNC_DEFAULT_BUDGET_MS,
-		async_default_npc_per_tick = ASYNC_DEFAULT_NPC_PER_TICK,
-		async_default_tasks_per_tick = ASYNC_DEFAULT_TASKS_PER_TICK,
 		actually_is_sim_lookup = actually_is_sim_lookup,
 
 		config = function() return config end,
 		now_ms = now_ms,
 		table_count = table_count,
 		task_count = task_count,
-		option_enabled = option_enabled,
 		debug_mode_enabled = debug_mode_enabled,
 		npc_debug_name = npc_debug_name,
 		task_ini_value = task_ini_value,
 		reward_cache_counts = pda_taskboard_rewards.cache_counts,
 
 		get_nearby_npcs = get_nearby_npcs,
-		trigger_generate_available_tasks = trigger_generate_available_tasks,
 		get_prepared_task_data = get_prepared_task_data,
 		remove_already_accepted_tasks = remove_already_accepted_tasks,
 		deduplicate_tasks_by_id = deduplicate_tasks_by_id,
@@ -466,14 +452,6 @@ end
 -- -----------------------------------------------------------------------------
 -- Public API used by UI and compat layer
 -- -----------------------------------------------------------------------------
-
-function refresh_tasks()
-	pda_taskboard_refresh.refresh_tasks(refresh_context())
-end
-
-function async_refresh_enabled()
-	return pda_taskboard_refresh.async_refresh_enabled(refresh_context())
-end
 
 function async_refresh_step(job)
 	return pda_taskboard_refresh.async_refresh_step(refresh_context(), job)
@@ -646,27 +624,6 @@ function get_nearby_npcs()
 	add_by_sid("red_tech_forester")
 
 	return npc_list
-end
-
-function trigger_generate_available_tasks(npc_list)
-	local debug_profile = debug_mode_enabled()
-
-	for _, npc in pairs(npc_list) do
-		currently_processed_npc_id = npc:id()
-		local generate_start = debug_profile and now_ms() or 0
-		generate_available_tasks_for_npc(npc)
-
-		if debug_profile then
-			local elapsed = now_ms() - generate_start
-			if elapsed > (debug_stats.slowest_generate_ms or 0) then
-				debug_stats.slowest_generate_ms = elapsed
-				debug_stats.slowest_generate_npc_id = npc:id()
-				debug_stats.slowest_generate_npc = npc_debug_name(npc:id())
-			end
-		end
-
-		currently_processed_npc_id = nil
-	end
 end
 
 function generate_available_tasks_for_npc(npc)

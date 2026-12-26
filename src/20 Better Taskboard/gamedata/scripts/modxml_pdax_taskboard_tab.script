@@ -1,0 +1,68 @@
+-- PDA Expanded 3.3.0 by Expand: Better Taskboard, a tab button in the PDA where the game has none
+-- GAMMA and Fatal Error have the button (a hidden one for the launcher); plain Anomaly doesn't. It is added after the map
+-- tab and the buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
+
+local TAG = "[Taskboard]"
+local TAB_ID = "eptTaskboard"
+
+local BUTTON = '<button x="%s" y="%s" width="%s" height="%s" id="' .. TAB_ID .. '" frame_mode="0">'
+	.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_taskboard</text>'
+	.. '<texture>ui_inGame2_pda_button</texture>'
+	.. '<text_color><t r="255" g="255" b="255"/><d r="255" g="255" b="255"/><e r="200" g="200" b="200"/><h r="170" g="170" b="170"/></text_color>'
+	.. '</button>'
+
+-- Visible buttons of the bar from left to right, nil when it isn't one evenly spaced row that starts with the map tab
+local function read_row(xml_obj, buttons)
+	local row = {}
+	for _, el in ipairs(buttons) do
+		local a = xml_obj:getElementAttr(el) or {}
+		local x, y, w, h = tonumber(a.x), tonumber(a.y), tonumber(a.width), tonumber(a.height)
+		if x and y and w and h and w > 0 and x < 1000 then
+			row[#row + 1] = { el = el, id = a.id, x = x, y = y, w = w, h = h }
+		end
+	end
+	if #row < 2 then return nil end
+	table.sort(row, function(a, b) return a.x < b.x end)
+	local step = row[2].x - row[1].x
+	for i, b in ipairs(row) do
+		if b.y ~= row[1].y or b.w ~= row[1].w or math.abs(b.x - row[1].x - step * (i - 1)) > 1 then return nil end
+	end
+	return row[1].id == "eptTasks" and row or nil, step
+end
+
+local function add_button(xml_obj)
+	local tab = xml_obj:query("tab")[1]
+	if not tab then return end
+	local buttons = xml_obj:query("tab > button")
+	for _, el in ipairs(buttons) do
+		if (xml_obj:getElementAttr(el) or {}).id == TAB_ID then return end
+	end
+	local row, step = read_row(xml_obj, buttons)
+	if not row then
+		printf("%s the PDA's tab bar has another layout, no Taskboard button added", TAG)
+		return
+	end
+
+	-- The bar keeps its length and the buttons their overlap
+	local first = row[1]
+	local overlap = first.w - step
+	local new_step = math.floor(step * #row / (#row + 1))
+	for i, b in ipairs(row) do
+		xml_obj:setElementAttr(b.el, { x = first.x + new_step * (i == 1 and 0 or i), width = new_step + overlap })
+	end
+	local at
+	for i, el in ipairs(tab.kids) do
+		if el == first.el then at = i + 1 end
+	end
+	xml_obj:insertFromXMLString(BUTTON:format(first.x + new_step, first.y, new_step + overlap, first.h), tab, at)
+end
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		local name = xml_file_name:lower()
+		if name == [[ui\pda.xml]] or name == [[ui\pda_16.xml]] then
+			local ok, err = pcall(add_button, xml_obj)
+			if not ok then printf("! %s %s: no Taskboard button: %s", TAG, xml_file_name, tostring(err)) end
+		end
+	end)
+end

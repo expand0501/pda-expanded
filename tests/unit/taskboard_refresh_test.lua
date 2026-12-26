@@ -17,13 +17,12 @@ T.test("async refresh: an NPC gone between two steps is skipped, the others are 
 		axr_task_manager = { generate_available_tasks = function(obj) generated[#generated + 1] = obj:id() end },
 		z_taskboard_overrides = { StartOverride = function() end, StopOverride = function() end },
 	})
-	local config = { async_refresh = true, async_npc_per_tick = 1 }
+	local config = { refresh_speed = "normal" }
 	local ctx = {
 		debug_stats = {},
 		actually_is_sim_lookup = {},
 		config = function() return config end,
 		now_ms = function() return 0 end,
-		option_enabled = function(v) return v == true end,
 		debug_mode_enabled = function() return false end,
 		get_nearby_npcs = function() return { world[1], world[2], world[3] } end,
 		get_prepared_task_data = function(list)
@@ -42,8 +41,6 @@ T.test("async refresh: an NPC gone between two steps is skipped, the others are 
 		reward_cache_counts = function() return 0, 0 end,
 		task_count = function() return 0 end,
 		table_count = function() return 0 end,
-		async_default_step_delay_ms = 0, async_default_budget_ms = 1000,
-		async_default_npc_per_tick = 1, async_default_tasks_per_tick = 1,
 	}
 	local done, failed
 	env.refresh_tasks_async(ctx, function() done = true end, function(e) failed = e end)

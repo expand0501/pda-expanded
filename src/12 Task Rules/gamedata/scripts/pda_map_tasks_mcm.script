@@ -4,7 +4,6 @@ function mcm_page()
 			{ id = "credits", type = "desc", text = "ui_mcm_pda_map_tasks_credits" },
 			{ id = "compensation_percent", type = "track", val = 2, min = 0, max = 100, step = 5, def = 50 },
 			{ id = "turn_in_item_tasks", type = "check", val = 1, def = false },
-			{ id = "debug_log", type = "check", val = 1, def = false },
 		}
 	}
 

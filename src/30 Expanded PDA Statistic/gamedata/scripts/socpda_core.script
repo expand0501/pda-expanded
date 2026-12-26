@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.2.0 by Expand: Expanded PDA Statistic
+	PDA Expanded 3.3.0 by Expand: Expanded PDA Statistic
 	Shadow of Chernobyl PDA features for Anomaly / G.A.M.M.A.:
 	- death counter of the player (survives save loading),
 	- detailed kill statistics (mutants by kind, people by faction and rank),
@@ -28,7 +28,7 @@ local sort = table.sort
 local AC_ID = AC_ID
 
 ------------------------------------------------------------------------------------------------------------------
--- Settings (MCM page ids: socpda_stats, socpda_guide, socpda_general)
+-- Settings (MCM page ids: socpda_stats, socpda_immersive, socpda_guide)
 ------------------------------------------------------------------------------------------------------------------
 local DEFAULTS = {
 	stats_tab           = true,  -- replace the PDA "Statistics" tab with ours
@@ -43,14 +43,12 @@ local DEFAULTS = {
 	know_mutants        = true,  -- mutant kinds named only once their encyclopedia article is unlocked
 	rank_on_search      = true,  -- rank of a killed stalker known only after searching his body
 	imm_achievements    = true,  -- immersive mode still shows the achievements panel and counter
-	debug               = false,
 }
 local OPT_PAGE = {
 	stats_tab = "socpda_stats", show_deaths = "socpda_stats", show_untracked = "socpda_stats",
 	guide_marks = "socpda_guide", guide_categories = "socpda_guide", guide_mark_existing = "socpda_guide",
 	immersive = "socpda_immersive", confirm_dist = "socpda_immersive", show_unconfirmed = "socpda_immersive",
 	know_mutants = "socpda_immersive", rank_on_search = "socpda_immersive", imm_achievements = "socpda_immersive",
-	debug = "socpda_general",
 }
 
 local cfg = {}
@@ -61,6 +59,7 @@ local function load_settings()
 		if v == nil then v = def end
 		cfg[k] = k == "confirm_dist" and (tonumber(v) or def) or v
 	end
+	cfg.debug = hpio_mcm.get("verbose_log")
 end
 
 function get_defaults()

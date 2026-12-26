@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 3.2.0 by Expand: Expanded Notification Sounds -->
+<!-- PDA Expanded 3.3.0 by Expand: Expanded Notification Sounds -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
 		<text>Звуки уведомлений</text>
@@ -33,12 +33,6 @@
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_custom_info">
 		<text>Свои звуки: положите файлы .ogg (Ogg Vorbis, моно) в gamedata\sounds\pda_notif_sounds\custom_1.ogg ... custom_15.ogg и выберите "Свой 1-15" для нужного уведомления. Если файла нет, играет звук игры.</text>
-	</string>
-	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug">
-		<text>Отладочный лог</text>
-	</string>
-	<string id="ui_mcm_pda_notif_sounds_pdans_general_debug_desc">
-		<text>Пишет в лог игры каждый обработанный звук КПК и его категорию (метка [PDANotifSounds]). Нужно только для отчётов об ошибках.</text>
 	</string>
 	<string id="ui_mcm_pda_notif_sounds_pdans_tasks_info">
 		<text>Звуки уведомлений о заданиях и сюжетных радиосообщений.</text>

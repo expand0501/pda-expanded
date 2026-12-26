@@ -312,4 +312,25 @@
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_game">
 		<text>Game's own</text>
 	</string>
+	<string id="ui_mcm_hpio_verbose_log">
+		<text>Verbose log</text>
+	</string>
+	<string id="ui_mcm_hpio_verbose_log_desc">
+		<text>Only for bug reports: Better Tasklist, Better Taskboard, Statistic and Notification Sounds write details to the game log (xray_*.log), and the taskboard shows its loading times. Errors are always logged. Waypoints has its own switch.</text>
+	</string>
+	<string id="ui_mcm_hpio_map_task_title">
+		<text>Active task on the map</text>
+	</string>
+	<string id="ui_mcm_hpio_map_task_title_desc">
+		<text>The line above the map with the picture and title of the active task; a click centres the map on its target. With distance: also how far the target is, on another level the name of the level and the approximate way there. Applies the next time the map is opened.</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_title">
+		<text>Title</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_distance">
+		<text>Title and distance</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_off">
+		<text>Off</text>
+	</string>
 </string_table>

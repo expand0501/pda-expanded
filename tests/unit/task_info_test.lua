@@ -54,11 +54,13 @@ local function world(opt)
 		xr_effects = { reward_random_money = factors and function() return factors end or function() end },
 		getFS = function() return { exist = function() return opt.own_list and {} or nil end } end,
 		ui_mcm = { get = function(path) return opt.mcm and opt.mcm[path:match("[^/]+$")] end },
+		news_manager = { send_task = function(_, kind, t) w.sent = kind .. ":" .. t.title end },
 		printf = function(fmt, ...) w.logs[#w.logs + 1] = string.format(fmt, ...) end,
 		USE_MARSHAL = true, imt_core = opt.imt or {}, zzzz_dogma_gui_compass_02_defs = opt.dogma or {},		-- a missing name would become a stub that has everything
 	}
 	env.pdax_task_state = T.load_script("../../00 Core/gamedata/scripts/pdax_task_state", env)
 	w.state = env.pdax_task_state
+	w.news = env.news_manager
 	w.mod = T.load_script("../../13 Active Task Info/gamedata/scripts/atue_journal", env)
 	w.mod.on_game_start()
 	env.opt = opt
@@ -322,6 +324,19 @@ T.test("D.O.G.M.A's compass learns the green marker", function()
 	local dogma = { spot_categories = {} }
 	world({ dogma = dogma })
 	T.eq(dogma.spot_categories[GREEN_SPOT], "secondary")
+end)
+
+T.test("the game's completed message shows the task's own title", function()
+	local w = world()
+	local task, t = w.task("job", {}, {})
+	w.now = 1000 w.cb.actor_on_update()
+	task.stage = 1
+	w.now = 2000 w.cb.actor_on_update()
+	T.ok(t.title:find("st_atue_tag_complete", 1, true), t.title)
+	w.news.send_task(nil, "updated", t)
+	T.ok(w.sent:find("st_atue_tag_complete", 1, true))
+	w.news.send_task(nil, "complete", t)
+	T.eq(w.sent, "complete:job")
 end)
 
 return T.run()

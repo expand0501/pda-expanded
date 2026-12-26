@@ -26,32 +26,11 @@
 	<string id="ui_mcm_pda_taskboard_stash_variant_count">
 		<text>Максимум вариантов квестового тайника</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_refresh">
-		<text>Фоновое обновление доски заданий</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_async_step_delay_ms">
-		<text>Задержка фонового обновления, мс</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_async_budget_ms">
-		<text>Лимит работы за шаг, мс</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_async_npc_per_tick">
-		<text>НПС за шаг обновления</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_async_tasks_per_tick">
-		<text>Заданий за шаг обновления</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_debug_mode">
-		<text>Включить режим отладки</text>
-	</string>
 	<string id="ui_mcm_pda_taskboard_credits">
 		<text>Авторы: 1xaxa, iTheon, lizzardman</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_variants_title">
 		<text>Выбор цели</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_async_title">
-		<text>Фоновое обновление и отладка</text>
 	</string>
 	<string id="ui_mcm_pda_taskboard_scanning_range_desc">
 		<text>На доске видны задания дружественных и нейтральных людей не дальше этого расстояния от вас, в метрах. Больше: заданий больше, но каждое обновление дольше.</text>
@@ -71,22 +50,19 @@
 	<string id="ui_mcm_pda_taskboard_stash_variant_count_desc">
 		<text>Сколько тайников может предложить задание на поиск тайника. Если их больше одного, до принятия задания их переключают стрелки на карточке. 1 = без выбора.</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_refresh_desc">
-		<text>Вкл.: доска готовится небольшими шагами, пока игра идёт, поэтому открытие не вызывает зависания. Выкл.: всё сразу, задания готовы раньше, но игра может замереть. Четыре ползунка ниже работают, только когда включено.</text>
+	<string id="ui_mcm_pda_taskboard_refresh_speed">
+		<text>Загрузка доски заданий</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_step_delay_ms_desc">
-		<text>Пауза между двумя шагами, в миллисекундах. Больше: игра плавнее, но задания появляются позже.</text>
+	<string id="ui_mcm_pda_taskboard_refresh_speed_desc">
+		<text>Доска собирает задания небольшими шагами, пока игра идёт. Плавно = самые маленькие шаги, задания появляются позже; для слабых процессоров. Быстро = задания появляются раньше, но игра может ненадолго подтормозить. Действует со следующего обновления доски.</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_budget_ms_desc">
-		<text>Когда шаг занял столько миллисекунд, остальное ждёт следующего шага. Меньше: игра плавнее, но задания появляются позже.</text>
+	<string id="pdax_pda_taskboard_refresh_speed_lst_smooth">
+		<text>Плавно</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_npc_per_tick_desc">
-		<text>Сколько людей самое большее опрашивается за один шаг. Больше: доска готова раньше, но возможны рывки.</text>
+	<string id="pdax_pda_taskboard_refresh_speed_lst_normal">
+		<text>Обычно</text>
 	</string>
-	<string id="ui_mcm_pda_taskboard_async_tasks_per_tick_desc">
-		<text>Сколько карточек заданий самое большее готовится за один шаг. Больше: доска готова раньше, но возможны рывки.</text>
-	</string>
-	<string id="ui_mcm_pda_taskboard_debug_mode_desc">
-		<text>Показывает на доске заданий время обновления и счётчики. Только для сообщений об ошибках.</text>
+	<string id="pdax_pda_taskboard_refresh_speed_lst_fast">
+		<text>Быстро</text>
 	</string>
 </string_table>

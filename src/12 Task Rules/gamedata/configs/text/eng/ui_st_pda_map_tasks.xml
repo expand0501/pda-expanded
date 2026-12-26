@@ -6,9 +6,6 @@
 	<string id="st_pmap_btn_map">
 		<text>Map</text>
 	</string>
-	<string id="st_pmap_active_task">
-		<text>Active: %s</text>
-	</string>
 	<string id="st_pmap_no_active_task">
 		<text>No active task</text>
 	</string>
@@ -66,12 +63,6 @@
 	<string id="st_pmap_show_map">
 		<text>Show on map</text>
 	</string>
-	<string id="ui_mcm_pda_map_tasks_debug_log">
-		<text>Verbose log</text>
-	</string>
-	<string id="ui_mcm_pda_map_tasks_debug_log_desc">
-		<text>Write detailed mod messages prefixed with [Better Tasklist] to the game log. Errors are always logged.</text>
-	</string>
 	<string id="st_pmap_cancel">
 		<text>Abandon</text>
 	</string>
@@ -122,5 +113,8 @@
 	</string>
 	<string id="ui_mcm_pda_map_tasks_credits">
 		<text>Credits: ONLYTILT</text>
+	</string>
+	<string id="st_pmap_metres">
+		<text>%s m</text>
 	</string>
 </string_table>

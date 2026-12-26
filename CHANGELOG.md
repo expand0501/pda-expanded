@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.0
+
+Not tested in game.
+
+- Map: picture and title of the active task are back at the left, where the game has them, and a click centres the map on the target. The counter of Active Task Info moves to the right end.
+- MCM, Map: "Active task on the map" shows the title (default), the title with the distance to the target, or nothing. On another level it names the level and the approximate way there.
+- The messages "Task completed" and "Task failed" no longer show [COMPLETE], [DELIVER] or a count in the title.
+- Fixed: since 3.0.0 the taskboard loaded all at once, which could freeze the game when it was opened, and ignored its background settings. It loads in small steps again.
+- MCM, Better Taskboard: one setting "Taskboard loading" (Smooth, Normal, Fast) replaces the five technical ones. Their old values are not taken over.
+- MCM, General: one switch "Verbose log" (off) replaces the log switches of Better Tasklist, Better Taskboard, Statistic and Notification Sounds. Their old values are not taken over.
+- Plain Anomaly: the PDA gets a Taskboard tab, and bounty and stash tasks no longer depend on a script of GAMMA.
+
 ## 3.2.0
 
 Not tested in game.

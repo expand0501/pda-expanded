@@ -126,7 +126,11 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   vertical scroll bar's length is the engine's (`scroll_bar.xml`), so it ends 7 units lower.
 - Language change while playing (2.5.4): our cached windows are dropped on `on_localization_change` and built again.
   The game's own Encyclopedia caches its window too and keeps the old texts until a save is loaded; not ours.
-- Counter of Active Task Info: 43, 101 (free left end of the info line of 10), without 10 at 602, 70.
+- Active task on the map (10, 3.3.0): laid out as the game's `storyline_task_item`; **MCM** `map_task_title`; position, colours, update once a second **fixed**. The distance
+  on another level is `pdax_travel_distance` (20); without 20 only the level's name. None for secret targets (`pdax_task_state.is_secret`) or without a map spot.
+- Counter of Active Task Info: right end at 782, y 101 with 10, without 10 at 602, 70. The title ends before it (`active_width_counter`). The engine draws coloured parts of a
+  right-aligned line over each other, so the script measures the plain text and sets x.
+- Taskboard tab (20, 3.3.0, `modxml_pdax_taskboard_tab`): only when `pda.xml` has no `eptTaskboard` (plain Anomaly); GAMMA and Fatal Error have one, also hidden.
 - 3t buttons: a Lua `SetWndSize` doesn't resize their background (engine), so buttons get XML nodes of their own size
   (`btn_<w>x<h>` in 11).
 
@@ -142,7 +146,7 @@ leftover standalone mod is overridden.
   (`row_info`, `sort_rank`).
 - Marker `atue_return_task_location` is defined in 00, always: a save of the standalone 0.3.0 can hold it and stops with a fatal error without it. Before every save the plain title,
   text and marker are put back (`save_state` comes before the engine writes tasks and markers). Only when the target is the giver, never for main story tasks, not for deliveries.
-- A task that ended gets its own title and text back in `actor_on_task_callback`. The message "task completed" comes before that and still shows [COMPLETE].
+- A task that ended gets its own title and text back in `actor_on_task_callback`. The messages "completed" and "failed" come before that, so `news_manager.send_task` is wrapped (3.3.0).
 - Money: GAMMA's `reward_random_money` multiplies by the level the player is on; the table is read with `debug.getupvalue` from `xr_effects.reward_random_money`; used for the giver's level.
 - **MCM** `atue/`: ten switches, ids of the original. **Fixed**: colours, counter position.
 

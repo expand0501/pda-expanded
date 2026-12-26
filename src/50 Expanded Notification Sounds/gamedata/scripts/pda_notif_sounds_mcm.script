@@ -32,7 +32,6 @@ function mcm_page()
 			{ id = "about", type = "desc", text = "ui_mcm_pda_notif_sounds_credits" },
 			{ id = "enabled", type = "check", val = 1, def = true },
 			{ id = "custom_info", type = "desc", text = "ui_mcm_pda_notif_sounds_custom_info" },
-			{ id = "debug", type = "check", val = 1, def = false },
 		} },
 	} }
 	local by_page = {}

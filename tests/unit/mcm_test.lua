@@ -151,13 +151,32 @@ T.test("defaults and option counts of the sorted pages", function()
 			counts[page] = (counts[page] or 0) + 1
 		end
 	end
-	T.eq(counts.pda_taskboard, 18)
-	T.eq(counts.pdax_map_labels, 14)
-	T.eq(counts.hpio, 5)
+	T.eq(counts.pda_taskboard, 13)
+	T.eq(counts.pdax_map_labels, 15)
+	T.eq(counts.hpio, 6)
 	T.eq(counts.pdax_messages, 7)
 	T.eq(counts.pdax_pictures, 10)
 	T.eq(counts.pdax_relations, 4)
 	T.eq(counts.pawsys, 14)
+end)
+
+T.test("every setting of the taskboard is read by it, the verbose log comes from the page General", function()
+	local page = options(setup({}).on_mcm_load(), "pdax", {})
+	local values = { ["pdax/pda_taskboard/refresh_speed"] = "fast" }
+	local board = T.load_script("../../20 Better Taskboard/gamedata/scripts/pda_taskboard", {
+		pda_taskboard_mcm = T.load_script("../../20 Better Taskboard/gamedata/scripts/pda_taskboard_mcm", {}),
+		ui_mcm = { get = function(path) return values[path] end },
+		hpio_mcm = { get = function(key) return key == "verbose_log" end },
+	})
+	board.load_settings()
+	T.eq(board.config.refresh_speed, "fast")
+	T.eq(board.config.debug_mode, true)
+	for path, item in pairs(page) do
+		local key = path:match("^pdax/pda_taskboard/([^/]+)$")
+		if key and item.val and not key:find("^text_fit") then
+			T.eq(board.config[key] ~= nil, true, key)
+		end
+	end
 end)
 
 T.test("another mod's script without our page is skipped", function()

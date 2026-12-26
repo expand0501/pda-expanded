@@ -160,4 +160,15 @@ T.test("nobody found: cards don't search again for 5 seconds, a refresh does", f
 	T.eq(w.targets(), "5")
 end)
 
+T.test("plain Anomaly, without GAMMA's blacklist: targets are offered, none found is no error", function()
+	local w = setup()
+	rawset(w.env, "blacklist_helper", false)
+	w.offer()
+	T.eq(w.targets(), "")
+	w.squad(100, nil, "enemy")
+	w.person(5, 100)
+	w.offer()
+	T.eq(w.targets(), "5")
+end)
+
 return T.run()

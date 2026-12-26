@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.2.0 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.3.0 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -345,7 +345,7 @@ function pda_map_tasks_wnd:InitControls()
 	self:SetWndRect(Frect():set(0, 0, 1024, 768))
 
 	-- In place of the map tab's filter row: the toggle button and the info line
-	self.info = pda_map_tasks_info("tasks")
+	self.info = pda_map_tasks_info()
 	self:AttachChild(self.info)
 	self.toggle = pda_map_tasks_toggle("tasks")
 	self:AttachChild(self.toggle)
@@ -816,12 +816,19 @@ end
 -- The native "Missions list" button (hidden by modxml_pda_map_tasks.script) is replaced by a button
 -- in the style of the map filters in the same place, switching between the task list and the map. Every copy belongs to
 -- one sub tab and is visible only with it: on the map it opens the tasks, on the tasks the map.
--- The info line takes the hidden storyline task row: the active task on the map, the count of
--- taken tasks on the task list.
-local info_update_interval = 1000
+-- The hidden storyline task row is taken by the active task on the map (pda_map_tasks_active) and by the count of
+-- taken tasks on the task list (pda_map_tasks_info).
+local active_update_interval = 1000
 
--- Title of the active task, nil without one
-local function get_active_task_title()
+-- These constants need to reflect the XML setup (active, active_title)
+local active_title_x = 40			-- right of the picture
+local active_text_x = 4				-- "No active task" has no picture
+local active_width = 739
+local active_width_counter = 529	-- ends before the counter of Active Task Info (atue_counter.script)
+local active_gap = 10				-- between the title and the distance
+
+-- The active task as { id, obj, game_task }, nil without one
+local function get_active_task()
 	local tm = task_manager.get_task_manager()
 	if not (tm and tm.task_info and db.actor) then
 		return nil
@@ -829,10 +836,39 @@ local function get_active_task_title()
 	for id, obj in pairs(tm.task_info) do
 		local t = db.actor:get_task(id, true)
 		if t and db.actor:is_active_task(t) then
-			return obj.current_title and tr(obj.current_title) or t:get_title() or id
+			return { id = id, obj = obj, game_task = t }
 		end
 	end
 	return nil
+end
+
+-- Picture of a task. The Lua task's icon first: quest picture mods replace it there, the engine task keeps the one
+-- from the task's ltx.
+local function get_task_picture(obj, t)
+	local icon = obj.get_icon_name and obj:get_icon_name() or t:get_icon_name() or obj.icon
+	-- A task without an icon gets the engine's 42x37 default, blurry at this size: show the full-size compass picture.
+	if icon == "ui_pda2_mtask_overlay" then
+		icon = "ui_iconsTotal_storyline"
+	end
+	return (icon and icon ~= "") and icon or "ui\\ui_noise"
+end
+
+-- Distance to the target: metres on the player's level, else the level's name with the way there (Better Taskboard's
+-- calculation, without that part only the name). "" when the task keeps its target secret or the map doesn't show it.
+local function get_target_distance(task, target_id)
+	local se_obj = target_id and alife_object(target_id)
+	if not se_obj or se_obj.m_game_vertex_id == 65535 or pdax_task_state.is_secret(task.id) then
+		return ""
+	end
+	local level_id = get_level_id(se_obj)
+	if level_id == alife():level_id() then
+		local obj = level.object_by_id(target_id)
+		local pos = obj and obj:position() or se_obj.position
+		return string.format(tr("st_pmap_metres"), math.floor(pos:distance_to(db.actor:position())))
+	end
+	local place = tr(alife():level_name(level_id))
+	local metres = pdax_travel_distance and pdax_travel_distance.to_server_object(se_obj)
+	return metres and place .. ", " .. pdax_travel_distance.text(metres) or place
 end
 
 class "pda_map_tasks_toggle" (CUIScriptWnd)
@@ -856,38 +892,97 @@ function pda_map_tasks_toggle:OnClick()
 	show_subtab(target)
 end
 
--- CUIScriptWnd, not CUIWindow: only CUIScriptWnd has the wrapper that lets the engine call Update from Lua
 class "pda_map_tasks_info" (CUIScriptWnd)
-function pda_map_tasks_info:__init(own_subtab) super()
-	self.own_subtab = own_subtab
+function pda_map_tasks_info:__init() super()
 	xml:InitWindow("info", 0, self)
 	self.text = xml:InitTextWnd("info_text", self)
 	self:Show(true)
-end
-
--- Called when the sub tab is shown
-function pda_map_tasks_info:Sync()
-	self.update_at = 0
 end
 
 function pda_map_tasks_info:SetInfo(text)
 	self.text:SetText(text)
 end
 
-function pda_map_tasks_info:Update()
+-- Picture and title of the active task, a click centres the map on its target. MCM map_task_title: "title", "distance"
+-- (also the distance to the target) or "off".
+-- CUIScriptWnd, not CUIWindow: only CUIScriptWnd has the wrapper that lets the engine call Update from Lua
+class "pda_map_tasks_active" (CUIScriptWnd)
+function pda_map_tasks_active:__init() super()
+	xml:InitWindow("active", 0, self)
+	-- Has no picture of its own; statics and text windows above it don't take the clicks
+	self.btn = xml:Init3tButton("active_btn", self)
+	self.icon = xml:InitStatic("active_icon", self)
+	self.title = xml:InitTextWnd("active_title", self)
+	self.title:SetEllipsis(true)
+	self.distance = xml:InitTextWnd("active_distance", self)
+
+	self:Register(self.btn, "active_btn")
+	self:AddCallback("active_btn", ui_events.BUTTON_CLICKED, self.OnClick, self)
+end
+
+-- Called when the map is shown: MCM can't be open together with the PDA
+function pda_map_tasks_active:Sync()
+	self.mode = hpio_mcm.get("map_task_title")
+	local counter = atue_journal and atue_journal.option("enabled") and atue_journal.option("counter")
+	self.limit = counter and active_width_counter or active_width
+	self.update_at = 0
+	self.shown = nil
+	self:Show(self.mode ~= "off")
+end
+
+function pda_map_tasks_active:OnClick()
+	log("active task: centre the map on %s", self.target_id)
+	pan_map_to(self.target_id)
+end
+
+-- The engine gives scripts no SetWidth for these windows
+local function set_width(wnd, width)
+	wnd:SetWndSize(vector2():set(width, wnd:GetHeight()))
+end
+
+local function fit_width(wnd, text)
+	wnd:SetText(text)
+	wnd:AdjustWidthToText()
+	return wnd:GetWidth() + 2	-- a text exactly as wide as its window is shortened
+end
+
+function pda_map_tasks_active:Update()
 	CUIScriptWnd.Update(self)
 
-	-- The tasks window sets its own text, the map shows the active task
-	if self.own_subtab ~= "map" then
-		return
-	end
 	local now = time_global()
-	if self.update_at and now < self.update_at then
+	if self.mode == "off" or now < self.update_at then
 		return
 	end
-	self.update_at = now + info_update_interval
-	local title = get_active_task_title()
-	self:SetInfo(title and string.format(tr("st_pmap_active_task"), title) or tr("st_pmap_no_active_task"))
+	self.update_at = now + active_update_interval
+
+	local task = get_active_task()
+	self.target_id = task and get_task_spot(task)
+	local title = task and (task.obj.current_title and tr(task.obj.current_title) or task.game_task:get_title() or task.id)
+		or tr("st_pmap_no_active_task")
+	local icon = task and get_task_picture(task.obj, task.game_task) or ""
+	local distance = task and self.mode == "distance" and get_target_distance(task, self.target_id) or ""
+	self.btn:Show(self.target_id ~= nil)
+
+	local shown = title .. "|" .. icon .. "|" .. distance
+	if shown == self.shown then
+		return
+	end
+	self.shown = shown
+
+	self.icon:Show(task ~= nil)
+	if task then
+		self.icon:InitTexture(icon)
+	end
+	local x = task and active_title_x or active_text_x
+	local distance_width = distance ~= "" and fit_width(self.distance, distance) or 0
+	local room = self.limit - x - (distance_width > 0 and distance_width + active_gap or 0)
+	local width = math.min(fit_width(self.title, title), room)
+	self.title:SetWndPos(vector2():set(x, self.title:GetWndPos().y))
+	set_width(self.title, width)
+	self.distance:Show(distance_width > 0)
+	set_width(self.distance, distance_width)
+	self.distance:SetWndPos(vector2():set(x + width + active_gap, self.distance:GetWndPos().y))
+	set_width(self.btn, x + width + (distance_width > 0 and active_gap + distance_width or 0))
 end
 
 ------------------------------------------------------------------------------------------------------------------
@@ -939,15 +1034,9 @@ function pda_map_tasks_row:Fill(task)
 	self.giver_icon:InitTexture(giver_icon or unknown_giver_icon)
 	self.giver_info:SetText(giver_str or tr("st_pmap_giver_none"))
 
-	-- Task icon, target location, time since taken. The Lua task's icon first: quest picture mods replace it there, the
-	-- engine task keeps the one from the task's ltx.
-	local icon = obj.get_icon_name and obj:get_icon_name() or t:get_icon_name() or obj.icon
-	-- A task without an icon gets the engine's 42x37 default, blurry at this size: show the full-size compass picture.
-	if icon == "ui_pda2_mtask_overlay" then
-		icon = "ui_iconsTotal_storyline"
-	end
-	self.icon_texture = icon
-	self.task_icon:InitTexture((icon and icon ~= "") and icon or "ui\\ui_noise")
+	-- Task icon, target location, time since taken
+	self.icon_texture = get_task_picture(obj, t)
+	self.task_icon:InitTexture(self.icon_texture)
 
 	local meta = get_target_info(obj.current_target)
 	local elapsed = format_elapsed(obj.inited_time)
@@ -1050,11 +1139,11 @@ end
 ------------------------------------------------------------------------------------------------------------------
 --							PDA HOOK
 ------------------------------------------------------------------------------------------------------------------
--- Toggle button and info line of the native map window. The window (CUITaskWnd) belongs to the
+-- Toggle button and active task of the native map window. The window (CUITaskWnd) belongs to the
 -- engine and is created again with the PDA, so it is marked by its window name (not used by the
 -- engine) once they are attached. The mark is unique for this Lua session: after a save is loaded
 -- the old ones are gone (a Lua owned child detaches itself when Lua destroys it), new ones are attached.
-local map_info = nil
+local map_active = nil
 local map_toggle = nil
 local map_bar_mark = string.format("pda_tasks|pmap|%d", math.random(1, 1000000000))
 
@@ -1067,17 +1156,17 @@ local function attach_map_bar()
 		return
 	end
 
-	if not map_info then
-		map_info = pda_map_tasks_info("map")
+	if not map_active then
+		map_active = pda_map_tasks_active()
 		map_toggle = pda_map_tasks_toggle("map")
 	end
 	if task_wnd:WindowName() ~= map_bar_mark then
 		log("attach_map_bar: attaching to %s", task_wnd:WindowName())
-		task_wnd:AttachChild(map_info)
+		task_wnd:AttachChild(map_active)
 		task_wnd:AttachChild(map_toggle)
 		task_wnd:SetWindowName(map_bar_mark)
 	end
-	map_info:Sync()
+	map_active:Sync()
 end
 
 -- The PDA outlives a save loaded from the game, the Lua session does not. xray-monolith keeps
@@ -1086,7 +1175,7 @@ end
 -- So they are detached while this session is still alive, when the actor is destroyed.
 -- The PDA is closed by then, and a closed PDA has the native map window as its active dialog.
 local function detach_map_bar()
-	if not map_info then
+	if not map_active then
 		return
 	end
 	local pda_menu = ActorMenu.get_pda_menu()
@@ -1095,7 +1184,7 @@ local function detach_map_bar()
 		log("detach_map_bar: toggle button is not attached to the active dialog, nothing to detach")
 		return
 	end
-	task_wnd:DetachChild(map_info)
+	task_wnd:DetachChild(map_active)
 	task_wnd:DetachChild(map_toggle)
 	task_wnd:SetWindowName("pda_tasks")
 	log("detach_map_bar: detached")
@@ -1112,7 +1201,7 @@ end
 -- created again at the next opening.
 local function on_localization_change()
 	on_actor_destroy()
-	map_info, map_toggle = nil, nil
+	map_active, map_toggle = nil, nil
 	SINGLETON = nil
 end
 
@@ -1234,7 +1323,6 @@ local function install_tab_hook()
 		log("set_active_subdialog: %s | sub tab %s", section, subtab)
 		if subtab == "tasks" then
 			wnd = get_ui()
-			wnd.info:Sync()
 			if focus_task_id then
 				local id = focus_task_id
 				focus_task_id = nil

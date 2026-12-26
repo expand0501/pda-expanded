@@ -312,4 +312,25 @@
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_game">
 		<text>Из игры</text>
 	</string>
+	<string id="ui_mcm_hpio_verbose_log">
+		<text>Подробный лог</text>
+	</string>
+	<string id="ui_mcm_hpio_verbose_log_desc">
+		<text>Только для сообщений об ошибках: Better Tasklist, Better Taskboard, статистика и звуки уведомлений пишут подробности в лог игры (xray_*.log), а доска заданий показывает время загрузки. Ошибки пишутся всегда. У путевых точек свой переключатель.</text>
+	</string>
+	<string id="ui_mcm_hpio_map_task_title">
+		<text>Активное задание на карте</text>
+	</string>
+	<string id="ui_mcm_hpio_map_task_title_desc">
+		<text>Строка над картой с картинкой и названием активного задания; щелчок наводит карту на его цель. С расстоянием: ещё и как далеко до цели, а если она на другой локации, то название локации и примерный путь до неё. Действует при следующем открытии карты.</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_title">
+		<text>Название</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_distance">
+		<text>Название и расстояние</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_task_title_lst_off">
+		<text>Не показывать</text>
+	</string>
 </string_table>
