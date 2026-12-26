@@ -1,0 +1,68 @@
+<!-- ======================================================================
+	Active Task UI Enhancements : custom map spots.
+	Spliced into map_spots.xml by modxml_atue_map_spots.script (via #include),
+	so these elements sit inside the game's existing map_spots root; this
+	file must NOT carry its own map_spots wrapper.
+
+	atue_return_task_location: the RETURN state (objective done, report back to
+	the giver). Same shape as the base secondary_task_location, but the mission
+	icon is tinted green (r/g/b) so it reads apart from ordinary objective
+	markers on both the full map and the minimap. No new textures: the base
+	greyscale mission icon takes the tint.
+
+	Visibility: these tints were picked by measuring a level map rather than by
+	eye. The terrain averages #665F48 with 94% of its colour in the orange band
+	(hue 30-60) and effectively no green, cyan or blue at all, and it is dark,
+	with 79% of the map below luminance 0.18.
+
+	Two things follow. First, brightness drives contrast far more than hue does,
+	so the icon has to be light: sweeping a green from dark to light raises
+	contrast the whole way, and a deep green (#3A963E) fails against 93% of the
+	map. Second, saturation barely matters (mean contrast moves 5.28 to 4.54
+	across the entire saturation range), so the green can stay vivid for free.
+
+	The icon is therefore a light mint green. It sits about 101 degrees off the
+	terrain hue, which keeps it distinct from the khaki without giving up the
+	green that means "ready to hand in", and its cyan lean separates it from
+	ordinary green map icons. The pulsing halo (light_anim on static_border) is a
+	paler green so the flashing ring is the eye-catch.
+
+	Known weak spot: both layers are light, so on the pale sand patches the
+	marker loses separation. About 9% of the map sits below a 3:1 contrast ratio
+	against this pair, worst case 1.04, which is effectively invisible. Tinting
+	the halo near-black instead (#0E1A10) closes that to 0% of the map, worst
+	case 3.76, because a dark ring is strongest exactly where a light icon is
+	weakest. That trades the bright pulse for an outline, and the pulse was
+	judged the better read.
+
+	The spot stays the normal secondary-task size; visibility comes from the
+	colour and the pulse, not from a larger icon. Both tints multiply the base
+	greyscale mission icon, so this ships no new textures.
+
+	Colour is set here because map spots are parsed once at load and can't be
+	tuned live, so editing these values needs a full game restart, not just a
+	save reload. The map green is lighter than atue_journal.DEFAULTS.return_*
+	(the description-text green), which stays darker for legibility on the pale
+	PDA panel.
+========================================================================= -->
+
+	<atue_return_task_location>
+		<level_map spot="atue_return_task_spot"      pointer="quest_pointer"/>
+		<mini_map  spot="atue_return_task_spot_mini" pointer="quest_pointer"/>
+	</atue_return_task_location>
+
+	<atue_return_task_spot width="19" height="19" stretch="1" alignment="c" location_level="5">
+		<texture r="107" g="255" b="176">ui_inGame2_PDA_icon_Secondary_mission</texture>
+		<static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+			<texture r="180" g="255" b="170">ui_pda2_stask_last_02</texture>
+		</static_border>
+	</atue_return_task_spot>
+
+	<atue_return_task_spot_mini width="19" height="19" stretch="1" alignment="c" location_level="5">
+		<texture r="107" g="255" b="176">ui_inGame2_PDA_icon_Secondary_mission</texture>
+		<static_border x="-5" y="-5" width="29" height="29" stretch="1" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="1" la_text="0" la_alpha="1">
+			<texture r="180" g="255" b="170">ui_mmap_stask_last_02</texture>
+		</static_border>
+		<texture_below>secondary_task_spot_below</texture_below>
+		<texture_above>secondary_task_spot_above</texture_above>
+	</atue_return_task_spot_mini>

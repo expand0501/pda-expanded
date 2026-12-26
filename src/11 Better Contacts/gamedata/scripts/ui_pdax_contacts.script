@@ -1,4 +1,4 @@
--- PDA Expanded 3.1.1 by Expand: Contacts tab
+-- PDA Expanded 3.2.0 by Expand: Contacts tab
 -- Replaces ui_pda_contacts_tab.get_ui. Left: people (pdax_contacts.build_list), right: the selected person with the tasks
 -- taken from them and advances to pay back, or the conversation about one of them (pdax_dialog).
 
@@ -152,7 +152,7 @@ function pdax_task_row:__init(task, locked) super()
 	local obj = task.obj
 	local title = obj.current_title and game.translate_string(obj.current_title) or task.game_task:get_title() or task.id
 	text(self, "txt_big", 10, 8, 320, title, CLR.white)
-	text(self, "txt_r", TASK_W - 146, 9, 140, tr(task.ready and "state_ready" or "state_active"), task.ready and CLR.green or CLR.gold)
+	text(self, "txt_r", TASK_W - 146, 9, 140, tr((task.ready and "state_ready") or (task.deliver and "state_deliver") or "state_active"), task.ready and CLR.green or CLR.gold)
 	local taken = game.translate_string("st_pmap_taken") .. " " .. pdax_tasks.format_elapsed(obj.inited_time)
 	text(self, "txt_l", 10, 30, 320, join(task.storyline and game.translate_string("st_pmap_storyline") or "", taken, "   "), CLR.dim)
 

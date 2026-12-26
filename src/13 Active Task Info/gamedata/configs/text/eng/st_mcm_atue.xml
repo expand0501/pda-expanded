@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_atue">
+		<text>Active Task Info</text>
+	</string>
+	<string id="ui_mcm_atue_title">
+		<text>Active Task Info</text>
+	</string>
+	<string id="ui_mcm_atue_credits">
+		<text>Based on Active Task UI Enhancements by simonwdev.</text>
+	</string>
+	<string id="ui_mcm_atue_enabled">
+		<text>Enable</text>
+	</string>
+	<string id="ui_mcm_atue_enabled_desc">
+		<text>Shows what each of your tasks needs next: in the task list, on the map and in the counter. Off: tasks look the way they do in the game.</text>
+	</string>
+	<string id="ui_mcm_atue_tag_list">
+		<text>Mark titles</text>
+	</string>
+	<string id="ui_mcm_atue_tag_list_desc">
+		<text>Finished tasks get a green [COMPLETE] in front of the title, deliveries with the package in hand an amber [DELIVER], and fetch tasks their count, such as [2/4].</text>
+	</string>
+	<string id="ui_mcm_atue_detail_line">
+		<text>Whom to return to</text>
+	</string>
+	<string id="ui_mcm_atue_detail_line_desc">
+		<text>A line below the description of a finished task or a delivery: whom you have to see and on which level.</text>
+	</string>
+	<string id="ui_mcm_atue_target_intel">
+		<text>Target</text>
+	</string>
+	<string id="ui_mcm_atue_target_intel_desc">
+		<text>A line with the target of the task: faction and size of a squad, name, faction and rank of a person, or the kind of mutant. Targets of Immersive Tasks stay secret.</text>
+	</string>
+	<string id="ui_mcm_atue_fetch_progress">
+		<text>Collected items</text>
+	</string>
+	<string id="ui_mcm_atue_fetch_progress_desc">
+		<text>How many of the wanted items you carry. An item with several uses counts once per use, as the game does it.</text>
+	</string>
+	<string id="ui_mcm_atue_show_reward">
+		<text>Reward</text>
+	</string>
+	<string id="ui_mcm_atue_show_reward_desc">
+		<text>A line with the expected reward: money, items and faction goodwill (+ little, ++ usual, +++ much). A ~ marks an estimate. In GAMMA the money depends on the level you hand the task in on; the estimate is for the level of the giver, so a task turned in from the PDA can pay more or less. A stash as a reward is not mentioned.</text>
+	</string>
+	<string id="ui_mcm_atue_notify_return">
+		<text>Message when a task is finished</text>
+	</string>
+	<string id="ui_mcm_atue_notify_return_desc">
+		<text>A PDA message when a task is ready to be handed in, with the name of the giver.</text>
+	</string>
+	<string id="ui_mcm_atue_color_markers">
+		<text>Green marker</text>
+	</string>
+	<string id="ui_mcm_atue_color_markers_desc">
+		<text>The map and minimap marker turns green when a task is finished and leads back to the giver. Main story tasks keep their own marker.</text>
+	</string>
+	<string id="ui_mcm_atue_sort_complete">
+		<text>Finished tasks first</text>
+	</string>
+	<string id="ui_mcm_atue_sort_complete_desc">
+		<text>Finished tasks stand at the top of the task list, then deliveries with the package in hand, then the rest. In Better Tasklist the tracked task stays first.</text>
+	</string>
+	<string id="ui_mcm_atue_counter">
+		<text>Task counter</text>
+	</string>
+	<string id="ui_mcm_atue_counter_desc">
+		<text>Shows on the task tab of the PDA how many tasks are active and how many are finished.</text>
+	</string>
+</string_table>

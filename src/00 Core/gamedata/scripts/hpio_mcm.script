@@ -1,4 +1,4 @@
--- PDA Expanded 3.1.1 by Expand: MCM entry and settings
+-- PDA Expanded 3.2.0 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -88,7 +88,7 @@ end
 
 -- Authors of the mods the parts are based on. The same colour marks the credit line of a part's own page (id "credits").
 local CREDITS_CLR = { 255, 118, 200, 106 }
-local CREDITS = { "tasklist", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
+local CREDITS = { "tasklist", "task_info", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
 
 local function general_page()
 	local page, add = new_page("hpio")
@@ -193,6 +193,7 @@ end
 -- in menu order
 local PAGES = {
 	general_page, map_page, part_page("catsy_paw_mcm"), messages_page, pictures_page, part_page("pda_map_tasks_mcm"),
+	part_page("atue_mcm"),
 	part_page("pdax_contacts_mcm"), part_page("pda_taskboard_mcm"), part_page("socpda_mcm"),
 	function() return zzz_xpr_pda_relations and relations_page() end,
 	part_page("expand_pda_notes_mcm"), part_page("pda_notif_sounds_mcm"), part_page("pda_screen_shader_mcm"),

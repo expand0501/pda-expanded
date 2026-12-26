@@ -1,4 +1,4 @@
--- PDA Expanded 3.1.1 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
+-- PDA Expanded 3.2.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
 -- People the player has talked to are remembered here; givers of taken tasks and people nearby are added when the list is built.
 
 local SAVE_KEY = "pdax_contacts"
@@ -250,6 +250,8 @@ function build_list()
 		local e = entry(get_giver(task))
 		if e then
 			task.ready = pdax_tasks.is_task_ready(task)
+			-- Active Task Info (part 13, optional)
+			task.deliver = atue_journal and atue_journal.is_delivering and atue_journal.is_delivering(task.id, task.obj)
 			e.tasks[#e.tasks + 1] = task
 			e.ready = e.ready + (task.ready and 1 or 0)
 		end

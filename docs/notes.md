@@ -126,10 +126,25 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   vertical scroll bar's length is the engine's (`scroll_bar.xml`), so it ends 7 units lower.
 - Language change while playing (2.5.4): our cached windows are dropped on `on_localization_change` and built again.
   The game's own Encyclopedia caches its window too and keeps the old texts until a save is loaded; not ours.
-- Active Task UI Enhancements: `ui_pda_map_tasks` moves its counter to 43, 101 while it is at that mod's default place
-  (its MCM values).
+- Counter of Active Task Info: 43, 101 (free left end of the info line of 10), without 10 at 602, 70.
 - 3t buttons: a Lua `SetWndSize` doesn't resize their background (engine), so buttons get XML nodes of their own size
   (`btn_<w>x<h>` in 11).
+
+## Active Task Info (13)
+
+From Active Task UI Enhancements 0.4.0 by simonwdev (permission given; credits in FOMOD, MCM, Discord, GitHub), rewritten for 3.2.0. File names stay `atue_*`, so a
+leftover standalone mod is overridden.
+- State of a task: `pdax_task_state` (00), used by 10, 11 (through `pdax_tasks`) and 13. ready = stage equals `stage_complete`; deliver = delivery task at stage 1; Immersive Tasks'
+  covered tasks are always active; the placed waypoint is no task.
+- One pass over the taken tasks every 250 ms in place of the original's wrappers of `give_task` / `check_task`; a task is written only when something it shows changed. The inventory
+  is walked only with an open fetch task, after an item came or went, and every 10 s (used up items).
+- With 10 installed only the title (without colour codes: HUD, Discord status) and the marker of the engine's task change; description and order are drawn in our rows
+  (`row_info`, `sort_rank`).
+- Marker `atue_return_task_location` is defined in 00, always: a save of the standalone 0.3.0 can hold it and stops with a fatal error without it. Before every save the plain title,
+  text and marker are put back (`save_state` comes before the engine writes tasks and markers). Only when the target is the giver, never for main story tasks, not for deliveries.
+- A task that ended gets its own title and text back in `actor_on_task_callback`. The message "task completed" comes before that and still shows [COMPLETE].
+- Money: GAMMA's `reward_random_money` multiplies by the level the player is on; the table is read with `debug.getupvalue` from `xr_effects.reward_random_money`; used for the giver's level.
+- **MCM** `atue/`: ten switches, ids of the original. **Fixed**: colours, counter position.
 
 ## Waypoint and Map Pins
 

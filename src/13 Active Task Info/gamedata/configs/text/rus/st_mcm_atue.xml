@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_atue">
+		<text>Active Task Info</text>
+	</string>
+	<string id="ui_mcm_atue_title">
+		<text>Active Task Info: состояние заданий</text>
+	</string>
+	<string id="ui_mcm_atue_credits">
+		<text>На основе Active Task UI Enhancements от simonwdev.</text>
+	</string>
+	<string id="ui_mcm_atue_enabled">
+		<text>Включить</text>
+	</string>
+	<string id="ui_mcm_atue_enabled_desc">
+		<text>Показывает, что осталось сделать по каждому заданию: в списке заданий, на карте и в счётчике. Если выключено, задания выглядят как в обычной игре.</text>
+	</string>
+	<string id="ui_mcm_atue_tag_list">
+		<text>Пометки в названиях</text>
+	</string>
+	<string id="ui_mcm_atue_tag_list_desc">
+		<text>У выполненных заданий перед названием стоит зелёное [ГОТОВО], у доставки с посылкой на руках жёлтое [ДОСТАВКА], а у сбора предметов количество, например [2/4].</text>
+	</string>
+	<string id="ui_mcm_atue_detail_line">
+		<text>К кому вернуться</text>
+	</string>
+	<string id="ui_mcm_atue_detail_line_desc">
+		<text>Строка под описанием выполненного задания или доставки: к кому и на какую локацию идти.</text>
+	</string>
+	<string id="ui_mcm_atue_target_intel">
+		<text>Цель</text>
+	</string>
+	<string id="ui_mcm_atue_target_intel_desc">
+		<text>Строка с целью задания: группировка и размер отряда, имя, группировка и ранг человека или вид мутанта. Цели заданий Immersive Tasks остаются в тайне.</text>
+	</string>
+	<string id="ui_mcm_atue_fetch_progress">
+		<text>Собранные предметы</text>
+	</string>
+	<string id="ui_mcm_atue_fetch_progress_desc">
+		<text>Сколько нужных предметов у вас с собой. Предмет с несколькими использованиями считается по их числу, как и в самой игре.</text>
+	</string>
+	<string id="ui_mcm_atue_show_reward">
+		<text>Награда</text>
+	</string>
+	<string id="ui_mcm_atue_show_reward_desc">
+		<text>Строка с ожидаемой наградой: деньги, предметы и отношение группировок (+ немного, ++ как обычно, +++ много). Знак ~ означает примерную сумму. В GAMMA деньги зависят от локации, на которой вы сдаёте задание; сумма посчитана для локации заказчика, поэтому при сдаче из КПК могут заплатить больше или меньше. О тайнике в награду не сообщается.</text>
+	</string>
+	<string id="ui_mcm_atue_notify_return">
+		<text>Сообщение о выполнении</text>
+	</string>
+	<string id="ui_mcm_atue_notify_return_desc">
+		<text>Сообщение в КПК, когда задание можно сдавать, с именем заказчика.</text>
+	</string>
+	<string id="ui_mcm_atue_color_markers">
+		<text>Зелёная метка</text>
+	</string>
+	<string id="ui_mcm_atue_color_markers_desc">
+		<text>Метка на карте и миникарте становится зелёной, когда задание выполнено и пора вернуться к заказчику. У сюжетных заданий метка остаётся своей.</text>
+	</string>
+	<string id="ui_mcm_atue_sort_complete">
+		<text>Сначала выполненные</text>
+	</string>
+	<string id="ui_mcm_atue_sort_complete_desc">
+		<text>Выполненные задания стоят вверху списка, за ними доставки с посылкой на руках, потом остальные. В Better Tasklist первым остаётся отслеживаемое задание.</text>
+	</string>
+	<string id="ui_mcm_atue_counter">
+		<text>Счётчик заданий</text>
+	</string>
+	<string id="ui_mcm_atue_counter_desc">
+		<text>Показывает на вкладке заданий КПК, сколько заданий выполняется и сколько уже готово.</text>
+	</string>
+</string_table>

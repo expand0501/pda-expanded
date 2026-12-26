@@ -30,7 +30,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 
 ## Parts (`src/<folder>/gamedata`)
 
-00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 20 Better Taskboard,
+00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 13 Active Task Info, 20 Better Taskboard,
 30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size maps, 74 lighter global map, 80-99 Fatal Error,
 100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). Numbers are not the page order.
 
@@ -42,6 +42,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 10 and 11 are separate installer options, both on, each works alone (Expand). 12 holds `pdax_tasks` (rules, map spots, `show_on_map`,
   time texts), `pdax_task_giver`, the reward message and the Better Tasklist MCM page (also the rules for Contacts); 11 has its own page. 10 checks for `pdax_contacts.script` (without it its buttons act at once).
 - Contacts (11): `ui_pdax_contacts`, `pdax_contacts`, `pdax_dialog`, `pdax_tasks`; **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit `tools/contacts/phrases.txt`, run `make_lines.py`, never the XML. Suite `pdaxct`. `docs/notes.md`, "Contacts".
+- Active Task Info (13; Expand, 2026-12-26): **MCM** `atue/` (ten switches); installer option, works with or without 10 and 11. `pdax_task_state` (00) is the only rule for the state of a task: `docs/notes.md`, "Active Task Info".
 - Reward hook (`news_manager.relocate_money`, `xr_effects.pmap_compensate_*`: keep those names): `docs/notes.md`, "Kept from CLAUDE.md".
 - 20: no "Cancel tasks" section (Expand), also without 10 and 11; its backend is gone since 3.0.1. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
 - 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
@@ -65,7 +66,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - Contacts map marker: spot type `pdax_contact_location` of our own (`modxml_pdax_contacts_spot`, VIP picture), never the game's VIP type.
 - Better Tasklist hides the cancel list of the standalone "Custom iTheon's PDA Taskboard Gamma" (not in GAMMA) only without our part 20.
 - No panel behind the tab buttons (Expand): `modxml_pdax_header` (00) moves the game's panels away, our own XMLs have none above y 87. **Fixed**.
-- Map top, language change while playing, Active Task UI Enhancements' counter, 3t buttons: **fixed**; details in
+- Map top, language change while playing, 3t buttons: **fixed**; details in
   `docs/notes.md`, "Layout details".
 - Taskboard cards (20; Expand, 2026-12-23): **fixed**, no MCM; distance = walked way, never the global map: `docs/notes.md`, "Distance to a task".
 - Text fit (20): options are `pda_taskboard/text_fit_*`; `moved_from` in `taskboard_text_fit_mcm` brings old values over.
@@ -101,7 +102,8 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 - 294- Autolooter (base GAMMA): `z_auto_looter` message `st_auto_looter_remote_looting_disabled`, hidden by 00.
 - Yellow Stash Chance (ours): wraps `task_manager.task_callback`, `dialogs.relocate_money`.
 - AlphaLion's Reworked Stash Quest and Map Markers (base GAMMA): sets the same marker textures as 64, which runs after it.
-- active-task-ui-enhancements-v0.3.0: `atue_counter.set_pos`, `atue_journal.DEFAULTS`.
+- active-task-ui-enhancements-v0.3.0: replaced by 13 (same file names).
+- D.O.G.M.A: 13 adds its marker to `zzzz_dogma_gui_compass_02_defs.spot_categories`.
 - Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
 - fatal-error-1796test: `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.

@@ -1,0 +1,72 @@
+-- PDA Expanded 3.2.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- "3 ACTIVE / 1 COMPLETE" on the task tab of the PDA. The text is a child of the PDA window, a HUD window would be behind the PDA.
+
+local INTERVAL = 100		-- ms between two looks whether the task tab is open
+local RECOUNT = 1000		-- ms between two updates of the text while it is
+local X, Y = 602, 70						-- game's own task tab: right end of the row of the selected task
+local LIST_X, LIST_Y = 43, 101				-- with Better Tasklist: free left end of its info line
+local RETRY = 5000
+
+local text, pda, shown, last_line
+local next_look, next_count = 0, 0
+
+local function forget()
+	text, pda, shown, last_line, next_count = nil, nil, false, nil, 0
+end
+
+local function attach()
+	pda = ActorMenu.get_pda_menu()
+	if not pda then return false end
+	local xml = CScriptXmlInit()
+	xml:ParseFile("atue_counter.xml")
+	text = xml:InitTextWnd("atue_counter_text:text", pda)
+	if not text then
+		printf("! [Active Task Info] the task counter could not be created")
+		next_look = time_global() + RETRY
+		return false
+	end
+	local list = getFS():exist("$game_scripts$", "ui_pda_map_tasks.script")
+	text:SetWndPos(vector2():set(list and LIST_X or X, list and LIST_Y or Y))
+	text:Show(false)
+	return true
+end
+
+local function on_update()
+	local now = time_global()
+	if now < next_look then return end
+	next_look = now + INTERVAL
+	local wanted = atue_journal.option("enabled") and atue_journal.option("counter")
+	if not text and not (wanted and attach()) then return end
+
+	local open = wanted and pda:IsShown() and pda:GetActiveSection() == "eptTasks" or false
+	if open and (not shown or now >= next_count) then
+		next_count = now + RECOUNT
+		local active, ready = atue_journal.get_counts()
+		local tr = game.translate_string
+		local line = "%c[255,105,175,255]" .. active .. " " .. tr("st_atue_counter_active") .. "%c[255,210,210,210]  /  %c[255,90,210,110]"
+			.. ready .. " " .. tr("st_atue_counter_complete")
+		if line ~= last_line then
+			last_line = line
+			text:SetText(line)
+		end
+	end
+	if open ~= shown then
+		shown = open
+		text:Show(open)
+	end
+end
+
+-- The PDA window outlives a save loaded from the game, this script does not: the next session makes its own text
+local function on_destroy()
+	if text then text:Show(false) end
+	forget()
+	next_look = math.huge
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_update", on_update)
+	RegisterScriptCallback("actor_on_net_destroy", on_destroy)
+	-- the engine has built its windows again, a call to the old ones would crash
+	RegisterScriptCallback("on_screen_resolution_changed", forget)
+	RegisterScriptCallback("on_localization_change", forget)
+end

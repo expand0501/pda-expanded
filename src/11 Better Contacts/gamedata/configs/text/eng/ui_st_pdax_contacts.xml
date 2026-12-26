@@ -72,6 +72,9 @@
 	<string id="st_pdax_ct_state_ready">
 		<text>Ready to turn in</text>
 	</string>
+	<string id="st_pdax_ct_state_deliver">
+		<text>Package in hand</text>
+	</string>
 	<string id="st_pdax_ct_state_active">
 		<text>In progress</text>
 	</string>

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0
+
+Not tested in game.
+
+- New part "Active Task Info", an option in the installer (recommended): Active Task UI Enhancements by simonwdev, merged with the author's permission. Disable the standalone mod; its settings are kept, except the colours and the place of the counter, which are fixed now.
+- Better Tasklist: finished tasks are marked [COMPLETE], deliveries with the package in hand [DELIVER], fetch tasks show their count. Below the description: whom to return to, collected items, the target and the expected reward. The tracked task stays first, then finished tasks and deliveries. Without Better Tasklist the same texts are in the game's task list.
+- Finished tasks have a green marker on the map and minimap (not the main story), and a message comes when a task is finished. A counter on the task tab shows active and finished tasks.
+- Better Contacts: a delivery with the package in hand says "Package in hand".
+- MCM: page "Active Task Info" with ten switches.
+- Fixed compared with the standalone mod: the inventory is counted only after it changed, not several times a second for every fetch task; items with several uses count like in the game; the faction reward is there from the start; the money estimate includes GAMMA's factor for the level; the green marker shows on the compass of D.O.G.M.A; targets of Immersive Tasks stay secret.
+
 ## 3.1.1
 
 Not tested in game.

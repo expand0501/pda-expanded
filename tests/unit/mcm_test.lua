@@ -2,7 +2,7 @@ local T = require("harness")
 
 local PARTS = {
 	pda_map_tasks_mcm = "12 Task Rules", pda_taskboard_mcm = "20 Better Taskboard",
-	pdax_contacts_mcm = "11 Better Contacts", socpda_mcm = "30 Expanded PDA Statistic",
+	pdax_contacts_mcm = "11 Better Contacts", atue_mcm = "13 Active Task Info", socpda_mcm = "30 Expanded PDA Statistic",
 	expand_pda_notes_mcm = "40 PDA Notes", pda_notif_sounds_mcm = "50 Expanded Notification Sounds",
 	catsy_paw_mcm = "65 Waypoint and Map Pins", pda_screen_shader_mcm = "61 PDA Screen Shader", pdax_map_labels_mcm = "62 Map Labels", mac_mcm = "80 FE PDA App Access",
 }
@@ -15,6 +15,7 @@ local function setup(store, foreign)
 	local stubs = {
 		axr_main = { config = config },
 
+		atue_journal = { DEFAULTS = setmetatable({}, { __index = function() return true end }) },
 		pdax_map_zoom = { register = function() end },
 		modxml_zzz_pdax_map_icons = {}, modxml_zzz_pdamps_portrait = {}, zzz_quest_item_pictures = {}, trop_offline_portraits = {},
 		dux_npc_portraits = {}, zzz_quest_item_pictures_scope = {}, taskboard_icon_frames = {}, zzz_xpr_pda_relations = {},
@@ -54,7 +55,7 @@ T.test("every part is a page of one entry and keeps its string ids", function()
 	T.eq(root.id, "pdax")
 	local ids = {}
 	for i, page in ipairs(root.gr) do ids[i] = page.id end
-	T.eq(table.concat(ids, " "), "hpio pdax_map_labels pawsys pdax_messages pdax_pictures pda_map_tasks pdax_contacts pda_taskboard socpda pdax_relations expand_pda_notes pda_notif_sounds pda_screen_shader")
+	T.eq(table.concat(ids, " "), "hpio pdax_map_labels pawsys pdax_messages pdax_pictures pda_map_tasks atue pdax_contacts pda_taskboard socpda pdax_relations expand_pda_notes pda_notif_sounds pda_screen_shader")
 	local all = options(root, "pdax", {})
 	for _, path in ipairs({ "pda_map_tasks/compensation_percent", "pda_taskboard/taskboard_key", "pdax_contacts/nearby_radius",
 		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pda_screen_shader/lines", "pdax_map_labels/patch_size",
@@ -89,6 +90,15 @@ T.test("old values move once, newer ones stay", function()
 	T.eq(config.saves, 1)
 	mcm.on_mcm_load()
 	T.eq(config.saves, 1)
+end)
+
+T.test("Active Task Info takes over the switches of the standalone mod", function()
+	local store = { ["atue/counter"] = false, ["atue/tag_list"] = true, ["atue/counter_x"] = 43 }
+	local root = setup(store).on_mcm_load()
+	T.eq(store["pdax/atue/counter"], false)
+	T.eq(store["pdax/atue/tag_list"], true)
+	T.eq(store["pdax/atue/counter_x"], nil)
+	T.eq(options(root, "pdax", {})["pdax/atue/counter"].hint, "atue_counter")
 end)
 
 T.test("waypoint options leave their sub-page with their values", function()
@@ -152,7 +162,7 @@ end)
 
 T.test("another mod's script without our page is skipped", function()
 	T.eq(options(setup({}, "mac_mcm").on_mcm_load(), "pdax", {})["pdax/hpio/big_icons"], nil)
-	T.eq(#setup({}, "pda_taskboard_mcm").on_mcm_load().gr, 12)
+	T.eq(#setup({}, "pda_taskboard_mcm").on_mcm_load().gr, 13)
 end)
 
 return T.run()

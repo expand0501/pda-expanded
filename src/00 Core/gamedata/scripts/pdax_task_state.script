@@ -1,0 +1,51 @@
+-- PDA Expanded 3.2.0 by Expand: the state of a taken task, one rule for every part
+-- Better Tasklist, Better Contacts (through pdax_tasks) and Active Task Info ask here.
+
+-- The placed waypoint (part 65) is a task for the engine only
+function is_real(id)
+	return id ~= "task_placeable_waypoint"
+end
+
+-- The fields of the task's section the rules need, read once
+local rules = {}
+local function rule_of(id)
+	local rule = rules[id]
+	if not rule then
+		local ini = task_manager.task_ini
+		rule = { complete = ini:r_float_ex(id, "stage_complete") or 254, delivery = ini:r_string_ex(id, "status_functor") == "delivery_task" }
+		if ini:r_string_ex(id, "target_functor") == "spy_task_target_functor" then
+			rule.complete = rule.complete - 1
+		end
+		rules[id] = rule
+	end
+	return rule
+end
+
+-- Task conditions are done and it waits to be turned in: same check as the vanilla
+-- "I finished the task" dialog (stage == stage_complete, default 254). Spy tasks complete
+-- one stage earlier (as in Fair Autocomplete). Remote turn in restrictions don't apply here.
+function is_ready(id, obj)
+	if obj.status == "completed" or obj.status == "fail" then
+		return false
+	end
+	return obj.stage ~= nil and obj.stage == rule_of(id).complete
+end
+
+-- A task Immersive Tasks (ours, optional) covers: whether its target is dealt with stays secret until it is reported
+function is_secret(id)
+	return imt_core ~= nil and imt_core.remote_mode ~= nil and imt_core.remote_mode(id) ~= nil
+end
+
+-- "ready", "deliver" (the package is in hand, tasks_delivery sets stage 1 then) or "active"
+function get(id, obj)
+	if is_secret(id) then
+		return "active"
+	end
+	if is_ready(id, obj) then
+		return "ready"
+	end
+	if obj.stage == 1 and rule_of(id).delivery then
+		return "deliver"
+	end
+	return "active"
+end

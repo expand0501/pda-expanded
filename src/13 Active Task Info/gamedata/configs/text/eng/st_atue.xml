@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!--
+	In-game text for Active Task UI Enhancements. Every word the mod prints
+	comes from here, so a locale only has to copy this file and translate it.
+
+	"$1", "$2", "$3" are substituted by the script (see the localisation block
+	in atue_journal.script). They may be reordered freely; a translation is not
+	required to use all of them. Do not use % here: the surrounding text carries
+	%c colour markers and a stray % would be read as one.
+-->
+<string_table>
+
+	<!-- Journal list: tag prefixed to a task's title. A space is added after it. -->
+	<string id="st_atue_tag_complete"><text>[COMPLETE]</text></string>
+	<string id="st_atue_tag_deliver"><text>[DELIVER]</text></string>
+
+	<!-- State line under the task description. -->
+	<string id="st_atue_active"><text>Objective not yet complete.</text></string>
+	<!-- $1 = person to report to, $2 = level they're on. -->
+	<string id="st_atue_ret_who_where"><text>Objective complete. Return to $1 ($2).</text></string>
+	<string id="st_atue_ret_who"><text>Objective complete. Return to $1.</text></string>
+	<string id="st_atue_ret_none"><text>Objective complete. Return to the marked contact.</text></string>
+	<!-- Delivery jobs: the package is in hand but the run is still ahead of you. -->
+	<string id="st_atue_del_who_where"><text>Package in hand. Deliver to $1 ($2).</text></string>
+	<string id="st_atue_del_who"><text>Package in hand. Deliver to $1.</text></string>
+	<string id="st_atue_del_none"><text>Package in hand. Deliver to the marked contact.</text></string>
+
+	<!-- PDA message fired when a task becomes ready to hand in. $1 = person. -->
+	<string id="st_atue_notify_who"><text>Objective complete - return to $1.</text></string>
+	<string id="st_atue_notify_none"><text>Objective complete - return to the marked contact.</text></string>
+
+	<!-- Fetch progress. $1 = item name, $2 = carried, $3 = needed. -->
+	<string id="st_atue_collected"><text>Collected: $1 $2/$3</text></string>
+
+	<!-- Gold note on main-storyline quests. -->
+	<string id="st_atue_storyline"><text>(Storyline quest)</text></string>
+
+	<!-- Labels opening a description block; ": " is added after them. -->
+	<string id="st_atue_target"><text>Target</text></string>
+	<string id="st_atue_location"><text>Location</text></string>
+	<string id="st_atue_reward"><text>Reward</text></string>
+
+	<!-- Reward line. Money unit, and the unnamed goods a task rolls at hand-in. -->
+	<string id="st_atue_ru"><text>RU</text></string>
+	<string id="st_atue_items"><text>items</text></string>
+
+	<!-- Squad target. $1 = size word, $2 = faction (already colour-marked). -->
+	<string id="st_atue_squad_sized_faction"><text>$1 $2 squad</text></string>
+	<string id="st_atue_squad_faction"><text>$1 squad</text></string>
+	<string id="st_atue_squad_sized"><text>$1 squad</text></string>
+	<string id="st_atue_squad"><text>squad</text></string>
+
+	<!-- Qualitative squad size (1-2 / 3-4 / 5-6 / more). Agrees with "squad". -->
+	<string id="st_atue_size_small"><text>Small</text></string>
+	<string id="st_atue_size_medium"><text>Medium</text></string>
+	<string id="st_atue_size_large"><text>Large</text></string>
+	<string id="st_atue_size_huge"><text>Huge</text></string>
+
+	<!-- Map marker hover hint. -->
+	<string id="st_atue_hint_return"><text>Report back to giver</text></string>
+
+	<!-- Counter overlay over the PDA task tab. -->
+	<string id="st_atue_counter_active"><text>ACTIVE</text></string>
+	<string id="st_atue_counter_complete"><text>COMPLETE</text></string>
+
+	<!-- Mutant species, matched as substrings of the target's section. -->
+	<string id="st_atue_mon_bloodsucker"><text>Bloodsucker</text></string>
+	<string id="st_atue_mon_pseudodog"><text>Pseudodog</text></string>
+	<string id="st_atue_mon_psydog"><text>Psy Dog</text></string>
+	<string id="st_atue_mon_pseudogiant"><text>Pseudogiant</text></string>
+	<string id="st_atue_mon_burer"><text>Burer</text></string>
+	<string id="st_atue_mon_controller"><text>Controller</text></string>
+	<string id="st_atue_mon_chimera"><text>Chimera</text></string>
+	<string id="st_atue_mon_poltergeist"><text>Poltergeist</text></string>
+	<string id="st_atue_mon_fracture"><text>Fracture</text></string>
+	<string id="st_atue_mon_snork"><text>Snork</text></string>
+	<string id="st_atue_mon_tushkano"><text>Tushkano</text></string>
+	<string id="st_atue_mon_flesh"><text>Flesh</text></string>
+	<string id="st_atue_mon_boar"><text>Boar</text></string>
+	<string id="st_atue_mon_rat"><text>Rat</text></string>
+	<string id="st_atue_mon_zombie"><text>Zombie</text></string>
+	<string id="st_atue_mon_karlik"><text>Karlik</text></string>
+	<string id="st_atue_mon_psysucker"><text>Psysucker</text></string>
+	<string id="st_atue_mon_lurker"><text>Lurker</text></string>
+	<string id="st_atue_mon_lynx"><text>Lynx</text></string>
+	<string id="st_atue_mon_blinddog"><text>Blind Dog</text></string>
+	<string id="st_atue_mon_unknown"><text>Mutant</text></string>
+
+</string_table>

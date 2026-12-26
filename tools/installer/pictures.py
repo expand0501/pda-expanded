@@ -226,7 +226,8 @@ def resolution(l, r):
 
 def credits(l, r):
     """Last page: who made the mods the parts are based on (the same people as MCM's Credits page)."""
-    rows = [('Better Tasklist', 'ONLYTILT', 'PDA My Tasks2'), ('Better Taskboard', '1xaxa', 'PDA Taskboard Redesign'),
+    rows = [('Better Tasklist', 'ONLYTILT', 'PDA My Tasks2'),
+            ('Active Task Info', 'simonwdev', 'Active Task UI Enhancements'), ('Better Taskboard', '1xaxa', 'PDA Taskboard Redesign'),
             ('', 'iTheon, lizzardman', 'PDA Taskboard'), ('Expanded PDA Statistic', 'qqq', r('co-author', 'соавтор')),
             (r('Waypoints and pins', 'Метки на карте'), 'Catspaw', 'Personal Adjustable Waypoint'),
             ('HD Map', 'Invertlook', 'HD Map, IL BetterMaps Grey'), ('', 'DeadEnvoy', 'Global Map Rework'),
@@ -234,7 +235,7 @@ def credits(l, r):
             (r('Mouse cursor', 'Курсор мыши'), 'Kanon Team, Lord-Infernis, Mad55', r('animated cursor', 'анимированный курсор')),
             (r('Fatal Error patches', 'Патчи Fatal Error'), 'Ncenka', 'Fatal Error'), ('', 'Kos', r('GRIP tier badges', 'значки тира из GRIP')),
             (r('Living Devices patch', 'Патч Living Devices'), 'Erandis', 'Living Devices')]
-    im, d = canvas(r('Thank you to the authors', 'Спасибо авторам'), 640)
+    im, d = canvas(r('Thank you to the authors', 'Спасибо авторам'), 680)
     y = 84
     for part, who, mod in rows:
         if part:

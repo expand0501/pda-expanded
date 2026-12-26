@@ -1,0 +1,18 @@
+-- Active Task UI Enhancements by simonwdev, part of PDA Expanded: MCM page
+-- The page and option ids are the original's, so values a player saved there are taken over (hpio_mcm).
+
+local ORDER = {
+	"enabled", "tag_list", "detail_line", "target_intel", "fetch_progress", "show_reward", "notify_return", "color_markers",
+	"sort_complete", "counter",
+}
+
+function mcm_page()
+	local gr = {
+		{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_atue_title", size = { 512, 50 }, spacing = 20 },
+		{ id = "credits", type = "desc", text = "ui_mcm_atue_credits" },
+	}
+	for _, id in ipairs(ORDER) do
+		gr[#gr + 1] = { id = id, type = "check", val = 1, def = atue_journal.DEFAULTS[id] }
+	end
+	return { id = "atue", sh = true, gr = gr }
+end

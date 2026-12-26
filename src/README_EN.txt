@@ -1,4 +1,4 @@
-PDA Expanded 3.1.1 by Expand
+PDA Expanded 3.2.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -8,6 +8,8 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 - Better Contacts: a Contacts tab with the people who gave you tasks, people you talked to and people nearby. Tasks are turned
   in and cancelled in a conversation there; "Turn in" and "Abandon" of the tasklist open it. Each of the two works without the other. Storyline tasks, and tasks
   that take items (option in MCM), are still turned in in person: the NPC asks you to come. Not in Warfare.
+- Active Task Info: marks finished tasks and puts them first, says whom to return to, and shows the target, collected items and the
+  expected reward. Green map marker, message and counter for finished tasks. Every piece has a switch in MCM.
 - Better Taskboard: redesigned taskboard with task cards, portraits and frames. Tasks are cancelled in Better Tasklist,
   Better Contacts or in person.
 - Expanded PDA Statistic: statistics like in Shadow of Chernobyl, deaths, read marks in the Encyclopedia.
@@ -39,7 +41,7 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 INSTALL
 MO2: install the zip and put PDA Expanded below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
 To change the parts, install the mod again.
-Disable the mods it replaces: HD PDA Icons Overhaul, PDA My Tasks and its patches, PDA Taskboard Redesign,
+Disable the mods it replaces: HD PDA Icons Overhaul, PDA My Tasks and its patches, Active Task UI Enhancements, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 330- Personal Adjustable Waypoint (only if you pick Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
@@ -47,7 +49,7 @@ PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)
-One entry, PDA Expanded, with these pages: General (key that lowers the PDA, sun glare, credits), Map (zoom, icons, labels), Waypoints, Messages, Pictures (with frames), Better Tasklist, Better Contacts,
+One entry, PDA Expanded, with these pages: General (key that lowers the PDA, sun glare, credits), Map (zoom, icons, labels), Waypoints, Messages, Pictures (with frames), Better Tasklist, Active Task Info, Better Contacts,
 Better Taskboard, Better Statistic, Relations, Notes, Notification Sounds, PDA Screen Shader. Settings of older versions and of the replaced mods are kept.
 Map zoom and the map icons change after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
 Do not paste text into PDA Notes with Ctrl+V.
@@ -58,6 +60,7 @@ removing it with a picture quest active has not been tested.
 
 CREDITS
 ONLYTILT (PDA My Tasks2): Better Tasklist.
+simonwdev (Active Task UI Enhancements): Active Task Info.
 1xaxa (PDA Taskboard Redesign), iTheon and lizzardman (PDA Taskboard): Better Taskboard.
 qqq (co-author of SoC style PDA statistic window): Expanded PDA Statistic.
 Catspaw (Personal Adjustable Waypoint: scripts, strings and art of the waypoint and pins).

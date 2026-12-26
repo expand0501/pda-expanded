@@ -59,6 +59,7 @@ CURSORS = {('arrow_' + m, 'cursor_%s_%s' % (m, c), 'cursorsize_%d' % n): '63 Cur
 
 # Credits page: one greyed out line per part (the same names as in the group names above)
 THANKS = [(('Better Tasklist',) * 2, 'ONLYTILT', ('PDA My Tasks2 by ONLYTILT.', 'PDA My Tasks2 от ONLYTILT.')),
+          (('Active Task Info',) * 2, 'simonwdev', ('Active Task UI Enhancements by simonwdev.', 'Active Task UI Enhancements от simonwdev.')),
           (('Better Taskboard',) * 2, '1xaxa, iTheon, lizzardman', ('PDA Taskboard Redesign by 1xaxa, PDA Taskboard by iTheon and lizzardman.',
                                                                    'PDA Taskboard Redesign от 1xaxa, PDA Taskboard от iTheon и lizzardman.')),
           (('Expanded PDA Statistic',) * 2, 'qqq', ('Co-author: qqq.', 'Соавтор: qqq.')),
@@ -97,6 +98,11 @@ PAGES = [
             'A new Contacts tab: the people who gave you tasks, people you talked to and people nearby, with role, place, reputation and restock time, "Show on map" and pins. Tasks are turned in and cancelled there in a conversation with the NPC, with the lines of the talk in person; storyline tasks ask you to come in person. A task turned in from the PDA pays money in place of reward items, as in Better Tasklist. Works with or without Better Tasklist.',
             'Новая вкладка «Контакты»: те, кто дал вам задания, с кем вы говорили и кто рядом, с ролью, местом, репутацией и временем обновления товара, кнопкой «Показать на карте» и закреплением. Задания сдаются и отменяются там в разговоре с персонажем, его словами, как при личной встрече; по сюжетным заданиям вас просят прийти лично. При сдаче из КПК вместо предметов выплачиваются деньги, как в Better Tasklist. Работает с Better Tasklist и без него.'),
           '11 Better Contacts', '12 Task Rules')])]),
+    (('Active Task Info', 'Active Task Info: состояние заданий'), {}, [credits('Active Task Info', 'Active Task Info', 'simonwdev') + (ANY, [
+        o('taskinfo', REC, None, ('Active Task Info', 'Active Task Info (состояние заданий)'), t(('Active Task UI Enhancements',),
+            'Shows what each of your tasks needs next: finished tasks are marked and stand first, with the name and place of the person to return to, and their map marker turns green. The task list also shows the target, how many of the wanted items you carry and the expected reward. A message tells you when a task is finished, and a counter shows active and finished tasks. Works with Better Tasklist and Better Contacts and without them.' + LATER[0],
+            'Показывает, что осталось сделать по каждому заданию: выполненные помечены и стоят первыми, с именем и местом того, к кому вернуться, а их метка на карте становится зелёной. В списке заданий видны также цель, сколько нужных предметов у вас с собой и ожидаемая награда. О выполнении задания приходит сообщение, а счётчик показывает активные и готовые задания. Работает с Better Tasklist и Better Contacts и без них.' + LATER[1]),
+          '13 Active Task Info')])]),
     (('Better Taskboard', 'Better Taskboard: доска заданий'), {}, [
         credits('Better Taskboard', 'Better Taskboard', '1xaxa, iTheon, lizzardman') + (ANY, [
             o('taskboard', REC, 'shot_taskboard.jpg', ('Better Taskboard', 'Better Taskboard (доска заданий)'), t(('PDA Taskboard Redesign', 'Taskboard Redesign Fixes'),
@@ -318,7 +324,7 @@ write('ModuleConfig.xml', '\n'.join(out))
 write('info.xml', '''<?xml version="1.0" encoding="UTF-8"?>
 <fomod>
   <Name>%s</Name>
-  <Author>Expand, with work by ONLYTILT, 1xaxa, qqq, Catspaw, Invertlook, pedrowav and others</Author>
+  <Author>Expand, with work by ONLYTILT, simonwdev, 1xaxa, qqq, Catspaw, Invertlook, pedrowav and others</Author>
   <Version>%s</Version>
 </fomod>''' % (NAME, VERSION))
 left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used

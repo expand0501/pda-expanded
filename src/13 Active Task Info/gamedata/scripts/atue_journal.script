@@ -1,0 +1,784 @@
+-- PDA Expanded 3.2.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- Shows what a taken task needs next: "ready to hand in" or "package in hand" in its title, who to return to, the target, collected
+-- items and the reward, and a green marker at the giver of a finished task. Better Tasklist (10) draws the texts in its own rows
+-- (row_info); without it they go into the game's task list. The state of a task comes from pdax_task_state (00).
+-- One pass over the taken tasks, 4 times a second, changes a task only when something it shows has changed. Nothing of it is ever
+-- saved: every task gets its own title, text and marker back before the game writes a save, and ours again right after.
+
+local TAG = "[Active Task Info]"
+local INTERVAL = 250			-- ms between two passes
+local RECOUNT = 10000			-- ms: the inventory is counted again after this time even if nothing was seen to change (used up items)
+local REWRITE = 3000			-- ms: Immersive Tasks writes the description of its tasks itself, without our lines
+local RETRY = 5000				-- ms until a task that failed is tried again
+
+-- MCM pdax/atue/<key>; atue_mcm reads the defaults here
+DEFAULTS = {
+	enabled = true,
+	tag_list = true,			-- tag, count and colour in the title
+	detail_line = true,			-- "Return to ..."
+	target_intel = true,
+	fetch_progress = true,
+	show_reward = true,
+	notify_return = true,		-- message when a task gets ready
+	color_markers = true,		-- green marker with its own hint
+	sort_complete = true,		-- ready tasks first, then deliveries
+	counter = true,				-- atue_counter
+}
+
+local RETURN_SPOT = "atue_return_task_location"		-- configs\ui\atue_map_spots.xml (00)
+
+local BLUE, GREEN, AMBER = "%c[255,105,175,255]", "%c[255,90,210,110]", "%c[255,235,175,70]"
+local GOLD, RED, FRIEND = "%c[255,240,200,90]", "%c[255,235,90,90]", "%c[255,120,205,120]"
+local LABEL, NEUTRAL = "%c[255,195,190,180]", "%c[255,210,210,210]"
+local BULLET = "\187 "		-- right guillemet in cp1251
+
+local C = {}				-- settings
+local gen = 0				-- goes up when every task must be built again (settings, language, resolution)
+local next_pass, pass = 0, 0
+local ready_count, active_count = 0, 0
+local sort_dirty = true
+local own_list				-- Better Tasklist hides the game's list and draws its own rows
+local logged = {}
+local dressed = {}			-- by task id: the record of a task whose engine task shows our texts
+
+local tr = game.translate_string
+
+-- "$1".."$3" in a text. Not string.format: the values hold %c colour codes.
+local function fill(id, a, b, c)
+	local values = { a, b, c }
+	return (tr(id):gsub("%$(%d)", function(n) return tostring(values[tonumber(n)] or "") end))
+end
+
+function option(key)
+	return C[key]
+end
+
+local function read_config()
+	for key, default in pairs(DEFAULTS) do
+		local v = ui_mcm and ui_mcm.get("pdax/atue/" .. key)
+		if v == nil then v = default end
+		C[key] = v
+	end
+end
+
+local function log_once(id, err)
+	if not logged[id] then
+		logged[id] = true
+		printf("! %s task %s: %s", TAG, tostring(id), tostring(err))
+	end
+end
+
+local function tasks()
+	local tm = task_manager.get_task_manager()
+	return tm and tm.task_info or {}
+end
+
+-- A repeatable task that was handed in stays in task_info (stage 255 or "completed") until it can be given again
+local function is_running(task)
+	local last, status = task.last_check_task, task.status
+	if last == "complete" or last == "fail" or last == "reversed" then return false end
+	if task.stage == 255 or status == "completed" or status == "fail" or status == "reversed" then return false end
+	return db.actor:get_task(task.id, true) ~= nil
+end
+
+local function server_object(id)
+	id = tonumber(id)
+	return id and id > 0 and id < 65535 and alife_object(id) or nil
+end
+
+local function person_name(id)
+	local se = server_object(id)
+	local ok, name = pcall(function() return se:character_name() end)
+	return ok and name ~= "" and name or nil
+end
+
+-- Level name (id, not translated) of a server object
+local function level_of(se)
+	local ok, name = pcall(function() return alife():level_name(game_graph():vertex(se.m_game_vertex_id):level_id()) end)
+	return ok and name or nil
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							COLLECTED ITEMS
+------------------------------------------------------------------------------------------------------------------
+-- tasks_fetch keeps what a task asks for in the actor's variables: <key> = item section, <key>_count = how many; <key> is the
+-- first parameter of the task's fetch_func. One count of the inventory serves all tasks.
+local fetch_keys = {}
+local counts, multi, wanted_in = {}, {}, {}		-- by section: carried, has several uses, last pass that asked for it
+local dirty, recount_at = true, 0
+
+local function fetch_goal(id)
+	local key = fetch_keys[id]
+	if key == nil then
+		local func = task_manager.task_ini:r_string_ex(id, "fetch_func")
+		key = func and func:match("%(%s*([^:%)%s]+)") or false
+		fetch_keys[id] = key
+	end
+	if not key then return end
+	local section, need = load_var(db.actor, key, nil), tonumber(load_var(db.actor, key .. "_count", nil))
+	if type(section) == "string" and need and need > 0 then
+		return section, need
+	end
+end
+
+local function want(section)
+	if counts[section] == nil then
+		counts[section], multi[section] = 0, IsItem("multiuse", section) and true or false
+		dirty = true
+	end
+	wanted_in[section] = pass
+end
+
+-- The game counts the uses of an item that has several (utils_item.get_amount)
+local function count_item(_, item)
+	local section = item:section()
+	local n = counts[section]
+	if n then
+		counts[section] = n + (multi[section] and item:get_remaining_uses() or 1)
+	end
+end
+
+local function count_inventory(now)
+	for section, last in pairs(wanted_in) do
+		if last ~= pass then
+			counts[section], wanted_in[section] = nil, nil
+		end
+	end
+	if next(counts) == nil or not (dirty or now >= recount_at) then return end
+	dirty, recount_at = false, now + RECOUNT
+	for section in pairs(counts) do counts[section] = 0 end
+	db.actor:iterate_inventory(count_item, nil)
+end
+
+local function on_inventory_changed()
+	dirty = true
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							REWARD
+------------------------------------------------------------------------------------------------------------------
+-- Read from the task's on_complete. Money is an estimate (~) where the game rolls it; items are not named, they are rolled too;
+-- a stash is not mentioned at all, it is meant to be a surprise.
+local function eco_factor(key)
+	if not (game_difficulties and game_difficulties.get_eco_factor) then return 1 end
+	local ok, v = pcall(game_difficulties.get_eco_factor, key)
+	return (ok and tonumber(v)) or 1
+end
+
+-- reward_random_money pays in steps of 50
+local function bracket(v, eco)
+	return math.ceil(((tonumber(v) or 0) * eco) / 50) * 50
+end
+
+local function split_params(s)
+	local p = {}
+	for v in string.gmatch(s, "([^:]+)") do
+		p[#p + 1] = (string.gsub(string.gsub(v, "^%s+", ""), "%s+$", ""))
+	end
+	return p
+end
+
+-- GAMMA's reward_random_money multiplies the money by the level the player is on when the task is handed in. Its table is local to
+-- xr_effects, so it is read from the function itself (through wrappers of other mods); plain Anomaly has none.
+local level_factors
+local function find_factors(func, depth)
+	for i = 1, 60 do
+		local name, value = debug.getupvalue(func, i)
+		if not name then return end
+		if type(value) == "table" and type(rawget(value, "l01_escape")) == "number" then return value end
+		if type(value) == "function" and depth > 0 then
+			local found = find_factors(value, depth - 1)
+			if found then return found end
+		end
+	end
+end
+
+local function level_factor(task)
+	if level_factors == nil then
+		local func = xr_effects and xr_effects.reward_random_money
+		local ok, found = pcall(find_factors, func, 2)
+		level_factors = ok and found or false
+	end
+	if not level_factors then return 1 end
+	local giver = server_object(task.task_giver_id)
+	return tonumber(level_factors[giver and level_of(giver) or level.name()]) or 1
+end
+
+-- Goodwill effects: sign, and where the amount and the faction stand in the parameters: "amt_first" = amount, factions...;
+-- "comm_amt" = faction, amount; "giver" / "target" = the amount is the second one, the faction is the giver's / the target's
+local GOODWILL = {
+	complete_task_inc_goodwill    = {  1, "amt_first" },
+	complete_task_dec_goodwill    = { -1, "amt_first" },
+	inc_faction_goodwill_to_actor = {  1, "comm_amt"  },
+	inc_goodwill_by_tasker_id     = {  1, "giver"     },
+	dec_goodwill_by_tasker_id     = { -1, "giver"     },
+	inc_goodwill_by_tasker_comm   = {  1, "giver"     },
+	dec_goodwill_by_tasker_comm   = { -1, "giver"     },
+	inc_goodwill_by_target_comm   = {  1, "target"    },
+	dec_goodwill_by_target_comm   = { -1, "target"    },
+}
+
+local function add_gw(list, sign, amt, comm, src)
+	amt = tonumber(amt)
+	if not amt or amt <= 0 then return end
+	list[#list + 1] = { sign = sign, amt = amt, comm = comm, src = src }
+end
+
+-- on_complete never changes: read once per task
+local reward_cache = {}
+
+local function parse_on_complete(str)
+	local r = { money = {}, gw = {}, items = false }
+	local any = false
+	for name, params in string.gmatch(str, "([%a_][%w_]*)%s*%(([^%)]*)%)") do
+		local p = split_params(params)
+		local rule = GOODWILL[name]
+		if rule then
+			any = true
+			local sign, kind = rule[1], rule[2]
+			if kind == "amt_first" then
+				for i = 2, #p do add_gw(r.gw, sign, p[1], p[i], nil) end
+			elseif kind == "comm_amt" then
+				add_gw(r.gw, sign, p[2], p[1], nil)
+			else
+				add_gw(r.gw, sign, p[2], nil, kind)
+			end
+		elseif name == "reward_random_money" then
+			any = true
+			r.money[#r.money + 1] = { k = "range", a = tonumber(p[1]) or 500, b = tonumber(p[2]) }
+		elseif name == "reward_money" or name == "give_money" then
+			local v = tonumber(p[1])
+			if v then
+				any = true
+				-- reward_money scales by the eco factor; give_money is literal.
+				r.money[#r.money + 1] = { k = "flat", a = v, eco = (name == "reward_money") }
+			end
+		elseif name == "reward_random_money_by_dist" then
+			any = true
+			r.money[#r.money + 1] = { k = "dist", var = p[1], a = tonumber(p[2]) or 500,
+									  b = tonumber(p[3]), f = tonumber(p[4]) or 0.2 }
+		elseif name == "fetch_reward_and_remove" then
+			any = true
+			r.money[#r.money + 1] = { k = "fetch", var = p[1], m = tonumber(p[2]) or 1 }
+		elseif name == "reward_item" or name == "reward_random_item" then
+			any = true
+			r.items = true
+		end
+	end
+	return any and r or false
+end
+
+local function reward_info(task_id)
+	local r = reward_cache[task_id]
+	if r == nil then
+		r = false
+		if task_manager and task_manager.task_ini then
+			local oc = task_manager.task_ini:r_string_ex(task_id, "on_complete")
+			if oc then r = parse_on_complete(oc) end
+		end
+		reward_cache[task_id] = r
+	end
+	return r or nil
+end
+
+-- Levels between two levels, for reward_random_money_by_dist
+local route_cache = {}
+local function route_steps(a, b)
+	if not (a and b and txr_routes and txr_routes.get_shortest_path_num) then return 1 end
+	local key = a .. ">" .. b
+	local n = route_cache[key]
+	if n == nil then
+		local ok, v = pcall(txr_routes.get_shortest_path_num, a, b)
+		n = (ok and tonumber(v)) or 1
+		route_cache[key] = n
+	end
+	return n
+end
+
+-- fetch_reward_and_remove pays cost x count x multiplier, +-10%, through reward_random_money. The condition of the items also
+-- counts; it is taken as full, they may not be collected yet.
+local function fetch_money(var, mult, eco)
+	if not (db.actor and load_var and ini_sys and ini_sys.section_exist) then return nil end
+	local sec = load_var(db.actor, var, nil)
+	if not (sec and ini_sys:section_exist(sec)) then return nil end
+	local ok, cost = pcall(ini_sys.r_float_ex, ini_sys, sec, "cost")
+	cost = ok and tonumber(cost)
+	if not cost then return nil end
+	-- A multiuse item's listed cost covers all its charges; the task counts charges.
+	local max_use = tonumber(IsItem and IsItem("multiuse", sec)) or 1
+	if max_use >= 1 then cost = cost / max_use end
+	local count = tonumber(load_var(db.actor, var .. "_count", nil)) or 1
+	local total = cost * count * mult
+	-- Artefact payouts are scaled down by the progression difficulty.
+	if string.find(sec, "af_", 1, true) then
+		local t = eco_factor("type")
+		total = total * ((t == 3 and 0.4) or (t == 2 and 0.5) or 0.6)
+	end
+	if total < 50 then total = 50 end
+	local d = math.floor(total * 0.1)
+	return bracket(total - d, eco), bracket(total + d, eco)
+end
+
+-- Lowest and highest sum of all money effects, and whether it is an estimate
+local function money_range(task, r)
+	local eco, factor = eco_factor("rewards"), level_factor(task)
+	local lo, hi, approx, any = 0, 0, false, false
+	local function add(a, b)
+		any, lo, hi = true, lo + a, hi + b
+	end
+	for _, m in ipairs(r.money) do
+		if m.k == "range" then
+			add(bracket(m.a, eco) * factor, bracket(m.b or m.a, eco) * factor)
+			approx = approx or factor ~= 1
+		elseif m.k == "flat" then
+			local v = m.eco and m.a * eco or m.a
+			add(v, v)
+		elseif m.k == "dist" then
+			local var = load_var(db.actor, m.var, nil)
+			local from, to = level.name(), nil
+			if type(var) == "table" then from, to = var.lvl_task or from, var.lvl_target end
+			local n = route_steps(from, to)
+			local a, b = bracket(m.a, eco), bracket(m.b or m.a, eco)
+			add(a + math.ceil(n * a * m.f), b + math.ceil(n * b * m.f))
+		elseif m.k == "fetch" then
+			local a, b = fetch_money(m.var, m.m, eco)
+			approx = true
+			if a then add(a * factor, b * factor) end
+		end
+	end
+	if any then return lo, hi, approx end
+end
+
+-- Goodwill as + / ++ / +++: up to 15, the usual 50, 75 and more
+local PLUS, MINUS = { "+", "++", "+++" }, { "-", "--", "---" }
+
+local function goodwill_text(task, e)
+	local comm = e.comm
+	if e.src == "giver" then
+		local se = server_object(task.task_giver_id)
+		local ok, c = pcall(function() return se:community() end)
+		if ok and c and c ~= "" then comm = (c == "trader") and "stalker" or c end
+	elseif e.src == "target" then
+		local var = load_var(db.actor, task.id, nil)
+		comm = type(var) == "table" and var.target_comm or nil
+	end
+	if not comm or comm == "" then return nil end
+	local marks = (e.sign > 0) and PLUS or MINUS
+	return ((e.sign > 0) and GREEN or RED) .. marks[(e.amt <= 15 and 1) or (e.amt < 75 and 2) or 3] .. tr(comm)
+end
+
+-- "Reward: ~6250 RU + items, ++Duty, ---Freedom"
+local function reward_line(task)
+	local r = reward_info(task.id)
+	if not r then return nil end
+	local goods, parts = {}, {}
+	local lo, hi, approx = money_range(task, r)
+	if lo then
+		local exact = lo == hi and not approx
+		local sum = exact and math.floor(lo) or math.floor((lo + hi) / 100 + 0.5) * 50
+		goods[1] = (exact and "" or "~") .. sum .. " " .. tr("st_atue_ru")
+	end
+	if r.items then goods[#goods + 1] = tr("st_atue_items") end
+	if #goods > 0 then parts[1] = table.concat(goods, " + ") end
+	for _, e in ipairs(r.gw) do
+		parts[#parts + 1] = goodwill_text(task, e)
+	end
+	if #parts == 0 then return nil end
+	return LABEL .. BULLET .. tr("st_atue_reward") .. ": " .. table.concat(parts, LABEL .. ", ")
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							TARGET
+------------------------------------------------------------------------------------------------------------------
+local function relation_color(comm)
+	local mine = db.actor:character_community()
+	local ok, enemy = pcall(game_relations.is_factions_enemies, mine, comm)
+	if ok and enemy then return RED end
+	local ok_friend, friend = pcall(game_relations.is_factions_friends, mine, comm)
+	return (ok_friend and friend) and FRIEND or NEUTRAL
+end
+
+-- Parts of monster sections, a specific one before a general one (pseudodog before dog)
+local MONSTER_KEYS = {
+	{"bloodsucker","st_atue_mon_bloodsucker"}, {"pseudodog","st_atue_mon_pseudodog"},
+	{"psy_dog","st_atue_mon_psydog"}, {"psydog","st_atue_mon_psydog"},
+	{"pseudo_gigant","st_atue_mon_pseudogiant"}, {"gigant","st_atue_mon_pseudogiant"},
+	{"burer","st_atue_mon_burer"}, {"controller","st_atue_mon_controller"},
+	{"chimera","st_atue_mon_chimera"}, {"poltergeist","st_atue_mon_poltergeist"},
+	{"fracture","st_atue_mon_fracture"}, {"snork","st_atue_mon_snork"},
+	{"tushkano","st_atue_mon_tushkano"}, {"flesh","st_atue_mon_flesh"},
+	{"boar","st_atue_mon_boar"}, {"rat","st_atue_mon_rat"},
+	{"zombie","st_atue_mon_zombie"}, {"karlik","st_atue_mon_karlik"},
+	{"psysucker","st_atue_mon_psysucker"}, {"lurker","st_atue_mon_lurker"},
+	{"cat","st_atue_mon_lynx"}, {"dog","st_atue_mon_blinddog"},
+}
+
+local function monster_name(se)
+	local ok, section = pcall(se.section_name, se)
+	section = ok and section and section:lower() or ""
+	for _, key in ipairs(MONSTER_KEYS) do
+		if section:find(key[1], 1, true) then return tr(key[2]) end
+	end
+	return tr("st_atue_mon_unknown")
+end
+
+-- Members of a squad and the faction of the first one that has one
+local function squad_members(se)
+	local n, comm = 0, nil
+	pcall(function()
+		for m in se:squad_members() do
+			n = n + 1
+			local member = not comm and (m.object or alife_object(m.id))
+			local ok, c = pcall(function() return member:community() end)
+			if ok and c and c ~= "" then comm = c end
+		end
+	end)
+	return n, comm
+end
+
+local function squad_text(se)
+	local n, comm = squad_members(se)
+	local size = n > 0 and tr("st_atue_size_" .. ((n <= 2 and "small") or (n <= 4 and "medium") or (n <= 6 and "large") or "huge"))
+	local faction = comm and relation_color(comm) .. tr(comm) .. LABEL
+	if faction then
+		return size and fill("st_atue_squad_sized_faction", size, faction) or fill("st_atue_squad_faction", faction)
+	end
+	return size and fill("st_atue_squad_sized", size) or tr("st_atue_squad")
+end
+
+local function person_text(se, comm)
+	local text = (person_name(se.id) or "?") .. " (" .. relation_color(comm) .. tr(comm) .. LABEL
+	local ok, rank = pcall(function() return tr("st_rank_" .. ranks.get_se_obj_rank_name(se)) end)
+	return text .. (ok and ", " .. rank or "") .. ")"
+end
+
+-- The marked object; for a person also the ids the bounty and delivery scripts keep
+local function find_target(task)
+	local var = load_var(db.actor, task.id, nil)
+	return server_object(task.current_target)
+		or server_object(axr_task_manager and axr_task_manager.bounties_by_id and axr_task_manager.bounties_by_id[task.id])
+		or server_object(type(var) == "table" and var.target_id)
+end
+
+-- "Target: Large Monolith squad"; nothing for a place. with_level: a second line, for a list that doesn't show the place itself.
+local function target_lines(task, with_level)
+	local se = find_target(task)
+	if not se then return {} end
+	local cls = se:clsid()
+	local ok, comm = pcall(function() return se:community() end)
+	local text
+	if cls == clsid.online_offline_group_s then
+		text = squad_text(se)
+	elseif IsMonster(nil, cls) then
+		text = monster_name(se)
+	elseif ok and comm and comm ~= "" then
+		text = person_text(se, comm)
+	end
+	local lines = {}
+	if text then lines[1] = LABEL .. BULLET .. tr("st_atue_target") .. ": " .. text end
+	local place = with_level and level_of(se)
+	if place then lines[#lines + 1] = LABEL .. BULLET .. tr("st_atue_location") .. ": " .. tr(place) end
+	return lines
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							TEXTS OF A TASK
+------------------------------------------------------------------------------------------------------------------
+-- Colour codes only where the list draws them: the title is also used by the HUD, messages and the Discord status
+local function title_of(task, state, colour, section, need)
+	local title = tr(task.current_title or "")
+	if not C.tag_list then return title end
+	if state == "ready" then
+		return (colour and GREEN or "") .. tr("st_atue_tag_complete") .. " " .. title
+	elseif state == "deliver" then
+		return (colour and AMBER or "") .. tr("st_atue_tag_deliver") .. " " .. title
+	elseif section then
+		return title .. " [" .. (counts[section] or 0) .. "/" .. need .. "]"
+	end
+	return title
+end
+
+-- Whom the player has to see: the marked person, for a finished task else its giver
+local function contact(task, state)
+	local name = person_name(task.current_target)
+	if name then return name, server_object(task.current_target) end
+	if state == "ready" then
+		return person_name(task.task_giver_id), server_object(task.task_giver_id)
+	end
+end
+
+local function state_line(task, state)
+	if state == "active" then return BLUE .. tr("st_atue_active") end
+	local stem = state == "deliver" and "st_atue_del_" or "st_atue_ret_"
+	local name, se = contact(task, state)
+	local place = name and level_of(se)
+	local text = (place and fill(stem .. "who_where", name, tr(place))) or (name and fill(stem .. "who", name)) or tr(stem .. "none")
+	return (state == "deliver" and AMBER or GREEN) .. text
+end
+
+local function item_line(section, need)
+	local ok, name = pcall(ui_item.get_sec_name, section)
+	local have = counts[section] or 0
+	return (have >= need and GREEN or BLUE) .. fill("st_atue_collected", ok and name ~= "" and name or section, have, need)
+end
+
+-- Two groups of lines: how far the task is, and what it is about. in_rows: Better Tasklist, whose rows have the place and mark
+-- storyline tasks themselves.
+local function texts_of(task, state, in_rows, section, need)
+	local status, about = {}, {}
+	if C.detail_line and not (in_rows and state == "active") then status[1] = state_line(task, state) end
+	if section then status[#status + 1] = item_line(section, need) end
+	if C.target_intel and state == "active" and not pdax_task_state.is_secret(task.id) then
+		about = target_lines(task, not in_rows)
+	end
+	if C.show_reward then about[#about + 1] = reward_line(task) end
+	if task.storyline and not in_rows then about[#about + 1] = GOLD .. tr("st_atue_storyline") end
+	return status, about
+end
+
+-- The task's own description; Immersive Tasks adds what is known about the target to it
+local function base_descr(task)
+	local info = imt_core and imt_core.task_info and imt_core.task_info(task.id)
+	return tr(task.current_descr or "") .. (info and "\\n \\n" .. info or "")
+end
+
+-- For Better Tasklist: coloured title and lines below the description, nil when switched off
+function row_info(id, task)
+	if not C.enabled or not pdax_task_state.is_real(id) then return nil end
+	local state = pdax_task_state.get(id, task)
+	local section, need
+	if C.fetch_progress and state == "active" then section, need = fetch_goal(id) end
+	local lines, about = texts_of(task, state, true, section, need)
+	for _, line in ipairs(about) do lines[#lines + 1] = line end
+	return title_of(task, state, true, section, need), table.concat(lines, "\\n")
+end
+
+-- Place of a task in a list, higher first; nil when the player doesn't want them sorted by state
+function sort_rank(id, task)
+	if not (C.enabled and C.sort_complete) then return nil end
+	local state = pdax_task_state.is_real(id) and pdax_task_state.get(id, task)
+	return (state == "ready" and 2) or (state == "deliver" and 1) or 0
+end
+
+-- For Better Contacts: the package of a delivery task is in hand
+function is_delivering(id, task)
+	return C.enabled and pdax_task_state.get(id, task) == "deliver"
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							THE GAME'S TASK
+------------------------------------------------------------------------------------------------------------------
+local function has_our_marker(t)
+	return t.get_map_location ~= nil and t:get_map_location() == RETURN_SPOT
+end
+
+-- The hint is set before the marker: the engine reads it when it creates the marker
+local function set_marker(t, target)
+	t:set_map_hint(tr("st_atue_hint_return"))
+	t:change_map_location(RETURN_SPOT, target)
+end
+
+local function restore_marker(task, t)
+	t:set_map_hint("")
+	local target = tonumber(task.current_target)
+	if task.spot and target and target > 0 then
+		t:change_map_location(task.spot, target)
+	else
+		t:remove_map_locations(false)
+	end
+end
+
+-- Only at the giver, not for the main story (it keeps its big marker), and only when saves are cleaned (save_state needs marshal)
+local function wants_marker(task, state)
+	local target = tonumber(task.current_target)
+	return C.color_markers and USE_MARSHAL and state == "ready" and not task.storyline
+		and target and target > 0 and target == tonumber(task.task_giver_id) and target or nil
+end
+
+local function send_message(task)
+	local name = contact(task, "ready")
+	local icon = task.get_icon_name and task:get_icon_name() or task.icon or "ui_inGame2_D_Sisshik"
+	db.actor:give_talk_message2(tr(task.current_title or ""), name and fill("st_atue_notify_who", name) or tr("st_atue_notify_none"), icon, "iconed_answer_item")
+end
+
+local function strip(task)
+	local t = task.t
+	t:set_title(tr(task.current_title or ""))
+	if not own_list then
+		t:set_description(base_descr(task))
+		t:set_priority(task.prior or 0)
+	end
+	if has_our_marker(t) then restore_marker(task, t) end
+end
+
+-- First look at a task in this pass: its state and what it collects
+local function look(task, rec)
+	rec.now, rec.section, rec.need = nil, nil, nil
+	rec.secret_now = pdax_task_state.is_secret(task.id)
+	if not (task.t and pdax_task_state.is_real(task.id) and is_running(task)) then return end
+	rec.now = pdax_task_state.get(task.id, task)
+	if C.fetch_progress and rec.now == "active" then
+		rec.section, rec.need = fetch_goal(task.id)
+		if rec.section then want(rec.section) end
+	end
+end
+
+local function decorate(task, rec)
+	local now = time_global()
+	local state = rec.now
+	if not state then
+		if rec.state then rec.state, sort_dirty = nil, true end
+		return
+	end
+	local have = rec.section and counts[rec.section]
+	local descr = not own_list and base_descr(task)
+	if rec.state == state and rec.gen == gen and rec.title == task.current_title and rec.descr == descr and rec.have == have
+		and rec.section == rec.shown and rec.secret == rec.secret_now and rec.target == task.current_target and rec.giver == task.task_giver_id
+		and not (rec.rewrite_at and now >= rec.rewrite_at) then
+		return
+	end
+
+	local t = task.t
+	t:set_title(title_of(task, state, not own_list, rec.section, rec.need))
+	if not own_list then
+		for _, group in ipairs({ texts_of(task, state, false, rec.section, rec.need) }) do
+			if #group > 0 then descr = descr .. "\\n \\n" .. table.concat(group, "\\n") end
+		end
+		t:set_description(descr)
+		if not C.sort_complete then t:set_priority(task.prior or 0) end
+	end
+	local target = wants_marker(task, state)
+	if target then
+		set_marker(t, target)
+	elseif has_our_marker(t) then
+		restore_marker(task, t)
+	end
+
+	-- Remembered after the work: a task that failed halfway is tried again
+	local before = rec.state
+	if before ~= state then sort_dirty = true end
+	rec.state, rec.gen, rec.title, rec.have, rec.shown = state, gen, task.current_title, have, rec.section
+	rec.descr = not own_list and base_descr(task)
+	rec.rewrite_at = descr and rec.secret_now and now + REWRITE or nil
+	dressed[task.id] = rec
+	rec.target, rec.giver, rec.secret = task.current_target, task.task_giver_id, rec.secret_now
+	-- Not for a task that was ready when the game was loaded
+	if state == "ready" and before and before ~= "ready" and C.notify_return then send_message(task) end
+end
+
+-- The game's list shows the highest priority first: ready, deliveries, the rest; the newest first in each
+local function sort_game_list()
+	if not sort_dirty then return end
+	sort_dirty = false
+	local now, list = game.get_game_time(), {}
+	for id, task in pairs(tasks()) do
+		if task._atue and task._atue.state then
+			list[#list + 1] = { t = task.t, rank = sort_rank(id, task), age = task.inited_time and now:diffSec(task.inited_time) or 0 }
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.rank ~= b.rank then return a.rank > b.rank end
+		return a.age < b.age
+	end)
+	for i, e in ipairs(list) do
+		e.t:set_priority(#list - i)
+	end
+end
+
+-- Calls func for every task; an error stops only that task, for a while
+local function each_task(func, now)
+	for id, task in pairs(tasks()) do
+		local rec = task._atue
+		if not rec then
+			rec = {}
+			task._atue = rec
+		end
+		if now >= (rec.wait or 0) then
+			local ok, err = pcall(func, task, rec)
+			if not ok then
+				rec.wait, rec.now = now + RETRY, nil
+				log_once(id, err)
+			end
+		end
+	end
+end
+
+local function strip_once(task, rec)
+	if rec.gen ~= gen and task.t then
+		strip(task)
+		rec.state, rec.gen = nil, gen
+	end
+end
+
+local function on_update()
+	local now = time_global()
+	if now < next_pass or not db.actor then return end
+	next_pass, pass = now + INTERVAL, pass + 1
+	if not C.enabled then
+		each_task(strip_once, now)
+		return
+	end
+	each_task(look, now)
+	count_inventory(now)
+	each_task(decorate, now)
+	ready_count, active_count = 0, 0
+	for _, task in pairs(tasks()) do
+		local state = task._atue and task._atue.now
+		if state == "ready" then
+			ready_count = ready_count + 1
+		elseif state then
+			active_count = active_count + 1
+		end
+	end
+	if C.sort_complete and not own_list then sort_game_list() end
+end
+
+function get_counts()
+	return active_count, ready_count
+end
+
+local function rebuild()
+	gen, next_pass, sort_dirty, dirty = gen + 1, 0, true, true
+end
+
+local function on_option_change()
+	read_config()
+	rebuild()
+end
+
+-- A task that ended is out of the task manager's list and would keep our texts, also in saves
+local function on_task_end(t, result)
+	local rec = (result == task.completed or result == task.fail) and dressed[t:get_id()]
+	if not rec then return end
+	dressed[t:get_id()] = nil
+	t:set_title(tr(rec.title or ""))
+	if rec.descr then t:set_description(rec.descr) end
+end
+
+-- The engine calls save_state before it writes the tasks and map markers (alife_storage_manager.cpp)
+local function on_save()
+	for id, task in pairs(tasks()) do
+		local rec = task._atue
+		local ok, err = pcall(function()
+			if task.t and ((rec and rec.state) or has_our_marker(task.t)) then strip(task) end
+		end)
+		if not ok then log_once(id, err) end
+	end
+	rebuild()
+end
+
+function on_game_start()
+	own_list = getFS():exist("$game_scripts$", "ui_pda_map_tasks.script") and true or false
+	-- D.O.G.M.A's compass shows only the task markers in its own table
+	local dogma = zzzz_dogma_gui_compass_02_defs
+	if dogma and dogma.spot_categories then dogma.spot_categories[RETURN_SPOT] = "secondary" end
+	read_config()
+	RegisterScriptCallback("actor_on_update", on_update)
+	RegisterScriptCallback("on_option_change", on_option_change)
+	RegisterScriptCallback("on_localization_change", rebuild)
+	RegisterScriptCallback("on_screen_resolution_changed", rebuild)
+	RegisterScriptCallback("save_state", on_save)
+	RegisterScriptCallback("actor_on_task_callback", on_task_end)
+	RegisterScriptCallback("actor_on_item_take", on_inventory_changed)
+	RegisterScriptCallback("actor_on_item_drop", on_inventory_changed)
+end

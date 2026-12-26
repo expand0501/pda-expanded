@@ -1,0 +1,48 @@
+-- ======================================================================
+--  Active Task UI Enhancements: selected-task banner caption
+-- ======================================================================
+--  atue_journal colours a COMPLETE/DELIVER task's title with a leading %c
+--  marker. Every widget the title reaches parses those markers -- the journal
+--  list caption, the map-spot hover hint, the HUD task static -- except one:
+--  the selected-task banner across the top of the PDA task tab
+--  (storyline_task_item:t_caption in pda_tasks*.xml). That static is not
+--  declared complex_mode, and a static outside complex mode draws its raw
+--  string, so the marker would show there as a literal "%c[255,90,210,110]".
+--
+--  Switching the caption into complex mode fixes that and colours the banner
+--  to match. It's set on the <t_caption> element rather than its <text> child
+--  because InitStatic reads the child first and the element second, so only the
+--  element's value survives.
+--
+--  Patched through on_xml_read rather than by shipping our own pda_tasks*.xml:
+--  GAMMA's UI mods own those files, so overriding one would drop whatever else
+--  they change. Same technique (and the same reason) as
+--  modxml_atue_map_spots.script.
+--
+--  Side effect worth knowing: complex mode word-wraps where the plain path
+--  clipped. A title long enough to overflow the banner now runs to a second
+--  line instead of being cut off, which overhangs the 26px row slightly. Real
+--  task names sit well inside the 600px width, tag included.
+-- ======================================================================
+
+-- Several pda_tasks variants exist (base + resolution-specific). The base file
+-- is usually just an #include of one of the others, and the callback fires for
+-- both, so patching every name lands the change wherever the node actually is.
+local TARGETS = {
+    [ [[ui\pda_tasks.xml]] ]     = true,
+    [ [[ui\pda_tasks_16.xml]] ]  = true,
+    [ [[ui\pda_tasks_21.xml]] ]  = true,
+    [ [[ui\pda_tasks_219.xml]] ] = true,
+}
+
+function on_xml_read()
+    RegisterScriptCallback("on_xml_read",
+        function(xml_file_name, xml_obj)
+            if not TARGETS[xml_file_name] then return end
+            local res = xml_obj:query("storyline_task_item > t_caption")
+            if res and res[1] then
+                xml_obj:setElementAttr(res[1], { complex_mode = 1 })
+            end
+        end
+    )
+end

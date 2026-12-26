@@ -7,6 +7,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 ## Features
 
 - **Better Tasklist**: your tasks on the map tab with filters, *Show on map*, *Turn in* and *Abandon*. Turning in from the PDA pays money instead of reward items (percentage MCM configurable).
+- **Active Task Info**: finished tasks are marked and stand first, with the person to return to, the target, collected items and the expected reward; green map marker, message and counter (every piece MCM configurable).
 - **Better Contacts**: task givers, people you talked to and people nearby (radius MCM configurable). Tasks are turned in or cancelled in a conversation; storyline tasks are still turned in in person.
 - **Better Taskboard**: task cards with portraits and frames.
 - **Expanded PDA Statistic**: Shadow of Chernobyl style statistics, death counter, read marks in the Encyclopedia.
@@ -68,6 +69,7 @@ By Expand, built on the work of:
 | Part | Authors |
 |---|---|
 | Better Tasklist | **ONLYTILT** (PDA My Tasks2) |
+| Active Task Info | **simonwdev** (Active Task UI Enhancements) |
 | Better Taskboard | **1xaxa** (PDA Taskboard Redesign), **iTheon** and **lizzardman** (PDA Taskboard) |
 | Expanded PDA Statistic | **qqq** (co-author) |
 | Waypoint and pins | **Catspaw** (Personal Adjustable Waypoint) |
@@ -90,6 +92,7 @@ By Expand, built on the work of:
 ### Возможности
 
 - **Better Tasklist**: задания на вкладке карты с фильтрами: *Показать на карте*, *Сдать*, *Отменить*. При сдаче из КПК вместо предметов платят деньги (процент настраивается в MCM).
+- **Active Task Info**: выполненные задания помечены и стоят первыми; видно, к кому вернуться, цель, собранные предметы и ожидаемую награду; зелёная метка на карте, сообщение и счётчик (всё настраивается в MCM).
 - **Better Contacts**: заказчики, собеседники и люди рядом (радиус настраивается в MCM). Задания сдаются и отменяются в разговоре; сюжетные по-прежнему сдаются лично.
 - **Better Taskboard**: карточки заданий с портретами и рамками.
 - **Expanded PDA Statistic**: статистика, как в ТЧ, счётчик смертей, отметки прочитанного в справочнике.

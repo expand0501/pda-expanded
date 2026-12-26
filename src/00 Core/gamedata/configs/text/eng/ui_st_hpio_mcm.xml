@@ -147,6 +147,12 @@
 	<string id="ui_mcm_pdax_credits_tasklist">
 		<text>ONLYTILT (PDA My Tasks2)</text>
 	</string>
+	<string id="ui_mcm_pdax_credits_task_info_title">
+		<text>Active Task Info</text>
+	</string>
+	<string id="ui_mcm_pdax_credits_task_info">
+		<text>simonwdev (Active Task UI Enhancements)</text>
+	</string>
 	<string id="ui_mcm_pdax_credits_taskboard_title">
 		<text>Better Taskboard</text>
 	</string>

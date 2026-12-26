@@ -1,5 +1,19 @@
 # PDA Expanded: in-game test list
 
+## 3.2.0
+
+- [ ] MCM, page Active Task Info: your old values are there (counter off if it was off). Names and hints in English and Russian.
+- [ ] Take a fetch, a kill and a delivery task: rows show target and reward right away, the title of the fetch task its count.
+- [ ] Collect the items one by one, drop one; also an item with several uses. The count follows within a second (list opened again).
+- [ ] A task gets ready: one message, [COMPLETE] in green and first below the tracked task, green marker with the hint "Report back to giver", also on the compass of D.O.G.M.A. The HUD title shows no colour codes.
+- [ ] Delivery: [DELIVER] in amber, "Package in hand" in Contacts, no "Turn in" button, the marker stays the game's.
+- [ ] Hand in one task from the PDA and one in person: money about as estimated (in person).
+- [ ] Save, load: no second message, the marker is still green. Load that save with part 13 left out, and an old save made with the standalone mod: no crash.
+- [ ] Counter at the left of the info line, only on the task tab; gone after closing the PDA and after loading a save.
+- [ ] Immersive Tasks kill task: the row gives away nothing about the target.
+- [ ] Without Better Tasklist: the texts are in the game's own list, colours are drawn (no "%c[" in the top row).
+- [ ] Change the language while playing; every MCM switch once.
+
 ## 3.1.1
 
 - [ ] HUD message of AlifePlus (name alone up to 3.1.0): time and location, then patch, name, faction. Also a UDE radio conversation (Clear Sky too) and a message from a companion ("Companion" stays beside the name). "New task" keeps its one row.

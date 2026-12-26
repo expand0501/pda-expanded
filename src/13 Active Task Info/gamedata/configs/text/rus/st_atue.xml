@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!--
+	Игровой текст мода Active Task UI Enhancements.
+	"$1", "$2", "$3" подставляются скриптом; порядок можно менять.
+	Знак % использовать нельзя: рядом стоят маркеры цвета %c.
+-->
+<string_table>
+
+	<!-- Метка перед названием задания в списке КПК. Пробел добавляется скриптом. -->
+	<string id="st_atue_tag_complete"><text>[ГОТОВО]</text></string>
+	<string id="st_atue_tag_deliver"><text>[ДОСТАВКА]</text></string>
+
+	<!-- Строка состояния под описанием задания. -->
+	<string id="st_atue_active"><text>Задание ещё не выполнено.</text></string>
+	<!-- $1 - к кому вернуться, $2 - локация. -->
+	<string id="st_atue_ret_who_where"><text>Задание выполнено. Вернитесь к заказчику: $1 ($2).</text></string>
+	<string id="st_atue_ret_who"><text>Задание выполнено. Вернитесь к заказчику: $1.</text></string>
+	<string id="st_atue_ret_none"><text>Задание выполнено. Вернитесь к отмеченному контакту.</text></string>
+	<!-- Доставка: посылка уже у вас, но идти ещё предстоит. -->
+	<string id="st_atue_del_who_where"><text>Посылка у вас. Доставьте получателю: $1 ($2).</text></string>
+	<string id="st_atue_del_who"><text>Посылка у вас. Доставьте получателю: $1.</text></string>
+	<string id="st_atue_del_none"><text>Посылка у вас. Доставьте отмеченному контакту.</text></string>
+
+	<!-- Сообщение КПК в момент, когда задание готово к сдаче. $1 - заказчик. -->
+	<string id="st_atue_notify_who"><text>Задание выполнено - вернитесь к заказчику: $1.</text></string>
+	<string id="st_atue_notify_none"><text>Задание выполнено - вернитесь к отмеченному контакту.</text></string>
+
+	<!-- Сбор предметов. $1 - предмет, $2 - собрано, $3 - нужно. -->
+	<string id="st_atue_collected"><text>Собрано: $1 $2/$3</text></string>
+
+	<!-- Пометка сюжетного задания. -->
+	<string id="st_atue_storyline"><text>(Сюжетное задание)</text></string>
+
+	<!-- Заголовки строк; ": " добавляется скриптом. -->
+	<string id="st_atue_target"><text>Цель</text></string>
+	<string id="st_atue_location"><text>Место</text></string>
+	<string id="st_atue_reward"><text>Награда</text></string>
+
+	<!-- Строка награды: денежная единица и неназванные предметы. -->
+	<string id="st_atue_ru"><text>RU</text></string>
+	<string id="st_atue_items"><text>предметы</text></string>
+
+	<!-- Цель-отряд. $1 - размер, $2 - группировка (уже с маркером цвета). -->
+	<string id="st_atue_squad_sized_faction"><text>$1 отряд $2</text></string>
+	<string id="st_atue_squad_faction"><text>отряд $1</text></string>
+	<string id="st_atue_squad_sized"><text>$1 отряд</text></string>
+	<string id="st_atue_squad"><text>отряд</text></string>
+
+	<!-- Размер отряда (1-2 / 3-4 / 5-6 / больше). Согласуется со словом "отряд". -->
+	<string id="st_atue_size_small"><text>Небольшой</text></string>
+	<string id="st_atue_size_medium"><text>Средний</text></string>
+	<string id="st_atue_size_large"><text>Крупный</text></string>
+	<string id="st_atue_size_huge"><text>Огромный</text></string>
+
+	<!-- Всплывающая подсказка метки на карте. -->
+	<string id="st_atue_hint_return"><text>Вернуться к заказчику</text></string>
+
+	<!-- Счётчик над вкладкой заданий в КПК. -->
+	<string id="st_atue_counter_active"><text>АКТИВНЫХ</text></string>
+	<string id="st_atue_counter_complete"><text>ГОТОВО</text></string>
+
+	<!-- Виды мутантов. -->
+	<string id="st_atue_mon_bloodsucker"><text>Кровосос</text></string>
+	<string id="st_atue_mon_pseudodog"><text>Псевдособака</text></string>
+	<string id="st_atue_mon_psydog"><text>Пси-собака</text></string>
+	<string id="st_atue_mon_pseudogiant"><text>Псевдогигант</text></string>
+	<string id="st_atue_mon_burer"><text>Бюрер</text></string>
+	<string id="st_atue_mon_controller"><text>Контролёр</text></string>
+	<string id="st_atue_mon_chimera"><text>Химера</text></string>
+	<string id="st_atue_mon_poltergeist"><text>Полтергейст</text></string>
+	<string id="st_atue_mon_fracture"><text>Излом</text></string>
+	<string id="st_atue_mon_snork"><text>Снорк</text></string>
+	<string id="st_atue_mon_tushkano"><text>Тушкан</text></string>
+	<string id="st_atue_mon_flesh"><text>Плоть</text></string>
+	<string id="st_atue_mon_boar"><text>Кабан</text></string>
+	<string id="st_atue_mon_rat"><text>Крыса</text></string>
+	<string id="st_atue_mon_zombie"><text>Зомби</text></string>
+	<string id="st_atue_mon_karlik"><text>Карлик</text></string>
+	<string id="st_atue_mon_psysucker"><text>Пси-кровосос</text></string>
+	<string id="st_atue_mon_lurker"><text>Луркер</text></string>
+	<string id="st_atue_mon_lynx"><text>Рысь</text></string>
+	<string id="st_atue_mon_blinddog"><text>Слепая собака</text></string>
+	<string id="st_atue_mon_unknown"><text>Мутант</text></string>
+
+</string_table>

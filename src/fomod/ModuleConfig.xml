@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.1.1 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.2.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -72,6 +72,24 @@ Adds a list of your tasks to the PDA map tab, with filters. You can make a task 
             <description>A new Contacts tab: the people who gave you tasks, people you talked to and people nearby, with role, place, reputation and restock time, "Show on map" and pins. Tasks are turned in and cancelled there in a conversation with the NPC, with the lines of the talk in person; storyline tasks ask you to come in person. A task turned in from the PDA pays money in place of reward items, as in Better Tasklist. Works with or without Better Tasklist.</description>
             <image path="fomod\images\shot_contacts_list.jpg" />
             <conditionFlags><flag name="en_contacts">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Active Task Info">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Active Task Info - credits: simonwdev" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Active Task Info">
+            <description>Disable: Active Task UI Enhancements.
+
+Shows what each of your tasks needs next: finished tasks are marked and stand first, with the name and place of the person to return to, and their map marker turns green. The task list also shows the target, how many of the wanted items you carry and the expected reward. A message tells you when a task is finished, and a counter shows active and finished tasks. Works with Better Tasklist and Better Contacts and without them. Can be switched off later in MCM.</description>
+            <conditionFlags><flag name="en_taskinfo">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -566,12 +584,20 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="en_credits_0">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
+          <plugin name="Active Task Info: simonwdev">
+            <description>Active Task UI Enhancements by simonwdev.
+
+There is nothing to choose here: press Install.</description>
+            <image path="fomod\images\credits_en.jpg" />
+            <conditionFlags><flag name="en_credits_1">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
           <plugin name="Better Taskboard: 1xaxa, iTheon, lizzardman">
             <description>PDA Taskboard Redesign by 1xaxa, PDA Taskboard by iTheon and lizzardman.
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_1">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_2">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Expanded PDA Statistic: qqq">
@@ -579,7 +605,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_2">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_3">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Waypoints: Catspaw">
@@ -587,7 +613,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_3">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_4">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="HD Map: Invertlook, DeadEnvoy">
@@ -595,7 +621,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_4">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_5">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
@@ -603,7 +629,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_5">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_6">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Cursor: Kanon Team, Lord-Infernis, Mad55">
@@ -611,7 +637,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_6">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_7">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Fatal Error patches: Ncenka, Kos">
@@ -619,7 +645,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_7">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_8">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Living Devices patch: Erandis">
@@ -627,7 +653,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_8">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_9">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -664,6 +690,24 @@ There is nothing to choose here: press Install.</description>
             <description>Новая вкладка «Контакты»: те, кто дал вам задания, с кем вы говорили и кто рядом, с ролью, местом, репутацией и временем обновления товара, кнопкой «Показать на карте» и закреплением. Задания сдаются и отменяются там в разговоре с персонажем, его словами, как при личной встрече; по сюжетным заданиям вас просят прийти лично. При сдаче из КПК вместо предметов выплачиваются деньги, как в Better Tasklist. Работает с Better Tasklist и без него.</description>
             <image path="fomod\images\shot_contacts_list.jpg" />
             <conditionFlags><flag name="ru_contacts">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+        </plugins></group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Active Task Info: состояние заданий">
+      <visible>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+        </dependencies>
+      </visible>
+      <optionalFileGroups order="Explicit">
+        <group name="Active Task Info - авторы: simonwdev" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Active Task Info (состояние заданий)">
+            <description>Отключите: Active Task UI Enhancements.
+
+Показывает, что осталось сделать по каждому заданию: выполненные помечены и стоят первыми, с именем и местом того, к кому вернуться, а их метка на карте становится зелёной. В списке заданий видны также цель, сколько нужных предметов у вас с собой и ожидаемая награда. О выполнении задания приходит сообщение, а счётчик показывает активные и готовые задания. Работает с Better Tasklist и Better Contacts и без них. Позже можно выключить в MCM.</description>
+            <conditionFlags><flag name="ru_taskinfo">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -1158,12 +1202,20 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="ru_credits_0">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
+          <plugin name="Active Task Info: simonwdev">
+            <description>Active Task UI Enhancements от simonwdev.
+
+Здесь ничего не нужно выбирать: нажмите «Install».</description>
+            <image path="fomod\images\credits_ru.jpg" />
+            <conditionFlags><flag name="ru_credits_1">on</flag></conditionFlags>
+            <typeDescriptor><type name="Required" /></typeDescriptor>
+          </plugin>
           <plugin name="Better Taskboard: 1xaxa, iTheon, lizzardman">
             <description>PDA Taskboard Redesign от 1xaxa, PDA Taskboard от iTheon и lizzardman.
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_1">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_2">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Expanded PDA Statistic: qqq">
@@ -1171,7 +1223,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_2">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_3">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Путевые точки: Catspaw">
@@ -1179,7 +1231,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_3">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_4">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="HD Map: Invertlook, DeadEnvoy">
@@ -1187,7 +1239,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_4">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_5">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
@@ -1195,7 +1247,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_5">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_6">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Курсор: Kanon Team, Lord-Infernis, Mad55">
@@ -1203,7 +1255,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_6">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_7">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Патчи Fatal Error: Ncenka, Kos">
@@ -1211,7 +1263,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_7">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_8">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Патч Living Devices: Erandis">
@@ -1219,7 +1271,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_8">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_9">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -1245,6 +1297,15 @@ There is nothing to choose here: press Install.</description>
         <files>
           <folder source="11 Better Contacts\gamedata" destination="gamedata" priority="0" />
           <folder source="12 Task Rules\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_taskinfo" value="on" />
+        </dependencies>
+        <files>
+          <folder source="13 Active Task Info\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1983,6 +2044,15 @@ There is nothing to choose here: press Install.</description>
         <files>
           <folder source="11 Better Contacts\gamedata" destination="gamedata" priority="0" />
           <folder source="12 Task Rules\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_taskinfo" value="on" />
+        </dependencies>
+        <files>
+          <folder source="13 Active Task Info\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

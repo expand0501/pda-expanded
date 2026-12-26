@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -28,6 +28,9 @@
     "src/12 Task Rules/gamedata/scripts/better_tasklist_reward.script",
     "src/35 PDA Relations Redesign/gamedata/scripts/zzz_xpr_pda_relations.script",
     "src/65 Waypoint and Map Pins/gamedata/scripts/tasks_placeable_waypoints.script",
+    "src/00 Core/gamedata/scripts/pdax_task_state.script",
+    "src/13 Active Task Info/gamedata/scripts/atue_journal.script",
+    "src/13 Active Task Info/gamedata/scripts/atue_counter.script",
     "src/12 Task Rules/gamedata/scripts/pdax_task_giver.script",
     "src/10 Better Tasklist/gamedata/scripts/ui_pda_map_tasks.script",
     "src/11 Better Contacts/gamedata/scripts/pdax_contacts.script",
@@ -62,5 +65,5 @@
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader.script",
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader_mcm.script"
   ],
-  "indexNote": "merges HD PDA Icons Overhaul, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Meadow Grey PDA Map, Taskboard Redesign Fixes, Kanon Cursor Redrawn"
+  "indexNote": "merges HD PDA Icons Overhaul, Active Task UI Enhancements, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Meadow Grey PDA Map, Taskboard Redesign Fixes, Kanon Cursor Redrawn"
 }

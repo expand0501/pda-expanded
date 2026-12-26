@@ -2,9 +2,10 @@ All my PDA mods in one package for **G.A.M.M.A.**, with one MO2 installer (Engli
 
 ## Tasks
 - **Better Tasklist**: your tasks on the PDA map tab with filters. Make a task active, show it on the map, turn it in or abandon it. A task turned in from the PDA pays **money instead of reward items**, in one message (percentage MCM configurable). With *Immersive Tasks* installed, the card also shows what you know about the target or the place.
+- **Active Task Info**: finished tasks are marked and stand first, with the person to return to, the target, collected items and the expected reward. Green map marker, message and counter for finished tasks (every piece MCM configurable).
 - **Better Contacts**: a Contacts tab with the people who gave you tasks, people you talked to and people nearby (radius MCM configurable), with role, place, reputation and restock time, *Show on map* and pins. Tasks are turned in or cancelled there in a real conversation with the NPC. Storyline tasks still ask you to come in person.
 - **Better Taskboard**: the taskboard with task cards, portraits, pictures, reward estimates and a choice of bounty targets and stashes. Kill targets are shown in black and white; an optional sniper crosshair over their face (MCM configurable).
-- Each of the three works alone or together.
+- Each of the four works alone or together.
 
 ## Information
 - **Expanded PDA Statistic**: Shadow of Chernobyl style statistics: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. Your saved data of the old mod is kept.
@@ -37,12 +38,12 @@ All settings are in MCM under one entry, **PDA Expanded**, with a page for every
 
 ## Install / remove
 - Install the zip with MO2 and place it **below** the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
-- **Disable the mods it replaces** (list in the readme: HD PDA Icons Overhaul, PDA My Tasks, PDA Taskboard Redesign and its fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds, Advanced map scale, IL BetterMaps Grey, `330- Personal Adjustable Waypoint` and others).
+- **Disable the mods it replaces** (list in the readme: HD PDA Icons Overhaul, PDA My Tasks, Active Task UI Enhancements, PDA Taskboard Redesign and its fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds, Advanced map scale, IL BetterMaps Grey, `330- Personal Adjustable Waypoint` and others).
 - Fatal Error page: **Yes only if you use Fatal Error**, or the game will not work.
 - Safe to **add mid-playthrough**. Removing it loses your notes, statistics and contacts; removal with a picture quest active is untested.
 
 ## Credits
-Catspaw, ONLYTILT, 1xaxa, qqq, Invertlook, DeadEnvoy, iTheon, lizzardman, Ncenka, Erandis, Kos, pedrowav and others (full list in the installer and in MCM, page Credits).
+Catspaw, ONLYTILT, simonwdev, 1xaxa, qqq, Invertlook, DeadEnvoy, iTheon, lizzardman, Ncenka, Erandis, Kos, pedrowav and others (full list in the installer and in MCM, page Credits).
 
 ## Links
 https://github.com/expand0501/pda-expanded/releases

@@ -1,4 +1,4 @@
-PDA Expanded 3.1.1 by Expand
+PDA Expanded 3.2.0 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, картинки нужных
@@ -8,6 +8,8 @@ PDA Expanded 3.1.1 by Expand
 - Better Contacts: вкладка «Контакты» с теми, кто дал вам задания, с кем вы говорили и кто рядом. Задания сдаются
   и отменяются там в разговоре; кнопки сдачи и отмены в списке заданий открывают его. Каждая из двух частей работает без другой. Сюжетные задания и задания, где
   забирают предметы (настройка в MCM), по-прежнему сдаются лично: персонаж попросит прийти. Не работает в режиме «Война группировок».
+- Active Task Info: выполненные задания помечены и стоят первыми, видно, к кому вернуться, цель, собранные предметы и ожидаемая
+  награда. Зелёная метка на карте, сообщение и счётчик для выполненных заданий. Всё это включается и выключается в MCM.
 - Better Taskboard: переделанная доска заданий с карточками, портретами и рамками. Задания отменяются в Better Tasklist, Better Contacts или лично.
 - Expanded PDA Statistic: статистика, как в «Тени Чернобыля», счётчик смертей, отметки прочитанных статей справочника.
 - PDA Relations Redesign: понятная вкладка отношений с нашивками группировок, значками или числами.
@@ -38,7 +40,7 @@ PDA Expanded 3.1.1 by Expand
 УСТАНОВКА
 MO2: установите архив и поставьте PDA Expanded ниже модов на доску заданий, Fatal Error, Living Devices и Redux X Meadow.
 Чтобы изменить набор частей, установите мод заново.
-Отключите моды, которые он заменяет: HD PDA Icons Overhaul, PDA My Tasks и патчи к нему, PDA Taskboard Redesign,
+Отключите моды, которые он заменяет: HD PDA Icons Overhaul, PDA My Tasks и патчи к нему, Active Task UI Enhancements, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 330- Personal Adjustable Waypoint (только если вы выбрали Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
@@ -46,7 +48,7 @@ PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
 НАСТРОЙКИ (MCM)
-Один пункт PDA Expanded, в нём страницы: Общие (клавиша, которая опускает КПК, солнечные блики, авторы), Карта (приближение, значки, подписи), Метки, Сообщения, Картинки (и рамки), Better Tasklist, Better Contacts,
+Один пункт PDA Expanded, в нём страницы: Общие (клавиша, которая опускает КПК, солнечные блики, авторы), Карта (приближение, значки, подписи), Метки, Сообщения, Картинки (и рамки), Better Tasklist, Active Task Info, Better Contacts,
 Better Taskboard, Better Statistic, Отношения, Заметки, Звуки уведомлений, PDA Screen Shader. Настройки прежних версий и заменённых модов сохраняются.
 Приближение карты и значки на ней меняются после перезапуска игры.
 Свои звуки: gamedata/sounds/pda_notif_sounds/custom_1.ogg ... custom_15.ogg.
@@ -58,6 +60,7 @@ Better Taskboard, Better Statistic, Отношения, Заметки, Звуки уведомлений, PDA S
 
 БЛАГОДАРНОСТИ
 ONLYTILT (PDA My Tasks2): Better Tasklist.
+simonwdev (Active Task UI Enhancements): Active Task Info.
 1xaxa (PDA Taskboard Redesign), iTheon и lizzardman (PDA Taskboard): Better Taskboard.
 qqq (соавтор SoC style PDA statistic window): Expanded PDA Statistic.
 Catspaw (Personal Adjustable Waypoint: скрипты, тексты и графика путевой точки и меток).

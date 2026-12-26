@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.1.1 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.2.0 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -448,6 +448,38 @@ function pda_map_tasks_wnd:OnFilterCategory(i)
 	self.refresh_pending = true
 end
 
+-- Active Task Info (part 13, optional): title with the state of the task, lines below the description; nil without it
+local function get_state_info(task)
+	if not (atue_journal and atue_journal.row_info and task.obj.current_title) then
+		return nil
+	end
+	local ok, title, lines = pcall(atue_journal.row_info, task.id, task.obj)
+	if not ok then
+		log_error("state of task %s: %s", task.id, title)
+		return nil
+	end
+	return title, lines
+end
+
+-- The tracked task stays first, then ready tasks and deliveries in hand; the order inside each group is kept
+local function sort_by_state(tasks)
+	if not (atue_journal and atue_journal.sort_rank) then
+		return
+	end
+	for i, task in ipairs(tasks) do
+		task.order, task.rank = i, atue_journal.sort_rank(task.id, task.obj) or 0
+	end
+	table.sort(tasks, function(a, b)
+		if a.active ~= b.active then
+			return a.active
+		end
+		if a.rank ~= b.rank then
+			return a.rank > b.rank
+		end
+		return a.order < b.order
+	end)
+end
+
 function pda_map_tasks_wnd:Refresh()
 	-- Rows are Lua objects added without auto delete: Clear() only detaches them,
 	-- dropping self.rows lets Lua free them. With auto delete the scroll view would
@@ -458,6 +490,7 @@ function pda_map_tasks_wnd:Refresh()
 	self.row_spots = {}
 
 	local tasks = collect_tasks()
+	sort_by_state(tasks)
 	log("Refresh: %s task(s) in progress", #tasks)
 
 	-- Forget processed tasks (no longer in progress) and start the cooldown;
@@ -894,7 +927,8 @@ function pda_map_tasks_row:Fill(task)
 	local t = task.game_task
 
 	-- Title
-	local title = obj.current_title and tr(obj.current_title) or t:get_title() or ""
+	local title, state_lines = get_state_info(task)
+	title = title or obj.current_title and tr(obj.current_title) or t:get_title() or ""
 	if task.storyline then
 		title = "%c[255,238,155,23]" .. tr("st_pmap_storyline") .. " %c[default]" .. title
 	end
@@ -927,6 +961,9 @@ function pda_map_tasks_row:Fill(task)
 	local info = imt_core and imt_core.task_info and imt_core.task_info(task.id)
 	if info then
 		descr = (descr ~= "" and (descr .. "\\n \\n") or "") .. info
+	end
+	if state_lines and state_lines ~= "" then
+		descr = (descr ~= "" and (descr .. "\\n \\n") or "") .. state_lines
 	end
 	self.descr:SetText(descr)
 
@@ -1238,28 +1275,9 @@ local function create_overrides()
 
 end
 
--- Active Task UI Enhancements: its task counter (its MCM switch "counter") is drawn over the tab buttons of this PDA. While it
--- is still at that mod's own default place it moves to the free left end of our info line; a place set by the player stays.
-local ATUE_X, ATUE_Y = 43, 101
-local function place_atue_counter()
-	local fs = getFS()
-	if not (ui_mcm and fs:exist("$game_scripts$", "atue_counter.script") and fs:exist("$game_scripts$", "atue_journal.script")) then
-		return
-	end
-	local defaults = atue_journal.DEFAULTS
-	if not (atue_counter.set_pos and defaults and defaults.counter_x) then
-		return
-	end
-	if ui_mcm.get("atue/counter_x") == defaults.counter_x and ui_mcm.get("atue/counter_y") == defaults.counter_y then
-		atue_counter.set_pos(ATUE_X, ATUE_Y)
-		log("Active Task UI Enhancements: task counter moved to %s, %s", ATUE_X, ATUE_Y)
-	end
-end
-
 function on_game_start()
 	RegisterScriptCallback("on_game_load", create_overrides)
 	RegisterScriptCallback("actor_on_first_update", install_tab_hook)
-	RegisterScriptCallback("actor_on_first_update", place_atue_counter)
 	RegisterScriptCallback("actor_on_net_destroy", on_actor_destroy)
 	RegisterScriptCallback("on_localization_change", on_localization_change)
 	RegisterScriptCallback("map_spot_menu_add_property", on_spot_menu_add)

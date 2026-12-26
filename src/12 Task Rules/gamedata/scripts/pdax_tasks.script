@@ -1,4 +1,4 @@
--- PDA Expanded 3.1.1 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 3.2.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
@@ -246,20 +246,9 @@ function collect_tasks()
 	return list
 end
 
--- Task conditions are done and it waits to be turned in: same check as the vanilla
--- "I finished the task" dialog (stage == stage_complete, default 254). Spy tasks complete
--- one stage earlier (as in Fair Autocomplete). Remote turn in restrictions don't apply here.
+-- Task conditions are done and it waits to be turned in (pdax_task_state, 00)
 function is_task_ready(task)
-	local obj = task.obj
-	if obj.status == "completed" or obj.status == "fail" then
-		return false
-	end
-	local task_ini = task_manager.task_ini
-	local stage_complete = task_ini:r_float_ex(task.id, "stage_complete") or 254
-	if task_ini:r_string_ex(task.id, "target_functor") == "spy_task_target_functor" then
-		stage_complete = stage_complete - 1
-	end
-	return obj.stage ~= nil and obj.stage == stage_complete
+	return pdax_task_state.is_ready(task.id, task.obj)
 end
 
 -- Same rules as the vanilla "I want to cancel the task" dialog (axr_task_manager ongoing_tasks),

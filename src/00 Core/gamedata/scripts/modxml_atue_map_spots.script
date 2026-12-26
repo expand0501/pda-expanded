@@ -1,0 +1,13 @@
+-- Active Task UI Enhancements by simonwdev, part of PDA Expanded: the green marker of a finished task
+-- Always installed, also without part 13: a save made with version 0.3.0 or older of the original mod can hold this marker, and
+-- the game stops with a fatal error when it loads a marker that is not defined.
+
+local FILES = { ["ui\\map_spots.xml"] = true, ["ui\\map_spots_16.xml"] = true, ["ui\\map_spots_21.xml"] = true, ["ui\\map_spots_219.xml"] = true }
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if FILES[xml_file_name:lower()] then
+			xml_obj:insertFromXMLString([[#include "ui\atue_map_spots.xml"]])
+		end
+	end)
+end

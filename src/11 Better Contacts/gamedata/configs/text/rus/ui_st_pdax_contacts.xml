@@ -72,6 +72,9 @@
 	<string id="st_pdax_ct_state_ready">
 		<text>Готово к сдаче</text>
 	</string>
+	<string id="st_pdax_ct_state_deliver">
+		<text>Посылка у вас</text>
+	</string>
 	<string id="st_pdax_ct_state_active">
 		<text>Выполняется</text>
 	</string>
