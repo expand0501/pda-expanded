@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="windows-1251"?>
 <string_table>
 	<string id="ui_mcm_menu_pdax_map_labels">
-		<text>Map Labels</text>
+		<text>Map</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_title">
-		<text>Map Labels by Expand</text>
+		<text>Map by Expand</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_about">
 		<text>Names on the PDA map. Zoomed out you see the names of the levels; zoom in to see the places and the factions there.</text>

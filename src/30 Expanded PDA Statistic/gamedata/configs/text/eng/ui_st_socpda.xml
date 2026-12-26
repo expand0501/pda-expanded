@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 3.0.8 by Expand: Expanded PDA Statistic -->
+<!-- PDA Expanded 3.1.0 by Expand: Expanded PDA Statistic -->
 <string_table>
 	<string id="ui_mcm_menu_socpda">
-		<text>Expanded PDA Statistic</text>
+		<text>Better Statistic</text>
 	</string>
 	<string id="ui_mcm_menu_socpda_general">
 		<text>General</text>

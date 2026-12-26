@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1.0
+
+Not tested in game.
+
+- MCM: the page General is sorted into pages by topic: Map (zoom, icons, labels), Messages, Pictures (with frames) and Relations. Credits stand at the end of General, and so do the two options of the Fatal Error launcher. Tab names are shorter. Your settings are kept.
+- Map icons have styles: coloured (as before), pale, white or the game's own, separately for the PDA map with the minimap (after a game restart) and for the compass. They replace the switch "Map Icons"; if it was off, both are set to the game's own.
+- Relations: options to open the tab with numbers, to update companions automatically, and three sets of colours: muted (as before), bright and colour-blind friendly.
+- PDA messages on the HUD: the header shows the sender's name first, then the faction. The faction patch stays in front.
+- Installer: HD Map is a choice of three qualities: Optimized (135 MB of video memory, less than GAMMA's maps), Enhanced (245 MB, recommended) and HD (510 MB, the former Ultra HD Map).
+- Installer: each size of the mouse cursor has a picture in true size.
+- Living Devices patch: if the lights can't be placed on a PDA, the glow stays off until the PDA is taken out again and the log says so, instead of trying again every frame.
+- An error in the game's item message no longer leaves its picture to the next message.
+
 ## 3.0.8
 
 Not tested in game.

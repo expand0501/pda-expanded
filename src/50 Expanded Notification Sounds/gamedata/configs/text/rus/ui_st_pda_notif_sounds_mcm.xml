@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="windows-1251"?>
-<!-- PDA Expanded 3.0.8 by Expand: Expanded Notification Sounds -->
+<!-- PDA Expanded 3.1.0 by Expand: Expanded Notification Sounds -->
 <string_table>
 	<string id="ui_mcm_menu_pda_notif_sounds">
-		<text>Expanded Notification Sounds</text>
+		<text>Звуки уведомлений</text>
 	</string>
 	<string id="ui_mcm_menu_pdans_general">
 		<text>Общие</text>

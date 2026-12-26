@@ -20,7 +20,7 @@
 		<text>Размещенный маркер точки маршрута отсутствовал в текущем сохранении, поэтому он был удален во избежании сбоя. Это сделано в целях безопастности и не должно повториться после вашего следующего сохранения.</text>
 	</string>
 	<string id ="ui_mcm_menu_pawsys">
-		<text>Simplified Personal Adjustable Waypoints</text>
+		<text>Метки</text>
 	</string>
 	<string id ="ui_mcm_menu_pawgen">
 		<text>Общие настройки</text>

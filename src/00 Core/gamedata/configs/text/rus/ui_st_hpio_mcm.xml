@@ -81,12 +81,6 @@
 	<string id="ui_mcm_hpio_notify_frame_style_desc">
 		<text>Форма рамки вокруг значков уведомлений КПК на экране: со срезанным правым нижним углом или обычный прямоугольник. Нужна настройка «Рамки в уведомлениях». Действует на новые уведомления.</text>
 	</string>
-	<string id="pdax_hpio_notify_frame_style_lst_bevel">
-		<text>Срезанный угол</text>
-	</string>
-	<string id="pdax_hpio_notify_frame_style_lst_plain">
-		<text>Прямоугольник</text>
-	</string>
 	<string id="ui_mcm_hpio_pda_frames">
 		<text>Рамки у контактов, статей и сообщений</text>
 	</string>
@@ -112,19 +106,13 @@
 		<text>Насколько плотный прицел. Больше: сетка заметнее, картинка вокруг прицела темнее.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_on">
-		<text>Map Zoom</text>
+		<text>Сильное приближение карты (нужен перезапуск игры)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_on_desc">
 		<text>Карту КПК можно приближать сильнее, чем в обычной игре. Выключено: действует предел игры или другого мода. Действует после перезапуска игры.</text>
 	</string>
-	<string id="ui_mcm_hpio_map_icons">
-		<text>Map Icons</text>
-	</string>
-	<string id="ui_mcm_hpio_map_icons_desc">
-		<text>Свои значки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, мест сна и ящиков на карте КПК, мини-карте и компасе. Выключено: значки игры или другого мода. Действует после перезапуска игры.</text>
-	</string>
 	<string id="ui_mcm_hpio_map_zoom">
-		<text>Приближение карты</text>
+		<text>Предел приближения карты (нужен перезапуск игры)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_desc">
 		<text>Насколько близко можно приблизить карту КПК: больше - ближе. В обычной игре 6. С этим же приближением карта снова открывается, если вы отошли больше чем на 3 м: если это слишком близко, уменьшите значение. Действует после перезапуска игры.</text>
@@ -141,20 +129,8 @@
 	<string id="ui_mcm_hpio_lower_pda_key_alone_desc">
 		<text>Клавиша опускания нажимает за вас клавишу перезарядки игры. Вкл.: клавиши, которые другие моды посылают в ответ на это нажатие, отбрасываются, потому что некоторые отвечают на него клавишей Escape, а она убирает КПК. Выкл.: эти клавиши проходят как обычно.</text>
 	</string>
-	<string id="ui_mcm_hpio_device_title">
-		<text>КПК и карта</text>
-	</string>
-	<string id="ui_mcm_hpio_messages_title">
-		<text>Сообщения на экране</text>
-	</string>
-	<string id="ui_mcm_hpio_pictures_title">
-		<text>Картинки заданий</text>
-	</string>
 	<string id="ui_mcm_hpio_frames_title">
 		<text>Рамки картинок</text>
-	</string>
-	<string id="ui_mcm_menu_pdax_credits">
-		<text>Авторы</text>
 	</string>
 	<string id="ui_mcm_pdax_credits_title">
 		<text>Авторы: спасибо за ваши моды</text>
@@ -224,5 +200,98 @@
 	</string>
 	<string id="ui_mcm_hpio_npc_portraits_desc">
 		<text>NPC из мода Dux's Innemurable Characters Kit, у которых вместо лица эмблема группировки, получают лицо из той же группировки. Без этого мода ничего не делает. Действует после перезапуска игры.</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_messages">
+		<text>Сообщения</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_pictures">
+		<text>Картинки</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_relations">
+		<text>Отношения</text>
+	</string>
+	<string id="ui_mcm_pdax_messages_title">
+		<text>Сообщения на экране от Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_pictures_title">
+		<text>Картинки и рамки от Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_relations_title">
+		<text>PDA Relations Redesign от Expand</text>
+	</string>
+	<string id="ui_mcm_hpio_launcher_title">
+		<text>Лаунчер Fatal Error</text>
+	</string>
+	<string id="ui_mcm_hpio_labels_title">
+		<text>Подписи на карте</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_style">
+		<text>Значки на карте КПК и миникарте (нужен перезапуск игры)</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_style_desc">
+		<text>Метки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, кроватей и ящиков. Цветные = значки в рамке, у каждой роли свой цвет. Бледные и белые = только символ с мягкой тенью. Из игры = метки игры или другого мода.</text>
+	</string>
+	<string id="ui_mcm_hpio_compass_icons_style">
+		<text>Значки на компасе</text>
+	</string>
+	<string id="ui_mcm_hpio_compass_icons_style_desc">
+		<text>Те же метки на компасах, которые их показывают, например D.O.G.M.A. Бледные и белые меньше бросаются в глаза; прозрачность из настроек мода с компасом действует на любой вид. Применяется после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_numbers">
+		<text>Открывать с числами</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_numbers_desc">
+		<text>Вкладка открывается с включёнными числами вместо значков. Переключить можно и в самой вкладке. Действует при следующем открытии вкладки.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_auto">
+		<text>Обновлять спутников автоматически</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_auto_desc">
+		<text>Вкладка открывается с включённым автообновлением: здоровье спутников и расстояние до них обновляются каждые 2 секунды, пока вкладка открыта. Действует при следующем открытии вкладки.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_colours">
+		<text>Цвета</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_colours_desc">
+		<text>Цвета друзей, врагов и нейтралов. Для дальтоников: синий, оранжевый и серый вместо зелёного, красного и жёлтого. Действует при следующем открытии вкладки.</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_muted">
+		<text>Приглушённые</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_bright">
+		<text>Яркие</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_blind">
+		<text>Для дальтоников</text>
+	</string>
+	<string id="pdax_pdax_pictures_notify_frame_style_lst_bevel">
+		<text>Срезанный угол</text>
+	</string>
+	<string id="pdax_pdax_pictures_notify_frame_style_lst_plain">
+		<text>Прямоугольник</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
+		<text>Цветные</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_pale">
+		<text>Бледные</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_white">
+		<text>Белые</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_game">
+		<text>Из игры</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
+		<text>Цветные</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_pale">
+		<text>Бледные</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_white">
+		<text>Белые</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_game">
+		<text>Из игры</text>
 	</string>
 </string_table>

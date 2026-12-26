@@ -11,7 +11,7 @@ NAME = 'PDA Expanded'
 ANY, ONE, MAX1, ALL = 'SelectAny', 'SelectExactlyOne', 'SelectAtMostOne', 'SelectAll'
 REC, OPT, REQ = 'Recommended', 'Optional', 'Required'
 
-# option: key, default, picture, (en name, ru name), (en text, ru text), [(folder, priority)]
+# option: key, default, picture, (en name, ru name), (en text, ru text), [(folder or .dds file, priority)]
 def o(key, default, picture, name, text, *folders):
     return dict(key=key, default=default, picture=picture, name=name, text=text,
                 folders=[f if isinstance(f, tuple) else (f, 0) for f in folders])
@@ -32,8 +32,9 @@ LATER = (' Can be switched off later in MCM.', ' Позже можно выкл�
 LOOK_METALS = (('white', 'White arrow', 'Белая стрелка'), ('bronze', 'Bronze arrow', 'Бронзовая стрелка'))
 LOOK_COLORS = (('green', 'green sign', 'зелёный знак'), ('gold', 'gold sign', 'золотой знак'), ('red', 'red sign', 'красный знак'),
                ('pink', 'pink sign', 'розовый знак'), ('blue', 'blue sign', 'синий знак'), ('white', 'white sign', 'белый знак'))
-CURSOR_SIZES = ((32, REC, 'Medium (32 px)', 'Средний (32 px)'), (26, OPT, 'Small (26 px, as the original)', 'Маленький (26 px, как в оригинале)'),
-                (40, OPT, 'Large (40 px)', 'Большой (40 px)'))
+CURSOR_SIZES = ((26, OPT, 'Small', 'Маленький'), (32, REC, 'Medium', 'Средний'), (40, OPT, 'Large', 'Большой'))
+def on_screen(n):
+    return tuple(round(n * h / 768) for h in (1080, 1440, 2160))
 CURSOR_TEXT = ('The animated radiation cursor, redrawn with clean edges. It is the mouse cursor of the whole game: menus, inventory and PDA. In MO2 keep PDA Expanded below other cursor mods.',
                'Анимированный курсор с радиационным знаком, перерисованный с чёткими краями. Это курсор всей игры: меню, инвентарь и КПК. В MO2 ставьте PDA Expanded ниже других модов на курсор.')
 # Two pages, so that neither needs a scroll bar in MO2 (about 10 rows, a group name counts as one and a half): arrow and size, then
@@ -45,7 +46,9 @@ CURSOR_PAGES = [(('Mouse cursor', 'Курсор мыши'), {}, [
         o('arrow_' + m, OPT, 'cursor_%s_green.png' % m, (men, mru), (CURSOR_TEXT[0] + ' You choose the colour of the sign on the next page.',
                                                                     CURSOR_TEXT[1] + ' Цвет знака выбирается на следующей странице.'))
         for m, men, mru in LOOK_METALS]),
-    ('Size', 'Размер', ONE, [o('cursorsize_%d' % n, default, None, (en, ru), ('Size of the new cursor.', 'Размер нового курсора.'))
+    ('Size', 'Размер', ONE, [o('cursorsize_%d' % n, default, 'cursorsize_%d_{l}.png' % n, (en, ru), (
+                                 'True size in the picture. On the screen: %d px at 1080p, %d px at 1440p, %d px at 4K.' % on_screen(n),
+                                 'На картинке настоящий размер. На экране: %d px при 1080p, %d px при 1440p, %d px при 4K.' % on_screen(n)))
                              for n, default, en, ru in CURSOR_SIZES])])] + [
     (('Mouse cursor: sign', 'Курсор мыши: знак'), {'arrow_' + m: 1}, [
         (men, mru, ONE, [o('cursor_%s_%s' % (m, c), REC if c == 'green' else OPT, 'cursor_%s_%s.png' % (m, c), (cen, cru), CURSOR_TEXT)
@@ -72,6 +75,15 @@ CREDITS_PAGE = (('Credits', 'Авторы'), {}, [('Thank you to the authors!', 
     o('credits_%d' % i, REQ, 'credits_{l}.jpg', tuple('%s: %s' % (n, who) for n in names),
       (text[0] + '\n\nThere is nothing to choose here: press Install.', text[1] + '\n\nЗдесь ничего не нужно выбирать: нажмите «Install».'))
     for i, (names, who, text) in enumerate(THANKS)])])
+
+# HD Map: 70 has every map in half size; the levels where that is less than GAMMA's own map come in full size with Enhanced
+MAP_OFF = ('IL BetterMaps Grey', 'Meadow Grey PDA Map')
+MAP_NEW = ('Redrawn maps of all levels and the whole Zone, with new colours and clouds. ', 'Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. ')
+MAP_DX = (' Needs DirectX 10/11.', ' Нужен DirectX 10/11.')
+FULL_SIZE = [('72 HD Map Sharp Levels/gamedata/textures/map/map_%s.dds' % level, 1)
+             for level in ('escape', 'jupiter', 'k02_trucks_cemetery', 'marsh', 'pripyat', 'zaton')]
+def map_text(en, ru):
+    return t(MAP_OFF, MAP_NEW[0] + en + MAP_DX[0], MAP_NEW[1] + ru + MAP_DX[1])
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
@@ -118,16 +130,21 @@ PAGES = [
           '65 Waypoint and Map Pins')])]),
     (('HD Map', 'HD Map: карта высокого качества'), {}, [
         credits('HD Map', 'HD Map', 'Invertlook, DeadEnvoy') + (ONE, [
-            o('map', REC, 'map_res_{l}.jpg', ('HD Map', 'HD Map'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
-                'Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The option below has sharper level maps for closer zoom. Needs DirectX 10/11.',
-                'Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. В пункте ниже есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11.'),
-              '70 HD Map'),
-            o('map_sharp', OPT, 'map_sharp_{l}.jpg', ('Ultra HD Map (uses 510 MB VRAM instead of 155 MB)', 'Ultra HD Map (510 МБ видеопамяти вместо 155 МБ)'), t(('IL BetterMaps Grey', 'Meadow Grey PDA Map'),
-                'HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.',
-                'HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.'),
+            o('map_light', OPT, 'map_optimized_{l}.jpg', ('Optimized Map (135 MB VRAM)', 'Optimized Map (135 МБ видеопамяти)'), map_text(
+                "Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton.",
+                'Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон.'),
+              '70 HD Map', ('74 HD Map Optimized', 1)),
+            o('map', REC, 'map_enhanced_{l}.jpg', ('Enhanced Map (245 MB VRAM)', 'Enhanced Map (245 МБ видеопамяти)'), map_text(
+                "Every level is at least as detailed as in GAMMA's maps, which use 181 MB.",
+                'Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ.'),
+              '70 HD Map', *FULL_SIZE),
+            o('map_sharp', OPT, 'map_hd_{l}.jpg', ('HD Map (510 MB VRAM)', 'HD Map (510 МБ видеопамяти)'), map_text(
+                "Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB.",
+                'Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ.'),
               '70 HD Map', ('72 HD Map Sharp Levels', 1)),
             o('keepmap', OPT, None, ('Keep my current maps', 'Оставить мои карты'), (
-                'PDA Expanded does not touch the maps at all.', 'PDA Expanded совсем не трогает карты.'))])]),
+                "PDA Expanded does not touch the maps at all. GAMMA's own maps use 181 MB of video memory.",
+                'PDA Expanded совсем не трогает карты. Собственные карты GAMMA занимают 181 МБ видеопамяти.'))])]),
     (('HD PDA pictures', 'HD картинки КПК'), {}, [
         ('HD PDA pictures', 'HD картинки КПК', ANY, [
             o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), t(('HD PDA Icons Overhaul',),
@@ -145,8 +162,8 @@ PAGES = [
     (('Patches for other mods', 'Патчи для других модов'), {}, [
         ('Tick only what you have installed', 'Отметьте только то, что у вас установлено', ANY, [
             o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
-                'Needs one of the two HD Map options. The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
-                'Нужен один из двух вариантов HD Map. HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.')),
+                'Needs one of the new maps (Optimized, Enhanced or HD). The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
+                'Нужна одна из новых карт (Optimized, Enhanced или HD). HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.')),
             o('living', OPT, 'shot_living_after.jpg', ('Living Devices patch', 'Патч для Living Devices'), (
             'Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.',
             'Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.'), '100 FE Living Devices Patch')]),
@@ -234,15 +251,19 @@ def step(name, conditions, groups):
 
 def pattern(lang, keys, folders):
     for f, _ in folders:
-        assert os.path.isdir(os.path.join(ROOT, 'src', f, 'gamedata')), f
-        used.add(f)
+        assert os.path.exists(os.path.join(ROOT, 'src', f) if f.endswith('.dds') else os.path.join(ROOT, 'src', f, 'gamedata')), f
+        used.add(f.split('/')[0])
     w(3, '<pattern>')
     w(4, '<dependencies operator="And">')
     flags(5, lang, keys)
     w(4, '</dependencies>')
     w(4, '<files>')
     for f, priority in folders:
-        w(5, '<folder source="%s\\gamedata" destination="gamedata" priority="%d" />' % (f, priority))
+        if f.endswith('.dds'):
+            f = f.replace('/', '\\')
+            w(5, '<file source="%s" destination="%s" priority="%d" />' % (f, f.split('\\', 1)[1], priority))
+        else:
+            w(5, '<folder source="%s\\gamedata" destination="gamedata" priority="%d" />' % (f, priority))
     w(4, '</files>')
     w(3, '</pattern>')
 
@@ -282,7 +303,8 @@ for lang in ('en', 'ru'):
         pattern(lang, ['fe'] + list(keys), [(f, 0) for f in folders])
     for keys, folder in CURSORS.items():
         pattern(lang, list(keys), [(folder, 0)])
-    pattern(lang, ['map', 'map_redux'], [('71 HD Map Redux X Meadow', 2)])
+    for key in ('map_light', 'map'):
+        pattern(lang, [key, 'map_redux'], [('71 HD Map Redux X Meadow', 2)])
     pattern(lang, ['map_sharp', 'map_redux'], [('73 HD Map Sharp Redux X Meadow', 2)])
     pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')

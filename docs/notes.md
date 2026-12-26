@@ -173,7 +173,7 @@ less grain and sharpness at 30% strength; worn roads, concrete and
   (one of three), HD PDA pictures, PDA Screen Shader, Mouse cursor (two pages, the second only with a new cursor: no scroll bar in MO2; 3.0.7), Patches for other mods (Redux × Meadow, Living Devices, Fatal Error yes/no), two
   Fatal Error pages, Credits (last).
 - Text of an option: mods to disable first, on a line of their own (`t`, `off`). Group name: feature, then "- credits: <authors>" without the names
-  of their mods (`credits`). Same authors in MCM (`hpio_mcm`, page Credits, and the green `credits` line of a part's page), the readmes, README.md
+  of their mods (`credits`). Same authors in MCM (`hpio_mcm`, end of the page General, and the green `credits` line of a part's page), the readmes, README.md
   the lines of the Credits page (`THANKS`) and the picture (`credits` in `pictures.py`): change all of them together. Not credited by Expand's decision: UDE's author, Advanced map scale, Redux X Meadow.
 - Always installed, no option: 02, 03, 04, 06, 07, 08, 60, 62, 64 (MCM switches them; since 3.0.5 for 04, 06, 60, 62, 64, since 3.0.6 for 02 and 08).
   Statistic, Relations, Notes and Sounds are options and have an MCM switch too (Expand). Pictures of the former options: `docs/images`.
@@ -189,7 +189,7 @@ game screenshots (`src/fomod/images/shot_*.jpg`, 1280x700, shared by EN and RU; 
 
 Moved from `CLAUDE.md` 2026-12-22, unchanged text.
 
-- **MCM** `hpio/` (every option except the HD pictures): switches `quest_pictures`,
+- **MCM** page `pdax_pictures` (`portrait_scale` and `message_*`: `pdax_messages`; up to 3.0.8 all on `hpio`; `hpio_mcm.get(key)` knows the page): switches `quest_pictures`,
   `offline_portraits`, `frames`, `notify_frames`, `pda_frames`, `crosshair` (all on), `notify_frame_style` "bevel" / "plain" (bevel), `portrait_scale` 0.5-3 (1), `message_font_size` -1-4 (0), `message_header_above` (on), `message_header_brightness` 30-100 (85),
   `brightness` 60-220 (140), `crosshair_opacity` 20-100 (90). `00 Core` (`hpio_mcm`, strings) is always installed;
   the page lists only installed parts; without the core the parts stay off.
@@ -207,6 +207,7 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
   layout starts at letterica16, UI Rework's at arial_14 (so -1 changes nothing there). Below 1024 px screen height the first three are equal.
 - Header above the text (`message_header_above`): the text moves to the portrait's left edge (right edge kept) and below the header row;
   time and caption are centred on the portrait (**fixed**, gap 3 units).
+- Second row: patch, name, faction (Expand, 2026-12-26, 3.1.0; before: faction, name).
 - Header brightness (`message_header_brightness`): percent of (255, 232, 219); the game's `ui_5` (135, 123, 116) is 53% of it.
 - `pdax_news_header.sender_place(caption)` (3.0.0) is read by "UI Patches by Expand" to size its dark panel: keep the name and the result.
 - Two-row header (Expand, 2026-12-22; `pdax_news_header.script`, **fixed**): time + location, then patch + faction + name. Only for captions
@@ -273,6 +274,10 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
 
 ## Map Icons
+
+- Styles since 3.1.0 (Expand, 2026-12-26): **MCM** `pdax_map_labels/map_icons_style` (map and minimap, game restart) and `compass_icons_style` (D.O.G.M.A
+  parses its list at every load), each coloured / pale / white / game (coloured); the switch `hpio/map_icons` off becomes "game" for both. Pale and white are symbols without a square:
+  with a baked shadow on the map, `_flat` without it for the compass (D.O.G.M.A draws its own shadow and applies its own opacity).
 
 Part 64 (Expand, 2026-12-25): pictures for the nine spot types `ui_pda2_{trader,barman,mechanic,medic,scout,quest_npc,special,actor_sleep,actor_box}_location`.
 - Look chosen by Expand: dark square, frame and symbol in one muted colour per role ("F"). Rejected: teal ring, solid badge, shape by group, bright
@@ -354,6 +359,9 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - Compiled offline with the game's headers, with and without Screen Space Shaders + Atmospherics, MSAA on and off. Not run in game.
 
 ## HD Map choices
+
+- Four choices since 3.1.0 (Expand, 2026-12-26). **Optimized** (133 MB): 70 + `74 HD Map Optimized`, the global map as BC1 (`light_global_map.py`, after `ground_detail.py`). **Enhanced** (243 MB, recommended):
+  70 + six full-size levels from 72 as single files (`FULL_SIZE` in `make_fomod.py`): the levels where half size is less than GAMMA's own map. **HD** (509 MB): 70 + 72. **Keep**. GAMMA's own maps: 181 MB. Redux X Meadow: 71 with the first two, 73 with HD.
 
 - HD Map (Expand, 2026-12-19): only the sharp maps with clouds ship (`70 HD Map`; package HD-Map 0.3.1, copied by
   `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.

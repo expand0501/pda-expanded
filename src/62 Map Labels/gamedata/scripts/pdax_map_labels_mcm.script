@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.8 by Expand: MCM page of Map Labels
+-- PDA Expanded 3.1.0 by Expand: MCM options of Map Labels, on the page Map (hpio_mcm)
 local defaults = pdax_map_labels.defaults
 
 local function check(id)
@@ -13,10 +13,9 @@ local function section(name)
 	return { id = name .. "_title", type = "title", text = "ui_mcm_pdax_map_labels_" .. name .. "_title", align = "l", clr = { 255, 200, 200, 200 } }
 end
 
-function mcm_page()
+function mcm_options()
 	pdax_map_labels.register()
-	return { id = "pdax_map_labels", sh = true, gr = {
-		{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pdax_map_labels_title", size = {512, 50}, spacing = 20 },
+	return {
 		{ id = "about", type = "desc", text = "ui_mcm_pdax_map_labels_about" },
 		check("enabled"),
 		section("levels"),
@@ -31,5 +30,5 @@ function mcm_page()
 		check("patches"),
 		track("patch_size", 50, 200, 10),
 		check("patches_follow_pda"),
-	} }
+	}
 end

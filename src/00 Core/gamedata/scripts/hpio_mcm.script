@@ -1,6 +1,6 @@
--- PDA Expanded 3.0.8 by Expand: MCM page and settings
+-- PDA Expanded 3.1.0 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
--- builds its page in mcm_page() and has no on_mcm_load of its own.
+-- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
 local defaults = {
 	lower_pda_key = DIK_keys.DIK_R,
@@ -10,8 +10,12 @@ local defaults = {
 	ude_overhear = true,
 	map_zoom_on = true,
 	map_zoom = 15,
-	map_icons = true,
+	map_icons_style = "coloured",
+	compass_icons_style = "coloured",
 	relations_tab = true,
+	relations_numbers = false,
+	relations_auto = false,
+	relations_colours = "muted",
 	portrait_scale = 1,
 	message_font_size = 0,
 	message_header_above = true,
@@ -28,40 +32,113 @@ local defaults = {
 	crosshair_opacity = 90,
 }
 
+-- Options that are not on the page General ("hpio"): option -> page. Up to 3.0.8 all of them were on it.
+local PAGE_OF = {}
+for page, keys in pairs({
+	pdax_map_labels = { "map_zoom_on", "map_zoom", "map_icons_style", "compass_icons_style" },
+	pdax_messages = { "portrait_scale", "message_font_size", "message_header_above", "message_header_brightness",
+		"hide_disassembly_messages", "ude_overhear" },
+	pdax_pictures = { "quest_pictures", "offline_portraits", "npc_portraits", "crosshair", "crosshair_opacity", "frames",
+		"notify_frames", "notify_frame_style", "pda_frames", "brightness" },
+	pdax_relations = { "relations_tab", "relations_numbers", "relations_auto", "relations_colours" },
+}) do
+	for _, key in ipairs(keys) do PAGE_OF[key] = page end
+end
+
 function get(key)
-	local v = ui_mcm and ui_mcm.get("pdax/hpio/" .. key)
+	local v = ui_mcm and ui_mcm.get("pdax/" .. (PAGE_OF[key] or "hpio") .. "/" .. key)
 	if v == nil then return defaults[key] end
 	return v
 end
 
+-- An option of ours; one that left the page General keeps its texts (hint) and its saved value (moved_from)
+local function option(id, item)
+	item.id, item.def = id, defaults[id]
+	if PAGE_OF[id] then
+		item.hint = "hpio_" .. id
+		item.moved_from = { "pdax/hpio/" .. id, "hpio/" .. id }
+	end
+	return item
+end
+
 local function check(id)
-	return { id = id, type = "check", val = 1, def = defaults[id] }
+	return option(id, { type = "check", val = 1 })
 end
 
 local function track(id, min, max, step, prec)
-	return { id = id, type = "track", val = 2, min = min, max = max, step = step, prec = prec, def = defaults[id] }
+	return option(id, { type = "track", val = 2, min = min, max = max, step = step, prec = prec })
 end
 
+local function list(id, ...)
+	local content = {}
+	for i, key in ipairs({ ... }) do content[i] = { key, key } end
+	return option(id, { type = "list", val = 0, content = content })
+end
+
+local function heading(name)
+	return { id = name .. "_title", type = "title", text = "ui_mcm_hpio_" .. name .. "_title", align = "l", clr = { 255, 200, 200, 200 } }
+end
+
+-- Returns the page and a function that adds an item to it
+local function new_page(id)
+	local gr = { { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_" .. id .. "_title", size = { 512, 50 }, spacing = 20 } }
+	return { id = id, sh = true, gr = gr }, function(item) gr[#gr + 1] = item end
+end
+
+-- Authors of the mods the parts are based on. The same colour marks the credit line of a part's own page (id "credits").
+local CREDITS_CLR = { 255, 118, 200, 106 }
+local CREDITS = { "tasklist", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
+
 local function general_page()
-	local gr = { { id = "title", type = "title", text = "ui_mcm_hpio_title" } }
-	local function add(option)
-		gr[#gr + 1] = option
-	end
-	local function section(name)
-		add({ id = name .. "_title", type = "title", text = "ui_mcm_hpio_" .. name .. "_title", align = "l", clr = { 255, 200, 200, 200 } })
-	end
-	section("device")
-	add({ id = "lower_pda_key", type = "key_bind", val = 2, def = defaults.lower_pda_key })
+	local page, add = new_page("hpio")
+	add(option("lower_pda_key", { type = "key_bind", val = 2 }))
 	add(check("lower_pda_key_alone"))
 	add(check("sun_glare_fix"))
+	-- without part 80 this can be Fatal Error's own launcher, which shows its own entry
+	if mac_mcm and mac_mcm.mcm_options then
+		add(heading("launcher"))
+		for _, item in ipairs(mac_mcm.mcm_options()) do add(item) end
+	end
+	add({ id = "credits_divider", type = "line" })
+	add({ id = "credits_title", type = "title", text = "ui_mcm_pdax_credits_title", align = "l", clr = { 255, 200, 200, 200 } })
+	for _, part in ipairs(CREDITS) do
+		add({ id = "credits_" .. part .. "_title", type = "title", text = "ui_mcm_pdax_credits_" .. part .. "_title", align = "l", clr = { 255, 200, 200, 200 } })
+		add({ id = "credits_" .. part, type = "desc", text = "ui_mcm_pdax_credits_" .. part, clr = CREDITS_CLR })
+	end
+	return page
+end
+
+-- Up to 3.0.8 one switch, "map_icons", for the map and the compass: off = the game's own pictures on both
+local function old_icon_switch(config)
+	if config:r_value("mcm", "pdax/hpio/map_icons", 1) == false then return "game" end
+end
+
+local function icon_styles(id)
+	local item = list(id, "coloured", "pale", "white", "game")
+	item.migrate = old_icon_switch
+	return item
+end
+
+local function map_page()
+	local page, add = new_page("pdax_map_labels")	-- the id keeps the values saved for Map Labels
 	if pdax_map_zoom then
 		pdax_map_zoom.register()
 		add(check("map_zoom_on"))
 		add(track("map_zoom", 6, 30, 1))
 	end
-	if modxml_zzz_pdax_map_icons then add(check("map_icons")) end
-	if zzz_xpr_pda_relations then add(check("relations_tab")) end
-	section("messages")
+	if modxml_zzz_pdax_map_icons then
+		add(icon_styles("map_icons_style"))
+		add(icon_styles("compass_icons_style"))
+	end
+	if pdax_map_labels_mcm then
+		add(heading("labels"))
+		for _, item in ipairs(pdax_map_labels_mcm.mcm_options()) do add(item) end
+	end
+	return page
+end
+
+local function messages_page()
+	local page, add = new_page("pdax_messages")
 	if modxml_zzz_pdamps_portrait then
 		add(track("portrait_scale", 0.5, 3, 0.25, 1))
 		add(track("message_font_size", -1, 4, 1))
@@ -70,7 +147,11 @@ local function general_page()
 	end
 	add(check("hide_disassembly_messages"))
 	if pdax_ude_perf.has_ude() then add(check("ude_overhear")) end
-	if zzz_quest_item_pictures or trop_offline_portraits or dux_npc_portraits or zzz_quest_item_pictures_scope then section("pictures") end
+	return page
+end
+
+local function pictures_page()
+	local page, add = new_page("pdax_pictures")
 	if zzz_quest_item_pictures then add(check("quest_pictures")) end
 	if trop_offline_portraits then add(check("offline_portraits")) end
 	if dux_npc_portraits then add(check("npc_portraits")) end
@@ -79,39 +160,46 @@ local function general_page()
 		add(track("crosshair_opacity", 20, 100, 5))
 	end
 	if taskboard_icon_frames then
-		section("frames")
+		add(heading("frames"))
 		add(check("frames"))
 		add(check("notify_frames"))
-		add({ id = "notify_frame_style", type = "list", val = 0, def = defaults.notify_frame_style,
-			content = { { "bevel", "bevel" }, { "plain", "plain" } } })
+		add(list("notify_frame_style", "bevel", "plain"))
 		add(check("pda_frames"))
 		add(track("brightness", 60, 220, 5))
 	end
-	return { id = "hpio", sh = true, gr = gr }
+	return page
 end
 
--- Authors of the mods the parts are based on. The same colour marks the credit line of a part's own page (id "credits").
-local CREDITS_CLR = { 255, 118, 200, 106 }
-local CREDITS = { "tasklist", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
+local function relations_page()
+	local page, add = new_page("pdax_relations")
+	add(check("relations_tab"))
+	add(check("relations_numbers"))
+	add(check("relations_auto"))
+	add(list("relations_colours", "muted", "bright", "blind"))
+	return page
+end
 
-local function credits_page()
-	local gr = { { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pdax_credits_title", size = { 512, 50 }, spacing = 20 } }
-	for _, part in ipairs(CREDITS) do
-		gr[#gr + 1] = { id = part .. "_title", type = "title", text = "ui_mcm_pdax_credits_" .. part .. "_title", align = "l", clr = { 255, 200, 200, 200 } }
-		gr[#gr + 1] = { id = part, type = "desc", text = "ui_mcm_pdax_credits_" .. part, clr = CREDITS_CLR }
+-- Pages of the other parts: the script that builds one
+local function part_page(name)
+	return function()
+		-- without our part this can be another mod's script, which shows its own entry
+		local script = _G[name]
+		return script and script.mcm_page and script.mcm_page()
 	end
-	return { id = "pdax_credits", sh = true, gr = gr }
 end
 
--- scripts with the pages of the other parts, in menu order
+-- in menu order
 local PAGES = {
-	"pda_map_tasks_mcm", "pdax_contacts_mcm", "pda_taskboard_mcm", "socpda_mcm", "expand_pda_notes_mcm",
-	"pda_notif_sounds_mcm", "pdax_map_labels_mcm", "pda_screen_shader_mcm", "catsy_paw_mcm", "mac_mcm",
+	general_page, map_page, part_page("catsy_paw_mcm"), messages_page, pictures_page, part_page("pda_map_tasks_mcm"),
+	part_page("pdax_contacts_mcm"), part_page("pda_taskboard_mcm"), part_page("socpda_mcm"),
+	function() return zzz_xpr_pda_relations and relations_page() end,
+	part_page("expand_pda_notes_mcm"), part_page("pda_notif_sounds_mcm"), part_page("pda_screen_shader_mcm"),
 }
 
 -- Up to 2.1.2 every part had its own MCM entry: option path and string ids had no "pdax".
 -- Strings keep those ids (hint); a value saved under the old path is copied once to the new one. An option that moved to
--- another page lists its former full paths in moved_from, newest first.
+-- another page lists its former full paths in moved_from, newest first; migrate(config) returns the value for an option that replaced
+-- one of another kind.
 local function adopt(group, old_path)
 	local config, copied = axr_main.config, false
 	for _, item in ipairs(group.gr) do
@@ -124,13 +212,14 @@ local function adopt(group, old_path)
 				item.hint = old:gsub("/", "_")
 			end
 			if item.val and config:r_value("mcm", "pdax/" .. old, item.val) == nil then
+				local value = item.migrate and item.migrate(config)
 				for _, from in ipairs(item.moved_from or { old }) do
-					local value = config:r_value("mcm", from, item.val)
-					if value ~= nil then
-						config:w_value("mcm", "pdax/" .. old, value)
-						copied = true
-						break
-					end
+					if value ~= nil then break end
+					value = config:r_value("mcm", from, item.val)
+				end
+				if value ~= nil then
+					config:w_value("mcm", "pdax/" .. old, value)
+					copied = true
 				end
 			end
 		end
@@ -139,13 +228,9 @@ local function adopt(group, old_path)
 end
 
 function on_mcm_load()
-	local root = { id = "pdax", gr = { general_page(), credits_page() } }
-	for _, name in ipairs(PAGES) do
-		local script = _G[name]
-		-- without our part this can be another mod's script, which shows its own entry
-		if script and script.mcm_page then
-			root.gr[#root.gr + 1] = script.mcm_page()
-		end
+	local root = { id = "pdax", gr = {} }
+	for _, build in ipairs(PAGES) do
+		root.gr[#root.gr + 1] = build() or nil
 	end
 	local copied = false
 	for _, page in ipairs(root.gr) do

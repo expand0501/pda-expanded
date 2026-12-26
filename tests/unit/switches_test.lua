@@ -47,7 +47,7 @@ local function relations(class_table)
 	local tab = { pda_relations_tab = class_table, get_ui = function(...) stock.calls = stock.calls + 1 return "stock", ... end }
 	local env = {
 		printf = function() end,
-		hpio_mcm = { get = function(key) T.eq(key, "relations_tab") return on.value end },
+		hpio_mcm = { get = function(key) return key == "relations_tab" and on.value end },
 		ui_pda_relations_tab = tab,
 		RegisterScriptCallback = function() end,
 		super = function() end,
@@ -68,6 +68,34 @@ T.test("relations: the switch picks our tab or the one below, at every opening",
 	T.eq(tab.get_ui(), "stock")
 	on.value = true
 	T.eq(type(tab.get_ui()), "table")
+end)
+
+T.test("relations: numbers, refresh and colours follow MCM at every opening", function()
+	local values = { relations_tab = true, relations_numbers = false, relations_auto = true, relations_colours = "bright" }
+	local env = {
+		hpio_mcm = { get = function(key) return values[key] end },
+		GetARGB = function(_, r) return r end,
+		super = function() end,
+	}
+	env.class = function(name)
+		env[name] = {}
+		return function() end
+	end
+	local script = T.load_script("../../35 PDA Relations Redesign/gamedata/scripts/zzz_xpr_pda_relations", env)
+	local function widget() return { SetTextureColor = function(w, c) w.c = c end, SetTextColor = function(w, c) w.c = c end } end
+	local tab = { legend = { widget(), widget(), widget() }, det_list = { widget(), widget(), widget() },
+		auto_chk = { SetCheck = function(w, on) w.on = on end }, draw = function() end, update_companions = function() end }
+	local class_table = env.xpr_pda_relations_tab or script.xpr_pda_relations_tab
+	class_table.Reset(tab)
+	T.eq(tab.numbers, false)
+	T.eq(tab.auto_chk.on, true)
+	T.eq(tab.legend[1].c, 120)
+	T.eq(tab.det_list[2].c, 232)
+	values.relations_numbers, values.relations_auto, values.relations_colours = true, false, "blind"
+	class_table.Reset(tab)
+	T.eq(tab.numbers, true)
+	T.eq(tab.auto_chk.on, false)
+	T.eq(tab.legend[3].c, 205)
 end)
 
 T.test("relations: a tab without autoupdate is left alone", function()

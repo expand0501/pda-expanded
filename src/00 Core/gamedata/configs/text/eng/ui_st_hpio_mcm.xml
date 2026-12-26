@@ -81,12 +81,6 @@
 	<string id="ui_mcm_hpio_notify_frame_style_desc">
 		<text>Shape of the frame around the icons of HUD PDA notifications: with a cut bottom-right corner or a plain rectangle. Needs "Frames on notifications". Applies to new notifications.</text>
 	</string>
-	<string id="pdax_hpio_notify_frame_style_lst_bevel">
-		<text>Cut corner</text>
-	</string>
-	<string id="pdax_hpio_notify_frame_style_lst_plain">
-		<text>Rectangle</text>
-	</string>
 	<string id="ui_mcm_hpio_pda_frames">
 		<text>Frames on contacts, articles and messages</text>
 	</string>
@@ -112,19 +106,13 @@
 		<text>How solid the scope is. Higher: clearer crosshair and a darker picture around the scope.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_on">
-		<text>Map Zoom</text>
+		<text>Closer map zoom (game restart required)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_on_desc">
 		<text>Lets you zoom the PDA map in closer than the game does. Off: the limit of the game or of another mod. Applies after a game restart.</text>
 	</string>
-	<string id="ui_mcm_hpio_map_icons">
-		<text>Map Icons</text>
-	</string>
-	<string id="ui_mcm_hpio_map_icons_desc">
-		<text>Our own markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map, minimap and compass. Off: the markers of the game or of another mod. Applies after a game restart.</text>
-	</string>
 	<string id="ui_mcm_hpio_map_zoom">
-		<text>Map zoom</text>
+		<text>Map zoom limit (game restart required)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_zoom_desc">
 		<text>How close you can zoom the PDA map: higher = closer. The unmodded game uses 6. The map also opens at this zoom again after you walk more than 3 m, so set it lower if that is too close. Applies after a game restart.</text>
@@ -141,20 +129,8 @@
 	<string id="ui_mcm_hpio_lower_pda_key_alone_desc">
 		<text>The lower key presses the game's reload key for you. On: keys that other mods send in answer to that press are dropped, because some answer it with Escape, which puts the PDA away instead. Off: those keys go through as usual.</text>
 	</string>
-	<string id="ui_mcm_hpio_device_title">
-		<text>PDA and map</text>
-	</string>
-	<string id="ui_mcm_hpio_messages_title">
-		<text>Messages on the HUD</text>
-	</string>
-	<string id="ui_mcm_hpio_pictures_title">
-		<text>Task pictures</text>
-	</string>
 	<string id="ui_mcm_hpio_frames_title">
 		<text>Picture frames</text>
-	</string>
-	<string id="ui_mcm_menu_pdax_credits">
-		<text>Credits</text>
 	</string>
 	<string id="ui_mcm_pdax_credits_title">
 		<text>Credits: thank you to the authors</text>
@@ -224,5 +200,98 @@
 	</string>
 	<string id="ui_mcm_hpio_npc_portraits_desc">
 		<text>NPCs of Dux's Innemurable Characters Kit that show a faction emblem get a face of the same faction. Does nothing without that mod. Applies after a game restart.</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_messages">
+		<text>Messages</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_pictures">
+		<text>Pictures</text>
+	</string>
+	<string id="ui_mcm_menu_pdax_relations">
+		<text>Relations</text>
+	</string>
+	<string id="ui_mcm_pdax_messages_title">
+		<text>Messages on the HUD by Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_pictures_title">
+		<text>Pictures and frames by Expand</text>
+	</string>
+	<string id="ui_mcm_pdax_relations_title">
+		<text>PDA Relations Redesign by Expand</text>
+	</string>
+	<string id="ui_mcm_hpio_launcher_title">
+		<text>Fatal Error launcher</text>
+	</string>
+	<string id="ui_mcm_hpio_labels_title">
+		<text>Map Labels</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_style">
+		<text>Icons on the PDA map and minimap (game restart required)</text>
+	</string>
+	<string id="ui_mcm_hpio_map_icons_style_desc">
+		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = framed icons, one colour per role. Pale and White = only the symbol with a soft shadow. Game's own = the markers of the game or of another mod.</text>
+	</string>
+	<string id="ui_mcm_hpio_compass_icons_style">
+		<text>Icons on the compass</text>
+	</string>
+	<string id="ui_mcm_hpio_compass_icons_style_desc">
+		<text>The same markers on compasses that show them, such as D.O.G.M.A. Pale and White stand out less; the opacity set in the compass mod applies to every style. Applies after loading a save.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_numbers">
+		<text>Open with numbers</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_numbers_desc">
+		<text>The tab opens with "Show numbers" ticked: relations as numbers in place of symbols. You can still switch in the tab. Applies the next time the tab is opened.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_auto">
+		<text>Update companions automatically</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_auto_desc">
+		<text>The tab opens with "Refresh" ticked: health and distance of your companions are updated every 2 seconds while the tab is open. Applies the next time the tab is opened.</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_colours">
+		<text>Colours</text>
+	</string>
+	<string id="ui_mcm_hpio_relations_colours_desc">
+		<text>Colours of friends, enemies and neutrals. Colour-blind friendly: blue, orange and grey in place of green, red and yellow. Applies the next time the tab is opened.</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_muted">
+		<text>Muted</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_bright">
+		<text>Bright</text>
+	</string>
+	<string id="pdax_pdax_relations_relations_colours_lst_blind">
+		<text>Colour-blind friendly</text>
+	</string>
+	<string id="pdax_pdax_pictures_notify_frame_style_lst_bevel">
+		<text>Cut corner</text>
+	</string>
+	<string id="pdax_pdax_pictures_notify_frame_style_lst_plain">
+		<text>Rectangle</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
+		<text>Coloured</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_pale">
+		<text>Pale</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_white">
+		<text>White</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_game">
+		<text>Game's own</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
+		<text>Coloured</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_pale">
+		<text>Pale</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_white">
+		<text>White</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_game">
+		<text>Game's own</text>
 	</string>
 </string_table>

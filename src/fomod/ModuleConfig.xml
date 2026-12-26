@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.0.8 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.1.0 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -198,24 +198,32 @@ A lighter version of the mod "Personal Adjustable Waypoint". I kept only the way
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="HD Map - credits: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="HD Map">
+          <plugin name="Optimized Map (135 MB VRAM)">
             <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
 
-Improved PDA maps of all levels and of the whole Zone, with clouds over parts of the maps: level maps up to 2048 px, the global map 4096x8192. Uses about 155 MB of video memory. The option below has sharper level maps for closer zoom. Needs DirectX 10/11.</description>
-            <image path="fomod\images\map_res_en.jpg" />
+Redrawn maps of all levels and the whole Zone, with new colours and clouds. Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton. Needs DirectX 10/11.</description>
+            <image path="fomod\images\map_optimized_en.jpg" />
+            <conditionFlags><flag name="en_map_light">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Enhanced Map (245 MB VRAM)">
+            <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+Redrawn maps of all levels and the whole Zone, with new colours and clouds. Every level is at least as detailed as in GAMMA's maps, which use 181 MB. Needs DirectX 10/11.</description>
+            <image path="fomod\images\map_enhanced_en.jpg" />
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Ultra HD Map (uses 510 MB VRAM instead of 155 MB)">
+          <plugin name="HD Map (510 MB VRAM)">
             <description>Disable: IL BetterMaps Grey; Meadow Grey PDA Map.
 
-HD Map, but with level maps in full size, up to 4096 px, and a finer map of the whole Zone (8192x16384). Clearly sharper when you zoom in a lot (map zoom about 8 and more), the same when zoomed out. Needs about 510 MB of video memory in total instead of 155 MB, as long as the game runs. Choose the option above with a graphics card of 8 GB or less.</description>
-            <image path="fomod\images\map_sharp_en.jpg" />
+Redrawn maps of all levels and the whole Zone, with new colours and clouds. Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB. Needs DirectX 10/11.</description>
+            <image path="fomod\images\map_hd_en.jpg" />
             <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Keep my current maps">
-            <description>PDA Expanded does not touch the maps at all.</description>
+            <description>PDA Expanded does not touch the maps at all. GAMMA's own maps use 181 MB of video memory.</description>
             <conditionFlags><flag name="en_keepmap">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
@@ -292,18 +300,21 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
           </plugin>
         </plugins></group>
         <group name="Size" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Medium (32 px)">
-            <description>Size of the new cursor.</description>
-            <conditionFlags><flag name="en_cursorsize_32">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Small (26 px, as the original)">
-            <description>Size of the new cursor.</description>
+          <plugin name="Small">
+            <description>True size in the picture. On the screen: 37 px at 1080p, 49 px at 1440p, 73 px at 4K.</description>
+            <image path="fomod\images\cursorsize_26_en.png" />
             <conditionFlags><flag name="en_cursorsize_26">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-          <plugin name="Large (40 px)">
-            <description>Size of the new cursor.</description>
+          <plugin name="Medium">
+            <description>True size in the picture. On the screen: 45 px at 1080p, 60 px at 1440p, 90 px at 4K.</description>
+            <image path="fomod\images\cursorsize_32_en.png" />
+            <conditionFlags><flag name="en_cursorsize_32">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Large">
+            <description>True size in the picture. On the screen: 56 px at 1080p, 75 px at 1440p, 112 px at 4K.</description>
+            <image path="fomod\images\cursorsize_40_en.png" />
             <conditionFlags><flag name="en_cursorsize_40">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
@@ -415,7 +426,7 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
       <optionalFileGroups order="Explicit">
         <group name="Tick only what you have installed" type="SelectAny"><plugins order="Explicit">
           <plugin name="Redux × Meadow HD Map">
-            <description>Needs one of the two HD Map options. The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
+            <description>Needs one of the new maps (Optimized, Enhanced or HD). The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
             <image path="fomod\images\meadow_en.jpg" />
             <conditionFlags><flag name="en_map_redux">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -779,24 +790,32 @@ There is nothing to choose here: press Install.</description>
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="HD Map - авторы: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="HD Map">
+          <plugin name="Optimized Map (135 МБ видеопамяти)">
             <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
 
-Улучшенные карты КПК всех локаций и всей Зоны, с облаками над частью карт: локации до 2048 px, общая карта 4096x8192. Занимают около 155 МБ видеопамяти. В пункте ниже есть более чёткие карты локаций для сильного приближения. Нужен DirectX 10/11.</description>
-            <image path="fomod\images\map_res_ru.jpg" />
+Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон. Нужен DirectX 10/11.</description>
+            <image path="fomod\images\map_optimized_ru.jpg" />
+            <conditionFlags><flag name="ru_map_light">on</flag></conditionFlags>
+            <typeDescriptor><type name="Optional" /></typeDescriptor>
+          </plugin>
+          <plugin name="Enhanced Map (245 МБ видеопамяти)">
+            <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
+
+Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ. Нужен DirectX 10/11.</description>
+            <image path="fomod\images\map_enhanced_ru.jpg" />
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Ultra HD Map (510 МБ видеопамяти вместо 155 МБ)">
+          <plugin name="HD Map (510 МБ видеопамяти)">
             <description>Отключите: IL BetterMaps Grey; Meadow Grey PDA Map.
 
-HD Map, но карты локаций в полном размере, до 4096 px, и более детальная карта всей Зоны (8192x16384). Заметно чётче при сильном приближении (масштаб карты примерно от 8), при отдалённой карте разницы нет. Всего нужно около 510 МБ видеопамяти вместо 155 МБ, всё время, пока игра запущена. Выберите пункт выше, если у видеокарты 8 ГБ памяти или меньше.</description>
-            <image path="fomod\images\map_sharp_ru.jpg" />
+Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ. Нужен DirectX 10/11.</description>
+            <image path="fomod\images\map_hd_ru.jpg" />
             <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Оставить мои карты">
-            <description>PDA Expanded совсем не трогает карты.</description>
+            <description>PDA Expanded совсем не трогает карты. Собственные карты GAMMA занимают 181 МБ видеопамяти.</description>
             <conditionFlags><flag name="ru_keepmap">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
@@ -873,18 +892,21 @@ HD Map, но карты локаций в полном размере, до 4096
           </plugin>
         </plugins></group>
         <group name="Размер" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Средний (32 px)">
-            <description>Размер нового курсора.</description>
-            <conditionFlags><flag name="ru_cursorsize_32">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="Маленький (26 px, как в оригинале)">
-            <description>Размер нового курсора.</description>
+          <plugin name="Маленький">
+            <description>На картинке настоящий размер. На экране: 37 px при 1080p, 49 px при 1440p, 73 px при 4K.</description>
+            <image path="fomod\images\cursorsize_26_ru.png" />
             <conditionFlags><flag name="ru_cursorsize_26">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
-          <plugin name="Большой (40 px)">
-            <description>Размер нового курсора.</description>
+          <plugin name="Средний">
+            <description>На картинке настоящий размер. На экране: 45 px при 1080p, 60 px при 1440p, 90 px при 4K.</description>
+            <image path="fomod\images\cursorsize_32_ru.png" />
+            <conditionFlags><flag name="ru_cursorsize_32">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Большой">
+            <description>На картинке настоящий размер. На экране: 56 px при 1080p, 75 px при 1440p, 112 px при 4K.</description>
+            <image path="fomod\images\cursorsize_40_ru.png" />
             <conditionFlags><flag name="ru_cursorsize_40">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
@@ -996,7 +1018,7 @@ HD Map, но карты локаций в полном размере, до 4096
       <optionalFileGroups order="Explicit">
         <group name="Отметьте только то, что у вас установлено" type="SelectAny"><plugins order="Explicit">
           <plugin name="Redux × Meadow HD Map">
-            <description>Нужен один из двух вариантов HD Map. HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
+            <description>Нужна одна из новых карт (Optimized, Enhanced или HD). HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
             <image path="fomod\images\meadow_ru.jpg" />
             <conditionFlags><flag name="ru_map_redux">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -1283,10 +1305,26 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_map_light" value="on" />
+        </dependencies>
+        <files>
+          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
+          <folder source="74 HD Map Optimized\gamedata" destination="gamedata" priority="1" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_map" value="on" />
         </dependencies>
         <files>
           <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_escape.dds" destination="gamedata\textures\map\map_escape.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_jupiter.dds" destination="gamedata\textures\map\map_jupiter.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_k02_trucks_cemetery.dds" destination="gamedata\textures\map\map_k02_trucks_cemetery.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_marsh.dds" destination="gamedata\textures\map\map_marsh.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_pripyat.dds" destination="gamedata\textures\map\map_pripyat.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_zaton.dds" destination="gamedata\textures\map\map_zaton.dds" priority="1" />
         </files>
       </pattern>
       <pattern>
@@ -1496,10 +1534,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_green" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1507,10 +1545,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_green" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1529,10 +1567,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_gold" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1540,10 +1578,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_gold" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1562,10 +1600,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_red" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1573,10 +1611,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_red" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1595,10 +1633,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_pink" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1606,10 +1644,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_pink" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1628,10 +1666,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_blue" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1639,10 +1677,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_blue" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1661,10 +1699,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_white" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1672,10 +1710,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_white" value="on" />
           <flagDependency flag="en_cursor_white_white" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1694,10 +1732,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_green" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1705,10 +1743,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_green" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1727,10 +1765,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_gold" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1738,10 +1776,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_gold" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1760,10 +1798,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_red" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1771,10 +1809,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_red" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1793,10 +1831,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_pink" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1804,10 +1842,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_pink" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1826,10 +1864,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_blue" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
+          <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1837,10 +1875,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_blue" value="on" />
-          <flagDependency flag="en_cursorsize_26" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -1859,17 +1897,6 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_white" value="on" />
-          <flagDependency flag="en_cursorsize_32" value="on" />
-        </dependencies>
-        <files>
-          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_arrow_bronze" value="on" />
-          <flagDependency flag="en_cursor_bronze_white" value="on" />
           <flagDependency flag="en_cursorsize_26" value="on" />
         </dependencies>
         <files>
@@ -1881,10 +1908,31 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_arrow_bronze" value="on" />
           <flagDependency flag="en_cursor_bronze_white" value="on" />
+          <flagDependency flag="en_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_arrow_bronze" value="on" />
+          <flagDependency flag="en_cursor_bronze_white" value="on" />
           <flagDependency flag="en_cursorsize_40" value="on" />
         </dependencies>
         <files>
           <folder source="63 Cursor bronze_white_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_map_light" value="on" />
+          <flagDependency flag="en_map_redux" value="on" />
+        </dependencies>
+        <files>
+          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>
@@ -1995,10 +2043,26 @@ HD Map, но карты локаций в полном размере, до 4096
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_map_light" value="on" />
+        </dependencies>
+        <files>
+          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
+          <folder source="74 HD Map Optimized\gamedata" destination="gamedata" priority="1" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_map" value="on" />
         </dependencies>
         <files>
           <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_escape.dds" destination="gamedata\textures\map\map_escape.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_jupiter.dds" destination="gamedata\textures\map\map_jupiter.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_k02_trucks_cemetery.dds" destination="gamedata\textures\map\map_k02_trucks_cemetery.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_marsh.dds" destination="gamedata\textures\map\map_marsh.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_pripyat.dds" destination="gamedata\textures\map\map_pripyat.dds" priority="1" />
+          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_zaton.dds" destination="gamedata\textures\map\map_zaton.dds" priority="1" />
         </files>
       </pattern>
       <pattern>
@@ -2208,10 +2272,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_green" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2219,10 +2283,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_green" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_green_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_green_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2241,10 +2305,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_gold" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2252,10 +2316,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_gold" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_gold_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_gold_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2274,10 +2338,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_red" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2285,10 +2349,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_red" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_red_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_red_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2307,10 +2371,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_pink" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2318,10 +2382,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_pink" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_pink_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_pink_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2340,10 +2404,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_blue" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2351,10 +2415,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_blue" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_blue_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_blue_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2373,10 +2437,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_white" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2384,10 +2448,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_white" value="on" />
           <flagDependency flag="ru_cursor_white_white" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor white_white_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor white_white_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2406,10 +2470,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_green" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2417,10 +2481,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_green" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_green_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_green_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2439,10 +2503,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_gold" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2450,10 +2514,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_gold" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_gold_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_gold_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2472,10 +2536,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_red" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2483,10 +2547,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_red" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_red_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_red_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2505,10 +2569,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_pink" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2516,10 +2580,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_pink" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_pink_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_pink_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2538,10 +2602,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_blue" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
+          <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2549,10 +2613,10 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_blue" value="on" />
-          <flagDependency flag="ru_cursorsize_26" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
         </dependencies>
         <files>
-          <folder source="63 Cursor bronze_blue_26\gamedata" destination="gamedata" priority="0" />
+          <folder source="63 Cursor bronze_blue_32\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2571,17 +2635,6 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_white" value="on" />
-          <flagDependency flag="ru_cursorsize_32" value="on" />
-        </dependencies>
-        <files>
-          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_arrow_bronze" value="on" />
-          <flagDependency flag="ru_cursor_bronze_white" value="on" />
           <flagDependency flag="ru_cursorsize_26" value="on" />
         </dependencies>
         <files>
@@ -2593,10 +2646,31 @@ HD Map, но карты локаций в полном размере, до 4096
           <flagDependency flag="lang" value="ru" />
           <flagDependency flag="ru_arrow_bronze" value="on" />
           <flagDependency flag="ru_cursor_bronze_white" value="on" />
+          <flagDependency flag="ru_cursorsize_32" value="on" />
+        </dependencies>
+        <files>
+          <folder source="63 Cursor bronze_white_32\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_arrow_bronze" value="on" />
+          <flagDependency flag="ru_cursor_bronze_white" value="on" />
           <flagDependency flag="ru_cursorsize_40" value="on" />
         </dependencies>
         <files>
           <folder source="63 Cursor bronze_white_40\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_map_light" value="on" />
+          <flagDependency flag="ru_map_redux" value="on" />
+        </dependencies>
+        <files>
+          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>

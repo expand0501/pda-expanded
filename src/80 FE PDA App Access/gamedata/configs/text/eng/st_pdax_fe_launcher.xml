@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 <!-- Fatal Error's own texts for the MCM page in our copy of its mac_mcm.script -->
 <string_table>
-	<string id="ui_mcm_menu_pda_apps">
-		<text>MAC</text>
-	</string>
 	<string id="ui_mcm_pda_apps_launcher_key">
 		<text>Return to Launcher</text>
 	</string>

@@ -1,16 +1,26 @@
 # PDA Expanded: in-game test list
 
+## 3.1.0
+
+- [ ] MCM after the update: 13 tabs (without part 65 or Fatal Error fewer), each name in one row; no raw ids, English and Russian; the settings you had changed on General (zoom, messages, pictures, frames, launcher key) are the same on their new pages.
+- [ ] MCM, Map: icons on the map pale and white, restart: symbols with a shadow on the PDA map and minimap; "Game's own": the markers of the game. Labels work as before.
+- [ ] MCM, Map: icons on the compass (D.O.G.M.A) pale and white after loading a save: symbols without a square, the compass's opacity applies.
+- [ ] MCM, Relations: "Open with numbers" and "Update companions automatically" tick the checkboxes at the next opening; the three colour sets change symbols, numbers, legend and lists.
+- [ ] HUD message from a person: patch, then name, then faction. Trader and Zombied too.
+- [ ] Installer: HD Map with each of the four choices (and with Redux x Meadow): maps show, Cordon is sharp with Enhanced and HD. Cursor sizes: Small, Medium, Large, picture not scaled.
+- [ ] Living Devices: the PDA glow works as before.
+
 ## 3.0.8
 
 - [ ] MO2 installer, English and Russian: the author line and the long headers (Mouse cursor, Better Taskboard) fit; "Disable: ..." stands on its own line; pages Fatal Error only after "Yes"; Credits is the last page, one grey line per part. Mouse cursor: no scroll bar; "Do not change" skips the sign page; going back from white to bronze installs bronze.
-- [ ] MCM: page Credits after General; green credit lines on the pages of Tasklist, Taskboard, Statistic, Waypoints and Screen Shader; no raw ids, English and Russian.
-- [ ] MCM, General, "PDA Relations Redesign" off: the tab of the game opens next time; on: ours. Companions in both.
+- [ ] MCM: credits at the end of General; green credit lines on the pages of Tasklist, Taskboard, Statistic, Waypoints and Screen Shader; no raw ids, English and Russian.
+- [ ] MCM, Relations, "PDA Relations Redesign" off: the tab of the game opens next time; on: ours. Companions in both.
 - [ ] MCM, PDA Notes off: the Home key does nothing, no app in the Fatal Error launcher, after loading a save no category in the Encyclopedia; on again: the old notes are there.
 - [ ] MCM, "NPC portraits fix" with and without Dux's kit: faces instead of emblems with it, no change without it.
 
 ## 3.0.5
 
-- [ ] MCM, General: "Map Zoom" and "Map Icons" off, restart the game: zoom limit and markers of the game (or of another mod); on again, restart: ours.
+- [ ] MCM, Map: "Closer map zoom" off and the map icons on "Game's own", restart the game: zoom limit and markers of the game (or of another mod); on again, restart: ours.
 - [ ] MCM, Map Labels: main switch off with the PDA closed and open: no level names, places, patches or pop-up of a level; on again: all back, "Level names" as it was set.
 - [ ] Installer: no pages for Map Zoom, Map Labels and Map Icons, no group "Task cards".
 
@@ -96,7 +106,7 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 
 ### 5. Messages (2.11.0, 2.13.0)
 
-- [ ] A message from a person has two header rows: time and location, then patch, faction, name. "New task" has one row.
+- [ ] A message from a person has two header rows: time and location, then patch, name, faction. "New task" has one row.
 - [ ] MCM "Message header brightness" 30 and 100 changes it.
 - [ ] Receive and lose: a quest item, a scoped gun, a medicine, a tool, an outfit. Right picture and background, green plus or red minus at the bottom left, clean fade out.
 - [ ] Give and get an item in a dialog, then keep talking and play on: right picture, no error, inventory normal.

@@ -1,4 +1,4 @@
-PDA Expanded 3.0.8 by Expand
+PDA Expanded 3.1.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -21,8 +21,8 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 - Map Zoom: zoom the PDA map in closer, limit in MCM.
 - Map Labels: names of levels and about 100 known places on the PDA map, with patches of the factions that are there now. Rest the cursor on a level to see your tasks, stashes, factions and mutants there.
   Every part has a switch in MCM. Adds nothing to the save.
-- Map Icons: clearer markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map and the minimap, one colour per role.
-- HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds; about 155 MB of video memory, 510 MB with Ultra HD Map), or leave the maps alone. An extra
+- Map Icons: clearer markers for traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes on the PDA map and the minimap, one colour per role. MCM: coloured, pale, white or the game's own, separately for the map and the compass.
+- HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds; 135, 245 or 510 MB of video memory, your choice), or leave the maps alone. An extra
   checkbox on the page "Patches for other mods", Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
   if you use that mod). Needs DirectX 10/11.
 - PDA Screen Shader: CRT lines, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.
@@ -47,9 +47,9 @@ PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)
-One entry, PDA Expanded, with a page for every installed part: General (key that lowers the PDA, map zoom, Relations tab, pictures, frames), Credits, Better Tasklist, Better Contacts, Better Taskboard,
-Expanded PDA Statistic, PDA Notes, Expanded Notification Sounds, Personal Adjustable Waypoint, Map Labels, PDA Screen Shader. Settings of the replaced mods are kept.
-Map zoom works after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
+One entry, PDA Expanded, with these pages: General (key that lowers the PDA, sun glare, credits), Map (zoom, icons, labels), Waypoints, Messages, Pictures (with frames), Better Tasklist, Better Contacts,
+Better Taskboard, Better Statistic, Relations, Notes, Notification Sounds, PDA Screen Shader. Settings of older versions and of the replaced mods are kept.
+Map zoom and the map icons change after a game restart. Your own sounds: gamedata/sounds/pda_notif_sounds/custom_1.ogg to custom_15.ogg.
 Do not paste text into PDA Notes with Ctrl+V.
 
 MID-PLAYTHROUGH

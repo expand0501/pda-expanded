@@ -14,7 +14,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **PDA Notes**: your own notes on the Home key; opacity MCM configurable.
 - **Expanded Notification Sounds**: sound and volume of every PDA notification, MCM configurable.
 - **Waypoint and Map Pins**: set them by right-clicking the PDA map (a cut-down Personal Adjustable Waypoint).
-- **Map**: closer zoom (limit MCM configurable) and HD maps of all levels and the whole Zone (upscaled, with clouds; optional extra map for Redux × Meadow, choose it only with that mod) (DirectX 10/11, about 155 MB of video memory; the optional Ultra HD Map for a close zoom, about 510 MB). The HD maps have mip levels: the game option `texture_lod` of 2 or more loads them at half size or less.
+- **Map**: closer zoom (limit MCM configurable) and HD maps of all levels and the whole Zone (upscaled, with clouds; optional extra map for Redux × Meadow, choose it only with that mod) (DirectX 10/11; three qualities with about 135, 245 or 510 MB of video memory). The HD maps have mip levels: the game option `texture_lod` of 2 or more loads them at half size or less.
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
 - A key lowers the raised 3D PDA so you can walk (R by default, MCM configurable).
 - No disassembly messages: hides the result messages of taking items apart (MCM, off by default).
@@ -22,7 +22,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three sizes. It changes the cursor in the whole game.
 - Patches for Fatal Error 1.7.9.6 and Living Devices v1.6.
 
-All settings are in MCM under one entry, **PDA Expanded**, with a page for every installed part.
+All settings are in MCM under one entry, **PDA Expanded**, with pages by topic: General, Map, Waypoints, Messages, Pictures and one for every other installed part.
 
 ## Screenshots
 
@@ -36,7 +36,7 @@ All settings are in MCM under one entry, **PDA Expanded**, with a page for every
 
 | Map Zoom | HD Map | Exact quest item pictures |
 |---|---|---|
-| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_res_en.jpg) | ![Quest items](docs/images/quest_items.jpg) |
+| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_enhanced_en.jpg) | ![Quest items](docs/images/quest_items.jpg) |
 
 ## Install / remove
 
@@ -95,12 +95,12 @@ By Expand, built on the work of:
 - **PDA Notes**: свои заметки на клавише Home; прозрачность настраивается в MCM.
 - **Expanded Notification Sounds**: звук и громкость каждого уведомления КПК, настраивается в MCM.
 - **Путевая точка и метки**: ставятся правым кликом по карте (из Personal Adjustable Waypoint).
-- **Карта**: более сильное приближение (предел настраивается в MCM) и HD карты всех уровней и всей Зоны (увеличенное разрешение, с облаками; дополнительная карта для Redux × Meadow, выбирайте её только с этим модом) (DirectX 10/11, около 155 МБ видеопамяти; по желанию Ultra HD Map для сильного приближения, около 510 МБ).
+- **Карта**: более сильное приближение (предел настраивается в MCM) и HD карты всех уровней и всей Зоны (увеличенное разрешение, с облаками; дополнительная карта для Redux × Meadow, выбирайте её только с этим модом) (DirectX 10/11; три варианта качества: около 135, 245 или 510 МБ видеопамяти).
 - **HD картинки**: иконки, картинки заданий и предметов, портреты, рамки; уведомления «Получен / потерян предмет» показывают иконку предмета.
 - Клавиша опускает поднятый 3D КПК, чтобы можно было идти (по умолчанию R, настраивается в MCM).
 - Патчи для Fatal Error 1.7.9.6 и Living Devices v1.6.
 
-Все настройки в MCM, в одном разделе **PDA Expanded**, со страницей для каждой установленной части.
+Все настройки в MCM, в одном разделе **PDA Expanded**, со страницами по темам: Общие, Карта, Метки, Сообщения, Картинки и по одной для каждой другой установленной части.
 
 ### Скриншоты
 

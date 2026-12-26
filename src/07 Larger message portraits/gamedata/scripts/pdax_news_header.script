@@ -1,5 +1,5 @@
--- PDA Expanded 3.0.8 by Expand: two-row header of HUD PDA messages from a person
--- Row 1: time and the sender's location; row 2: faction patch, faction, name. Messages without a sender keep their one row.
+-- PDA Expanded 3.1.0 by Expand: two-row header of HUD PDA messages from a person
+-- Row 1: time and the sender's location; row 2: faction patch, name, faction. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
 -- So it is where the sender was when the message was written. Unknown location = row 1 shows the time alone. A location
@@ -8,7 +8,7 @@
 
 local TAG = "[HPIO]"
 local GAP = 1			-- between the rows
-local PATCH_GAP = 4		-- between the patch and the faction
+local PATCH_GAP = 4		-- between the patch and the name
 local PATCH_SCALE = 1.4		-- patch height / text height
 local PLACE_MS = 5 * 60 * 1000	-- real time; news wait in a queue for seconds
 
@@ -161,7 +161,7 @@ local function build_rows(made, message, time_text, caption_text, color)
 		patch_wnd:SetWndSize(vector2():set(w, row2))
 		name_x = left + w + PATCH_GAP
 	end
-	local name_wnd = line(made, message, caption_text, faction .. ", " .. name, name_x, color)
+	local name_wnd = line(made, message, caption_text, name .. ", " .. faction, name_x, color)
 	caption_text:Show(false)
 
 	return row1 + GAP + row2, function(y)

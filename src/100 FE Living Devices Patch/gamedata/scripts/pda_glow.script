@@ -537,6 +537,8 @@ local function place(pda)
     end
 end
 
+local failed_id     -- PDA whose lights could not be placed: not built again every frame
+
 local function on_update()
     local now = time_global()
     local dt = last_ms and math.max(0, math.min((now - last_ms) / 1000, 0.1)) or 0
@@ -544,9 +546,12 @@ local function on_update()
 
     local pda = cfg.pda_enabled and active_pda()
     if not pda then
+        failed_id = nil
         if cur then kill() end
         return
     end
+    if failed_id == pda:id() then return end
+    failed_id = nil
     if cur and cur.id ~= pda:id() then kill() end
     if not cur then
         cur = build(pda)
@@ -564,7 +569,8 @@ local function on_update()
 
     local ok, err = pcall(place, pda)
     if not ok then
-        dbg("place failed: " .. tostring(err))
+        printf("! [pda glow] placing the lights failed, no glow until this PDA is taken out again: %s", tostring(err))
+        failed_id = pda:id()
         kill()
     end
 end
@@ -588,12 +594,14 @@ end
 local function reset()
     save_ui_values()
     kill()
+    failed_id = nil
     last_ms = nil
 end
 
 function on_option_change()
     load_settings()
     kill()
+    failed_id = nil
 end
 
 UI_KEYS = { "pda_brightness", "pda_range", "pda_depth", "pda_frame", "pda_red", "pda_green", "pda_blue", "pda_led_brightness", "pda_led_range" }

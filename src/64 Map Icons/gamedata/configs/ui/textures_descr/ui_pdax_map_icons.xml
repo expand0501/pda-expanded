@@ -18,5 +18,59 @@
 		<texture id="ui_pdax_map_special_small" x="194" y="44" width="28" height="28" />
 		<texture id="ui_pdax_map_bed_small" x="226" y="44" width="28" height="28" />
 		<texture id="ui_pdax_map_box_small" x="258" y="44" width="28" height="28" />
+		<texture id="ui_pdax_map_trader_pale" x="2" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_barman_pale" x="44" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_mechanic_pale" x="86" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_medic_pale" x="128" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_guide_pale" x="170" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_person_pale" x="212" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_special_pale" x="254" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_bed_pale" x="296" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_box_pale" x="338" y="76" width="38" height="38" />
+		<texture id="ui_pdax_map_trader_pale_small" x="2" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_barman_pale_small" x="34" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_mechanic_pale_small" x="66" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_medic_pale_small" x="98" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_guide_pale_small" x="130" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_person_pale_small" x="162" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_special_pale_small" x="194" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_bed_pale_small" x="226" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_box_pale_small" x="258" y="118" width="28" height="28" />
+		<texture id="ui_pdax_map_trader_pale_flat" x="2" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_barman_pale_flat" x="34" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_mechanic_pale_flat" x="66" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_medic_pale_flat" x="98" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_guide_pale_flat" x="130" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_person_pale_flat" x="162" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_special_pale_flat" x="194" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_bed_pale_flat" x="226" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_box_pale_flat" x="258" y="150" width="28" height="28" />
+		<texture id="ui_pdax_map_trader_white" x="2" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_barman_white" x="44" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_mechanic_white" x="86" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_medic_white" x="128" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_guide_white" x="170" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_person_white" x="212" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_special_white" x="254" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_bed_white" x="296" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_box_white" x="338" y="182" width="38" height="38" />
+		<texture id="ui_pdax_map_trader_white_small" x="2" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_barman_white_small" x="34" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_mechanic_white_small" x="66" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_medic_white_small" x="98" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_guide_white_small" x="130" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_person_white_small" x="162" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_special_white_small" x="194" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_bed_white_small" x="226" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_box_white_small" x="258" y="224" width="28" height="28" />
+		<texture id="ui_pdax_map_trader_white_flat" x="2" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_barman_white_flat" x="34" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_mechanic_white_flat" x="66" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_medic_white_flat" x="98" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_guide_white_flat" x="130" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_person_white_flat" x="162" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_special_white_flat" x="194" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_bed_white_flat" x="226" y="256" width="28" height="28" />
+		<texture id="ui_pdax_map_box_white_flat" x="258" y="256" width="28" height="28" />
 	</file>
 </w>

@@ -50,6 +50,22 @@ T.test("received and given items get their icon, dialog messages don't", functio
 	T.eq(sent("out"), nil)
 end)
 
+T.test("an error of the game's function goes on, and the next message doesn't get that item", function()
+	local callback, asked
+	local news = { relocate_item = function() error("broken", 0) end }
+	T.load_script("../../00 Core/gamedata/scripts/pdax_news_items", {
+		news_manager = news,
+		db = { actor = { is_talking = function() return false end } },
+		ini_sys = { section_exist = function(_, sec) asked = sec return false end },
+		RegisterScriptCallback = function(_, f) callback = f end,
+	}).on_game_start()
+	local ok, err = pcall(news.relocate_item, nil, "in", "bread")
+	T.eq(ok, false)
+	T.eq(err, "broken")
+	callback({}, nil, nil, nil, {})
+	T.eq(asked, nil)
+end)
+
 T.test("an item with a rendered picture shows it whole, without the icon; others get the icon", function()
 	local callback, asked, texture, whole, mark
 	local function xml()

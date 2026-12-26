@@ -93,22 +93,51 @@ def ground(m, x=.34, y=.48, s=.14):
     return m.crop((int(m.width * x), int(m.height * y), int(m.width * (x + s)), int(m.height * (y + s)))).convert('RGB')
 
 
-def map_res(l, r):
-    folder = SRC + '/70 HD Map/gamedata/textures/'
-    zone = Image.open(folder + 'ui/ui_global_map.dds').convert('RGB')
-    level = ground(Image.open(folder + 'map/map_pripyat.dds'), .45, .45, .15)
-    pair(r('HD Map', 'HD Map'), zone, level, r('The whole Zone', 'Вся Зона'), r('A level, zoomed in', 'Локация, приближение'), 'map_res_' + l)
+def map_crop(path, x, y, s, w, h):
+    """part of a map (parts of its width and height), enlarged as the game does it, over the dark ground of the map window"""
+    m = Image.open(path)
+    cw = m.width * s
+    b = m.convert('RGBA').crop((int(m.width * x), int(m.height * y), int(m.width * x + cw), int(m.height * y + cw * h / w)))
+    base = Image.new('RGBA', b.size, (20, 20, 20, 255))
+    base.alpha_composite(b)
+    return base.convert('RGB').resize((w, h), Image.BILINEAR)
 
 
-def map_sharp(l, r):
-    """Rookie Village at map zoom 10, half and full size"""
-    def village(folder):
-        m = dds(SRC + '/' + folder + '/gamedata/textures/map/map_escape.dds').convert('RGB')
-        k = m.width / 2048
-        x, y, w, h = (int(v * k) for v in (270, 2690, 330, 396))
-        return m.crop((x, y, x + w, y + h)).resize((660, 660), Image.BILINEAR)
-    pair(r('Level maps, zoomed in', 'Карты локаций вблизи'), village('70 HD Map'), village('72 HD Map Sharp Levels'),
-         r('HD Map', 'HD Map'), 'Ultra HD Map', 'map_sharp_' + l)
+def maps(l, r):
+    """each choice of HD Map below GAMMA's map: Cordon and Garbage at the same place, zoomed in"""
+    gamma = GAMMA + '/358- Global Map Rework - DeadEnvoy/gamedata/textures/map/'
+    half, full = (SRC + '/' + f + '/gamedata/textures/map/' for f in ('70 HD Map', '72 HD Map Sharp Levels'))
+    for key, name, cordon, garbage in (('optimized', 'Optimized Map', half, half), ('enhanced', 'Enhanced Map', full, half), ('hd', 'HD Map', full, full)):
+        im = Image.new('RGB', (1000, 615), BG)
+        d = ImageDraw.Draw(im)
+        for row, (label, folders, colour) in enumerate(((r("GAMMA's map", 'Карта GAMMA'), (gamma, gamma), (190, 196, 196)), (name, (cordon, garbage), GREEN))):
+            d.text((6, row * 308 + 1), label, colour, font(34, True))
+            for c, (level, title, x, y, s) in enumerate((('map_escape', r('Cordon', 'Кордон'), .135, .655, .15), ('map_garbage', r('Garbage', 'Свалка'), .45, .42, .11))):
+                d.text((c * 505 + 489, row * 308 + 38), title, (190, 196, 196), font(34), anchor='rs')
+                im.paste(map_crop(folders[c] + level + '.dds', x, y, s, 495, 262), (c * 505, row * 308 + 45))
+        save(im, 'map_%s_%s' % (key, l))
+
+
+def cursor_sizes(l, r):
+    """The three sizes as big as on the screen: the picture is as wide as MO2 shows it (325x200), so it is not scaled. The game
+    draws the 40x40 corner of the texture 40 units high on a screen of 768 units."""
+    sizes = ((26, r('Small', 'Маленький')), (32, r('Medium', 'Средний')), (40, r('Large', 'Большой')))
+    for chosen, _ in sizes:
+        im = Image.new('RGB', (325, 200), (70, 75, 70))
+        d = ImageDraw.Draw(im)
+        for c, (n, label) in enumerate(sizes):
+            x = 62 + c * 88
+            if n == chosen:
+                d.rounded_rectangle((x - 6, 2, x + 80, 197), 5, (92, 100, 92), GREEN, 2)
+            d.text((x + 37, 13), label, (255, 255, 255) if n == chosen else (190, 196, 190), font(13, n == chosen), anchor='mm')
+            art = dds(SRC + '/63 Cursor bronze_green_%d/gamedata/textures/ui/ui_ani_cursor_01.dds' % n).crop((0, 0, 40, 40))
+            for y, height in ((32, 1080), (112, 1440)):
+                side = round(40 * height / 768)
+                a = art.resize((side, side), Image.BILINEAR)
+                im.paste(a, (x + 1, y), a)
+        for y, label in ((56, '1080p'), (146, '1440p')):
+            d.text((6, y), label, (225, 228, 225), font(14, True), anchor='lm')
+        im.save(os.path.join(OUT, 'cursorsize_%d_%s.png' % (chosen, l)))
 
 
 def meadow(l, r):
@@ -223,6 +252,6 @@ if __name__ == '__main__':
         language()
     for lang in ('en', 'ru'):
         tr = (lambda en, ru: ru) if lang == 'ru' else (lambda en, ru: en)
-        for draw in (map_res, map_sharp, meadow, npcfix, portraits, choice, milspec, tiers, resolution, credits):
+        for draw in (maps, cursor_sizes, meadow, npcfix, portraits, choice, milspec, tiers, resolution, credits):
             if len(sys.argv) < 2 or draw.__name__ in sys.argv[1:]:   # names of pictures to draw, all by default
                 draw(lang, tr)

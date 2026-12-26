@@ -1,15 +1,17 @@
--- PDA Expanded 3.0.8 by Expand: PDA Relations Redesign
+-- PDA Expanded 3.1.0 by Expand: PDA Relations Redesign
 -- Own layout for the PDA "Relations" tab while MCM pdax/hpio/relations_tab is on. Only ui_pda_relations_tab.get_ui is
--- replaced; the companion update and tooltips are the stock ones.
+-- replaced; the companion update and tooltips are the stock ones. MCM, page Relations, read at every opening: relations_numbers
+-- and relations_auto preset the two checkboxes, relations_colours picks the colours.
 
 local TAG = "[XPR-REL]"
 
 local FRIENDS, ENEMIES, NEUTRAL = 1, 2, 3
-local CLR_STATE = {
-	[FRIENDS] = { 112, 142, 92 },
-	[ENEMIES] = { 162, 78, 68 },
-	[NEUTRAL] = { 168, 160, 118 },
+local COLOURS = {
+	muted = { [FRIENDS] = { 112, 142, 92 }, [ENEMIES] = { 162, 78, 68 }, [NEUTRAL] = { 168, 160, 118 } },
+	bright = { [FRIENDS] = { 120, 205, 85 }, [ENEMIES] = { 232, 78, 62 }, [NEUTRAL] = { 226, 206, 110 } },
+	blind = { [FRIENDS] = { 86, 160, 235 }, [ENEMIES] = { 240, 140, 40 }, [NEUTRAL] = { 205, 205, 200 } },
 }
+local clr_state = COLOURS.muted
 local STATE_ID = { [FRIENDS] = "friend", [ENEMIES] = "enemy", [NEUTRAL] = "neutral" }
 local STATE_MARK = { [FRIENDS] = "ui_xpr_rel_plus", [ENEMIES] = "ui_xpr_rel_cross", [NEUTRAL] = "ui_xpr_rel_minus" }
 local LIST_ID = { [ENEMIES] = "enemies", [NEUTRAL] = "neutrals", [FRIENDS] = "friends" }
@@ -91,7 +93,6 @@ function xpr_pda_relations_tab:__init() super()
 		GetARGB(255,0,255,0), GetARGB(255,0,0,255), GetARGB(255,128,0,255),
 	}
 	self.companion_info = {}
-	self.numbers = false
 	self.sel = nil      -- faction shown in the detail panel
 	self.hl_row, self.hl_col = nil, nil
 	self.tmr = 0
@@ -146,11 +147,12 @@ function xpr_pda_relations_tab:InitControls()
 	self:AddCallback("mode_check", ui_events.BUTTON_CLICKED, self.on_mode, self)
 	text("txt_r", 568, 96, 180, tr("numbers"))
 
+	self.legend = {}
 	local x = 190
 	for _, st in ipairs({ ENEMIES, NEUTRAL, FRIENDS }) do
 		local m = image("mark", x, 104, 14)
 		m:InitTexture(STATE_MARK[st])
-		m:SetTextureColor(argb(CLR_STATE[st]))
+		self.legend[st] = m
 		text("txt_l", x + 10, 96, 70, tr(STATE_ID[st]))
 		x = x + 88
 	end
@@ -202,7 +204,6 @@ function xpr_pda_relations_tab:InitControls()
 	for _, st in ipairs({ ENEMIES, NEUTRAL, FRIENDS }) do
 		self.det_label[st] = text("txt_l", 40, y, 70, tr(LIST_ID[st]))
 		self.det_list[st] = text("txt_wrap", 112, y, 284)
-		self.det_list[st]:SetTextColor(argb(CLR_STATE[st]))
 		y = y + 36
 	end
 	self.det_rep = text("txt_l", 40, 686, 356)
@@ -218,7 +219,6 @@ function xpr_pda_relations_tab:InitControls()
 	end
 	self.no_companions = text("txt_c", 420, 625, 364, tr("no_companions"))
 	self.auto_chk = xml:InitCheck("auto_check", self)
-	self.auto_chk:SetCheck(false)
 	text("txt_r", 620, 547, 128, game.translate_string("pda_companions_auto"))
 
 	self.hint_wnd = utils_ui.UIHint(self)
@@ -273,7 +273,7 @@ function xpr_pda_relations_tab:draw()
 		local goodwill = relation_registry.community_goodwill(comm, AC_ID)
 		local st = state_of(relation_registry.community_relation(comm, actor_comm) + goodwill)
 		self.own_state[i]:SetText(tr(STATE_ID[st]))
-		self.own_state[i]:SetTextColor(argb(CLR_STATE[st]))
+		self.own_state[i]:SetTextColor(argb(clr_state[st]))
 		self.own_value[i]:SetText(goodwill > 0 and ("+" .. goodwill) or tostring(goodwill))
 	end
 
@@ -286,7 +286,7 @@ function xpr_pda_relations_tab:draw()
 				-- the mirrored half is dimmed, but only where both directions really are equal
 				local dim = c > r and r ~= self.hl_row and c ~= self.hl_col
 					and value == relation_registry.community_relation(list[c], list[r])
-				local color = argb(CLR_STATE[st], dim and 110 or 255)
+				local color = argb(clr_state[st], dim and 110 or 255)
 				cell.mark:Show(not self.numbers)
 				cell.value:Show(self.numbers)
 				if self.numbers then
@@ -336,6 +336,13 @@ end
 
 function xpr_pda_relations_tab:Reset()
 	self.sel, self.hl_row, self.hl_col = nil, nil, nil
+	self.numbers = hpio_mcm.get("relations_numbers")
+	self.auto_chk:SetCheck(hpio_mcm.get("relations_auto"))
+	clr_state = COLOURS[hpio_mcm.get("relations_colours")]
+	for st, mark in pairs(self.legend) do
+		mark:SetTextureColor(argb(clr_state[st]))
+		self.det_list[st]:SetTextColor(argb(clr_state[st]))
+	end
 	self:draw()
 	self:update_companions()
 end

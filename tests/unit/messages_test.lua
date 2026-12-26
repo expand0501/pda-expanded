@@ -170,7 +170,7 @@ local function near(a, b) T.ok(math.abs(a - b) < 0.01, tostring(a) .. " ~= " .. 
 
 local ROW2 = 27 * 1.4
 
-T.test("sender: time and location, then patch, faction and name; the caption keeps its text", function()
+T.test("sender: time and location, then patch, name and faction; the caption keeps its text", function()
 	shift = 0
 	local npc = { stalker = true, place = "in Cordon,", character_name = function() return "Dr. Who, Jr" end }
 	T.eq(shared.dynamic_news_helper.GetCommunityDescription(npc, 6), "Ecologist")
@@ -185,7 +185,7 @@ T.test("sender: time and location, then patch, faction and name; the caption kee
 	T.eq(patch.x, 46)
 	T.eq(patch.y, 28)
 	near(patch.w * 1920 / 1024, patch.h * 1080 / 768)
-	T.eq(name.text, "Ecologist, Dr. Who, Jr")
+	T.eq(name.text, "Dr. Who, Jr, Ecologist")
 	near(name.x, 46 + patch.w + 4)
 	T.eq(w.caption.hidden, true)
 	T.eq(w.caption.text, "Dr. Who, Jr, Ecologist")
@@ -198,7 +198,7 @@ T.test("sender: unknown location, faction without a patch, header above", functi
 	local w = send("Vasya, Zombie", 100)
 	above = false
 	T.eq(#made, 1)
-	T.eq(made[1].text, "Zombie, Vasya")
+	T.eq(made[1].text, "Vasya, Zombie")
 	T.eq(made[1].x, 46)
 	near(w.time.y, (100 - 55) / 2)
 	near(made[1].y, w.time.y + 28)
@@ -224,7 +224,7 @@ T.test("a trader gets the patch of their squad's faction, none when it is unknow
 		send("Doc, Trader")
 		T.eq(#made, case[2] and 3 or 2)
 		T.eq(made[2].texture, case[2])
-		T.eq(made[#made].text, "Trader, Doc")
+		T.eq(made[#made].text, "Doc, Trader")
 	end
 end)
 
@@ -258,7 +258,7 @@ T.test("a location older than five minutes is unknown", function()
 	clock = clock + 1
 	send("Old, Zombie")
 	T.eq(#made, 1)
-	T.eq(made[1].text, "Zombie, Old")
+	T.eq(made[1].text, "Old, Zombie")
 end)
 
 T.test("an error while the rows are built: the game's one row, one log line", function()

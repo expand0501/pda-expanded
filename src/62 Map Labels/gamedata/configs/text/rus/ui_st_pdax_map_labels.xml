@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="windows-1251"?>
 <string_table>
 	<string id="ui_mcm_menu_pdax_map_labels">
-		<text>Подписи на карте</text>
+		<text>Карта</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_title">
-		<text>Подписи на карте от Expand</text>
+		<text>Карта от Expand</text>
 	</string>
 	<string id="ui_mcm_pdax_map_labels_about">
 		<text>Названия на карте КПК. На общем плане видны названия локаций, при приближении видны места и группировки в них.</text>

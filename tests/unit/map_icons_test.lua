@@ -3,11 +3,13 @@ local T = require("harness")
 
 local PART = "../../64 Map Icons/gamedata/"
 
-local function load(off)
+local function load(style, compass_style)
 	local callback
 	local env = T.load_script(PART .. "scripts/modxml_zzz_pdax_map_icons", {
 		RegisterScriptCallback = function(_, f) callback = f end,
-		hpio_mcm = { get = function(key) return key == "map_icons" and not off end },
+		hpio_mcm = { get = function(key)
+			return ({ map_icons_style = style or "coloured", compass_icons_style = compass_style or style or "coloured" })[key]
+		end },
 	})
 	env.on_xml_read()
 	return callback
@@ -49,9 +51,33 @@ T.test("every screen format of the file, no other file", function()
 	T.eq(select(2, read(callback, [[ui\pda_16.xml]])), 0)
 end)
 
-T.test("switched off in MCM: spots and compass stay as they are", function()
-	T.eq(select(2, read(load(true), [[ui\map_spots_16.xml]])), 0)
-	T.eq(select(2, read(load(true), [[ui\ui_dogma_gui_compass_markers_16.xml]])), 0)
+T.test("pale and white: markers with a shadow on the map, the flat ones on a compass", function()
+	local known = ids()
+	for _, style in ipairs({ "pale", "white" }) do
+		local set, n = read(load(style), [[ui\map_spots_16.xml]])
+		T.eq(n, 18)
+		T.eq(set["ui_pda2_scout_location_spot > texture"], "ui_pdax_map_guide_" .. style)
+		T.eq(set["ui_pda2_scout_location_mini_spot > texture"], "ui_pdax_map_guide_" .. style .. "_small")
+		for _, texture in pairs(set) do T.eq(known[texture], true) end
+		local el = { t = "ui_inGame2_PDA_icon_Stalker_Trader" }
+		load("game", style)([[ui\ui_dogma_gui_compass_markers_16.xml]], {
+			query = function() return { el } end,
+			getText = function() return el.t end,
+			setText = function(_, _, text) el.t = text end,
+		})
+		T.eq(el.t, "ui_pdax_map_trader_" .. style .. "_flat")
+		T.eq(known[el.t], true)
+	end
+end)
+
+T.test("map and compass have a choice of their own", function()
+	T.eq(select(2, read(load("game", "pale"), [[ui\map_spots_16.xml]])), 0)
+	T.eq(select(2, read(load("pale", "game"), [[ui\ui_dogma_gui_compass_markers_16.xml]])), 0)
+end)
+
+T.test("the game's own in MCM: spots and compass stay as they are", function()
+	T.eq(select(2, read(load("game"), [[ui\map_spots_16.xml]])), 0)
+	T.eq(select(2, read(load("game"), [[ui\ui_dogma_gui_compass_markers_16.xml]])), 0)
 end)
 
 T.test("a marker the file doesn't have is skipped", function()

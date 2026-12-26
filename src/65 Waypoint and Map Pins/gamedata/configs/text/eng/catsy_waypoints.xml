@@ -20,7 +20,7 @@
 		<text>Placed waypoint was missing from current save, so the task was cancelled to avoid a crash. This is a safety catch and shouldn't happen again after your next save.</text>
 	</string>
 	<string id ="ui_mcm_menu_pawsys">
-		<text>Simplified Personal Adjustable Waypoints</text>
+		<text>Waypoints</text>
 	</string>
 	<string id ="ui_mcm_menu_pawgen">
 		<text>General Settings</text>

@@ -15,6 +15,9 @@ local function setup(store, foreign)
 	local stubs = {
 		axr_main = { config = config },
 
+		pdax_map_zoom = { register = function() end },
+		modxml_zzz_pdax_map_icons = {}, modxml_zzz_pdamps_portrait = {}, zzz_quest_item_pictures = {}, trop_offline_portraits = {},
+		dux_npc_portraits = {}, zzz_quest_item_pictures_scope = {}, taskboard_icon_frames = {}, zzz_xpr_pda_relations = {},
 		pdax_ude_perf = { has_ude = function() return true end },
 		DIK_keys = setmetatable({}, { __index = function() return 1 end }),
 		socpda_core = { get_defaults = function() return setmetatable({}, { __index = function() return true end }) end },
@@ -49,33 +52,63 @@ end
 T.test("every part is a page of one entry and keeps its string ids", function()
 	local root = setup({}).on_mcm_load()
 	T.eq(root.id, "pdax")
-	T.eq(#root.gr, 12)
-	T.eq(root.gr[2].id, "pdax_credits")
+	local ids = {}
+	for i, page in ipairs(root.gr) do ids[i] = page.id end
+	T.eq(table.concat(ids, " "), "hpio pdax_map_labels pawsys pdax_messages pdax_pictures pda_map_tasks pdax_contacts pda_taskboard socpda pdax_relations expand_pda_notes pda_notif_sounds pda_screen_shader")
 	local all = options(root, "pdax", {})
 	for _, path in ipairs({ "pda_map_tasks/compensation_percent", "pda_taskboard/taskboard_key", "pdax_contacts/nearby_radius",
-		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pawsys/pawgen/uisound", "pda_screen_shader/lines", "pdax_map_labels/patch_size", "pda_apps/big_icons",
+		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pawsys/pawgen/uisound", "pda_screen_shader/lines", "pdax_map_labels/patch_size",
 		"hpio/lower_pda_key" }) do
 		T.eq(all["pdax/" .. path] and all["pdax/" .. path].hint, (path:gsub("/", "_")))
 	end
 	for _, page in ipairs({ "pda_map_tasks", "pda_taskboard", "socpda/socpda_general", "pawsys/pawgen", "pda_screen_shader" }) do
 		T.eq(all["pdax/" .. page .. "/credits"].clr[3], 200)
 	end
+	for path, hint in pairs({ ["pdax_map_labels/map_zoom"] = "hpio_map_zoom", ["pdax_messages/portrait_scale"] = "hpio_portrait_scale",
+		["pdax_pictures/brightness"] = "hpio_brightness", ["pdax_relations/relations_colours"] = "hpio_relations_colours",
+		["hpio/big_icons"] = "pda_apps_big_icons" }) do
+		T.eq(all["pdax/" .. path].hint, hint)
+	end
+	T.eq(all["pdax/hpio/credits_tasklist"].clr[3], 200)
 	T.eq(all["pdax/pda_taskboard/text_fit_long_name"].hint, "taskboard_text_fit_long_name")
 	T.eq(all["pdax/pda_notif_sounds/pdans_tasks/task_snd"].hint, "pda_notif_sounds_snd")
 end)
 
 T.test("old values move once, newer ones stay", function()
 	local store = { ["expand_pda_notes/opacity"] = 55, ["pda_apps/big_icons"] = false, ["socpda/socpda_stats/stats_tab"] = false,
-		["hpio/map_zoom"] = 12, ["pdax/hpio/map_zoom"] = 20 }
+		["hpio/map_zoom"] = 12, ["pdax/hpio/map_zoom"] = 20, ["pdax/hpio/frames"] = false }
 	local mcm, config = setup(store)
 	mcm.on_mcm_load()
 	T.eq(store["pdax/expand_pda_notes/opacity"], 55)
-	T.eq(store["pdax/pda_apps/big_icons"], false)
+	T.eq(store["pdax/hpio/big_icons"], false)
 	T.eq(store["pdax/socpda/socpda_stats/stats_tab"], false)
-	T.eq(store["pdax/hpio/map_zoom"], 20)
+	T.eq(store["pdax/pdax_map_labels/map_zoom"], 20)
+	T.eq(store["pdax/pdax_pictures/frames"], false)
+	T.eq(store["pdax/pdax_map_labels/map_icons_style"], nil)
 	T.eq(config.saves, 1)
 	mcm.on_mcm_load()
 	T.eq(config.saves, 1)
+end)
+
+T.test("Map Icons switched off before: the game's own pictures on the map and the compass, once", function()
+	local store = { ["pdax/hpio/map_icons"] = false }
+	local mcm, config = setup(store)
+	mcm.on_mcm_load()
+	T.eq(store["pdax/pdax_map_labels/map_icons_style"], "game")
+	T.eq(store["pdax/pdax_map_labels/compass_icons_style"], "game")
+	store["pdax/pdax_map_labels/map_icons_style"] = "pale"
+	mcm.on_mcm_load()
+	T.eq(store["pdax/pdax_map_labels/map_icons_style"], "pale")
+	T.eq(config.saves, 1)
+end)
+
+T.test("get reads an option from its page, the default without a value", function()
+	local asked
+	local mcm = T.load_script("../../00 Core/gamedata/scripts/hpio_mcm", { DIK_keys = {}, ui_mcm = { get = function(path) asked = path end } })
+	T.eq(mcm.get("map_zoom"), 15)
+	T.eq(asked, "pdax/pdax_map_labels/map_zoom")
+	mcm.get("lower_pda_key_alone")
+	T.eq(asked, "pdax/hpio/lower_pda_key_alone")
 end)
 
 T.test("text fit values of the former page move to Better Taskboard, the newest one wins", function()
@@ -90,7 +123,7 @@ end)
 
 T.test("defaults and option counts of the sorted pages", function()
 	local all = options(setup({}).on_mcm_load(), "pdax", {})
-	T.eq(all["pdax/hpio/hide_disassembly_messages"].def, true)
+	T.eq(all["pdax/pdax_messages/hide_disassembly_messages"].def, true)
 	T.eq(all["pdax/expand_pda_notes/opacity"].def, 85)
 	local counts = {}
 	for path, item in pairs(all) do
@@ -100,12 +133,17 @@ T.test("defaults and option counts of the sorted pages", function()
 		end
 	end
 	T.eq(counts.pda_taskboard, 18)
-	T.eq(counts.pdax_map_labels, 10)
+	T.eq(counts.pdax_map_labels, 14)
+	T.eq(counts.hpio, 5)
+	T.eq(counts.pdax_messages, 6)
+	T.eq(counts.pdax_pictures, 10)
+	T.eq(counts.pdax_relations, 4)
 	T.eq(counts.pawsys, 14)
 end)
 
 T.test("another mod's script without our page is skipped", function()
-	T.eq(#setup({}, "mac_mcm").on_mcm_load().gr, 11)
+	T.eq(options(setup({}, "mac_mcm").on_mcm_load(), "pdax", {})["pdax/hpio/big_icons"], nil)
+	T.eq(#setup({}, "pda_taskboard_mcm").on_mcm_load().gr, 12)
 end)
 
 return T.run()

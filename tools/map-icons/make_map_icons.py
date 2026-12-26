@@ -2,17 +2,19 @@
   python tools/map-icons/make_map_icons.py
 Every icon has a sprite for the PDA map and one for the minimap, at 2x the 19 and 14 units of the spots. One mip level:
 with mips a low texture quality would shift the rects. Also writes the installer picture. Look chosen by Expand
-(2026-12-25): dark square, frame and symbol in one muted colour per role."""
+(2026-12-25): dark square, frame and symbol in one muted colour per role. Since 3.1.0 also pale and white symbols without a
+square (2026-12-26): with a soft shadow for the map, "_flat" without it for a compass, which draws its own."""
 import math, os
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'src', '64 Map Icons', 'gamedata')
 SS = 8                                  # supersampling: the 100x100 field is 800 px
 SPRITES = (('', 38, 6.5, 1), ('_small', 28, 7.5, 1.08))     # id suffix, texels, frame width, symbol scale
+SYMBOLS = (('', 38, True), ('_small', 28, True), ('_flat', 28, False))      # of the pale and white styles: id suffix, texels, shadow
 GAP = 2                                 # texels repeated around a sprite, so that filtering never reaches its neighbour
-SIZE = (512, 128)
+SIZE = (512, 512)
 ROLE = dict(trader=(255, 200, 60), barman=(255, 140, 50), mechanic=(190, 205, 215), medic=(255, 62, 62),
             guide=(110, 235, 90), person=(84, 255, 226), special=(200, 125, 255), bed=(75, 150, 255), box=(222, 178, 130))
 
@@ -100,9 +102,33 @@ def icon(name, frame, scale):
     return np.dstack([rgb, a * 255])
 
 
-def sprite(name, cell, frame, scale):
+def pale(colour):
+    grey = sum(colour) / 3
+    return tuple(.45 * (grey + (c - grey) * .70) + .55 * 215 for c in colour)
+
+
+STYLES = (('_pale', lambda name: pale(ROLE[name])), ('_white', lambda name: (238,) * 3))
+
+
+def symbol(name, colour, shadow):
+    """Premultiplied RGBA of the whole field: the symbol with a thin dark edge; with a shadow it is smaller to make room."""
+    side, small = 100 * SS, (200, 200)
+    n = round((75 if shadow else 84) * SS)
+    mask = Image.new('L', (side, side), 0)
+    mask.paste(glyph(name).resize((n, n), Image.LANCZOS), ((side - n) // 2,) * 2)
+    edge = mask.resize(small).filter(ImageFilter.MaxFilter(9)).resize((side, side), Image.BICUBIC)
+    m, a = (np.array(im, float)[..., None] / 255 for im in (mask, edge))
+    a = m + a * .55 * (1 - m)
+    if shadow:
+        moved = Image.new('L', (side, side), 0)
+        moved.paste(mask, (5 * SS, 5 * SS))
+        moved = moved.resize(small).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(6)).resize((side, side), Image.BICUBIC)
+        a = a + np.array(moved, float)[..., None] / 255 * (1 - a)
+    return np.dstack([np.array(colour) * m, a * 255])
+
+
+def sprite(big, cell):
     """Straight-alpha RGBA, `cell` texels wide; averaged premultiplied, so that no edge gets a wrong colour."""
-    big = icon(name, frame, scale)
     small = np.dstack([np.array(Image.fromarray(big[..., i].astype('float32')).resize((cell, cell), Image.BOX)) for i in range(4)])
     a = np.maximum(small[..., 3:], 1e-6) / 255
     return np.clip(np.rint(np.dstack([small[..., :3] / a, small[..., 3:]])), 0, 255).astype('uint8')
@@ -111,11 +137,14 @@ def sprite(name, cell, frame, scale):
 def main():
     sheet = np.zeros((SIZE[1], SIZE[0], 4), 'uint8')
     lines, y = [], GAP
-    for suffix, cell, frame, scale in SPRITES:
+    rows = [(suffix, cell, lambda name, f=frame, s=scale: icon(name, f, s)) for suffix, cell, frame, scale in SPRITES]
+    rows += [(style + suffix, cell, lambda name, c=colour, s=shadow: symbol(name, c(name), s))
+             for style, colour in STYLES for suffix, cell, shadow in SYMBOLS]
+    for suffix, cell, draw in rows:
         for i, name in enumerate(ROLE):
             x = GAP + i * (cell + 2 * GAP)
             sheet[y - GAP:y + cell + GAP, x - GAP:x + cell + GAP] = np.pad(
-                sprite(name, cell, frame, scale), ((GAP, GAP), (GAP, GAP), (0, 0)), 'edge')
+                sprite(draw(name), cell), ((GAP, GAP), (GAP, GAP), (0, 0)), 'edge')
             lines.append('\t\t<texture id="ui_pdax_map_%s%s" x="%d" y="%d" width="%d" height="%d" />' % (name, suffix, x, y, cell, cell))
         y += cell + 2 * GAP
     Image.fromarray(sheet).save(os.path.join(DATA, 'textures', 'ui', 'ui_pdax_map_icons.dds'))       # uncompressed, no mips

@@ -1,4 +1,4 @@
--- PDA Expanded 3.0.8 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
+-- PDA Expanded 3.1.0 by Expand: the PDA notifications "Item received" and "Item lost" show the item's own icon.
 -- news_manager.relocate_item is wrapped: while it runs, the item's section is kept. The engine shows a news without delay
 -- at once, inside give_game_news, so on_news_received of that call sees it. An item with a rendered picture (part 02,
 -- optional) shows that picture. The others get a background for their type (tools/make_news_background.py) with a soft
@@ -37,8 +37,12 @@ local function log_once(fmt, ...)
 	end
 end
 
-local function finish(...)
+-- An error of the original goes on to the caller, but the item must not stay for the next message
+local function finish(ok, ...)
 	pending = nil
+	if not ok then
+		error((...), 0)
+	end
 	return ...
 end
 
@@ -99,7 +103,7 @@ local function install()
 				pending, direction = item, kind
 			end
 		end
-		return finish(original(actor, kind, item, ...))
+		return finish(pcall(original, actor, kind, item, ...))
 	end
 end
 
