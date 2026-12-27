@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.3.3 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
+	PDA Expanded 3.4.0 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
 	For UDE, a mod whose dynamic_news_manager.script adds radio conversations between NPCs. Without UDE it does nothing.
 
 	UDE's DynamicNewsManager:TickConversation and GossipAboutPlayer build their speaker lists by calling
@@ -7,8 +7,8 @@
 	This file replaces these two functions. The speaker list is built from the squad index the game already
 	keeps (SIMBOARD.squads), and their members are checked with UDE's exact conditions. Texts, timing and the
 	picking of speakers are UDE's code, used with its author's permission.
-	Our addition (MCM hpio/ude_overhear): half of the conversations come from other factions, those the equipped PDA
-	may show on the map (pdax_pda.faction_rule). UDE has their texts, but only ever plays the player's faction.
+	Our addition: half of the conversations come from other factions, those the player receives messages from
+	(pdax_networks.overhears). UDE has their texts, but only ever plays the player's faction.
 ]]
 
 local TAG = "[PDAX UDE]"
@@ -92,17 +92,15 @@ local function has_text(id)
 	return game.translate_string(id) ~= id
 end
 
--- wanted() for a conversation: the player's faction, and with the MCM option those the PDA may show. Only factions UDE has
+-- wanted() for a conversation: the factions the player hears (pdax_networks: MCM, the PDA, the mute list). Only those UDE has
 -- texts for, so a player without any leaves the turn to the others.
--- Without Milspec PDA and Fatal Error there is no rule, so nothing to earn: the player's faction only.
 local function audible_factions(player_comm)
-	local sees = hpio_mcm.get("ude_overhear") and pdax_pda.faction_rule()
 	local known = {}
 	return function(comm)
 		local heard = known[comm]
 		if heard == nil then
 			local name = text_faction(comm)
-			heard = (comm == player_comm or sees and sees(comm))
+			heard = pdax_networks.overhears(comm, player_comm)
 				and (has_text("st_dyn_news_conversation_faction_" .. name .. "_1_turn_1")
 					or has_text("st_dyn_news_" .. name .. "_conversation_msg_1")) and true or false
 			known[comm] = heard
@@ -264,6 +262,7 @@ local function GossipAboutPlayer(self)
 	if not actor then return false end
 
 	local player_comm = get_actor_true_community()
+	if pdax_networks.is_muted(player_comm) then return false end
 	local xml_fac     = text_faction(player_comm)
 
 	-- Need 2 speakers from the faction

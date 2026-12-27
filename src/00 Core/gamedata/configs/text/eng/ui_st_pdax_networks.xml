@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_pdax_net_sender">
+		<text>Faction networks</text>
+	</string>
+	<string id="st_pdax_net_intro">
+		<text>Your PDA receives messages from your own faction and neutral ones. Messages from hostile factions are received only if your PDA can show those factions on the map.</text>
+	</string>
+	<string id="st_pdax_net_intro_hack">
+		<text>Hack their PDAs to gain access.</text>
+	</string>
+	<string id="st_pdax_net_intro_where">
+		<text>To learn more, click "Factions" in the Messages tab of your PDA.</text>
+	</string>
+	<string id="st_pdax_net_intro_where_hack">
+		<text>To learn more, click "Factions" or "PDA hacking" in the Messages tab of your PDA.</text>
+	</string>
+	<string id="st_pdax_net_expires_one">
+		<text>Access to the %s network expires in %s. After that, you will need new data from their PDAs.</text>
+	</string>
+	<string id="st_pdax_net_expires_many">
+		<text>Access to these networks expires in %s: %s. After that, you will need new data from their PDAs.</text>
+	</string>
+	<string id="st_pdax_net_plural">
+		<text>eng</text>
+	</string>
+	<string id="st_pdax_net_hour_1">
+		<text>%d hour</text>
+	</string>
+	<string id="st_pdax_net_hour_2">
+		<text>%d hours</text>
+	</string>
+	<string id="st_pdax_net_hour_5">
+		<text>%d hours</text>
+	</string>
+	<string id="st_pdax_net_day_1">
+		<text>%d day</text>
+	</string>
+	<string id="st_pdax_net_day_2">
+		<text>%d days</text>
+	</string>
+	<string id="st_pdax_net_day_5">
+		<text>%d days</text>
+	</string>
+	<string id="st_pdax_net_encrypted">
+		<text>Position encrypted</text>
+	</string>
+	<string id="st_pdax_net_filter_button">
+		<text>Factions</text>
+	</string>
+	<string id="st_pdax_net_hacking_button">
+		<text>PDA hacking</text>
+	</string>
+	<string id="st_pdax_net_filter_title">
+		<text>Message filter</text>
+	</string>
+	<string id="st_pdax_net_hacking_title">
+		<text>Faction networks</text>
+	</string>
+	<string id="st_pdax_net_col_faction">
+		<text>Faction</text>
+	</string>
+	<string id="st_pdax_net_col_relation">
+		<text>Relation</text>
+	</string>
+	<string id="st_pdax_net_col_receive">
+		<text>You receive</text>
+	</string>
+	<string id="st_pdax_net_col_data">
+		<text>Collected data</text>
+	</string>
+	<string id="st_pdax_net_col_expires">
+		<text>Expires in</text>
+	</string>
+	<string id="st_pdax_net_col_status">
+		<text>Status</text>
+	</string>
+	<string id="st_pdax_net_rel_own">
+		<text>Your faction</text>
+	</string>
+	<string id="st_pdax_net_rel_friend">
+		<text>Friendly</text>
+	</string>
+	<string id="st_pdax_net_rel_neutral">
+		<text>Neutral</text>
+	</string>
+	<string id="st_pdax_net_rel_enemy">
+		<text>Hostile</text>
+	</string>
+	<string id="st_pdax_net_get_full">
+		<text>Messages and location</text>
+	</string>
+	<string id="st_pdax_net_get_no_place">
+		<text>Messages, no location</text>
+	</string>
+	<string id="st_pdax_net_get_news">
+		<text>Announcements only</text>
+	</string>
+	<string id="st_pdax_net_get_muted">
+		<text>Muted</text>
+	</string>
+	<string id="st_pdax_net_get_none">
+		<text>No access</text>
+	</string>
+	<string id="st_pdax_net_btn_all">
+		<text>All</text>
+	</string>
+	<string id="st_pdax_net_btn_none">
+		<text>None</text>
+	</string>
+	<string id="st_pdax_net_filter_note">
+		<text>Messages of an unchecked faction are not received. Tasks, companions, traders and emission warnings always arrive.</text>
+	</string>
+	<string id="st_pdax_net_status_none">
+		<text>No data</text>
+	</string>
+	<string id="st_pdax_net_status_partial">
+		<text>In progress</text>
+	</string>
+	<string id="st_pdax_net_status_open">
+		<text>Unlocked</text>
+	</string>
+	<string id="st_pdax_net_status_weak">
+		<text>PDA too weak</text>
+	</string>
+	<string id="st_pdax_net_status_hidden">
+		<text>Hidden (Milspec)</text>
+	</string>
+	<string id="st_pdax_net_hint_read">
+		<text>To gain access to other factions' networks, read the PDAs of their members. Higher ranks give more data.</text>
+	</string>
+	<string id="st_pdax_net_hint_read_decrypted">
+		<text>To gain access to other factions' networks, read the decrypted PDAs of their members. Higher ranks give more data.</text>
+	</string>
+	<string id="st_pdax_net_hint_take">
+		<text>To gain access to other factions' networks, pick up the PDAs of their members. Higher ranks give more data.</text>
+	</string>
+	<string id="st_pdax_net_hint_take_decrypted">
+		<text>To gain access to other factions' networks, pick up the decrypted PDAs of their members. Higher ranks give more data.</text>
+	</string>
+	<string id="st_pdax_net_hint_scrap">
+		<text>To gain access to other factions' networks, disassemble the PDAs of their members. Higher ranks give more data.</text>
+	</string>
+</string_table>

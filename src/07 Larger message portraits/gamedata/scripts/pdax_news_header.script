@@ -1,4 +1,4 @@
--- PDA Expanded 3.3.3 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 3.4.0 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, name, faction. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
@@ -192,11 +192,22 @@ local function sender_of(caption)
 	if label then return name or caption, label, community end
 end
 
+-- The location for the first row. "Position encrypted" for a faction the PDA can't show on the map (pdax_networks); the
+-- player knows where the companions are.
+local function shown_place(caption, name, community)
+	local place = place_of(name)
+	if not place or companion(caption) then return place end
+	if community == "trader" then community = trader_faction[name] end
+	if pdax_networks.shows_place(community) then return place end
+	return game.translate_string("st_pdax_net_encrypted")
+end
+
 -- Location shown in the first row of a message with this caption, nil when there is none. Read by "UI Patches by Expand"
 -- (dark background behind messages) to measure that row.
 function sender_place(caption)
-	local name = split(caption) or companion(caption)
-	return name and place_of(name)
+	local name, _, community = split(caption)
+	name = name or companion(caption)
+	return name and shown_place(caption, name, community)
 end
 
 -- Shared with the map labels (part 62)
@@ -242,7 +253,7 @@ local function build_rows(made, message, time_text, caption_text, color)
 	end
 	time_text:AdjustHeightToText()
 	local left, row1 = time_text:GetWndPos().x, time_text:GetHeight()
-	local place, place_x = place_of(name), caption_text:GetWndPos().x
+	local place, place_x = shown_place(caption, name, community), caption_text:GetWndPos().x
 	local place_wnd = place and line(made, message, caption_text, place, place_x, color)
 
 	if community == "trader" then community = trader_faction[name] or community end

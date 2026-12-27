@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_pdax_net_sender">
+		<text>Сети группировок</text>
+	</string>
+	<string id="st_pdax_net_intro">
+		<text>Ваш КПК принимает сообщения своей и нейтральных группировок. Сообщения враждебных группировок приходят, только если КПК может показать эти группировки на карте.</text>
+	</string>
+	<string id="st_pdax_net_intro_hack">
+		<text>Взламывайте их КПК, чтобы получить доступ.</text>
+	</string>
+	<string id="st_pdax_net_intro_where">
+		<text>Подробнее: кнопка «Группировки» на вкладке сообщений в КПК.</text>
+	</string>
+	<string id="st_pdax_net_intro_where_hack">
+		<text>Подробнее: кнопки «Группировки» и «Взлом КПК» на вкладке сообщений в КПК.</text>
+	</string>
+	<string id="st_pdax_net_expires_one">
+		<text>Доступ к сети «%s» истекает через %s. После этого понадобятся новые данные с их КПК.</text>
+	</string>
+	<string id="st_pdax_net_expires_many">
+		<text>Доступ к этим сетям истекает через %s: %s. После этого понадобятся новые данные с их КПК.</text>
+	</string>
+	<string id="st_pdax_net_plural">
+		<text>rus</text>
+	</string>
+	<string id="st_pdax_net_hour_1">
+		<text>%d час</text>
+	</string>
+	<string id="st_pdax_net_hour_2">
+		<text>%d часа</text>
+	</string>
+	<string id="st_pdax_net_hour_5">
+		<text>%d часов</text>
+	</string>
+	<string id="st_pdax_net_day_1">
+		<text>%d день</text>
+	</string>
+	<string id="st_pdax_net_day_2">
+		<text>%d дня</text>
+	</string>
+	<string id="st_pdax_net_day_5">
+		<text>%d дней</text>
+	</string>
+	<string id="st_pdax_net_encrypted">
+		<text>Координаты зашифрованы</text>
+	</string>
+	<string id="st_pdax_net_filter_button">
+		<text>Группировки</text>
+	</string>
+	<string id="st_pdax_net_hacking_button">
+		<text>Взлом КПК</text>
+	</string>
+	<string id="st_pdax_net_filter_title">
+		<text>Фильтр сообщений</text>
+	</string>
+	<string id="st_pdax_net_hacking_title">
+		<text>Сети группировок</text>
+	</string>
+	<string id="st_pdax_net_col_faction">
+		<text>Группировка</text>
+	</string>
+	<string id="st_pdax_net_col_relation">
+		<text>Отношение</text>
+	</string>
+	<string id="st_pdax_net_col_receive">
+		<text>Вы получаете</text>
+	</string>
+	<string id="st_pdax_net_col_data">
+		<text>Собранные данные</text>
+	</string>
+	<string id="st_pdax_net_col_expires">
+		<text>Истекает через</text>
+	</string>
+	<string id="st_pdax_net_col_status">
+		<text>Состояние</text>
+	</string>
+	<string id="st_pdax_net_rel_own">
+		<text>Своя</text>
+	</string>
+	<string id="st_pdax_net_rel_friend">
+		<text>Дружественная</text>
+	</string>
+	<string id="st_pdax_net_rel_neutral">
+		<text>Нейтральная</text>
+	</string>
+	<string id="st_pdax_net_rel_enemy">
+		<text>Враждебная</text>
+	</string>
+	<string id="st_pdax_net_get_full">
+		<text>Сообщения и местоположение</text>
+	</string>
+	<string id="st_pdax_net_get_no_place">
+		<text>Сообщения без местоположения</text>
+	</string>
+	<string id="st_pdax_net_get_news">
+		<text>Только общие объявления</text>
+	</string>
+	<string id="st_pdax_net_get_muted">
+		<text>Отключено</text>
+	</string>
+	<string id="st_pdax_net_get_none">
+		<text>Нет доступа</text>
+	</string>
+	<string id="st_pdax_net_btn_all">
+		<text>Все</text>
+	</string>
+	<string id="st_pdax_net_btn_none">
+		<text>Никто</text>
+	</string>
+	<string id="st_pdax_net_filter_note">
+		<text>Сообщения группировок без галочки не приходят. Задания, напарники, торговцы и предупреждения о выбросах приходят всегда.</text>
+	</string>
+	<string id="st_pdax_net_status_none">
+		<text>Нет данных</text>
+	</string>
+	<string id="st_pdax_net_status_partial">
+		<text>Сбор данных</text>
+	</string>
+	<string id="st_pdax_net_status_open">
+		<text>Доступ открыт</text>
+	</string>
+	<string id="st_pdax_net_status_weak">
+		<text>КПК слишком слаб</text>
+	</string>
+	<string id="st_pdax_net_status_hidden">
+		<text>Скрыта (Milspec)</text>
+	</string>
+	<string id="st_pdax_net_hint_read">
+		<text>Чтобы получить доступ к сетям других группировок, читайте КПК их бойцов. Чем выше ранг, тем больше данных.</text>
+	</string>
+	<string id="st_pdax_net_hint_read_decrypted">
+		<text>Чтобы получить доступ к сетям других группировок, читайте расшифрованные КПК их бойцов. Чем выше ранг, тем больше данных.</text>
+	</string>
+	<string id="st_pdax_net_hint_take">
+		<text>Чтобы получить доступ к сетям других группировок, подбирайте КПК их бойцов. Чем выше ранг, тем больше данных.</text>
+	</string>
+	<string id="st_pdax_net_hint_take_decrypted">
+		<text>Чтобы получить доступ к сетям других группировок, подбирайте расшифрованные КПК их бойцов. Чем выше ранг, тем больше данных.</text>
+	</string>
+	<string id="st_pdax_net_hint_scrap">
+		<text>Чтобы получить доступ к сетям других группировок, разбирайте КПК их бойцов. Чем выше ранг, тем больше данных.</text>
+	</string>
+</string_table>

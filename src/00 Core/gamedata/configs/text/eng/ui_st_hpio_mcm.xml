@@ -27,11 +27,17 @@
 	<string id="ui_mcm_hpio_senders_nearby_only_desc">
 		<text>For messages that lack them, the header finds the faction and location of the sender: first among the NPCs around you, then in all squads of the Zone. On = only around you: distant senders can stay without faction and location. Turn it on if you have a weak CPU or the game stutters when a PDA message arrives.</text>
 	</string>
-	<string id="ui_mcm_hpio_ude_overhear">
-		<text>UDE: overhear other factions</text>
+	<string id="ui_mcm_hpio_messages_follow_pda">
+		<text>Faction messages follow the PDA</text>
 	</string>
-	<string id="ui_mcm_hpio_ude_overhear_desc">
-		<text>Half of the radio conversations that UDE adds come from other factions: those your PDA can show on the map (its model and, with Milspec PDA, the faction data you have collected). Off, or without Milspec PDA and Fatal Error: only your own faction talks.</text>
+	<string id="ui_mcm_hpio_messages_follow_pda_desc">
+		<text>Your own faction and neutral ones always reach you; the location of a neutral sender is shown only if your PDA can show that faction on the map. Hostile factions, the Military, Monolith, Sin and UNISG are received only if your PDA can show them. Off = every open channel, always with location, as in the original game. You can mute single factions in the PDA: Messages tab, button "Factions".</text>
+	</string>
+	<string id="ui_mcm_hpio_network_expiry_warning">
+		<text>Warn before network access expires</text>
+	</string>
+	<string id="ui_mcm_hpio_network_expiry_warning_desc">
+		<text>For Milspec PDA with progressive access: a PDA message about 12 in-game hours before the access to a faction's network ends. Muted factions give no warning.</text>
 	</string>
 	<string id="ui_mcm_hpio_portrait_scale">
 		<text>Message portrait size</text>

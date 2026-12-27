@@ -1,4 +1,4 @@
-PDA Expanded 3.3.3 by Expand
+PDA Expanded 3.4.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -32,6 +32,8 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three
   sizes. It changes the cursor in the whole game; keep PDA Expanded below other cursor mods.
 - HD PDA pictures: icons, task pictures, quest items, larger message portraits, NPC portraits fix.
+- With Milspec PDA or Fatal Error, faction messages depend on which factions your PDA can show on the map. The Messages tab of the
+  PDA has a list to mute factions and, with Milspec PDA, the progress of hacking each faction's network.
 - The PDA notification "Item received" shows the icon of that item.
 - Patches for Fatal Error 1.7.9.6, and a glow fix that needs the mod Living Devices v1.6.
 - With the 3D PDA raised to your face the R key lowers it so you can walk (key in MCM); the aim key raises it again.

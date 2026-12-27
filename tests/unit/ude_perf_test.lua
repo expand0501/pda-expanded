@@ -56,7 +56,7 @@ T.test("another UDE version, or the standalone patch: nothing is replaced", func
 	T.eq(members.TickConversation, tick)
 end)
 
-T.test("the MCM page asks for UDE", function()
+T.test("UDE is told from the game's own news manager", function()
 	local function has(manager)
 		return T.load_script("../../00 Core/gamedata/scripts/pdax_ude_perf", { dynamic_news_manager = manager }).has_ude()
 	end
@@ -109,7 +109,11 @@ local function talks(opt)
 		end },
 		ranks = { get_obj_rank_name = function() return "novice" end }, item_device = { is_pda_charged = function() return true end },
 		get_actor_true_community = function() return opt.own or "stalker" end, ResetTimeEvent = function() end,
-		hpio_mcm = { get = function() return opt.on end }, pdax_pda = { faction_rule = function() return opt.sees end },
+		pdax_networks = T.load_script("../../00 Core/gamedata/scripts/pdax_networks", {
+			hpio_mcm = { get = function() return opt.on end }, pdax_pda = { faction_rule = function() return opt.sees end },
+			get_actor_true_community = function() return opt.own or "stalker" end, time_global = function() return 0 end,
+			game_relations = { is_factions_enemies = function() return true end }, item_milpda = false,
+		}),
 	}).on_game_start()
 	math.randomseed(7)
 	for _ = 1, 400 do

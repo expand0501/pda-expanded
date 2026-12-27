@@ -1,0 +1,209 @@
+-- Which factions the Zone news lets through, the mute list, the notices and the state shown by the PDA hacking panel
+local T = require("harness")
+
+local HOUR = 3600
+local ENEMY = { bandit = true, renegade = true, monolith = true }
+
+-- opt: on, warn = MCM; sees = set of factions the PDA shows (nil = no rule); mil = fields of item_milpda; now = game seconds
+local function setup(opt)
+	local env = { clock = 0, sent = {}, callbacks = {}, events = {} }
+	local made = {}
+	made.__init = function(self)
+		self.channel_status = { general = true, stalker = true, dolg = true, bandit = true, army = false, monolith = false, army_npc = true }
+	end
+	made.PushToChannel = function(_, name, message, fifo) return name .. tostring(message.Mg) .. tostring(fifo) end
+	env.class_table = made
+	local mil = opt.mil or false
+	if mil then
+		mil.data = mil.data or {}
+		mil.get_faction_data = function(c) return mil.data[c] end
+		mil.is_actor_enemy = function(c) return ENEMY[c] end
+		mil.is_blacklisted = function(c) return c == "greh" end
+		mil.actor_pda_can_see_mapspot = function(c) return opt.sees[c] end
+		mil.gain_modes = { take = 1, read = 2, scrap = 4 }
+	end
+	env.net = T.load_script("../../00 Core/gamedata/scripts/pdax_networks", {
+		hpio_mcm = { get = function(key) if key == "messages_follow_pda" then return opt.on end return opt.warn end },
+		pdax_pda = { faction_rule = function() return opt.sees and function(c) return opt.sees[c] end or nil end },
+		get_actor_true_community = function() return opt.own or "stalker" end,
+		time_global = function() env.clock = env.clock + 2000 return env.clock end,
+		game_relations = { is_factions_enemies = function(_, c) return ENEMY[c] or false end },
+		item_milpda = mil, ui_mcm = { get = function() return opt.decrypt end }, dynamic_news_manager = { DynamicNewsManager = made },
+		utils_catspaw_common = { get_time_elapsed = function() return opt.now or 0 end },
+		game = { translate_string = function(id) return opt.text and opt.text[id] or id end }, printf = function(...) env.logged = string.format(...) end,
+		db = { actor = { alive = function() return true end } }, item_device = { is_pda_charged = function() return true end },
+		dynamic_news_helper = { send_tip = function(text) env.sent[#env.sent + 1] = text end },
+		RegisterScriptCallback = function(name, f) env.callbacks[name] = f end, ResetTimeEvent = function() end,
+		CreateTimeEvent = function(_, _, _, f) env.tick = f end,
+	})
+	env.net.on_game_start()
+	env.callbacks.actor_on_first_update()
+	env.manager = {}
+	made.__init(env.manager)
+	return env
+end
+
+T.test("the rule: own and neutral always, enemies and the four private factions as the PDA shows them", function()
+	local net = setup({ on = true, sees = { stalker = true, dolg = true, monolith = true } }).net
+	for comm, want in pairs({ stalker = "full", dolg = "full", freedom = "no_place", bandit = "none", army = "none", monolith = "full" }) do
+		T.eq(net.access(comm), want)
+	end
+	T.eq(net.shows_place("freedom"), false)
+	T.eq(net.shows_place("dolg"), true)
+	T.eq(net.shows_place("zombied"), true)
+	T.eq(net.shows_place(nil), true)
+	net = setup({ on = true, own = "army", sees = {} }).net
+	T.eq(net.access("army"), "full")
+	T.eq(net.shows_place("army"), true)
+end)
+
+T.test("switch off, or no rule: the game's own channels, everyone's location", function()
+	for _, opt in ipairs({ { on = false, sees = {} }, { on = true } }) do
+		local env = setup(opt)
+		T.eq(env.net.access("bandit"), "full")
+		T.eq(env.net.access("army"), "news")
+		T.eq(env.net.shows_place("bandit"), true)
+		T.eq(env.manager.channel_status.bandit, true)
+		T.eq(env.manager.channel_status.army, false)
+		T.eq(env.class_table.PushToChannel({}, "army", { Mg = "x" }, 5), "armyx5")
+	end
+end)
+
+T.test("channel_status answers by the rule, other channels and writes keep working", function()
+	local env = setup({ on = true, sees = { army = true } })
+	local channels = env.manager.channel_status
+	T.eq(channels.army, true)
+	T.eq(channels.bandit, false)
+	T.eq(channels.general, true)
+	T.eq(channels.army_npc, true)
+	T.eq(channels.unheard_of, nil)
+	channels.monolith = true		-- UDE writes its four private factions
+	T.eq(channels.monolith, false)
+	channels.general = false
+	T.eq(channels.general, false)
+end)
+
+T.test("announcements of a faction that isn't heard are dropped, companions and the general channel pass", function()
+	local env = setup({ on = true, sees = {}, text = { st_dyn_news_sender_companion = "Companion" } })
+	local push = env.class_table.PushToChannel
+	T.eq(push({}, "bandit", { Mg = "x" }), false)
+	T.eq(push({}, "bandit", { Mg = "x", Se = "Vasya, Companion" }, 1), "banditx1")
+	T.eq(push({}, "general", { Mg = "x" }, 1), "generalx1")
+	T.eq(push({}, "stalker", { Mg = "x" }, 1), "stalkerx1")
+end)
+
+T.test("a muted faction is silent with the switch on and off, the choice is saved", function()
+	for _, on in ipairs({ true, false }) do
+		local env = setup({ on = on, sees = { stalker = true, dolg = true } })
+		env.net.set_muted("dolg", true)
+		T.eq(env.manager.channel_status.dolg, false)
+		T.eq(env.class_table.PushToChannel({}, "dolg", { Mg = "x" }), false)
+		T.eq(env.net.overhears("dolg", "stalker"), false)
+		local save = {}
+		env.callbacks.save_state(save)
+		local loaded = setup({ on = on, sees = { stalker = true, dolg = true } })
+		loaded.callbacks.load_state(save)
+		T.eq(loaded.net.is_muted("dolg"), true)
+		loaded.net.set_muted("dolg", false)
+		T.eq(loaded.manager.channel_status.dolg, true)
+		loaded.callbacks.load_state({})		-- a save from before this version
+		T.eq(loaded.net.is_muted("dolg"), false)
+	end
+end)
+
+T.test("a muted own faction: its conversations stop, also those of a Renegade's stand-in", function()
+	local net = setup({ on = true, own = "renegade", sees = {} }).net
+	T.eq(net.overhears("bandit", "bandit"), true)
+	net.set_muted("renegade", true)
+	T.eq(net.overhears("bandit", "bandit"), false)
+end)
+
+T.test("the explanation comes once, without the hacking part when there is no progression", function()
+	local env = setup({ on = true, sees = {} })
+	env.tick() env.tick()
+	T.eq(#env.sent, 1)
+	T.eq(env.sent[1], "st_pdax_net_intro st_pdax_net_intro_where")
+	env = setup({ on = true, sees = {}, mil = { progressive_vis = true } })
+	env.tick()
+	T.eq(env.sent[1], "st_pdax_net_intro st_pdax_net_intro_hack st_pdax_net_intro_where_hack")
+	local save = {}
+	env.callbacks.save_state(save)
+	env = setup({ on = true, sees = {} })
+	env.callbacks.load_state(save)
+	env.tick()
+	T.eq(#env.sent, 0)
+	env = setup({ on = false, sees = {} })
+	env.tick()
+	T.eq(#env.sent, 0)
+end)
+
+local TEXT = { st_pdax_net_plural = "eng", st_pdax_net_hour_5 = "%d hours", st_pdax_net_hour_1 = "%d hour", st_pdax_net_day_5 = "%d days",
+	st_pdax_net_expires_one = "one %s %s", st_pdax_net_expires_many = "many %s: %s", st_faction_bandit = "\171B\187",
+	st_faction_renegade = "R", st_faction_monolith = "M" }
+local function hacked(opt)
+	local mil = { progressive_vis = true, access_resets = true, only_enemy_resets = true, access_time = opt.days or 7, reset_time_coef = 24 * HOUR,
+		data = { bandit = { req = 100, progress = 100, unlocked = 1, reset = 20 * HOUR },
+			renegade = { req = 100, progress = 140, unlocked = 2, reset = 21 * HOUR },
+			dolg = { req = 100, progress = 100, unlocked = 3, reset = 20 * HOUR },
+			monolith = { req = 100, progress = 30 }, greh = { req = 100 } } }
+	return setup({ on = false, warn = opt.warn, sees = { bandit = true }, mil = mil, now = opt.now, text = TEXT }), mil
+end
+
+T.test("warning: once per access, several in one message, not for muted or friendly factions", function()
+	local env, mil = hacked({ warn = true, now = 8.5 * HOUR })
+	env.tick() env.tick()
+	T.eq(table.concat(env.sent, "|"), "one B 12 hours")
+	mil.data.bandit.unlocked, mil.data.bandit.reset = 5, 20 * HOUR		-- hacked again
+	env.tick()
+	T.eq(#env.sent, 2)
+	env = hacked({ warn = true, now = 10 * HOUR })
+	env.tick()
+	T.eq(env.sent[1], "many 10 hours: \171B\187, R")
+	env = hacked({ warn = true, now = 10 * HOUR })
+	env.net.set_muted("bandit", true)
+	env.tick()
+	T.eq(env.sent[1], "one R 11 hours")
+end)
+
+T.test("warning: none too early, when switched off, or when the access is that short from the start", function()
+	for _, opt in ipairs({ { warn = true, now = 0 }, { warn = false, now = 10 * HOUR }, { warn = true, now = 10 * HOUR, days = 0.5 } }) do
+		local env = hacked(opt)
+		env.tick()
+		T.eq(#env.sent, 0)
+	end
+end)
+
+T.test("hacking panel: progress is capped, states, only accesses that end have a time", function()
+	local net = hacked({ now = 0 }).net
+	local function state(comm) return net.network_state(comm, net.progress(comm)) end
+	T.eq(net.progress("renegade").have, 100)
+	T.eq(state("bandit"), "open")
+	T.eq(state("renegade"), "weak")
+	T.eq(state("monolith"), "partial")
+	T.eq(state("greh"), "hidden")
+	T.eq(net.progress("bandit").left, 20 * HOUR)
+	T.eq(net.progress("dolg").left, nil)
+	T.eq(net.progress("monolith").left, nil)
+	-- Milspec PDA asks for data of hostile factions only: a neutral one is open without any
+	T.eq(net.network_state("bandit", { have = 0, need = 100 }), "open")
+	T.eq(net.time_text(50 * HOUR), "2 days")
+	T.eq(net.time_text(10), "1 hour")
+	T.eq(setup({ on = true, sees = {} }).net.has_progress(), false)
+end)
+
+T.test("Russian number forms", function()
+	local net = setup({ on = true }).net
+	for n, form in pairs({ [1] = "1", [2] = "2", [4] = "2", [5] = "5", [11] = "5", [12] = "5", [21] = "1", [22] = "2", [30] = "5" }) do
+		T.eq(net.plural(n, true), form)
+	end
+	T.eq(net.plural(21, false), "5")
+end)
+
+T.test("the hint names Milspec PDA's own way of collecting data", function()
+	for _, case in ipairs({ { 1, true, "take_decrypted" }, { 2, true, "read_decrypted" }, { 2, false, "read" }, { 4, true, "scrap" } }) do
+		local net = setup({ sees = {}, decrypt = case[2], mil = { progress_gain_mode = case[1] } }).net
+		T.eq(net.hint_id(), "st_pdax_net_hint_" .. case[3])
+	end
+end)
+
+return T.run()

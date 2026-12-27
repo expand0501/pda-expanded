@@ -476,15 +476,39 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - MCM tooltips (00, `pdax_tooltips`, 3.3.1): `utils_ui.UIHint` puts its box at the tip of the arrow (text from 15, 20 on: 26 barely touches it, 32 and 40 cover letters); we move it above (Expand, 2026-12-27). No room above (in the PDA: y under 39): below, by the size in `configs/plugins/pdax_cursor.ltx`
   of the installed cursor, 26 without part 63. **Fixed**, no MCM. Every `UIHint` box is moved, item cards and the engine's own hints are not.
 
+## Faction networks (00, `pdax_networks`, `ui_pdax_networks`, 3.4.0; Expand, 2026-12-27)
+
+- **MCM** `pdax_messages/messages_follow_pda` (on, listed with Milspec PDA or Fatal Error). "Can show" = `pdax_pda.faction_rule()`; without a rule or
+  with the switch off the game's own channels stay.
+
+| Sender | Received | Location |
+|---|---|---|
+| own faction, companions | always | always |
+| neutral or friendly | always | if the PDA can show them, else "Position encrypted" |
+| hostile; army, monolith, greh, isg unless own | if the PDA can show them | always |
+
+- Always through (**fixed**): tasks, companions, traders, system messages, the channel "general" (forecasts). Traders' location: by their squad's faction.
+  Texts may still name places; hostile factions can be silent for long (both accepted by Expand).
+- How: `DynamicNewsManager.__init` gives `channel_status` a stand-in (metatable) that answers by the rule, cached 1 s; writes go to the game's table (UDE's
+  `CheckFactionChange` sets its four private factions). `PushToChannel` drops the announcements of whole factions, which never ask `channel_status`.
+- Mute list: in the save (`m_data.pdax_networks`), not MCM; muted = not received at all; works with the switch off; the own faction can be muted.
+- Buttons: attached to the engine's logs window at every opening of the tab, detached and deleted when the tab or the PDA closes (`ui_pda_hide`) and
+  at `actor_on_net_destroy`, so the engine never holds windows of an ended Lua session. A panel is returned from `pda.set_active_subdialog` in place of
+  the engine's window. Hidden children still take clicks in this engine: panels not in use get `Enable(false)`.
+- PDA hacking: read-only, only with Milspec's `progressive_vis`; fields `get_faction_data(comm)`: `progress`, `req`, `unlocked`, `reset` (game seconds).
+- Notices, every 60 s: explanation once per playthrough (**fixed**); 12 h before an access expires (**fixed**), **MCM** `network_expiry_warning` (on), not for
+  muted factions, not when the whole access lasts 12 h or less.
+- Decided against: injecting options into Milspec's MCM page, own lists per PDA, a tier ladder (Expand: the simple rule).
+
 ## UDE (00, `pdax_ude_perf.script`, 3.0.0)
 
 - UDE (`dynamic_news_manager.script` with NPC radio conversations) looped `alife():object(i)` for 1..65534 in one frame, every 240 s
   at 50%, to find speakers. We replace `TickConversation` and `GossipAboutPlayer`; speakers come from `SIMBOARD.squads`. The rest is UDE's
   code (about 60 lines, permission given by its author, Expand 2026-12-25).
 - Set in `on_game_start`: UDE creates its manager about 27 s after the load and keeps `self.TickConversation` in its timer.
-- **MCM** `hpio/ude_overhear` (on; Expand, 2026-12-25): when other factions are available, half of the conversations are theirs (**fixed**), weighted by
-  their number of possible speakers (**fixed**). Available = `pdax_pda.faction_rule` allows it, UDE has texts for it (not Renegades), at least 2 speakers. No rule
-  (neither Milspec PDA nor Fatal Error) = own faction only, unlike the map patches. PDA Hacking counts through Milspec PDA's own "must decrypt" option.
+- When other factions are available, half of the conversations are theirs (**fixed**; Expand, 2026-12-25), weighted by their number of possible speakers
+  (**fixed**). Available = the player hears the faction ("Faction networks"), UDE has texts for it (not Renegades), at least 2 speakers. Switch off or no rule =
+  own faction only. The option `ude_overhear` was removed in 3.4.0 (Expand, 2026-12-27).
 - Own faction always includes its members in squads of other factions, as in UDE. Gossip about the player: own faction only (**fixed**).
 - A Renegade player hears Bandits as their own faction, whatever the PDA and the switch (**fixed**; Expand, 2026-12-25): UDE has no Renegade texts.
   Gossip picks 2 random members (UDE: always from the

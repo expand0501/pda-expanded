@@ -167,7 +167,15 @@ Autotest first: suites `pdaxmap` and `pdaxnew` (`tools\autotest\suites\`), writt
 
 - [ ] With UDE, sounds on default: each message of a radio conversation has its sound (3.0.0).
 - [ ] MCM, Zone news: "Deaths and replies" is off; with Default an obituary has a sound. "Play sample" works. Names and hints are shown in English and Russian.
-- [ ] MCM, General: "UDE: overhear other factions" is there with UDE and missing without it.
+
+Faction networks (3.4.0; the suite's `networks` covers opening and closing, not the mouse):
+
+- [ ] Messages tab: click "Factions" and "PDA hacking", also one from the other; a second click returns to the messages. No text runs out of its column, English and Russian.
+- [ ] Uncheck a faction, "None", "All": the number on the button follows, no message of a muted faction arrives, the choice is there after loading the save.
+- [ ] A hostile faction the PDA can't show is silent; a neutral one says "Position encrypted"; both with their place once the PDA can show them.
+- [ ] The explanation comes once, about a minute after loading.
+- [ ] With the PDA open on a panel: quick load, change of tab, closing and opening again.
+- [ ] MCM, Messages: both new switches have a name and a hint; the old UDE option is gone.
 
 ### 6. Look (2.13.0, 2.13.1)
 

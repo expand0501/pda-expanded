@@ -19,7 +19,7 @@ local function setup(store, foreign)
 		pdax_map_zoom = { register = function() end },
 		modxml_zzz_pdax_map_icons = {}, modxml_zzz_pdamps_portrait = {}, zzz_quest_item_pictures = {}, trop_offline_portraits = {},
 		dux_npc_portraits = {}, zzz_quest_item_pictures_scope = {}, taskboard_icon_frames = {}, zzz_xpr_pda_relations = {},
-		pdax_ude_perf = { has_ude = function() return true end },
+		item_milpda = {},
 		DIK_keys = setmetatable({}, { __index = function() return 1 end }),
 		socpda_core = { get_defaults = function() return setmetatable({}, { __index = function() return true end }) end },
 		zzz_pda_notif_sounds = {
@@ -154,7 +154,7 @@ T.test("defaults and option counts of the sorted pages", function()
 	T.eq(counts.pda_taskboard, 14)
 	T.eq(counts.pdax_map_labels, 16)
 	T.eq(counts.hpio, 6)
-	T.eq(counts.pdax_messages, 7)
+	T.eq(counts.pdax_messages, 8)
 	T.eq(counts.pdax_pictures, 10)
 	T.eq(counts.pdax_relations, 4)
 	T.eq(counts.pawsys, 14)

@@ -10,7 +10,7 @@ def cell(ink):
     im = Image.new("RGBA", (S * K, S * K), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     box = lambda *v: [x * K for x in v]
-    d.rounded_rectangle(box(52, 32, 204, 232), 18 * K, fill=(22, 28, 29, 230), outline=ink + (255,), width=10 * K)
+    d.rounded_rectangle(box(52, 32, 204, 232), 18 * K, outline=ink + (255,), width=10 * K)
     for x in (88, 128, 168):  # binding rings
         d.rounded_rectangle(box(x - 8, 14, x + 8, 58), 8 * K, fill=ink + (255,))
     for y, right in ((92, 176), (128, 176), (164, 176), (198, 140)):

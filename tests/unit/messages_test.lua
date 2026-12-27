@@ -83,6 +83,8 @@ shared.CScriptXmlInit = function()
 	end
 	return { ParseFile = function() end, InitStatic = init, InitTextWnd = init }
 end
+local encrypted = {}	-- communities whose location the PDA doesn't show
+shared.pdax_networks = { shows_place = function(community) return not encrypted[community] end }
 shared.pdax_news_header = T.load_script("../../07 Larger message portraits/gamedata/scripts/pdax_news_header", shared)
 shared.pdax_news_header.on_game_start()
 local part = T.load_script("../../07 Larger message portraits/gamedata/scripts/modxml_zzz_pdamps_portrait", shared)
@@ -223,6 +225,22 @@ T.test("sender_place: the first row's location for other mods, nil without sende
 	clock = 5 * 60 * 1000 + 1
 	assert(place("Place Probe, Ecologist") == nil)
 	clock = 0
+end)
+
+T.test("a faction the PDA can't show: the position is encrypted, also for other mods; unknown stays unknown", function()
+	encrypted = { ecolog = true }
+	local place = shared.pdax_news_header.sender_place
+	shared.dynamic_news_helper.GetPointDescription({ stalker = true, place = "in Bar", character_name = function() return "Hidden One" end })
+	send("Hidden One, Ecologist")
+	T.eq(made[1].text, "st_pdax_net_encrypted")
+	T.eq(place("Hidden One, Ecologist"), "st_pdax_net_encrypted")
+	T.eq(place("Nobody Known, Ecologist"), nil)
+	-- a trader counts as their squad's faction
+	shared.dynamic_news_helper.GetCommunityDescription({ stalker = true, community = "trader", squad = "doctor_squad",
+		place = "in Bar", character_name = function() return "Doc" end }, 6)
+	T.eq(place("Doc, Trader"), "st_pdax_net_encrypted")
+	encrypted = {}
+	T.eq(place("Hidden One, Ecologist"), "In Bar")
 end)
 
 T.test("a trader gets the patch of their squad's faction, none when it is unknown", function()

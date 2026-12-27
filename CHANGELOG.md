@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.4.0
+
+Not tested in game.
+
+- With Milspec PDA or Fatal Error, faction messages follow the PDA. Your own faction and neutral ones always reach you; the header of a neutral sender says "Position encrypted" when your PDA can't show that faction on the map. Hostile factions, the Military, Monolith, Sin and UNISG are received only if your PDA can show them, then with their location. Tasks, companions, traders and emission warnings always arrive. MCM, Messages: "Faction messages follow the PDA" (on); off = as before.
+- PDA, Messages tab: new button "Factions" with a list of the 12 factions, where you can mute each one. The choice is saved with the playthrough and also works with the MCM switch off.
+- PDA, Messages tab, with Milspec PDA's progressive access: new button "PDA hacking" shows the collected data, the remaining time and the state of each faction's network.
+- With Milspec PDA: a message about 12 in-game hours before the access to a network expires. MCM, Messages: "Warn before network access expires" (on).
+- A message explains the new rule once in every playthrough.
+- UDE: the MCM option "overhear other factions" is gone; its conversations follow the new switch. If you had turned only that option off, you will hear other factions again: mute them in the PDA, or turn the new switch off.
+
 ## 3.3.3
 
 Not tested in game.

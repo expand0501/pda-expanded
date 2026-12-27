@@ -76,7 +76,8 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - "No disassembly messages" (00, `pdax_disassembly_messages`; Expand, 2026-12-23): **MCM** `hpio/hide_disassembly_messages` (on); blocked by string id on `actor_menu.set_item_news`, tool warnings stay.
 - Autolooter's "remote looting disabled" message is hidden (00, `pdax_autolooter`; Expand, 2026-12-25): wraps `news_manager.send_tip`; **fixed**, no MCM.
 - Radio (00, `pdax_radio_keys`; Expand, 2026-12-27): the track keys (kCUSTOM11, 12) also change the station; **fixed**, no MCM.
-- UDE stutter fix (00, `pdax_ude_perf`; Expand, 2026-12-25; the archived `ude-perf-patch`, UDE author's permission given): **fixed**; **MCM** `hpio/ude_overhear` (on, shown only with UDE): also conversations of factions `faction_rule` allows; silent without UDE: `docs/notes.md`, "UDE".
+- UDE stutter fix (00, `pdax_ude_perf`; Expand, 2026-12-25; the archived `ude-perf-patch`, UDE author's permission given): **fixed**; also conversations of the factions the player hears; silent without UDE: `docs/notes.md`, "UDE".
+- Faction messages follow the PDA (00, `pdax_networks`, `ui_pdax_networks`; Expand, 2026-12-27): rule table, mute list and hacking tracker in the Messages tab, notices; **MCM** `pdax_messages/messages_follow_pda`, `network_expiry_warning` (both on): `docs/notes.md`, "Faction networks".
 - HUD messages (07), **MCM** `hpio/message_font_size`, `message_header_above` (on), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
 - **MCM** `pda_taskboard/refresh_speed` (normal; values **fixed** in `pda_taskboard_refresh`), `hpio/verbose_log` (off): the one log switch of 10, 12, 20, 30, 50; 65 has its own (Expand, 2026-12-27).
 - Tests: `tests/unit` (offline; run by `lua-test.ps1`).

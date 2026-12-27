@@ -1,0 +1,272 @@
+-- PDA Expanded 3.4.0 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
+-- MCM pdax_messages/messages_follow_pda (on): own faction and neutrals are always heard, enemies and the four factions whose
+-- channels the game keeps private only while the PDA can show them on the map (pdax_pda.faction_rule). Off, or without a rule:
+-- the game's own channels. A faction muted in the PDA (ui_pdax_networks, saved with the game) is silent either way.
+-- The rule reaches the news in two places of dynamic_news_manager.DynamicNewsManager, which has no callback or setting for it:
+-- * channel_status, the table the game asks before it picks a speaker, answers by the rule (a stand-in set after __init),
+-- * PushToChannel drops what doesn't ask it: the announcements of whole factions.
+-- Companions, tasks, traders, forecasts and system messages don't pass a faction's channel, or are let through.
+
+local TAG = "[PDAX NET]"
+local CHECK_EVERY = 60		-- s, for the two notices
+WARN_BEFORE = 12 * 3600	-- s of game time
+local KEEP_MS = 1000		-- an answer about a faction is reused this long: speakers are searched in loops
+
+FACTIONS = { "stalker", "dolg", "freedom", "csky", "ecolog", "killer", "army", "bandit", "renegade", "monolith", "greh", "isg" }
+local KNOWN = {}
+for _, comm in ipairs(FACTIONS) do KNOWN[comm] = true end
+local PRIVATE = { army = true, monolith = true, greh = true, isg = true }
+
+local muted = {}	-- community -> true, saved
+local warned = {}	-- community -> fdata.unlocked of the access the player was warned about, saved
+local explained = false	-- saved
+local kept, kept_until = {}, 0
+
+local function tr(id) return game.translate_string(id) end
+
+function faction_name(comm) return tr("st_faction_" .. comm) end
+
+local function forget() kept_until = 0 end
+
+------------------------------------------------------------------------------------------------------------------
+--							THE RULE
+------------------------------------------------------------------------------------------------------------------
+
+-- Function(community) -> the PDA can show it; nil while the messages don't follow the PDA
+local function active_rule()
+	return hpio_mcm.get("messages_follow_pda") and pdax_pda.faction_rule() or nil
+end
+
+function is_active() return active_rule() ~= nil end
+
+function is_enemy(comm)
+	-- Milspec PDA can count the player's own goodwill too
+	if item_milpda and item_milpda.is_actor_enemy then return item_milpda.is_actor_enemy(comm) and true or false end
+	return game_relations.is_factions_enemies(get_actor_true_community(), comm)
+end
+
+-- What the player gets from a faction, muted or not: "full", "no_place" (messages without location), "news" (its
+-- announcements only) or "none"
+function access(comm)
+	if comm == get_actor_true_community() then return "full" end
+	local sees = active_rule()
+	if not sees then return PRIVATE[comm] and "news" or "full" end
+	if sees(comm) then return "full" end
+	if not PRIVATE[comm] and not is_enemy(comm) then return "no_place" end
+	return "none"
+end
+
+function is_open(comm) return access(comm) ~= "none" end
+
+function is_muted(comm) return muted[comm] or false end
+
+-- shortcut: a UDE conversation that is already running plays to its end; stopping it would take another patch of UDE
+function set_muted(comm, on)
+	muted[comm] = on and true or nil
+	forget()
+end
+
+-- true, false, or nil = the game decides
+local function answer(comm)
+	if muted[comm] then return false end
+	if active_rule() then return is_open(comm) end
+	return nil
+end
+
+local NOTHING = {}
+local function listens(comm)
+	local now = time_global()
+	if now >= kept_until or now < kept_until - KEEP_MS then
+		kept, kept_until = {}, now + KEEP_MS
+	end
+	local value = kept[comm]
+	if value == nil then
+		value = answer(comm)
+		if value == nil then value = NOTHING end
+		kept[comm] = value
+	end
+	if value == NOTHING then return nil end
+	return value
+end
+
+-- For UDE's radio conversations (pdax_ude_perf): other factions only while the messages follow the PDA. own = the faction
+-- whose texts the player's side uses.
+function overhears(comm, own)
+	if comm == own then return not muted[get_actor_true_community()] and not muted[comm] end
+	return listens(comm) == true
+end
+
+-- Whether the header of a message may name the sender's location
+function shows_place(comm)
+	if not KNOWN[comm] or comm == get_actor_true_community() then return true end
+	local sees = active_rule()
+	return not sees or sees(comm) and true or false
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							NETWORKS (Milspec PDA's progression)
+------------------------------------------------------------------------------------------------------------------
+
+function has_progress() return item_milpda and item_milpda.progressive_vis and true or false end
+
+-- { have, need, unlocked = time of the access or nil, left = seconds of game time until it ends, nil when it doesn't }
+function progress(comm)
+	local data = has_progress() and item_milpda.get_faction_data(comm)
+	if not data then return nil end
+	local need = tonumber(data.req) or 100
+	local result = { have = math.min(tonumber(data.progress) or 0, need), need = need, unlocked = data.unlocked }
+	local mil = item_milpda
+	if data.unlocked and data.reset and mil.access_resets and comm ~= get_actor_true_community()
+			and (not mil.only_enemy_resets or is_enemy(comm)) then
+		result.left = math.max(0, data.reset - utils_catspaw_common.get_time_elapsed())
+	end
+	return result
+end
+
+-- "hidden" (Milspec PDA's blacklist), "none", "partial", "weak" (the data is there, the PDA model can't show them), "open"
+function network_state(comm, state)
+	if item_milpda.is_blacklisted(comm) then return "hidden" end
+	-- first: Milspec PDA can be set to ask for data of hostile factions only
+	if item_milpda.actor_pda_can_see_mapspot(comm) then return "open" end
+	if state.have < state.need then return state.have > 0 and "partial" or "none" end
+	return "weak"
+end
+
+-- How Milspec PDA collects the data, a text id
+function hint_id()
+	local modes = item_milpda.gain_modes or {}
+	local mode = item_milpda.progress_gain_mode
+	if mode == modes.scrap then return "st_pdax_net_hint_scrap" end
+	local decrypt = ui_mcm and ui_mcm.get("milpda/progressive/must_decrypt")
+	return "st_pdax_net_hint_" .. (mode == modes.read and "read" or "take") .. (decrypt and "_decrypted" or "")
+end
+
+-- Which form of a word goes with a number: "1", "2" or "5" (Russian has three)
+function plural(n, russian)
+	if not russian then return n == 1 and "1" or "5" end
+	local tens, ones = n % 100, n % 10
+	if tens >= 11 and tens <= 14 or ones == 0 or ones >= 5 then return "5" end
+	return ones == 1 and "1" or "2"
+end
+
+local function count(unit, n)
+	-- asked from the texts: the language can change during the game, ini_sys keeps the old one
+	return string.format(tr("st_pdax_net_" .. unit .. "_" .. plural(n, tr("st_pdax_net_plural") == "rus")), n)
+end
+
+function time_text(seconds)
+	local hours = math.max(1, math.ceil(seconds / 3600))
+	if hours >= 48 then return count("day", math.floor(hours / 24)) end
+	return count("hour", hours)
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							NOTICES
+------------------------------------------------------------------------------------------------------------------
+
+local function notify(text)
+	dynamic_news_helper.send_tip(text, tr("st_pdax_net_sender"), 0, 15, "communication", "beep_1", "gr")
+end
+
+local function explain()
+	if explained or not is_active() then return end
+	explained = true
+	local hacking = has_progress()
+	notify(tr("st_pdax_net_intro") .. (hacking and " " .. tr("st_pdax_net_intro_hack") or "") .. " "
+		.. tr(hacking and "st_pdax_net_intro_where_hack" or "st_pdax_net_intro_where"))
+end
+
+-- An access that lasts no longer than the warning time from the start gets none
+local function warn()
+	if not (has_progress() and hpio_mcm.get("network_expiry_warning")) then return end
+	if (tonumber(item_milpda.access_time) or 0) * (item_milpda.reset_time_coef or 1) <= WARN_BEFORE then return end
+	local names, first = {}, nil
+	for _, comm in ipairs(FACTIONS) do
+		local state = not muted[comm] and progress(comm)
+		if state and state.left and state.left > 0 and state.left <= WARN_BEFORE and warned[comm] ~= state.unlocked then
+			warned[comm] = state.unlocked
+			names[#names + 1] = faction_name(comm)
+			first = math.min(first or state.left, state.left)
+		end
+	end
+	if #names == 0 then return end
+	local time = time_text(first)
+	if #names == 1 then
+		-- some Russian names have quotation marks of their own
+		notify(string.format(tr("st_pdax_net_expires_one"), (names[1]:gsub("[\171\187]", "")), time))
+	else
+		notify(string.format(tr("st_pdax_net_expires_many"), time, table.concat(names, ", ")))
+	end
+end
+
+local function check_notices()
+	ResetTimeEvent("pdax_networks", "notices", CHECK_EVERY)
+	if db.actor and db.actor:alive() and item_device.is_pda_charged(true) then
+		explain()
+		warn()
+	end
+	return false
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							THE GAME'S NEWS
+------------------------------------------------------------------------------------------------------------------
+
+-- The game's table stays behind it: other scripts write to it when the player joins a faction
+function stand_in(channels)
+	return setmetatable({}, {
+		__index = function(_, comm)
+			local heard
+			if KNOWN[comm] then heard = listens(comm) end
+			if heard == nil then return channels[comm] end
+			return heard
+		end,
+		__newindex = function(_, comm, value) channels[comm] = value end,
+	})
+end
+
+local function from_companion(message)
+	local label = ", " .. tr("st_dyn_news_sender_companion")
+	return type(message) == "table" and type(message.Se) == "string" and message.Se:sub(-#label) == label
+end
+
+local function install()
+	local class_table = dynamic_news_manager and dynamic_news_manager.DynamicNewsManager
+	if not (class_table and class_table.PushToChannel and class_table.__init) then
+		printf("! %s the Zone news have changed, messages don't follow the PDA", TAG)
+		return
+	end
+	local init, push = class_table.__init, class_table.PushToChannel
+	class_table.__init = function(self, ...)
+		init(self, ...)
+		if type(self.channel_status) == "table" then
+			self.channel_status = stand_in(self.channel_status)
+		else
+			printf("! %s the news manager has no channel_status, only announcements follow the PDA", TAG)
+		end
+	end
+	class_table.PushToChannel = function(self, name, message, ...)
+		if KNOWN[name] and listens(name) == false and not from_companion(message) then return false end
+		return push(self, name, message, ...)
+	end
+end
+
+local function save_state(m_data)
+	m_data.pdax_networks = { version = 1, muted = muted, warned = warned, explained = explained }
+end
+
+local function load_state(m_data)
+	local data = m_data.pdax_networks or {}
+	muted, warned, explained = data.muted or {}, data.warned or {}, data.explained or false
+	forget()
+end
+
+function on_game_start()
+	install()
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+	RegisterScriptCallback("on_option_change", forget)
+	RegisterScriptCallback("actor_on_first_update", function()
+		CreateTimeEvent("pdax_networks", "notices", CHECK_EVERY, check_notices)
+	end)
+end

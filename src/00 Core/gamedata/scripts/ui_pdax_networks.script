@@ -1,0 +1,323 @@
+-- PDA Expanded 3.4.0 by Expand: message filter and PDA hacking in the PDA's Messages tab
+-- Two buttons in the row of the tab's own filters. Each opens a panel in place of the messages, a second click closes it;
+-- the tab always opens on the messages. The data comes from pdax_networks and is read when a panel opens.
+-- The tab is an engine window, so pda.set_active_subdialog is wrapped (the engine asks it for a tab's window and offers no
+-- callback): the buttons are attached to the engine's window while the tab is shown, a panel is returned instead of it.
+
+local TAG = "[PDAX NET]"
+local TAB = "eptLogs"
+local BTN_W, BTN_GAP = 145, 6
+local STRIP_X, STRIP_Y = 222, 97
+local HEAD_Y, ROW_Y, ROW_H = 150, 172, 37
+local BAR_X, BAR_W = 230, 190
+
+-- Unique in this Lua session: the PDA outlives a loaded save, the old buttons do not
+local MARK = string.format("pda_logs|pdax|%d", math.random(1, 1000000000))
+
+local wanted		-- panel a button asked for; the next opening of the tab takes it
+local panels = {}	-- mode -> window
+local strip, strip_owner	-- the buttons and the engine's window they are attached to
+local xml
+
+local GREY, WHITE, GREEN, YELLOW, RED
+
+local function tr(id) return game.translate_string("st_pdax_net_" .. id) end
+
+local function pda_menu() return ActorMenu.get_pda_menu() end
+
+local function load_xml()
+	if xml then return end
+	xml = CScriptXmlInit()
+	xml:ParseFile("pdax_networks.xml")
+	GREY, WHITE = GetARGB(255, 120, 122, 120), GetARGB(255, 200, 202, 200)
+	GREEN, YELLOW, RED = GetARGB(255, 120, 170, 95), GetARGB(255, 190, 170, 100), GetARGB(255, 200, 90, 75)
+end
+
+-- After the click: the engine deletes the clicked button's window while it changes the content of the tab
+local function open(mode)
+	CreateTimeEvent("pdax_networks", "panel", 0, function()
+		local menu = pda_menu()
+		if menu and menu:IsShown() and menu:GetActiveSection() == TAB then
+			wanted = mode
+			menu:SetActiveSubdialog(TAB)
+			wanted = nil
+		end
+		return true
+	end)
+end
+
+local function count_text()
+	local heard = 0
+	for _, comm in ipairs(pdax_networks.FACTIONS) do
+		if pdax_networks.is_open(comm) and not pdax_networks.is_muted(comm) then heard = heard + 1 end
+	end
+	return string.format("%s: %d / %d", tr("filter_button"), heard, #pdax_networks.FACTIONS)
+end
+
+local function place(wnd, x, y, w, h)
+	wnd:SetWndPos(vector2():set(x, y))
+	if w then wnd:SetWndSize(vector2():set(w, h)) end
+	return wnd
+end
+
+-- window: a CUIScriptWnd; current = the panel it is, or nil
+local function add_buttons(window, x, y, current)
+	local function button(mode, left, handler)
+		local btn = place(xml:Init3tButton(current == mode and "btn_on" or "btn", window), left, y)
+		window:Register(btn, "btn_" .. mode)
+		window:AddCallback("btn_" .. mode, ui_events.BUTTON_CLICKED, handler, window)
+		return btn
+	end
+	window.btn_filter = button("filter", x, window.OnFilter)
+	window.btn_hacking = button("hacking", x + BTN_W + BTN_GAP, window.OnHacking)
+	window.btn_hacking:TextControl():SetText(tr("hacking_button"))
+end
+
+local function update_buttons(window)
+	window.btn_filter:TextControl():SetText(count_text())
+	local hacking = pdax_networks.has_progress()
+	window.btn_hacking:Show(hacking)
+	window.btn_hacking:Enable(hacking)	-- a hidden button still takes clicks
+end
+
+class "pdax_networks_strip" (CUIScriptWnd)
+function pdax_networks_strip:__init() super()
+	-- as large as the buttons, so it takes no clicks from the engine's window around it
+	xml:InitWindow("strip", 0, self)
+	add_buttons(self, 0, 0)
+	update_buttons(self)
+	self:Show(true)
+end
+
+function pdax_networks_strip:OnFilter() open("filter") end
+function pdax_networks_strip:OnHacking() open("hacking") end
+
+------------------------------------------------------------------------------------------------------------------
+--							PANELS
+------------------------------------------------------------------------------------------------------------------
+
+local function init_panel(self, mode, title)
+	self:SetWndRect(Frect():set(0, 0, 1024, 768))
+	xml:InitFrame("frame", self)
+	xml:InitTextWnd("title", self):SetText(tr(title))
+	add_buttons(self, STRIP_X, STRIP_Y, mode)
+	self.rows = {}
+end
+
+local function head(self, x, id)
+	place(xml:InitTextWnd("head", self), x, HEAD_Y, 200, 16):SetText(tr(id))
+end
+
+local function cell(self, x, y, w)
+	return place(xml:InitTextWnd("cell", self), x, y + (ROW_H - 16) / 2, w, 16)
+end
+
+local function patch(self, x, y)
+	return place(xml:InitStatic("patch", self), x, y + (ROW_H - 28) / 2, 28 * utils_xml.screen_ratio(), 28)
+end
+
+local function line(self, y)
+	place(xml:InitFrameLine("hline", self), 40, y, 740, 1)
+end
+
+local function set(wnd, text, color)
+	wnd:SetText(text)
+	wnd:SetTextColor(color or WHITE)
+end
+
+class "pdax_networks_filter" (CUIScriptWnd)
+function pdax_networks_filter:__init() super()
+	init_panel(self, "filter", "filter_title")
+	head(self, 122, "col_faction")
+	head(self, 290, "col_relation")
+	head(self, 420, "col_receive")
+	for i, comm in ipairs(pdax_networks.FACTIONS) do
+		local y = ROW_Y + (i - 1) * ROW_H
+		line(self, y)
+		local row = { check = place(xml:InitCheck("check", self), 42, y + (ROW_H - 30) / 2) }
+		self:Register(row.check, "check_" .. comm)
+		self:AddCallback("check_" .. comm, ui_events.BUTTON_CLICKED, function() self:OnCheck(comm) end, self)
+		patch(self, 82, y):InitTexture("ui_mm_faction_" .. comm)
+		row.name, row.relation, row.receive = cell(self, 122, y, 160), cell(self, 290, y, 125), cell(self, 420, y, 355)
+		self.rows[comm] = row
+	end
+	local y = ROW_Y + #pdax_networks.FACTIONS * ROW_H
+	line(self, y)
+	for i, id in ipairs({ "all", "none" }) do
+		local btn = place(xml:Init3tButton("btn", self), 44 + (i - 1) * (BTN_W + BTN_GAP), y + 10)
+		btn:TextControl():SetText(tr("btn_" .. id))
+		self:Register(btn, "btn_" .. id)
+		self:AddCallback("btn_" .. id, ui_events.BUTTON_CLICKED, function() self:SetAll(id == "none") end, self)
+	end
+	place(xml:InitTextWnd("note", self), 44, y + 40):SetText(tr("filter_note"))
+end
+
+function pdax_networks_filter:OnFilter() open(nil) end
+function pdax_networks_filter:OnHacking() open("hacking") end
+
+function pdax_networks_filter:OnCheck(comm)
+	pdax_networks.set_muted(comm, not self.rows[comm].check:GetCheck())
+	self:Refresh()
+end
+
+function pdax_networks_filter:SetAll(mute)
+	for _, comm in ipairs(pdax_networks.FACTIONS) do
+		if pdax_networks.is_open(comm) then pdax_networks.set_muted(comm, mute) end
+	end
+	self:Refresh()
+end
+
+function pdax_networks_filter:Refresh()
+	local own = get_actor_true_community()
+	for comm, row in pairs(self.rows) do
+		local access, muted = pdax_networks.access(comm), pdax_networks.is_muted(comm)
+		local is_open = access ~= "none"
+		row.check:SetCheck(not muted)
+		row.check:Enable(is_open)
+		set(row.name, pdax_networks.faction_name(comm), is_open and WHITE or GREY)
+		if comm == own then
+			set(row.relation, tr("rel_own"), GREEN)
+		elseif pdax_networks.is_enemy(comm) then
+			set(row.relation, tr("rel_enemy"), RED)
+		elseif game_relations.is_factions_friends(own, comm) then
+			set(row.relation, tr("rel_friend"), GREEN)
+		else
+			set(row.relation, tr("rel_neutral"), YELLOW)
+		end
+		local heard = is_open and not muted
+		set(row.receive, tr("get_" .. (is_open and muted and "muted" or access)), heard and WHITE or GREY)
+	end
+	update_buttons(self)
+end
+
+class "pdax_networks_hacking" (CUIScriptWnd)
+function pdax_networks_hacking:__init() super()
+	init_panel(self, "hacking", "hacking_title")
+	head(self, 84, "col_faction")
+	head(self, BAR_X, "col_data")
+	head(self, 520, "col_expires")
+	head(self, 625, "col_status")
+	for i = 1, #pdax_networks.FACTIONS - 1 do	-- without the player's own
+		local y = ROW_Y + (i - 1) * ROW_H
+		line(self, y)
+		local row = { patch = patch(self, 44, y), name = cell(self, 84, y, 140), numbers = cell(self, BAR_X + BAR_W + 10, y, 85),
+			expires = cell(self, 520, y, 100), status = cell(self, 625, y, 152) }
+		local bar_y = y + (ROW_H - 8) / 2
+		place(xml:InitStatic("bar", self), BAR_X, bar_y, BAR_W, 8):SetTextureColor(GetARGB(255, 45, 47, 46))
+		row.bar = place(xml:InitStatic("bar", self), BAR_X, bar_y, 1, 8)
+		self.rows[i] = row
+	end
+	local y = ROW_Y + #self.rows * ROW_H
+	line(self, y)
+	self.hint = place(xml:InitTextWnd("note", self), 44, y + 14)
+end
+
+function pdax_networks_hacking:OnFilter() open("filter") end
+function pdax_networks_hacking:OnHacking() open(nil) end
+
+function pdax_networks_hacking:Refresh()
+	local own, i = get_actor_true_community(), 0
+	for _, comm in ipairs(pdax_networks.FACTIONS) do
+		local row = self.rows[i + 1]
+		if comm ~= own and row then
+			i = i + 1
+			local state = pdax_networks.progress(comm) or { have = 0, need = 100 }
+			local status = pdax_networks.network_state(comm, state)
+			local color = status == "open" and GREEN or status == "partial" and YELLOW or status == "weak" and RED or GREY
+			row.patch:InitTexture("ui_mm_faction_" .. comm)
+			set(row.name, pdax_networks.faction_name(comm))
+			set(row.numbers, string.format("%d / %d", state.have, state.need))
+			local share = state.need > 0 and state.have / state.need or 1
+			row.bar:Show(share > 0)
+			row.bar:SetWndSize(vector2():set(math.max(1, BAR_W * share), 8))
+			row.bar:SetTextureColor(color)
+			local soon = state.left and state.left <= pdax_networks.WARN_BEFORE
+			set(row.expires, state.left and pdax_networks.time_text(state.left) or "-", soon and RED or state.left and WHITE or GREY)
+			set(row.status, tr("status_" .. status), color)
+		end
+	end
+	self.hint:SetText(game.translate_string(pdax_networks.hint_id()))
+	update_buttons(self)
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							PDA HOOK
+------------------------------------------------------------------------------------------------------------------
+
+-- The buttons leave the engine's window when the tab or the PDA closes. xray-monolith would keep them after their Lua
+-- session has ended (a loaded save) and call into it: a crash.
+local function release()
+	if not strip then return end
+	local owner, wnd = strip_owner, strip
+	strip, strip_owner = nil, nil
+	owner:SetWindowName("pda_logs")
+	owner:DetachChild(wnd)		-- deletes it (SetAutoDelete)
+end
+
+local function attach()
+	-- while the hook runs the active dialog is already the engine's window
+	local owner = pda_menu():GetActiveDialog()
+	if not owner or owner:WindowName() == MARK then return end
+	load_xml()
+	local wnd = pdax_networks_strip()
+	wnd:SetAutoDelete(true)
+	owner:AttachChild(wnd)
+	owner:SetWindowName(MARK)
+	strip, strip_owner = wnd, owner
+end
+
+local function panel(mode)
+	load_xml()
+	if not panels[mode] then
+		panels[mode] = mode == "filter" and pdax_networks_filter() or pdax_networks_hacking()
+	end
+	panels[mode]:Refresh()
+	return panels[mode]
+end
+
+local function guarded(what, f, ...)
+	local ok, result = xpcall(function(...) return f(...) end, debug.traceback, ...)
+	if ok then return result end
+	printf("! %s %s failed\n%s", TAG, what, tostring(result))
+end
+
+local installed = false
+local function install()
+	if installed then return end
+	installed = true
+	local original = pda.set_active_subdialog
+	pda.set_active_subdialog = function(section, ...)
+		local mode = section == TAB and wanted or nil
+		guarded("closing the buttons", release)
+		local wnd = original(section, ...)
+		-- a closed PDA keeps its last panel as a hidden child, which would still take clicks
+		for name, other in pairs(panels) do other:Enable(name == mode and not wnd) end
+		-- the PDA of an NPC, a broken PDA: they show their own content
+		if section ~= TAB or wnd then return wnd end
+		if mode then
+			wnd = guarded("the panel " .. mode, panel, mode)
+			if wnd then wnd:Enable(true) end
+			return wnd
+		end
+		guarded("the buttons", attach)
+		return nil
+	end
+end
+
+local function on_info(_, info)
+	if info == "ui_pda_hide" then guarded("closing the buttons", release) end
+end
+
+-- The engine has built its PDA anew and deleted the old one with our buttons; the panels hold the old texts and sizes
+local function forget()
+	strip, strip_owner, panels, xml = nil, nil, {}, nil
+end
+
+function on_game_start()
+	-- after the hooks other mods install on game load
+	RegisterScriptCallback("actor_on_first_update", install)
+	RegisterScriptCallback("actor_on_info_callback", on_info)
+	RegisterScriptCallback("actor_on_net_destroy", function() guarded("closing the buttons", release) end)
+	RegisterScriptCallback("on_localization_change", forget)
+	RegisterScriptCallback("on_screen_resolution_changed", forget)
+end
