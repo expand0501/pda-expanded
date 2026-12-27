@@ -184,4 +184,28 @@ T.test("another mod's script without our page is skipped", function()
 	T.eq(#setup({}, "pda_taskboard_mcm").on_mcm_load().gr, 13)
 end)
 
+T.test("an XML file read while MCM collects the options: saved value, else the default, no crash", function()
+	local callback
+	local gathering, saved, asked = true, { ["pdax/pdax_map_labels/map_icons_style"] = "off", ["pdax/pda_taskboard/taskboard_tab"] = false }, {}
+	local stubs = {
+		DIK_keys = setmetatable({}, { __index = function() return 1 end }),
+		axr_main = { config = { r_value = function(_, section, key, kind) T.eq(section, "mcm") asked[key] = kind return saved[key] end } },
+		-- MCM 1.7.1, ui_mcm.script:688 and 716
+		ui_mcm = { is_gathering = function() return gathering end, get = function() assert(not gathering, "ui_mcm.get() cannot be called") return "white" end },
+		RegisterScriptCallback = function(_, f) callback = f end,
+	}
+	stubs.hpio_mcm = T.load_script("../../00 Core/gamedata/scripts/hpio_mcm", stubs)
+	T.eq(stubs.hpio_mcm.get("map_icons_style"), "off")
+	T.eq(stubs.hpio_mcm.get("map_icons_size"), 100)
+	T.eq(asked["pdax/pdax_map_labels/map_icons_size"], 2)
+	T.eq(stubs.hpio_mcm.read("pdax/pda_taskboard/taskboard_tab", true), false)
+	T.eq(asked["pdax/pda_taskboard/taskboard_tab"], 1)
+	T.load_script("../../64 Map Icons/gamedata/scripts/modxml_zzz_pdax_map_icons", stubs).on_xml_read()
+	callback([[ui\map_spots_16.xml]], { query = function() return {} end })
+	gathering = false
+	T.eq(stubs.hpio_mcm.get("map_icons_style"), "white")
+	stubs.ui_mcm.is_gathering = nil		-- an older MCM
+	T.eq(stubs.hpio_mcm.get("map_icons_style"), "white")
+end)
+
 return T.run()

@@ -24,6 +24,8 @@ Rule | kept by, or where it applies | source. Numbers: `docs/reviews/2026-12-27-
 - A message outside a conversation goes through `give_game_news` | 13 `send_message` | 3
 - Only results of taking something apart are hidden | `pdax_disassembly_messages` | 9
 
+- Code that can run while an XML file is read (`modxml_*`) takes MCM values only through `hpio_mcm.get` / `read`: another mod can make the game read it while MCM collects the options, and `ui_mcm.get` then ends the game | `hpio_mcm.read` | crash report, 3.4.3
+
 ## State
 
 | State | Set by | Cleared by | In the save |

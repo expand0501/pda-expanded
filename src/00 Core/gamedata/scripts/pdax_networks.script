@@ -1,15 +1,17 @@
--- PDA Expanded 3.4.3 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
+-- PDA Expanded 3.4.4 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
 -- MCM pdax_messages/messages_follow_pda (on): own faction and neutrals are always heard, enemies and the four factions whose
 -- channels the game keeps private only while the PDA can show them on the map (pdax_pda.faction_rule). Off, or without a rule:
 -- the game's own channels. A faction muted in the PDA (ui_pdax_networks, saved with the game) is silent either way.
 -- The rule reaches the news in two places of dynamic_news_manager.DynamicNewsManager, which has no callback or setting for it:
 -- * channel_status, the table the game asks before it picks a speaker, answers by the rule (a stand-in set after __init),
--- * PushToChannel drops what doesn't ask it: the announcements of whole factions.
+-- * PushToChannel drops what doesn't ask it: the announcements of whole factions, and public chatter signed by a known
+--   character of a faction (SpamRandom then picks another line).
 -- Companions, tasks, traders, forecasts and system messages don't pass a faction's channel, or are let through.
 
 local TAG = "[PDAX NET]"
 local CHECK_EVERY = 60		-- s, for the two notices
 WARN_BEFORE = 12 * 3600	-- s of game time
+local CHATTER_TRIES = 20	-- about one line in ten is signed by a faction's character
 local KEEP_MS = 1000		-- an answer about a faction is reused this long: speakers are searched in loops
 
 FACTIONS = { "stalker", "dolg", "freedom", "csky", "ecolog", "killer", "army", "bandit", "renegade", "monolith", "greh", "isg" }
@@ -248,6 +250,19 @@ local function drop_muted(queue)
 	end
 end
 
+-- The game's random public chatter is sent as "Communication Center" without a faction, also the lines signed by a faction's
+-- leader or trader. Their names, as the chatter writes them: st_pdax_chatter_<faction>, "Name,Name".
+local CHATTER = { "dolg", "freedom", "csky", "ecolog", "killer", "army", "bandit" }
+local function chatter_refused(text)
+	for name in text:gmatch("%%c%[255,160,160,190%]%s*([^\\\n]+)") do
+		for _, comm in ipairs(CHATTER) do
+			local names = "," .. tr("st_pdax_chatter_" .. comm) .. ","
+			if names:find("," .. name .. ",", 1, true) and listens(comm) == false then return true end
+		end
+	end
+	return false
+end
+
 local installed = false
 local function install()
 	if installed then return end
@@ -258,6 +273,7 @@ local function install()
 		return
 	end
 	local init, push = class_table.__init, class_table.PushToChannel
+	local picking, refused = false, false	-- while SpamRandom picks a line
 	class_table.__init = function(self, ...)
 		init(self, ...)
 		if type(self.channel_status) == "table" then
@@ -268,7 +284,26 @@ local function install()
 	end
 	class_table.PushToChannel = function(self, name, message, ...)
 		if KNOWN[name] and listens(name) == false and not from_companion(message) then return false end
+		if picking and chatter_refused(message.Mg) then
+			refused = true
+			return false
+		end
 		return push(self, name, message, ...)
+	end
+	-- A refused line is replaced by another one
+	local chatter = class_table.SpamRandom
+	if chatter then
+		class_table.SpamRandom = function(self, ...)
+			local result
+			picking = true
+			for _ = 1, CHATTER_TRIES do
+				refused = false
+				result = chatter(self, ...)
+				if not refused then break end
+			end
+			picking = false
+			return result
+		end
 	end
 	-- TickNews sends a message; UDE's CheckFactionChange runs at its start
 	for _, method in ipairs({ "TickNews", "CheckFactionChange" }) do

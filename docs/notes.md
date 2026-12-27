@@ -493,10 +493,13 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 | neutral or friendly | always | if the PDA can show them, else "Position encrypted" |
 | hostile; army, monolith, greh, isg unless own | if the PDA can show them | always |
 
-- Always through (**fixed**): tasks, companions, traders, system messages, the channel "general" (forecasts). Traders' location: by their squad's faction.
+- Always through (**fixed**): tasks, companions, traders, system messages, the channel "general" (forecasts, anonymous chatter). Traders' location: by their squad's faction.
   Texts may still name places; hostile factions can be silent for long (both accepted by Expand).
 - How: `DynamicNewsManager.__init` gives `channel_status` a stand-in (metatable) that answers by the rule, cached 1 s; writes go to the game's table (UDE's
   `CheckFactionChange` sets its four private factions). `PushToChannel` drops the announcements of whole factions, which never ask `channel_status`.
+- Public chatter (`SpamRandom`, "Communication Center", on "general"; Expand, 2026-12-27): a line signed by a known character of a faction follows that
+  faction, mute list included; a refused one is drawn again, up to 20 times. Names: `st_pdax_chatter_<faction>`, by text and not by string id, because the
+  numbers differ between English and Russian. Traders of no faction, loners and Prometheus (a Monolith voice in the open chat) always pass.
 - Mute list: in the save (`m_data.pdax_networks`), not MCM; muted = not received at all; works with the switch off; the own faction can be muted.
 - Buttons: attached to the engine's logs window at every opening of the tab, detached and deleted when the tab or the PDA closes (`ui_pda_hide`) and
   at `actor_on_net_destroy`, so the engine never holds windows of an ended Lua session. A panel is returned from `pda.set_active_subdialog` in place of

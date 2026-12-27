@@ -233,4 +233,56 @@ T.test("muting a faction also empties its queue, companions stay", function()
 	T.eq(#news.queue.dolg, 1)
 end)
 
+-- The game's own SpamRandom sends the lines of opt.lines one after another
+local function chatter(opt)
+	local file = assert(io.open(os.getenv("LUA_TEST_SRC") .. "/../../00 Core/gamedata/configs/text/" .. (opt.lang or "eng") .. "/ui_st_pdax_networks.xml", "rb"))
+	opt.text = {}
+	for id, text in file:read("*a"):gmatch('<string id="(st_pdax_chatter_[^"]+)">%s*<text>(.-)</text>') do opt.text[id] = text end
+	file:close()
+	local got, asked = {}, 0
+	opt.class = {
+		PushToChannel = function(_, _, message) got[#got + 1] = message.Mg end,
+		SpamRandom = function(self)
+			asked = asked + 1
+			self:PushToChannel("general", { Mg = opt.lines[(asked - 1) % #opt.lines + 1] })
+			return true
+		end,
+	}
+	local env = setup(opt)
+	if opt.mute then env.net.set_muted(opt.mute, true) end
+	local manager = setmetatable({}, { __index = env.class_table })
+	T.eq(manager:SpamRandom(), true)
+	manager:PushToChannel("general", { Mg = opt.lines[1] })	-- anything else on the public channel is left alone
+	T.eq(table.remove(got), opt.lines[1])
+	return got[1], asked, #got
+end
+
+local function line(name) return "%c[255,160,160,190]" .. name .. "\\n%c[255,220,220,220]Text, Sultan" end
+
+T.test("public chatter signed by a faction's character follows the faction, another line comes instead", function()
+	local sultan, anonymous = line("Sultan"), line(" Anonymous")
+	local function first(opt)
+		opt.lines = { opt.line or sultan, anonymous }
+		local text, _, count = chatter(opt)
+		T.eq(count, 1)
+		return text
+	end
+	T.eq(first({ on = true, sees = {} }), anonymous)
+	T.eq(first({ on = true, sees = { bandit = true } }), sultan)
+	T.eq(first({ on = true, own = "bandit", sees = {} }), sultan)
+	T.eq(first({ on = true, sees = { bandit = true }, mute = "bandit" }), anonymous)
+	T.eq(first({ on = false, sees = {} }), sultan)
+	T.eq(first({ on = false, sees = {}, mute = "bandit" }), anonymous)
+	T.eq(first({ on = true, sees = {}, line = line("Petrenko") }), line("Petrenko"))		-- neutral
+	T.eq(first({ on = true, sees = {}, line = line("Captain Quarterblad") }), anonymous)
+	T.eq(first({ on = true, sees = {}, line = line("Joker") .. "\n" .. sultan }), anonymous)	-- second speaker
+	T.eq(first({ on = true, sees = {}, lang = "rus", line = line("\209\243\235\242\224\237") }), anonymous)
+end)
+
+T.test("only refused lines left: nothing is sent, the search ends", function()
+	local text, asked = chatter({ on = true, sees = {}, lines = { line("Sultan") } })
+	T.eq(text, nil)
+	T.eq(asked, 20)
+end)
+
 return T.run()

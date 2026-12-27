@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.3 by Expand: MCM entry and settings
+-- PDA Expanded 3.4.4 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -50,10 +50,23 @@ for page, keys in pairs({
 	for _, key in ipairs(keys) do PAGE_OF[key] = page end
 end
 
-function get(key)
-	local v = ui_mcm and ui_mcm.get("pdax/" .. (PAGE_OF[key] or "hpio") .. "/" .. key)
-	if v == nil then return defaults[key] end
+-- The value of any option, for code that can run while the game reads an XML file (modxml_*). Another mod's MCM script can
+-- make it read one while MCM collects the options, and ui_mcm.get ends the game then: take the saved value itself. The
+-- engine keeps the patched file, so the default alone would drop the player's choice for the whole session.
+local TYPES = { string = 0, boolean = 1, number = 2 }	-- MCM's "val"
+function read(path, default)
+	local v
+	if ui_mcm and ui_mcm.is_gathering and ui_mcm.is_gathering() then
+		v = axr_main.config:r_value("mcm", path, TYPES[type(default)])
+	elseif ui_mcm then
+		v = ui_mcm.get(path)
+	end
+	if v == nil then return default end
 	return v
+end
+
+function get(key)
+	return read("pdax/" .. (PAGE_OF[key] or "hpio") .. "/" .. key, defaults[key])
 end
 
 -- An option of ours; one that left the page General keeps its texts (hint) and its saved value (moved_from)

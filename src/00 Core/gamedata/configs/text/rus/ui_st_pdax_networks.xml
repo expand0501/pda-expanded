@@ -147,4 +147,26 @@
 	<string id="st_pdax_net_hint_scrap">
 		<text>Чтобы получить доступ к сетям других группировок, разбирайте КПК их бойцов. Чем выше ранг, тем больше данных.</text>
 	</string>
+	<!-- Names in the public chatter (st_dyn_news_spam_*), compared letter by letter: no spaces after the commas -->
+	<string id="st_pdax_chatter_dolg">
+		<text>Воронин,Петренко,Киценко,Громов</text>
+	</string>
+	<string id="st_pdax_chatter_freedom">
+		<text>Лукаш,Скряга,Локи,Ашот,Кулинар</text>
+	</string>
+	<string id="st_pdax_chatter_csky">
+		<text>Спора</text>
+	</string>
+	<string id="st_pdax_chatter_ecolog">
+		<text>Сахаров,Герман</text>
+	</string>
+	<string id="st_pdax_chatter_killer">
+		<text>Хог,Чемодан,Грифон</text>
+	</string>
+	<string id="st_pdax_chatter_army">
+		<text>Полковник Кузнецов,Кузнецов,Роговец,Журов</text>
+	</string>
+	<string id="st_pdax_chatter_bandit">
+		<text>Султан,Прозрачный</text>
+	</string>
 </string_table>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.4
+
+Tested offline only, not in game.
+
+- Fixed: crash while the game loads, "ui_mcm.get() cannot be called during script load or on_mcm_load()". It happened when another mod made the game read the map icons while MCM was still collecting the options.
+- With "Faction messages follow the PDA", the random messages of the "Communication Center" that are signed by a known character of a faction (Sultan, Voronin, Lukash and others) follow the same rule as other faction messages; a blocked one is replaced by another. Muting a faction also silences them, with the switch on or off. Anonymous messages always arrive.
+
 ## 3.4.3
 
 Tested in game automatically (Quark, English, run 20261227-224300): sender lines, spacing and button row of the Messages tab, both icon frames. Not tested in game: the Russian labels.

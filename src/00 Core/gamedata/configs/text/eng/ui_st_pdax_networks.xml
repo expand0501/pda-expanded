@@ -147,4 +147,26 @@
 	<string id="st_pdax_net_hint_scrap">
 		<text>To gain access to other factions' networks, disassemble the PDAs of their members. Higher ranks give more data.</text>
 	</string>
+	<!-- Names in the public chatter (st_dyn_news_spam_*), compared letter by letter: no spaces after the commas -->
+	<string id="st_pdax_chatter_dolg">
+		<text>Voronin,Petrenko,Kitsenko,Gromov</text>
+	</string>
+	<string id="st_pdax_chatter_freedom">
+		<text>Lukash,Skinflint,Loki,Ashot,Culinary</text>
+	</string>
+	<string id="st_pdax_chatter_csky">
+		<text>Spore</text>
+	</string>
+	<string id="st_pdax_chatter_ecolog">
+		<text>Sakharov,Hermann</text>
+	</string>
+	<string id="st_pdax_chatter_killer">
+		<text>Hog,Trunk,Griffin</text>
+	</string>
+	<string id="st_pdax_chatter_army">
+		<text>Kuznetsov,Rogovets,Zhurov,Captain Quarterblad</text>
+	</string>
+	<string id="st_pdax_chatter_bandit">
+		<text>Sultan,Limpid</text>
+	</string>
 </string_table>
