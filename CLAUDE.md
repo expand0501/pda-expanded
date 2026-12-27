@@ -32,7 +32,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 
 00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 13 Active Task Info, 20 Better Taskboard,
 30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size maps, 74 lighter global map, 80-99 Fatal Error,
-100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). Numbers are not the page order.
+100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). 103 engine fix for Fatal Error 1.8 (from the mod `fatal-error-quark-fix`, same file name; installer option; Expand, 2026-12-27). Numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
   after a version change; `tools/installer/pictures.py` draws the pictures.
@@ -60,7 +60,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
 - 80 also wraps `pdax_tasks.can_turn_in` (h1930 only, `can_report`; cancel has no limit; reason `pda_tier`; Expand, 2026-12-24).
 - 80: waypoints and pins (65, or Catspaw's original) on every Fatal Error PDA but the h1930: ltx `cartography`, h1945 switched on (Expand, 2026-12-25), **fixed**.
-- 80 is installed only with "Fatal Error: Yes": its `mac_mcm.script` is a full copy of Fatal Error 1.7.9.6's launcher
+- 80 is installed only with "Fatal Error: Yes": its `mac_mcm.script` is a full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2
   (its MCM texts are copied in `st_pdax_fe_launcher.xml`; its two options stand on our page General).
 - Lower key (`pdax_pda.script`): presses the bound reload action; keys other mods send meanwhile are dropped with
   **MCM** `hpio/lower_pda_key_alone` (on). `docs/notes.md`, "Lower key".
@@ -97,7 +97,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Dependencies and conflicts
 
-- 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6.
+- 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6 or 1.8 (3.4.1).
 - Replaces the mods listed in the readmes. Load below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
 
 ## Related installed mods
@@ -109,7 +109,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 - active-task-ui-enhancements-v0.3.0: replaced by 13 (same file names).
 - D.O.G.M.A: 13 adds its marker to `zzzz_dogma_gui_compass_02_defs.spot_categories`.
 - Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
-- fatal-error-1796test: `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
+- fatal-error-18-hotfix2 (1.7.9.6 the same): `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.
 - UI Rework G.A.M.M.A. Style: message layout that 07 scales. Living Devices v1.6: replaced by 100.
 
@@ -120,7 +120,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 - Level info runs on Quark 1.5.5 since 2.14.2 through map spots (seen in game by Claude, not by Expand): `docs/notes.md`, "Level info and circles". To run again: `pdaxmap` `follow`, `saveload`; `pdaxnew`.
 - In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 3.0.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".
 - Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 partly open (harmless leftovers); 2026-12-19 (2.7.4) fixed except 10 (leftovers); later ones all fixed.
+- `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 partly open (harmless leftovers); 2026-12-19 (2.7.4) fixed except 10 (leftovers); 2026-12-27 (3.4.0) fixed in 3.4.1 except two known limits; the ones between all fixed. Rules: `docs/rules.md`, game facts: `docs/game-facts.md`.
 - Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,
   `SoC style PDA statistic window (Claude live)`) point at nothing: Expand removes them.
 - GitHub: `expand0501/pda-expanded`, public.

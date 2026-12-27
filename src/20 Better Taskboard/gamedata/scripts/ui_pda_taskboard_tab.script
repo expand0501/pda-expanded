@@ -544,6 +544,8 @@ function pda_taskboard_tab:OnBtnRefreshClicked()
 			end
 
 			self.refresh_in_progress = false
+			self:DrawCategoryList()
+			self:RefreshTaskList(self.current_category)
 			self:HideRefreshOverlay()
 			self:UpdateDebugPanel()
 		end
@@ -553,6 +555,7 @@ function pda_taskboard_tab:OnBtnRefreshClicked()
 			CreateTimeEvent("ui_pda_taskboard_tab", "DrawTaskboard" .. tostring(refresh_token), 0.05, function()
 				if self.destroyed or refresh_token ~= self.refresh_token then return true end
 
+				self.backend.drop_tasks_without_card()
 				local data = self.backend.get_data()
 				if category_is_available(data, category_before_refresh) then
 					self.current_category = category_before_refresh
@@ -693,6 +696,10 @@ function pda_taskboard_tab:OnTaskVariantClicked(item_task, delta)
 	if self.refresh_in_progress then return end
 	if not (item_task and item_task.task_info) then return end
 	if item_task.variant_update_pending then return end
+	if self.backend.is_taken(item_task.task_info.task_id) then
+		self:RemoveCard(item_task.task_info)
+		return
+	end
 	item_task.variant_update_pending = true
 
 	local changed = self.backend.select_task_variant and self.backend.select_task_variant(item_task.task_info, delta)
@@ -738,14 +745,19 @@ function pda_taskboard_tab:OnTaskClicked()
 		return
 	end
 
-	local accepted, accept_reason = self.backend.accept_task(task_info.task_id, task_info.npc_id)
-	if accepted == false then
-		if accept_reason == "stale_bounty_target" then
+	local accepted, reason = self.backend.accept_task(task_info.task_id, task_info.npc_id, task_info.npc_section)
+	if accepted == false and reason ~= "taken" then
+		news_manager.send_tip(db.actor, ui_translate("st_pda_taskboard_not_taken", "This task is no longer available"), 0, nil, 5000)
+		-- after an error the task can be there all the same
+		if not self.backend.is_taken(task_info.task_id) then
 			self:OnBtnRefreshClicked()
+			return
 		end
-		return
 	end
+	self:RemoveCard(task_info)
+end
 
+function pda_taskboard_tab:RemoveCard(task_info)
 	local data = self.backend.get_data()
 	remove_task_from_data(data, task_info)
 	if not category_is_available(data, self.current_category or CATEGORY_ALL) then
@@ -884,10 +896,13 @@ end
 function pda_taskboard_tab:UpdateDetailsPopup()
 	local hovered_item = nil
 
-	for _, item in ipairs(self.task_items or {}) do
-		if self:InfoIconHovered(item) then
-			hovered_item = item
-			break
+	-- a card scrolled out of the list still has its place on the screen
+	if self:WindowHovered(self.task_list) then
+		for _, item in ipairs(self.task_items or {}) do
+			if self:InfoIconHovered(item) then
+				hovered_item = item
+				break
+			end
 		end
 	end
 
@@ -1070,18 +1085,6 @@ local function is_taskboard_key(key)
 	return tonumber(bind) == key
 end
 
-local function set_taskboard_subdialog(pda_menu)
-	if not pda_menu then return end
-
-	-- eptTaskboard is handled by z_taskboard_overrides through
-	-- pda.set_active_subdialog, but older builds expose SetActiveSubdialog here.
-	if pda_menu.SetActiveSubdialog then
-		pda_menu:SetActiveSubdialog("eptTaskboard")
-	elseif pda and pda.set_active_subdialog then
-		pda.set_active_subdialog("eptTaskboard")
-	end
-end
-
 function on_key_release(key)
 	if not is_taskboard_key(key) then return end
 	if pdax_pda and pdax_pda.is_typing() then return end -- a letter of a pin's name
@@ -1101,7 +1104,12 @@ function on_key_release(key)
 			pda_menu:ShowDialog(true)
 		end
 
-		set_taskboard_subdialog(pda_menu)
+		-- Fatal Error 1.8 does this for the game's own PDA keys. Before: layout and apps of the PDA model (the window can be built
+		-- again); after: a crashed or blocked PDA shows that instead of the board.
+		local prepare = fatal_error_mcm and fatal_error_mcm.process_pda_call or function() end
+		prepare()
+		pdax_pda.open_tab("eptTaskboard")
+		prepare()
 	elseif pda_menu:IsShown() then
 		if pda3d then
 			db.actor:activate_slot(0)

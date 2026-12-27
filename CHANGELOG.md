@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.4.1
+
+Tested in game automatically (Fatal Error 1.8, Quark): a task taken elsewhere, the PDA closed during "Updating...", the "task finished" message, the taskboard key, the launcher and the counter. The other changes are tested offline only.
+
+Known limit: on Quark the game can crash when a save is loaded while the 2D PDA (3D PDA off) is open. The likely cause is the engine; close the PDA first.
+
+- Taskboard: a task you took in a conversation while its card was still on the board could be taken again, which started the running task anew. The card now goes, the task stays as it is.
+- Taskboard: one faulty task, or a giver who walked out of range, no longer stops the whole refresh. Closing the PDA during "Updating..." no longer leaves cards without details. Of several givers of a task the nearest one is shown. The numbers of the categories are right, and a task that can't be taken any more says so.
+- Active Task Info: the message "task finished, return to ..." is shown (until now only while a conversation was open). The name and level of the giver also appear when they belong to a squad, and the text never names a target who is already dead.
+- Spy tasks count as finished when the spy has been brought to the giver, not when the spy joins you. "Urgent Orders" (New Tasks) stays active until the scientists have arrived.
+- Tasks handed in from the PDA also pay the goodwill that the game gives only while the giver is nearby.
+- The waypoint is no longer a row in the task list and in Contacts, where abandoning it left it half removed. Removing it no longer says "Task completed".
+- Opening a random supply package shows what was in it again; "No disassembly messages" had hidden it.
+- PDA: the old tab reacts to the first click after the taskboard key or an app of Fatal Error's launcher. The task list keeps its place after a click on a row.
+- Fatal Error 1.8 is supported besides 1.7.9.6: the counter on the map comes back on every PDA model and stays off the "no signal" screen, the taskboard key respects a crashed or blocked PDA, and the taskboard is no longer a tab and an icon at once after a quick load.
+- Fatal Error 1.8, installer: new option "engine fix" (the mod Fatal Error 1.8 Engine Fix, disable it). It stops the crash on engines without the new PDA functions, such as Quark 1.5.5.
+- Messages: a sender known only by name shows no location when two people have that name. Muting a faction also removes its waiting messages, and Military and Sin now include the characters of Lost to the Zone.
+- Without Better Tasklist, the titles in the game's own task list have no colour any more: the colour code was visible in the Discord status.
+
 ## 3.4.0
 
 Not tested in game.

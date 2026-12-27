@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: the state of a taken task, one rule for every part
+-- PDA Expanded 3.4.1 by Expand: the state of a taken task, one rule for every part
 -- Better Tasklist, Better Contacts (through pdax_tasks) and Active Task Info ask here.
 
 -- The placed waypoint (part 65) is a task for the engine only
@@ -13,22 +13,53 @@ local function rule_of(id)
 	if not rule then
 		local ini = task_manager.task_ini
 		rule = { complete = ini:r_float_ex(id, "stage_complete") or 254, delivery = ini:r_string_ex(id, "status_functor") == "delivery_task" }
-		if ini:r_string_ex(id, "target_functor") == "spy_task_target_functor" then
-			rule.complete = rule.complete - 1
-		end
+		rule.escort = ini:r_string_ex(id, "target_functor") == "urgent_orders_target_functor"
 		rules[id] = rule
 	end
 	return rule
 end
 
+-- Server object of a person, nil for anything else. A squad stands for its commander: a task taken in a conversation has
+-- the squad's id as its giver.
+function get_person(id)
+	id = tonumber(id)
+	local se_obj = id and id < 65535 and alife_object(id)
+	if se_obj and se_obj:clsid() == clsid.online_offline_group_s then
+		local commander = se_obj:commander_id()
+		se_obj = commander ~= 65535 and alife_object(commander)		-- 65535: nobody is left in it
+	end
+	if se_obj and (IsStalker(nil, se_obj:clsid()) or IsTrader(nil, se_obj:clsid())) then
+		return se_obj
+	end
+end
+
+-- "Urgent Orders" (New Tasks): the scientists follow the player as a companion squad and aren't with the giver yet
+local ESCORT_SQUAD, ARRIVED = "urgent_orders_ecolog_sim_squad_novice", 30		-- m
+local function is_on_the_way(giver_id)
+	local giver = get_person(giver_id)
+	if not giver then return false end
+	for squad_id in pairs(axr_companions.companion_squads) do
+		local squad = alife_object(squad_id)
+		if squad and squad:section_name() == ESCORT_SQUAD then
+			local one = get_person(squad_id)
+			if not one then return false end
+			local graph = game_graph()
+			return graph:vertex(one.m_game_vertex_id):level_id() ~= graph:vertex(giver.m_game_vertex_id):level_id()
+				or one.position:distance_to_sqr(giver.position) > ARRIVED * ARRIVED
+		end
+	end
+	return false
+end
+
 -- Task conditions are done and it waits to be turned in: same check as the vanilla
--- "I finished the task" dialog (stage == stage_complete, default 254). Spy tasks complete
--- one stage earlier (as in Fair Autocomplete). Remote turn in restrictions don't apply here.
+-- "I finished the task" dialog (stage == stage_complete, default 254). Remote turn in restrictions don't apply here.
+-- One exception (Expand, 2026-12-27): "Urgent Orders", which the game accepts before the scientists have been brought.
 function is_ready(id, obj)
 	if obj.status == "completed" or obj.status == "fail" then
 		return false
 	end
-	return obj.stage ~= nil and obj.stage == rule_of(id).complete
+	local rule = rule_of(id)
+	return obj.stage ~= nil and obj.stage == rule.complete and not (rule.escort and is_on_the_way(obj.task_giver_id))
 end
 
 -- A task Immersive Tasks (ours, optional) covers: whether its target is dealt with stays secret until it is reported
@@ -48,4 +79,33 @@ function get(id, obj)
 		return "deliver"
 	end
 	return "active"
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							GOODWILL OF A GIVER WHO IS FAR AWAY
+------------------------------------------------------------------------------------------------------------------
+-- The game pays inc_ / dec_goodwill_by_tasker_id only while the giver is online, so a task handed in from the PDA lost it
+-- (Expand, 2026-12-27: pay it). Only for a giver stored as a person: with a squad's id the game never pays, near or far.
+local paid_from_afar = false
+local function pay_from_afar()
+	if paid_from_afar then return end
+	paid_from_afar = true
+	for name, sign in pairs({ inc_goodwill_by_tasker_id = 1, dec_goodwill_by_tasker_id = -1 }) do
+		local original = xr_effects[name]
+		xr_effects[name] = function(actor, npc, p, ...)
+			local task = p and p[1] and p[2] and task_manager.get_task_manager().task_info[p[1]]
+			local id = task and tonumber(task.task_giver_id)
+			local giver = id and not (db.storage[id] and db.storage[id].object) and get_person(id)
+			if not (giver and giver.id == id) then
+				return original(actor, npc, p, ...)
+			end
+			local comm = giver:community()
+			local amount = math.floor(tonumber(p[2]) * (game_difficulties.get_eco_factor("goodwill") or 1))
+			xr_effects.inc_faction_goodwill_to_actor(db.actor, nil, { comm == "trader" and "stalker" or comm, sign * amount, true })
+		end
+	end
+end
+
+function on_game_start()
+	RegisterScriptCallback("on_game_load", pay_from_afar)
 end

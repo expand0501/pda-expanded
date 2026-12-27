@@ -43,6 +43,15 @@ The overhaul's own changelog is `CHANGELOG.md`.
 
 ## Test runs of PDA Expanded
 
+### 3.4.1, 2026-12-27, suite `pdax341`, runs 20261227-210237, -210522, -211154, -211346, -211800
+
+Live link before the version bump, profile `Claude Test` (Expand's build, Fatal Error 1.8 hotfix 2), save `claude_test`, Quark. No script error from this mod.
+- PASS: `basics`, `message`, `key`, `launcher`, `closed` (11 of 12 cards with details, 13 of 14 with the PDA open), `taken`, `counter` (after two layout changes).
+  Earlier FAIL or UNCLEAR results of `launcher`, `closed` and `counter` were test bugs (verified): no app with a tab, a local function called from outside, the counter off in MCM.
+- `load_open`: the game ends without a log right after the save is loaded with the 2D PDA open, also after `closed` had left it open. Inference: the engine crash of 2.14.1 and 2.14.2
+  (`CUIPdaWnd::MouseMovement`); no crash report this time. So the fix that detaches the map bar on another tab is not proven in the game.
+- Run 20261227-210008, save `claude_test_pda`: crash while loading in GAMMA's ZCP (`sim_squad_scripted.script:139`, `obj` is nil; GAMMA's own copy says `se_target`), not from this mod.
+
 ### 2026-12-25, 3.0.0 in work (files still say 2.14.4): UDE and message sounds (`pdaxnew`)
 
 Live link, profile `Claude Test`, save `claude_test_pda`, Quark 1.5.5.

@@ -93,6 +93,9 @@
 		<text>Reward</text>
 	</string>
 
+	<string id="st_pda_taskboard_not_taken">
+		<text>This task is no longer available.</text>
+	</string>
 	<string id="st_pda_taskboard_updating">
 		<text>Updating...</text>
 	</string>

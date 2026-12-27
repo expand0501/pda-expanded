@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.4.1 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- "3 ACTIVE / 1 COMPLETE" on the task tab of the PDA. The text is a child of the PDA window, a HUD window would be behind the PDA.
 
 local INTERVAL = 100		-- ms between two looks whether the task tab is open
@@ -8,19 +8,21 @@ local LIST_RIGHT, LIST_Y = 782, 101			-- with Better Tasklist: right end of its 
 local LIST_WIDTH = 360
 local RETRY = 5000
 
-local text, pda, shown, last_line, list
+local text, menu, menu_xml, shown, last_line, list
+local other_window = false		-- the task tab shows another mod's window, such as Fatal Error's "no signal"
 local next_look, next_count = 0, 0
 
 local function forget()
-	text, pda, shown, last_line, next_count = nil, nil, false, nil, 0
+	text, menu, shown, last_line, next_count = nil, nil, false, nil, 0
 end
 
 local function attach()
-	pda = ActorMenu.get_pda_menu()
-	if not pda then return false end
+	menu = ActorMenu.get_pda_menu()
+	if not menu then return false end
+	menu_xml = menu:GetPdaXml()
 	local xml = CScriptXmlInit()
 	xml:ParseFile("atue_counter.xml")
-	text = xml:InitTextWnd("atue_counter_text:text", pda)
+	text = xml:InitTextWnd("atue_counter_text:text", menu)
 	if not text then
 		printf("! [Active Task Info] the task counter could not be created")
 		next_look = time_global() + RETRY
@@ -50,9 +52,14 @@ local function on_update()
 	if now < next_look then return end
 	next_look = now + INTERVAL
 	local wanted = atue_journal.option("enabled") and atue_journal.option("counter")
+	-- Fatal Error gives a PDA model its own layout: the engine builds the window again and our text is below the new background
+	if text and menu:GetPdaXml() ~= menu_xml then
+		text:Show(false)
+		forget()
+	end
 	if not text and not (wanted and attach()) then return end
 
-	local open = wanted and pda:IsShown() and pda:GetActiveSection() == "eptTasks" or false
+	local open = wanted and not other_window and menu:IsShown() and menu:GetActiveSection() == "eptTasks" or false
 	if open and (not shown or now >= next_count) then
 		next_count = now + RECOUNT
 		local active, ready = atue_journal.get_counts()
@@ -70,6 +77,19 @@ local function on_update()
 	end
 end
 
+-- Registered before Better Tasklist's hook of the same function, so its own list isn't "another window" here
+local hooked = false
+local function hook_tab()
+	if hooked then return end
+	hooked = true
+	local original = pda.set_active_subdialog
+	pda.set_active_subdialog = function(section, ...)
+		local wnd = original(section, ...)
+		if section == "eptTasks" then other_window = wnd ~= nil end
+		return wnd
+	end
+end
+
 -- The PDA window outlives a save loaded from the game, this script does not: the next session makes its own text
 local function on_destroy()
 	if text then text:Show(false) end
@@ -78,6 +98,7 @@ local function on_destroy()
 end
 
 function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", hook_tab)
 	RegisterScriptCallback("actor_on_update", on_update)
 	RegisterScriptCallback("actor_on_net_destroy", on_destroy)
 	-- the engine has built its windows again, a call to the old ones would crash

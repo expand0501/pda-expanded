@@ -1,4 +1,4 @@
-PDA Expanded 3.4.0 by Expand
+PDA Expanded 3.4.1 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, картинки нужных
@@ -34,7 +34,8 @@ PDA Expanded 3.4.0 by Expand
 - С Milspec PDA или Fatal Error сообщения группировок зависят от того, какие группировки ваш КПК может показать на карте. На вкладке
   сообщений в КПК можно отключить отдельные группировки и, с Milspec PDA, посмотреть, как идёт взлом сети каждой группировки.
 - В уведомлении КПК «Получен предмет» видна иконка этого предмета.
-- Патчи для Fatal Error 1.7.9.6 и исправление свечения, для которого нужен мод Living Devices v1.6.
+- Патчи для Fatal Error 1.7.9.6 и 1.8 и исправление свечения, для которого нужен мод Living Devices v1.6. Отдельная опция для Fatal Error 1.8
+  убирает вылет на движках без его новых функций КПК, например Quark 1.5.5; она заменяет мод Fatal Error 1.8 Engine Fix.
 - Когда 3D КПК поднят к лицу, клавиша R опускает его, чтобы можно было идти (клавиша задаётся в MCM); клавиша прицеливания снова поднимает.
 - Радиоприёмник КПК находится в меню приложений Fatal Error (Mod App Creator). Без этого меню приёмника в КПК нет, а
   вкладка «Радио» остаётся обычной; ручной приёмник работает всегда.
@@ -46,7 +47,7 @@ MO2: установите архив и поставьте PDA Expanded ниже модов на доску заданий, Fata
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 330- Personal Adjustable Waypoint (только если вы выбрали Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
-PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
+PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements, Fatal Error 1.8 Engine Fix.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
 НАСТРОЙКИ (MCM)

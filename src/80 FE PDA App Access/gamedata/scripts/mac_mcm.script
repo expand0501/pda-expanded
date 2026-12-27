@@ -1,4 +1,4 @@
--- Fatal Error 1.7.9.6 MAC launcher with PDA app access changes by Expand.
+-- Launcher (MAC) of Fatal Error 1.7.9.6 with PDA app access changes by Expand; compared with 1.8 hotfix 2, works with both.
 local SINGLETON = nil
 local selected_app = 0
 local advanced_apps_visible
@@ -160,7 +160,9 @@ end
 
 function get_ui()
     local allowed = expand_fe_pda_app_access.supported_pda()
-    local own_tab = modxml_pdax_taskboard_tab ~= nil and modxml_pdax_taskboard_tab.moved_from_launcher
+    -- the PDA's window is asked, not our XML hook: a save loaded on the same level keeps the window, but not our script's memory
+    local button = ActorMenu.get_pda_menu():GetTabControl():GetButtonById("eptTaskboard")
+    local own_tab = button ~= nil and button:GetWidth() > 0
     if advanced_apps_visible ~= allowed or taskboard_in_bar ~= own_tab then
         advanced_apps_visible = allowed
         taskboard_in_bar = own_tab
@@ -245,8 +247,8 @@ function pda_laucher_tab:OnAppClicked()
     local app_id = self.apps_ids[selected_app]
     local app_data = PDA_APPS[app_id]
     if not app_data then return end
-    ActorMenu.get_pda_menu():SetActiveSubdialog(app_data.tab)
-    --ActorMenu.get_pda_menu():GetTabControl():ResetTab()
+    -- Fatal Error 1.8 calls GetTabControl():ResetTab() here, which the engine of GAMMA 0.9.5.1 doesn't have
+    pdax_pda.open_tab(app_data.tab)
 end
 
 function pda_laucher_tab:Update()
@@ -282,7 +284,7 @@ function bind_launcher(dik)
 		if obj then
 			local sec = obj:section()
 			if sec:find("device_pda_") and obj:is_device_enabled() and obj:condition() > 0.05 then
-                ActorMenu.get_pda_menu():SetActiveSubdialog("eptLauncher")
+                pdax_pda.open_tab("eptLauncher")
 			end
 		end
 

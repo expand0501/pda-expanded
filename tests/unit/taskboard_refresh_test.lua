@@ -15,7 +15,7 @@ T.test("async refresh: an NPC gone between two steps is skipped, the others are 
 		level = { object_by_id = function(id) return world[id] end },
 		CreateTimeEvent = function(_, _, _, fn) events[#events + 1] = fn end,
 		axr_task_manager = { generate_available_tasks = function(obj) generated[#generated + 1] = obj:id() end },
-		z_taskboard_overrides = { StartOverride = function() end, StopOverride = function() end },
+		z_taskboard_overrides = { StartOverride = function() end, StopOverride = function() end, PauseOverride = function() end },
 	})
 	local config = { refresh_speed = "normal" }
 	local ctx = {
@@ -69,7 +69,7 @@ T.test("taskboard key: opens only with a free HUD, always closes", function()
 	stubs.db = { actor = { item_in_slot = function() return {} end, alive = function() return alive end } }
 	stubs.actor_menu = { is_hud_free = function() return free end }
 	stubs.pda_taskboard = { config = { taskboard_key = 36 } }
-	stubs.pdax_pda = { is_typing = function() return typing end }
+	stubs.pdax_pda = { is_typing = function() return typing end, open_tab = function() end }
 	local env = T.load_script(DIR .. "ui_pda_taskboard_tab", stubs)
 	free = false
 	env.on_key_release(36)

@@ -17,6 +17,13 @@ local function live_npc(ref)
 	if npc and npc:section() == ref.section then return npc end
 end
 
+-- One bad task or NPC costs only its own card
+local function guarded(what, func, ...)
+	local ok, err = pcall(func, ...)
+	if not ok then printf("! PDA Taskboard: %s left out: %s", what, tostring(err)) end
+	return ok
+end
+
 local function reset_refresh_debug(ctx)
 	local debug_stats = ctx.debug_stats
 	local config = ctx.config()
@@ -94,11 +101,8 @@ function async_refresh_step(ctx, job)
 					ctx.set_currently_processed_npc_id(npc:id())
 					local generate_start = debug_profile and ctx.now_ms() or 0
 
-					if ctx.actually_is_sim_lookup[npc:section()] then
-						axr_task_manager.generate_available_tasks(npc, not is_sim)
-					else
-						axr_task_manager.generate_available_tasks(npc, is_sim)
-					end
+					if ctx.actually_is_sim_lookup[npc:section()] then is_sim = not is_sim end
+					guarded("tasks of " .. npc:section(), axr_task_manager.generate_available_tasks, npc, is_sim)
 
 					if debug_profile then
 						local elapsed = ctx.now_ms() - generate_start
@@ -142,7 +146,8 @@ function async_refresh_step(ctx, job)
 			job.task_index = 1
 			job.stage_start = ctx.now_ms()
 			z_taskboard_overrides.StartOverride()
-			job.override_started = true
+			z_taskboard_overrides.PauseOverride()		-- the next step comes a frame later
+			job.override_started, job.override_paused = true, true
 			job.stage = "prepare"
 
 		elseif job.stage == "prepare" then
@@ -162,11 +167,12 @@ function async_refresh_step(ctx, job)
 					job.task_index = 1
 				else
 					local task = tasks[job.task_index]
-					job.task_index = job.task_index + 1
 					processed = processed + 1
 
 					local task_start = debug_profile and ctx.now_ms() or 0
-					ctx.prepare_task(task)
+					local prepared = live_npc({ id = task.npc_id, section = task.npc_section })
+						and guarded("task " .. task.task_id, ctx.prepare_task, task)
+					ctx.set_currently_processed_npc_id(nil)
 					if debug_profile then
 						local task_elapsed = ctx.now_ms() - task_start
 						if task_elapsed > (debug_stats.slowest_prepare_ms or 0) then
@@ -177,7 +183,12 @@ function async_refresh_step(ctx, job)
 							debug_stats.slowest_prepare_npc = ctx.npc_debug_name(task.npc_id)
 						end
 					end
-					task.details_id = z_taskboard_overrides.GetID()
+					task.details_id = z_taskboard_overrides.GetID()		-- also for a dropped task: its events are counted
+					if prepared then
+						job.task_index = job.task_index + 1
+					else
+						table.remove(tasks, job.task_index)
+					end
 				end
 
 				if processed > 0 and ctx.now_ms() - step_start >= job.budget_ms then
@@ -225,6 +236,7 @@ function async_refresh_step(ctx, job)
 		end
 
 		async_refresh_job = nil
+		ctx.set_prepared_tasks_data({})		-- half prepared tasks must not be shown or taken
 		ctx.debug_stats.last_error = tostring(err or "")
 		if job.on_error then job.on_error(err) end
 		return true

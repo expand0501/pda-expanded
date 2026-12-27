@@ -138,7 +138,7 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
 
 From Active Task UI Enhancements 0.4.0 by simonwdev (permission given; credits in FOMOD, MCM, Discord, GitHub), rewritten for 3.2.0. File names stay `atue_*`, so a
 leftover standalone mod is overridden.
-- State of a task: `pdax_task_state` (00), used by 10, 11 (through `pdax_tasks`) and 13. ready = stage equals `stage_complete`; deliver = delivery task at stage 1; Immersive Tasks'
+- State of a task: `pdax_task_state` (00), used by 10, 11 (through `pdax_tasks`) and 13. ready = stage equals `stage_complete`, as in the game's dialog (3.4.1: also spy tasks; "Urgent Orders" only when the scientists are within 30 m of the giver, Expand, 2026-12-27); deliver = delivery task at stage 1; Immersive Tasks'
   covered tasks are always active; the placed waypoint is no task.
 - One pass over the taken tasks every 250 ms in place of the original's wrappers of `give_task` / `check_task`; a task is written only when something it shows changed. The inventory
   is walked only with an open fetch task, after an item came or went, and every 10 s (used up items).
@@ -147,6 +147,9 @@ leftover standalone mod is overridden.
 - Marker `atue_return_task_location` is defined in 00, always: a save of the standalone 0.3.0 can hold it and stops with a fatal error without it. Before every save the plain title,
   text and marker are put back (`save_state` comes before the engine writes tasks and markers). Only when the target is the giver, never for main story tasks, not for deliveries.
 - A task that ended gets its own title and text back in `actor_on_task_callback`. The messages "completed" and "failed" come before that, so `news_manager.send_task` is wrapped (3.3.0).
+- Goodwill by `inc_` / `dec_goodwill_by_tasker_id` is paid by the game only while the giver is online; `pdax_task_state` pays it for a far-away one too (Expand, 2026-12-27). A giver
+  stored as a squad gets nothing from the game, near or far; then it isn't announced.
+- Known limits: the green marker ignores the map's filter for secondary tasks (fixed names in the engine), WearableDevices' own spot list doesn't have it.
 - Money: GAMMA's `reward_random_money` multiplies by the level the player is on; the table is read with `debug.getupvalue` from `xr_effects.reward_random_money`; used for the giver's level.
 - **MCM** `atue/`: ten switches, ids of the original. **Fixed**: colours, counter position.
 

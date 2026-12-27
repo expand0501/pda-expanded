@@ -1,0 +1,31 @@
+-- PDA Expanded 3.4.1 by Expand: Fatal Error 1.8 Engine Fix (was a mod of its own up to 0.1.0, same file name)
+-- Fatal Error 1.8 calls engine methods that Quark 1.5.5 doesn't have: a PDA would crash the game when it loads.
+-- Adds a stand-in for each missing method; a method the engine has is never touched.
+local TAG = "[FE Engine Fix]"
+
+-- Reading a missing name from an engine class raises an error ("no static ..."), so pcall is the only way to ask.
+local function has_method(class, name)
+	local ok, method = pcall(function() return class[name] end)
+	return ok and method ~= nil
+end
+
+local function add_missing(class, name, stand_in)
+	if has_method(class, name) then return end
+	class[name] = stand_in
+	printf("%s the engine has no %s, stand-in added", TAG, name)
+end
+
+local function do_nothing() end
+
+function on_game_start()
+	-- set_battery is new in 1.8. Without 1.8 nothing calls these methods, and other mods may test for them.
+	if not (fe_utils and fe_utils.set_battery) then
+		printf("%s Fatal Error 1.8 not found, nothing to do", TAG)
+		return
+	end
+	-- The engine draws the brightness, so the screen stays at normal brightness; Fatal Error still saves the value.
+	add_missing(game_object, "SetPdaBrightness", do_nothing)
+	add_missing(game_object, "GetPdaBrightness", function(obj) return fe_utils.get_brightness(obj) end)
+	-- Fatal Error 1.7.9.6 opened launcher apps without this call.
+	add_missing(CUITabControl, "ResetTab", do_nothing)
+end

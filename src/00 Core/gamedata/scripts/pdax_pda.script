@@ -1,9 +1,10 @@
--- PDA Expanded 3.4.0 by Expand: small changes to the PDA itself
+-- PDA Expanded 3.4.1 by Expand: small changes to the PDA itself
 -- 1. MCM pdax/hpio/lower_pda_key: lowers a raised 3D PDA. The game's own reload key does it without us; this key is for
 -- setups where a mod (AmmoCheck One Key) owns R and the game's reload action sits on another key.
 -- 2. Relations tab: the button that switches between words and numbers has no caption.
 -- 3. While a name is typed in a window of Waypoint and Map Pins, hotkeys of other mods don't answer.
 -- 4. faction_rule: which factions the equipped PDA may show on the map (Map Labels, Better Contacts).
+-- 5. open_tab: for every part that opens a page of the PDA.
 
 local TAG = "[PDAX]"
 local PDA_SLOTS = { [8] = true, [14] = true } -- PDA_SLOT, and the slot of the 3D PDA items
@@ -119,6 +120,20 @@ function faction_rule()
 	return item_milpda and item_milpda.actor_pda_can_see_mapspot or fatal_error_mcm and fatal_error_sees or nil
 end
 
+-- Shows a page of the open PDA and moves the tab bar with it. SetActiveSubdialog alone leaves the bar at the old tab, and the engine
+-- ignores a click on the tab it takes for the active one. A page without a button (an app of the launcher) leaves the bar alone.
+function open_tab(id)
+	local menu = ActorMenu.get_pda_menu()
+	local tabs = menu:GetTabControl()
+	if tabs and tabs:GetButtonById(id) then
+		tabs:SetActiveTab(id)
+	end
+	if menu:GetActiveSection() ~= id then
+		menu:SetActiveSubdialog(id)
+	end
+end
+
+local patched = false
 local function patch_relations()
 	local class_table = ui_pda_relations_tab and ui_pda_relations_tab.pda_relations_tab
 	if not (class_table and class_table.InitControls and class_table.btn_to_text) then
@@ -139,8 +154,11 @@ local function patch_relations()
 end
 
 function on_game_start()
-	patch_relations()
-	quiet_while_typing("on_key_press")
-	quiet_while_typing("on_key_hold")
+	if not patched then
+		patched = true		-- the start parameter -keep_lua keeps this script through a load
+		patch_relations()
+		quiet_while_typing("on_key_press")
+		quiet_while_typing("on_key_hold")
+	end
 	RegisterScriptCallback("on_before_key_press", on_before_key_press)
 end

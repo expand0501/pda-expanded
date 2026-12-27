@@ -1,6 +1,7 @@
--- PDA Expanded 3.4.0 by Expand: MCM "No disassembly messages" (on by default).
+-- PDA Expanded 3.4.1 by Expand: MCM "No disassembly messages" (on by default).
 -- Hides the result messages of taking weapons, outfits, items and ammo apart, by their string id, whichever script
--- sends them. Tool warnings (st_dis_text_3) stay.
+-- sends them. Tool warnings (st_dis_text_3) stay, and so does the content of an opened supply package: the game reports it with
+-- st_dis_text_11 too, some seconds after utils_item.delay_event was called for the package.
 
 local HIDDEN = {
 	st_dis_text_2  = true, -- weapon, nothing recovered
@@ -9,6 +10,8 @@ local HIDDEN = {
 	st_dis_text_10 = true, -- outfit, nothing recovered
 	st_dis_text_11 = true, -- item or ammo, parts list
 }
+
+local packages = {}	-- names of packages that are being opened
 
 local patched = false
 
@@ -22,10 +25,18 @@ function on_game_start()
 		return
 	end
 	patched = true
-	actor_menu.set_item_news = function(color, type_m, text, ...)
-		if HIDDEN[text] and hpio_mcm.get("hide_disassembly_messages") then
+	local delay_event = utils_item.delay_event
+	utils_item.delay_event = function(to_create, to_release, effect, news, ...)
+		local obj = news and to_release and to_release[1] and level.object_by_id(to_release[1])
+		if obj then packages[ui_item.get_sec_name(obj:section())] = true end
+		return delay_event(to_create, to_release, effect, news, ...)
+	end
+	actor_menu.set_item_news = function(color, type_m, text, name, ...)
+		if text == "st_dis_text_11" and name and packages[name] then
+			packages[name] = nil
+		elseif HIDDEN[text] and hpio_mcm.get("hide_disassembly_messages") then
 			return
 		end
-		return original(color, type_m, text, ...)
+		return original(color, type_m, text, name, ...)
 	end
 end

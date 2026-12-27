@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
+-- PDA Expanded 3.4.1 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
 -- People the player has talked to are remembered here; givers of taken tasks and people nearby are added when the list is built.
 
 local SAVE_KEY = "pdax_contacts"
@@ -43,17 +43,7 @@ local function level_of(se_obj)
 	return alife():level_name(pdax_tasks.get_level_id(se_obj))
 end
 
--- Server object of a person, nil for anything else. A squad stands for its commander.
-local function get_person(id)
-	local se_obj = id and alife_object(id)
-	if se_obj and se_obj:clsid() == clsid.online_offline_group_s then
-		se_obj = alife_object(se_obj:commander_id())
-	end
-	if se_obj and (IsStalker(nil, se_obj:clsid()) or IsTrader(nil, se_obj:clsid())) then
-		return se_obj
-	end
-	return nil
-end
+local get_person = pdax_task_state.get_person
 
 local function is_alive(se_obj)
 	return not se_obj.alive or se_obj:alive()	-- trader objects have no alive()
@@ -355,14 +345,7 @@ function open_task(task_id, mode)
 			request = nil
 			return true
 		end
-		-- The tab control shows the tab and highlights its button
-		local tab_control = pda_menu:GetTabControl()
-		if tab_control then
-			tab_control:SetActiveTab(TAB_ID)
-		end
-		if pda_menu:GetActiveSection() ~= TAB_ID then
-			pda_menu:SetActiveSubdialog(TAB_ID)
-		end
+		pdax_pda.open_tab(TAB_ID)
 		log("contacts: opened for task %s (%s), section %s", task_id, mode, pda_menu:GetActiveSection())
 		return true
 	end)

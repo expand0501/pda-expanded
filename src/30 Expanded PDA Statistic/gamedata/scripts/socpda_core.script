@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.4.0 by Expand: Expanded PDA Statistic
+	PDA Expanded 3.4.1 by Expand: Expanded PDA Statistic
 	Shadow of Chernobyl PDA features for Anomaly / G.A.M.M.A.:
 	- death counter of the player (survives save loading),
 	- detailed kill statistics (mutants by kind, people by faction and rank),
@@ -948,9 +948,7 @@ local function actor_on_task_callback(tsk, state, tm, id)
 		task_money0 = actor and actor:money()   -- reward = money gained until "tasks_completed" is incremented
 	end
 	local giver = tonumber(rtask.task_giver_id)
-	local sim = giver and alife()
-	local se_obj = sim and sim:object(giver)
-	local comm = se_community(se_obj) or "none"
+	local comm = se_community(pdax_task_state.get_person(giver)) or "none"
 	data.task[comm] = (data.task[comm] or 0) + 1
 	dbg("task %s completed, giver %s -> %s", tostring(id), tostring(giver), comm)
 end

@@ -414,6 +414,18 @@ function get_task_card(task_info)
 	return pda_taskboard_cards.build_task_card(task_info, task_card_options())
 end
 
+-- Tasks that get no card must not be counted either. Called when the details of a refresh have arrived.
+function drop_tasks_without_card()
+	for category, tasks in pairs(prepared_tasks_data) do
+		for i = #tasks, 1, -1 do
+			local ok, titled = pcall(pda_taskboard_cards.has_title, tasks[i], task_card_options())
+			if not ok then printf("! PDA Taskboard: no title for task %s: %s", tasks[i].task_id, tostring(titled)) end
+			if not (ok and titled) then table.remove(tasks, i) end
+		end
+		if #tasks == 0 then prepared_tasks_data[category] = nil end
+	end
+end
+
 -- Compatibility adapter for older UI code. New UI should use get_task_card().
 function get_details(task_info)
 	return pda_taskboard_cards.legacy_details_from_card(task_info, task_card_options())
@@ -465,7 +477,17 @@ function cancel_refresh_async(token)
 	pda_taskboard_refresh.cancel_refresh_async(refresh_context(), token)
 end
 
-function accept_task(task_id, npc_id)
+-- Taken since the board was drawn, for example in a conversation: giving it again would start it anew
+function is_taken(task_id)
+	return task_manager.get_task_manager().task_info[task_id] ~= nil
+end
+
+function accept_task(task_id, npc_id, npc_section)
+	if is_taken(task_id) then return false, "taken" end
+	local npc = level.object_by_id(npc_id)
+	if not (npc and npc:section() == npc_section and npc:alive()) then return false, "giver_gone" end
+	if dialogs.has_tasks_by_npc(npc) == true then return false, "giver_busy" end
+
 	-- A cached bounty target can die or otherwise become invalid while the
 	-- board is open. Never give a task whose displayed target is stale; ask the
 	-- UI to refresh the offer and its captured details instead.
@@ -518,7 +540,7 @@ function accept_task(task_id, npc_id)
 end
 
 function select_task_variant(task_info, delta)
-	if not task_info then return false end
+	if not task_info or is_taken(task_info.task_id) then return false end
 
 	local selector = nil
 	if is_stash_task(task_info) then
@@ -669,6 +691,7 @@ function get_prepared_task_data(npc_list)
 
 				table.insert(result[task_effect], {
 					npc_id = stalker:id(),
+					npc_section = stalker:section(),
 					task_id = task_id,
 					category = task_effect,
 					has_details = has_details
@@ -722,18 +745,13 @@ function deduplicate_tasks_by_id(data)
 	local seen = {}
 	local sorted_keys = get_sorted_keys(data)
 
-	-- Keep the last occurrence, matching the previous behavior, but preserve a
-	-- deterministic order within every remaining category.
-	for key_index = #sorted_keys, 1, -1 do
-		local category = sorted_keys[key_index]
-		local tasks = data[category]
-
-		for task_index = #tasks, 1, -1 do
-			local task = tasks[task_index]
+	-- The nearest giver of a task stays: NPCs are collected from near to far
+	for _, category in ipairs(sorted_keys) do
+		for _, task in ipairs(data[category]) do
 			if not seen[task.task_id] then
 				seen[task.task_id] = true
 				deduplicated[category] = deduplicated[category] or {}
-				table.insert(deduplicated[category], 1, task)
+				table.insert(deduplicated[category], task)
 			end
 		end
 	end

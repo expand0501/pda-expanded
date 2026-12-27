@@ -86,6 +86,18 @@ local function objective(task_info, task_ini_value)
 	return pda_taskboard_utils.normalize_formatted_text(text)
 end
 
+-- A dynamic title with an unresolved variable is not safe to accept: the
+-- same saved value is later used by the task status functor. Do not render a
+-- misleading card while its initializer is incomplete.
+local function card_title(task_info, legacy_details, task_ini_value)
+	local title = resolve_title(task_info, legacy_details, task_ini_value)
+	return title and not string.find(title, "%$[%a_][%w_]*") and title or nil
+end
+
+function has_title(task_info, opts)
+	return card_title(task_info, opts.captured_legacy_details(task_info) or {}, opts.task_ini_value) ~= nil
+end
+
 local function task_is_blocked(npc)
 	if not npc then
 		return true
@@ -122,11 +134,8 @@ function build_task_card(task_info, opts)
 	local legacy_details = (opts.captured_legacy_details and opts.captured_legacy_details(task_info)) or {}
 	local subtitle, body = pda_taskboard_utils.split_legacy_details(legacy_details.task_details)
 	if not (subtitle or body) then body = objective(task_info, task_ini_value) end
-	local title = resolve_title(task_info, legacy_details, task_ini_value)
-	-- A dynamic title with an unresolved variable is not safe to accept: the
-	-- same saved value is later used by the task status functor. Do not render a
-	-- misleading card while its initializer is incomplete.
-	if not title or string.find(title, "%$[%a_][%w_]*") then return nil end
+	local title = card_title(task_info, legacy_details, task_ini_value)
+	if not title then return nil end
 	local npc = task_info and level.object_by_id(task_info.npc_id)
 	local npc_community = (task_info and task_info.npc_community) or (npc and npc:character_community())
 	local default_icon = opts.default_icon or "ui\\ui_noise"

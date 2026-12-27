@@ -87,6 +87,9 @@
 		<text>Награда</text>
 	</string>
 
+	<string id="st_pda_taskboard_not_taken">
+		<text>Это задание больше недоступно.</text>
+	</string>
 	<string id="st_pda_taskboard_updating">
 		<text>Обновление...</text>
 	</string>

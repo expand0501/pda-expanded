@@ -20,10 +20,10 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **Messages on the HUD**: name, faction, patch and location of the sender, also for most mods that send only a name.
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
 - A key lowers the raised 3D PDA so you can walk (R by default, MCM configurable).
-- No disassembly messages: hides the result messages of taking items apart (MCM, off by default).
+- No disassembly messages: hides the result messages of taking items apart (MCM, on by default).
 - PDA Screen Shader: glow, vignette and reflecting glass on the screen of the 3D PDA, Fatal Error PDAs included (DirectX 10/11).
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three sizes. It changes the cursor in the whole game.
-- Patches for Fatal Error 1.7.9.6 and Living Devices v1.6.
+- Patches for Fatal Error 1.7.9.6 and 1.8 (with an optional engine fix for 1.8) and Living Devices v1.6.
 
 All settings are in MCM under one entry, **PDA Expanded**, with pages by topic: General, Map, Waypoints, Messages, Pictures and one for every other installed part.
 
@@ -105,7 +105,7 @@ By Expand, built on the work of:
 - **Сообщения на экране**: имя, группировка, нашивка и место отправителя, в том числе для большинства модов, которые передают только имя.
 - **HD картинки**: иконки, картинки заданий и предметов, портреты, рамки; уведомления «Получен / потерян предмет» показывают иконку предмета.
 - Клавиша опускает поднятый 3D КПК, чтобы можно было идти (по умолчанию R, настраивается в MCM).
-- Патчи для Fatal Error 1.7.9.6 и Living Devices v1.6.
+- Патчи для Fatal Error 1.7.9.6 и 1.8 (для 1.8 есть опция с исправлением для движка) и Living Devices v1.6.
 
 Все настройки в MCM, в одном разделе **PDA Expanded**, со страницами по темам: Общие, Карта, Метки, Сообщения, Картинки и по одной для каждой другой установленной части.
 

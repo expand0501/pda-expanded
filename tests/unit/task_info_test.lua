@@ -6,13 +6,14 @@ local GREEN_SPOT = "atue_return_task_location"
 -- opt: own_list (Better Tasklist installed), mcm (values by option), imt, factors (GAMMA's level table), dogma
 local function world(opt)
 	opt = opt or {}
-	local w = { now = 0, cb = {}, info = {}, engine = {}, ini = {}, vars = {}, items = {}, walks = 0, messages = {}, logs = {}, levels = { [7] = "l01_escape" } }
+	local w = { companions = {}, now = 0, cb = {}, info = {}, engine = {}, ini = {}, vars = {}, items = {}, walks = 0, messages = {}, news_sent = {}, logs = {}, levels = { [7] = "l01_escape" } }
 	local function person(id, name, comm)
-		return { id = id, m_game_vertex_id = id, clsid = function() return 1 end, community = function() return comm end, character_name = function() return name end }
+		return { id = id, m_game_vertex_id = id, clsid = function() return 1 end, community = function() return comm end, character_name = function() return name end,
+			position = opt.pos and opt.pos[id] }
 	end
 	w.objects = {
 		[7] = person(7, "Petrenko", "dolg"), [8] = person(8, "Bruno", "bandit"),
-		[20] = { id = 20, m_game_vertex_id = 20, clsid = function() return 99 end, squad_members = function()
+		[20] = { id = 20, m_game_vertex_id = 20, clsid = function() return 99 end, commander_id = function() return 8 end, squad_members = function()
 			local n = 0
 			return function() n = n + 1 return n <= 5 and { id = 8 } or nil end
 		end },
@@ -23,11 +24,14 @@ local function world(opt)
 		time_global = function() return w.now end,
 		db = { actor = {
 			get_task = function(_, id) return w.engine[id] end,
+			iterate_belt = function(_, f) for _, it in ipairs(w.belt or {}) do f(nil, it) end end,
+			is_talking = function() return w.talking or false end,
+			give_game_news = function(_, _, text) w.news_sent[#w.news_sent + 1] = text end,
 			iterate_inventory = function(_, f) w.walks = w.walks + 1 for _, it in ipairs(w.items) do f(nil, it) end end,
 			give_talk_message2 = function(_, _, text) w.messages[#w.messages + 1] = text end,
 			character_community = function() return "stalker" end,
 		} },
-		game = { translate_string = function(s) return s end, get_game_time = function() return { diffSec = function(_, t) return w.now - t end } end },
+		game = { translate_string = function(s) return w.tr and w.tr(s) or s end, get_game_time = function() return { diffSec = function(_, t) return w.now - t end } end },
 		level = { name = function() return "l12_stancia" end },
 		load_var = function(_, k, d) local v = w.vars[k] if v == nil then return d end return v end,
 		alife_object = function(id) assert(id, "alife_object(nil)") return w.objects[id] end,
@@ -46,6 +50,9 @@ local function world(opt)
 		ranks = { get_se_obj_rank_name = function() return "veteran" end },
 		clsid = { online_offline_group_s = 99 },
 		task = { completed = 2, fail = 0 },
+		IsStalker = function(_, c) return c == 1 end, IsTrader = function() return false end,
+		axr_companions = { companion_squads = w.companions },
+		pdax_task_giver = false,
 		IsMonster = function(_, c) return c == 50 end,
 		IsItem = function(_, s) return s == "matches" and 3 or nil end,
 		ui_item = { get_sec_name = function(s) return s end },
@@ -94,16 +101,18 @@ end
 local function plain(s) return (s:gsub("%%c%[[%d,]+%]", "")) end
 local function has(s, part) T.ok(plain(s):find(part, 1, true), "'" .. part .. "' missing in: " .. plain(s)) end
 local function lacks(s, part) T.ok(not plain(s):find(part, 1, true), "'" .. part .. "' is in: " .. plain(s)) end
-local function item(section, uses) return { section = function() return section end, get_remaining_uses = function() return uses end } end
+local item_id = 0
+local function item(section, uses) item_id = item_id + 1 local id = item_id return { id = function() return id end, section = function() return section end, get_remaining_uses = function() return uses end } end
 
-T.test("state: ready at stage_complete (default 254, spy tasks one earlier), delivery at stage 1, waypoint is no task", function()
+T.test("state: ready at stage_complete (default 254, spy tasks too), delivery at stage 1, waypoint is no task", function()
 	local w = world()
 	w.ini.plain, w.ini.spy = {}, { stage_complete = 3, target_functor = "spy_task_target_functor" }
 	w.ini.box = { stage_complete = 2, status_functor = "delivery_task" }
 	T.eq(w.state.get("plain", { stage = 254 }), "ready")
 	T.eq(w.state.get("plain", { stage = 1 }), "active")
 	T.eq(w.state.is_ready("plain", { stage = 254, status = "completed" }), false)
-	T.eq(w.state.get("spy", { stage = 2 }), "ready")
+	T.eq(w.state.get("spy", { stage = 2 }), "active", "the spy follows, the giver's dialog doesn't accept it yet")
+	T.eq(w.state.get("spy", { stage = 3 }), "ready")
 	T.eq(w.state.get("box", { stage = 0 }), "active")
 	T.eq(w.state.get("box", { stage = 1 }), "deliver")
 	T.eq(w.state.is_real("task_placeable_waypoint"), false)
@@ -117,13 +126,14 @@ T.test("a task gets ready: tag, line, green marker with its hint, one message", 
 	has(t.descr, "st_atue_target: ")
 	T.eq(t.spots, 0, "an active task keeps the game's marker")
 	task.stage, task.current_target = 1, 7
-	w.run(1000)
+	w.run(1500)
 	T.eq(plain(t.title), "st_atue_tag_complete hunt")
 	has(t.descr, "st_atue_ret_who_where")
 	lacks(t.descr, "st_atue_target")
 	T.eq(t.spot, GREEN_SPOT)
 	T.eq(t.built_hint, "st_atue_hint_return", "the hint is there when the engine creates the marker")
-	T.eq(#w.messages, 1)
+	T.eq(#w.messages, 0)
+	T.eq(table.concat(w.news_sent, "|"), "st_atue_notify_who")
 	T.eq(t.spots, 1)
 	local active, ready = w.mod.get_counts()
 	T.eq(active, 0) T.eq(ready, 1)
@@ -141,12 +151,13 @@ T.test("a save holds nothing of ours, the look comes back without a second messa
 	local task, t = w.task("hunt", {}, { current_target = 20 })
 	w.run()
 	task.stage, task.current_target = 1, 7
-	w.run()
+	w.run(1500)
 	w.cb.save_state({})
 	T.eq(t.title, "hunt") T.eq(t.descr, "text") T.eq(t.prio, 3) T.eq(t.hint, "") T.eq(t.spot, "secondary_task_location") T.eq(t.built_hint, "")
 	w.run()
 	T.eq(t.spot, GREEN_SPOT)
-	T.eq(#w.messages, 1)
+	w.run(1500)
+	T.eq(#w.news_sent, 1)
 end)
 
 T.test("a task that ended keeps none of our texts", function()
@@ -337,6 +348,114 @@ T.test("the game's completed message shows the task's own title", function()
 	T.ok(w.sent:find("st_atue_tag_complete", 1, true))
 	w.news.send_task(nil, "complete", t)
 	T.eq(w.sent, "complete:job")
+end)
+
+T.test("in a conversation the message comes as a talk message", function()
+	local w = world()
+	local task = w.task("hunt", {}, { current_target = 20 })
+	w.run()
+	w.talking, task.stage, task.current_target = true, 1, 7
+	w.run(1500)
+	T.eq(#w.messages, 1) T.eq(#w.news_sent, 0)
+end)
+
+T.test("after a kill neither the text nor the message names the dead target", function()
+	local w = world()
+	local fills = {}
+	w.objects[9] = { id = 9, m_game_vertex_id = 9, clsid = function() return 1 end, community = function() return "bandit" end,
+		character_name = function() return "Killed" end, alive = function() return false end }
+	w.tr = function(s) return s:find("st_atue_ret_who", 1, true) and "to $1" or s == "st_atue_notify_who" and "return to $1" or s end
+	local task, t = w.task("bounty", {}, { current_target = 9 })
+	w.run()
+	task.stage = 1
+	w.run(500)
+	has(t.descr, "to Petrenko")
+	lacks(t.descr, "to Killed")
+	T.eq(#w.news_sent, 0)
+	task.current_target = 7
+	w.run(1500)
+	T.eq(w.news_sent[1], "return to Petrenko")
+end)
+
+T.test("a giver stored as a squad: its commander's name; goodwill only where the game pays it", function()
+	local w = world()
+	w.tr = function(s) return s:find("st_atue_ret_who", 1, true) and "to $1" or s end
+	local _, t = w.task("a", { on_complete = "%=inc_goodwill_by_tasker_comm(a:50)%" }, { stage = 1, current_target = 20, task_giver_id = 20 })
+	local _, t2 = w.task("b", { on_complete = "%=inc_goodwill_by_tasker_id(b:50)%" }, { stage = 1, current_target = 20, task_giver_id = 20 })
+	w.run()
+	has(t.descr, "to Bruno") has(t.descr, "++bandit")
+	has(t2.descr, "to Bruno") lacks(t2.descr, "bandit")
+end)
+
+T.test("Urgent Orders: active until the scientists are with the giver", function()
+	local function at(x) return { x = x, distance_to_sqr = function(a, b) return (a.x - b.x) ^ 2 end } end
+	local w = world({ pos = { [7] = at(0), [8] = at(100) } })
+	w.objects[8].m_game_vertex_id = 7
+	w.objects[20].section_name = function() return "urgent_orders_ecolog_sim_squad_novice" end
+	w.ini.urgent = { stage_complete = 1, target_functor = "urgent_orders_target_functor" }
+	local obj = { stage = 1, task_giver_id = 7 }
+	T.eq(w.state.get("urgent", obj), "ready", "without the squad the game's rule counts")
+	w.companions[20] = false
+	T.eq(w.state.get("urgent", obj), "active")
+	w.objects[8].position = at(20)
+	T.eq(w.state.get("urgent", obj), "ready")
+	w.objects[8].m_game_vertex_id = 8
+	T.eq(w.state.get("urgent", obj), "active", "another level")
+end)
+
+T.test("an error at the first look and a reversed task leave nothing in a save", function()
+	local w = world()
+	local _, t = w.task("job", {}, { stage = 1, current_target = 7 })
+	t.set_priority = function() end
+	local set = t.set_description
+	t.set_description = function() error("boom") end
+	w.run()
+	has(t.title, "st_atue_tag_complete")
+	t.set_description = set
+	w.cb.save_state({})
+	T.eq(t.title, "job")
+	local task, back = w.task("back", {}, { stage = 1, current_target = 8 })
+	w.run()
+	task.last_check_task = "reversed"
+	w.run()
+	T.eq(back.title, "back")
+end)
+
+T.test("the only artefact of its kind on the belt doesn't count", function()
+	local w = world()
+	w.vars.f, w.vars.f_count = "af_moon", 1
+	local _, t = w.task("art", { fetch_func = "%=setup_fetch_task(f:x:1:1)%" })
+	w.items = { item("af_moon") }
+	w.belt = { w.items[1] }
+	w.run()
+	T.eq(t.title, "art [0/1]")
+	w.items[2] = item("af_moon")
+	w.cb.actor_on_item_take()
+	w.run(500)
+	T.eq(t.title, "art [2/1]")
+end)
+
+T.test("goodwill of a giver who is far away is paid once, near and for a squad the game decides", function()
+	local paid, asked = {}, 0
+	local tasks = { far = { task_giver_id = 7 }, near = { task_giver_id = 8 }, squad = { task_giver_id = 20 } }
+	local people = { [7] = { id = 7, clsid = function() return 1 end, community = function() return "trader" end }, [8] = { id = 8, clsid = function() return 1 end },
+		[20] = { id = 20, clsid = function() return 99 end, commander_id = function() return 7 end } }
+	local fx = { inc_goodwill_by_tasker_id = function() asked = asked + 1 end, dec_goodwill_by_tasker_id = function() asked = asked + 1 end,
+		inc_faction_goodwill_to_actor = function(_, _, p) paid[#paid + 1] = p[1] .. p[2] end }
+	local start
+	local env = T.load_script("../../00 Core/gamedata/scripts/pdax_task_state", {
+		xr_effects = fx, clsid = { online_offline_group_s = 99 }, alife_object = function(id) return people[id] end,
+		IsStalker = function(_, c) return c == 1 end, IsTrader = function() return false end, db = { storage = { [8] = { object = {} } } },
+		task_manager = { get_task_manager = function() return { task_info = tasks } end },
+		game_difficulties = { get_eco_factor = function() return 0.5 end }, RegisterScriptCallback = function(_, f) start = f end })
+	env.on_game_start()
+	start() start()
+	fx.inc_goodwill_by_tasker_id(nil, nil, { "far", "25" })
+	fx.dec_goodwill_by_tasker_id(nil, nil, { "far", "25" })
+	T.eq(table.concat(paid, ","), "stalker12,stalker-12") T.eq(asked, 0)
+	fx.inc_goodwill_by_tasker_id(nil, nil, { "near", "25" })
+	fx.inc_goodwill_by_tasker_id(nil, nil, { "squad", "25" })
+	T.eq(asked, 2) T.eq(#paid, 2)
 end)
 
 return T.run()

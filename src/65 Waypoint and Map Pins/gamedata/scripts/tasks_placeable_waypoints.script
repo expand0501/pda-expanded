@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "3.4.0"
+script_version          = "3.4.1"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -291,7 +291,21 @@ function get_tooltip_for_pin(id)
     return pin and pin.text or ""
 end
 
+-- The engine takes a task that is gone in Lua for a completed one and says so. Only true when the player got there.
+local reached = false
+local message_hook = false
+local function hook_messages()
+    if message_hook then return end
+    message_hook = true
+    local send_task = news_manager.send_task
+    news_manager.send_task = function(actor, kind, t, ...)
+        if kind == "complete" and not reached and t and t:get_id() == task_id then return end
+        return send_task(actor, kind, t, ...)
+    end
+end
+
 function cancel_task()
+    reached = false
     local id = placed_waypoint and placed_waypoint.id
     tm.task_info[task_id] = nil
     if id then
@@ -904,6 +918,7 @@ local function on_entity_unregister(se_obj)
         pins[id] = nil
     end
     if is_current_waypoint(id) then
+        reached = false
         tm.task_info[task_id] = nil
         placed_waypoint = nil
         waypoint_active = false
@@ -918,6 +933,7 @@ function check_waypoint_proximity(id)
     local dist = szpos:distance_to(db.actor:position()) or 0
     if dist <= wp_clear_dist then
         end_waypoint_task()
+        reached = true
     end
 end
 
@@ -1656,6 +1672,7 @@ end
 
 function on_game_start()
     if load_failed then return end
+    hook_messages()
     RegisterScriptCallback("on_option_change", on_option_change)
     RegisterScriptCallback("on_localization_change", rebuild_actions)
     register_all_callbacks()

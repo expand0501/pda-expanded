@@ -8,7 +8,7 @@ local rf_app
 local function back_to_launcher()
 	local menu = ActorMenu.get_pda_menu()
 	if menu and menu:IsShown() then
-		menu:SetActiveSubdialog(launcher_tab)
+		pdax_pda.open_tab(launcher_tab)
 	end
 end
 

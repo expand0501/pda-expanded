@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.4.0 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.4.1 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -484,6 +484,7 @@ function pda_map_tasks_wnd:Refresh()
 	-- Rows are Lua objects added without auto delete: Clear() only detaches them,
 	-- dropping self.rows lets Lua free them. With auto delete the scroll view would
 	-- delete them too, and the second delete from Lua GC crashes the game.
+	local scroll = self.list:GetCurrentScrollPos()
 	self.list:Clear()
 	self.rows = {}
 	self.row_tasks = {}
@@ -635,6 +636,13 @@ function pda_map_tasks_wnd:Refresh()
 	self.info:SetInfo(string.format(tr("st_pmap_header"), #tasks))
 	self.empty:SetText(tr(ready_mode and "st_pmap_empty_ready" or "st_pmap_empty"))
 	self.empty:Show(shown == 0)
+
+	-- Clear() went to the top: back to the same place, unless another category is shown now
+	local shown_filter = self.filter_mode .. ">" .. self.filter_key
+	if shown_filter == self.shown_filter then
+		self.list:SetScrollPos(math.min(scroll, self.list:GetMaxScrollPos()))
+	end
+	self.shown_filter = shown_filter
 	log("Refresh: done, %s row(s) shown", shown)
 end
 
@@ -1038,7 +1046,7 @@ function pda_map_tasks_row:Fill(task)
 	self.icon_texture = get_task_picture(obj, t)
 	self.task_icon:InitTexture(self.icon_texture)
 
-	local meta = get_target_info(obj.current_target)
+	local meta = pdax_task_state.is_secret(task.id) and "" or get_target_info(obj.current_target)
 	local elapsed = format_elapsed(obj.inited_time)
 	if elapsed ~= "" then
 		meta = (meta ~= "" and (meta .. "\\n") or "") .. tr("st_pmap_taken") .. " " .. elapsed
@@ -1145,7 +1153,25 @@ end
 -- the old ones are gone (a Lua owned child detaches itself when Lua destroys it), new ones are attached.
 local map_active = nil
 local map_toggle = nil
+local map_owner = nil		-- the native map window they are attached to
 local map_bar_mark = string.format("pda_tasks|pmap|%d", math.random(1, 1000000000))
+
+-- The PDA outlives a save loaded from the game, the Lua session does not. xray-monolith keeps
+-- Lua windows attached to an engine window after their Lua session is gone, and the next Update
+-- of the old toggle button calls into it: "attempt to call a nil value" (Quark detaches them).
+-- So they are detached while this session is still alive, when the actor is destroyed.
+-- A 2D PDA can still be open then, on any tab: the owner is remembered instead of asking for the active dialog.
+local function detach_map_bar()
+	if not map_owner then
+		return
+	end
+	local task_wnd = map_owner
+	map_owner = nil
+	task_wnd:DetachChild(map_active)
+	task_wnd:DetachChild(map_toggle)
+	task_wnd:SetWindowName("pda_tasks")
+	log("detach_map_bar: detached")
+end
 
 local function attach_map_bar()
 	-- While pda.set_active_subdialog runs for eptTasks the active dialog is already the native window
@@ -1162,32 +1188,13 @@ local function attach_map_bar()
 	end
 	if task_wnd:WindowName() ~= map_bar_mark then
 		log("attach_map_bar: attaching to %s", task_wnd:WindowName())
+		detach_map_bar()		-- Fatal Error can have the PDA built again; the engine keeps the old window
 		task_wnd:AttachChild(map_active)
 		task_wnd:AttachChild(map_toggle)
 		task_wnd:SetWindowName(map_bar_mark)
+		map_owner = task_wnd
 	end
 	map_active:Sync()
-end
-
--- The PDA outlives a save loaded from the game, the Lua session does not. xray-monolith keeps
--- Lua windows attached to an engine window after their Lua session is gone, and the next Update
--- of the old toggle button calls into it: "attempt to call a nil value" (Quark detaches them).
--- So they are detached while this session is still alive, when the actor is destroyed.
--- The PDA is closed by then, and a closed PDA has the native map window as its active dialog.
-local function detach_map_bar()
-	if not map_active then
-		return
-	end
-	local pda_menu = ActorMenu.get_pda_menu()
-	local task_wnd = pda_menu and pda_menu:GetActiveDialog()
-	if not (task_wnd and task_wnd:WindowName() == map_bar_mark) then
-		log("detach_map_bar: toggle button is not attached to the active dialog, nothing to detach")
-		return
-	end
-	task_wnd:DetachChild(map_active)
-	task_wnd:DetachChild(map_toggle)
-	task_wnd:SetWindowName("pda_tasks")
-	log("detach_map_bar: detached")
 end
 
 local function on_actor_destroy()
@@ -1200,7 +1207,7 @@ end
 -- The language was changed while playing: the engine has rebuilt its PDA, our windows still hold the old texts. They are
 -- created again at the next opening.
 local function on_localization_change()
-	on_actor_destroy()
+	map_owner = nil		-- the engine has deleted it
 	map_active, map_toggle = nil, nil
 	SINGLETON = nil
 end
@@ -1368,6 +1375,7 @@ function on_game_start()
 	RegisterScriptCallback("actor_on_first_update", install_tab_hook)
 	RegisterScriptCallback("actor_on_net_destroy", on_actor_destroy)
 	RegisterScriptCallback("on_localization_change", on_localization_change)
+	RegisterScriptCallback("on_screen_resolution_changed", function() map_owner = nil end)		-- deleted by the engine
 	RegisterScriptCallback("map_spot_menu_add_property", on_spot_menu_add)
 	RegisterScriptCallback("map_spot_menu_property_clicked", on_spot_menu_clicked)
 end

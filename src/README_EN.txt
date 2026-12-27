@@ -1,4 +1,4 @@
-PDA Expanded 3.4.0 by Expand
+PDA Expanded 3.4.1 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -35,7 +35,8 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 - With Milspec PDA or Fatal Error, faction messages depend on which factions your PDA can show on the map. The Messages tab of the
   PDA has a list to mute factions and, with Milspec PDA, the progress of hacking each faction's network.
 - The PDA notification "Item received" shows the icon of that item.
-- Patches for Fatal Error 1.7.9.6, and a glow fix that needs the mod Living Devices v1.6.
+- Patches for Fatal Error 1.7.9.6 and 1.8, and a glow fix that needs the mod Living Devices v1.6. An option for Fatal Error 1.8 stops the
+  crash on engines that lack its new PDA functions, such as Quark 1.5.5; it replaces the mod Fatal Error 1.8 Engine Fix.
 - With the 3D PDA raised to your face the R key lowers it so you can walk (key in MCM); the aim key raises it again.
 - The RF receiver app is in the app launcher of Fatal Error (Mod App Creator). Without a launcher the PDA has no RF
   receiver and the Radio tab stays as it is; the handheld receiver always works.
@@ -47,7 +48,7 @@ Disable the mods it replaces: HD PDA Icons Overhaul, PDA My Tasks and its patche
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 330- Personal Adjustable Waypoint (only if you pick Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
 PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
-PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements.
+PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements, Fatal Error 1.8 Engine Fix.
 Say Yes on the Fatal Error page only if you use Fatal Error: without it the game will not work.
 
 SETTINGS (MCM)

@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.4.1 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- Shows what a taken task needs next: "ready to hand in" or "package in hand" in its title, who to return to, the target, collected
 -- items and the reward, and a green marker at the giver of a finished task. Better Tasklist (10) draws the texts in its own rows
 -- (row_info); without it they go into the game's task list. The state of a task comes from pdax_task_state (00).
@@ -9,6 +9,8 @@ local TAG = "[Active Task Info]"
 local INTERVAL = 250			-- ms between two passes
 local RECOUNT = 10000			-- ms: the inventory is counted again after this time even if nothing was seen to change (used up items)
 local REWRITE = 3000			-- ms: Immersive Tasks writes the description of its tasks itself, without our lines
+local REFRESH = 10000			-- ms: in the game's own list the target's place and squad are written again after this time
+local SETTLE = 1100				-- ms: the game computes the target of a new stage up to 1 s after the stage itself
 local RETRY = 5000				-- ms until a task that failed is tried again
 
 -- MCM pdax/atue/<key>; atue_mcm reads the defaults here
@@ -130,11 +132,21 @@ local function want(section)
 end
 
 -- The game counts the uses of an item that has several (utils_item.get_amount)
+local single = {}		-- by section: id of the only one seen so far, false when there are more
 local function count_item(_, item)
 	local section = item:section()
 	local n = counts[section]
 	if n then
 		counts[section] = n + (multi[section] and item:get_remaining_uses() or 1)
+		single[section] = single[section] == nil and item:id()
+	end
+end
+
+-- GAMMA doesn't take the only artefact of its kind off the belt (tasks_fetch, actor_has_fetch_item)
+local function drop_worn(_, item)
+	local section = item:section()
+	if counts[section] == 1 and single[section] == item:id() then
+		counts[section] = 0
 	end
 end
 
@@ -146,8 +158,9 @@ local function count_inventory(now)
 	end
 	if next(counts) == nil or not (dirty or now >= recount_at) then return end
 	dirty, recount_at = false, now + RECOUNT
-	for section in pairs(counts) do counts[section] = 0 end
+	for section in pairs(counts) do counts[section], single[section] = 0, nil end
 	db.actor:iterate_inventory(count_item, nil)
+	db.actor:iterate_belt(drop_worn, nil)
 end
 
 local function on_inventory_changed()
@@ -205,13 +218,14 @@ local function level_factor(task)
 end
 
 -- Goodwill effects: sign, and where the amount and the faction stand in the parameters: "amt_first" = amount, factions...;
--- "comm_amt" = faction, amount; "giver" / "target" = the amount is the second one, the faction is the giver's / the target's
+-- "comm_amt" = faction, amount; "giver" / "target" = the amount is the second one, the faction is the giver's / the target's;
+-- "person" = as "giver", but the game pays nothing when the giver is stored as a squad
 local GOODWILL = {
 	complete_task_inc_goodwill    = {  1, "amt_first" },
 	complete_task_dec_goodwill    = { -1, "amt_first" },
 	inc_faction_goodwill_to_actor = {  1, "comm_amt"  },
-	inc_goodwill_by_tasker_id     = {  1, "giver"     },
-	dec_goodwill_by_tasker_id     = { -1, "giver"     },
+	inc_goodwill_by_tasker_id     = {  1, "person"    },
+	dec_goodwill_by_tasker_id     = { -1, "person"    },
 	inc_goodwill_by_tasker_comm   = {  1, "giver"     },
 	dec_goodwill_by_tasker_comm   = { -1, "giver"     },
 	inc_goodwill_by_target_comm   = {  1, "target"    },
@@ -354,10 +368,12 @@ local PLUS, MINUS = { "+", "++", "+++" }, { "-", "--", "---" }
 
 local function goodwill_text(task, e)
 	local comm = e.comm
-	if e.src == "giver" then
-		local se = server_object(task.task_giver_id)
-		local ok, c = pcall(function() return se:community() end)
-		if ok and c and c ~= "" then comm = (c == "trader") and "stalker" or c end
+	if e.src == "giver" or e.src == "person" then
+		local se = pdax_task_state.get_person(task.task_giver_id)
+		if se and (e.src == "giver" or se.id == tonumber(task.task_giver_id)) then
+			comm = se:community()
+			if comm == "trader" then comm = "stalker" end
+		end
 	elseif e.src == "target" then
 		local var = load_var(db.actor, task.id, nil)
 		comm = type(var) == "table" and var.target_comm or nil
@@ -498,12 +514,17 @@ local function title_of(task, state, colour, section, need)
 	return title
 end
 
--- Whom the player has to see: the marked person, for a finished task else its giver
+-- Whom the player has to see: the marked person, for a finished task else its giver. After a kill the dead man stays marked
+-- for up to a second.
 local function contact(task, state)
-	local name = person_name(task.current_target)
-	if name then return name, server_object(task.current_target) end
+	local target = server_object(task.current_target)
+	local name = target and not (target.alive and not target:alive()) and person_name(task.current_target)
+	if name then return name, target end
 	if state == "ready" then
-		return person_name(task.task_giver_id), server_object(task.task_giver_id)
+		local id = task.task_giver_id
+		if pdax_task_giver then id = pdax_task_giver.get_giver_id(task.id, id) end
+		local giver = pdax_task_state.get_person(id)
+		if giver then return person_name(giver.id), giver end
 	end
 end
 
@@ -598,7 +619,13 @@ end
 local function send_message(task)
 	local name = contact(task, "ready")
 	local icon = task.get_icon_name and task:get_icon_name() or task.icon or "ui_inGame2_D_Sisshik"
-	db.actor:give_talk_message2(tr(task.current_title or ""), name and fill("st_atue_notify_who", name) or tr("st_atue_notify_none"), icon, "iconed_answer_item")
+	local title, text = tr(task.current_title or ""), name and fill("st_atue_notify_who", name) or tr("st_atue_notify_none")
+	-- a talk message is only seen in an open conversation
+	if db.actor:is_talking() then
+		db.actor:give_talk_message2(title, text, icon, "iconed_answer_item")
+	else
+		db.actor:give_game_news(title, text, icon, 0, 5000)
+	end
 end
 
 local function strip(task)
@@ -609,6 +636,14 @@ local function strip(task)
 		t:set_priority(task.prior or 0)
 	end
 	if has_our_marker(t) then restore_marker(task, t) end
+end
+
+-- After SETTLE, when the target is the one of the new stage
+local function announce(task, rec)
+	if rec.notify_at and time_global() >= rec.notify_at then
+		rec.notify_at = nil
+		if rec.now == "ready" then send_message(task) end
+	end
 end
 
 -- First look at a task in this pass: its state and what it collects
@@ -628,6 +663,11 @@ local function decorate(task, rec)
 	local state = rec.now
 	if not state then
 		if rec.state then rec.state, sort_dirty = nil, true end
+		-- "reversed": the game is done with it, the engine still has it in the list
+		if dressed[task.id] and task.t and db.actor:get_task(task.id, true) then
+			dressed[task.id] = nil
+			strip(task)
+		end
 		return
 	end
 	local have = rec.section and counts[rec.section]
@@ -638,8 +678,11 @@ local function decorate(task, rec)
 		return
 	end
 
-	local t = task.t
-	t:set_title(title_of(task, state, not own_list, rec.section, rec.need))
+	-- Ours from here on: when something below fails, the next save still puts the task's own texts back
+	local t, before, built = task.t, rec.state, rec.gen
+	rec.gen, rec.title = nil, task.current_title
+	dressed[task.id] = rec
+	t:set_title(title_of(task, state, false, rec.section, rec.need))
 	if not own_list then
 		for _, group in ipairs({ texts_of(task, state, false, rec.section, rec.need) }) do
 			if #group > 0 then descr = descr .. "\\n \\n" .. table.concat(group, "\\n") end
@@ -649,21 +692,21 @@ local function decorate(task, rec)
 	end
 	local target = wants_marker(task, state)
 	if target then
-		set_marker(t, target)
+		if not has_our_marker(t) or built ~= gen or rec.target ~= task.current_target then set_marker(t, target) end
 	elseif has_our_marker(t) then
 		restore_marker(task, t)
+	elseif before == "ready" and state ~= "ready" then
+		t:set_map_hint("")		-- the game has moved its marker already
 	end
 
 	-- Remembered after the work: a task that failed halfway is tried again
-	local before = rec.state
 	if before ~= state then sort_dirty = true end
-	rec.state, rec.gen, rec.title, rec.have, rec.shown = state, gen, task.current_title, have, rec.section
+	rec.state, rec.gen, rec.have, rec.shown = state, gen, have, rec.section
 	rec.descr = not own_list and base_descr(task)
-	rec.rewrite_at = descr and rec.secret_now and now + REWRITE or nil
-	dressed[task.id] = rec
+	rec.rewrite_at = descr and now + (rec.secret_now and REWRITE or REFRESH) or nil
 	rec.target, rec.giver, rec.secret = task.current_target, task.task_giver_id, rec.secret_now
 	-- Not for a task that was ready when the game was loaded
-	if state == "ready" and before and before ~= "ready" and C.notify_return then send_message(task) end
+	if state == "ready" and before and before ~= "ready" and C.notify_return then rec.notify_at = now + SETTLE end
 end
 
 -- The game's list shows the highest priority first: ready, deliveries, the rest; the newest first in each
@@ -721,6 +764,7 @@ local function on_update()
 	each_task(look, now)
 	count_inventory(now)
 	each_task(decorate, now)
+	each_task(announce, now)
 	ready_count, active_count = 0, 0
 	for _, task in pairs(tasks()) do
 		local state = task._atue and task._atue.now
@@ -774,7 +818,7 @@ local function on_save()
 	for id, task in pairs(tasks()) do
 		local rec = task._atue
 		local ok, err = pcall(function()
-			if task.t and ((rec and rec.state) or has_our_marker(task.t)) then strip(task) end
+			if task.t and (dressed[id] or (rec and rec.state) or has_our_marker(task.t)) then strip(task) end
 		end)
 		if not ok then log_once(id, err) end
 	end

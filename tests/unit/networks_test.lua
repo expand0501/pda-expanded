@@ -12,6 +12,7 @@ local function setup(opt)
 		self.channel_status = { general = true, stalker = true, dolg = true, bandit = true, army = false, monolith = false, army_npc = true }
 	end
 	made.PushToChannel = function(_, name, message, fifo) return name .. tostring(message.Mg) .. tostring(fifo) end
+	for name, f in pairs(opt.class or {}) do made[name] = f end
 	env.class_table = made
 	local mil = opt.mil or false
 	if mil then
@@ -23,7 +24,7 @@ local function setup(opt)
 		mil.gain_modes = { take = 1, read = 2, scrap = 4 }
 	end
 	env.net = T.load_script("../../00 Core/gamedata/scripts/pdax_networks", {
-		hpio_mcm = { get = function(key) if key == "messages_follow_pda" then return opt.on end return opt.warn end },
+		hpio_mcm = { get = function(key) if key == "messages_follow_pda" then env.asked = true return opt.on end return opt.warn end },
 		pdax_pda = { faction_rule = function() return opt.sees and function(c) return opt.sees[c] end or nil end },
 		get_actor_true_community = function() return opt.own or "stalker" end,
 		time_global = function() env.clock = env.clock + 2000 return env.clock end,
@@ -204,6 +205,32 @@ T.test("the hint names Milspec PDA's own way of collecting data", function()
 		local net = setup({ sees = {}, decrypt = case[2], mil = { progress_gain_mode = case[1] } }).net
 		T.eq(net.hint_id(), "st_pdax_net_hint_" .. case[3])
 	end
+end)
+
+T.test("Lost to the Zone's soldiers and sinners follow Military and Sin", function()
+	local env = setup({ on = false })
+	env.net.set_muted("army", true)
+	T.eq(env.manager.channel_status.army_npc, false)
+	env = setup({ on = true, sees = {} })
+	T.eq(env.manager.channel_status.army_npc, false)
+	T.eq(env.net.shows_place("army_npc"), false)
+end)
+
+T.test("without a rule MCM isn't asked for an option it doesn't list", function()
+	local env = setup({ on = true })
+	env.net.access("bandit")
+	T.eq(env.asked, nil)
+end)
+
+T.test("muting a faction also empties its queue, companions stay", function()
+	local env = setup({ on = false, class = { TickNews = function(self) self.sent = #self.queue.dolg end,
+		CheckFactionChange = function(self) table.insert(self.queue.dolg, 1, { Mg = "welcome", Se = "x" }) end } })
+	local news = { queue = { dolg = { { Mg = "a", Se = "Ivan" }, { Mg = "b", Se = "Oleg, st_dyn_news_sender_companion" } }, stalker = { { Mg = "c" } } } }
+	env.net.set_muted("dolg", true)
+	env.class_table.TickNews(news)
+	T.eq(news.sent, 1) T.eq(#news.queue.stalker, 1)
+	env.class_table.CheckFactionChange(news)
+	T.eq(#news.queue.dolg, 1)
 end)
 
 return T.run()

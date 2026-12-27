@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: taken tasks, turning them in and cancelling them from the PDA
+-- PDA Expanded 3.4.1 by Expand: taken tasks, turning them in and cancelling them from the PDA
 -- Shared by the task list of the map tab (ui_pda_map_tasks) and the Contacts tab (ui_pdax_contacts). Both only read the
 -- rules and call turn_in() / cancel(); rewards and their compensation are handled here.
 
@@ -214,7 +214,7 @@ function collect_tasks()
 	for id, tsk in pairs(tm.task_info) do
 		local t = db.actor:get_task(id, true)
 		log_debug("collect_tasks: %s | status=%s | in progress=%s", id, tsk.status, t ~= nil)
-		if t then
+		if t and pdax_task_state.is_real(id) then
 			list[#list + 1] = {
 				id = id,
 				obj = tsk,
@@ -258,6 +258,9 @@ function can_cancel(task)
 	local id = task.id
 	local obj = task.obj
 
+	if not pdax_task_state.is_real(id) then
+		return false, "waypoint"
+	end
 	if task.storyline then
 		return false, "storyline"
 	end
@@ -409,19 +412,13 @@ function get_level_id(se_obj)
 end
 
 function get_giver_info(giver_id)
-	local se_obj = giver_id and alife_object(giver_id)
-	-- A squad as giver stands for its commander
-	if se_obj and se_obj:clsid() == clsid.online_offline_group_s then
-		giver_id = se_obj:commander_id()
-		se_obj = giver_id and alife_object(giver_id)
-	end
-	-- Traders (Sidorovich, etc.) are not stalkers, but have the same character info
-	if not (se_obj and (IsStalker(nil, se_obj:clsid()) or IsTrader(nil, se_obj:clsid()))) then
-		log_debug("get_giver_info: giver %s has no stalker/trader server object (se_obj=%s)", giver_id, se_obj and se_obj:name())
+	local se_obj = pdax_task_state.get_person(giver_id)
+	if not se_obj then
+		log_debug("get_giver_info: giver %s is not a stalker or trader", giver_id)
 		return nil
 	end
 
-	local npc = level.object_by_id(giver_id)
+	local npc = level.object_by_id(se_obj.id)
 	local name = npc and npc:character_name() or se_obj:character_name()
 	local comm = npc and npc:character_community() or se_obj:community()
 	local icon = npc and npc:character_icon() or se_obj:character_icon()

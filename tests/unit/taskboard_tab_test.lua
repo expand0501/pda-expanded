@@ -32,7 +32,7 @@ local function read(tab, file, wanted)
 		removeElement = function(_, el) for i, k in ipairs(tab.kids) do if k == el then table.remove(tab.kids, i) end end end,
 		insertFromXMLString = function(_, s, _, at) added = { xml = s, at = at } end,
 	})
-	return added, logs, env.moved_from_launcher
+	return added, logs
 end
 
 local GAME = { "eptTasks", "eptRanking", "eptRelations", "eptContacts", "eptEncyclopedia", "eptRadio", "eptLogs" }
@@ -73,11 +73,9 @@ T.test("MCM taskboard_tab: the launcher's hidden button becomes a visible one th
 		local tab = bar({ "eptTasks", "eptLauncher", "eptRanking", "eptRelations", "eptContacts", "eptEncyclopedia", "eptRadio", "eptLogs" }, 68, 79)
 		tab.width = "550"
 		tab.kids[#tab.kids + 1] = { id = "eptTaskboard", x = "1000", y = "0", width = "0", height = "0" }
-		local added, _, moved = read(tab, file)
+		local added = read(tab, file)
 		T.eq(added, nil)
-		T.eq(moved, false)
-		added, _, moved = read(tab, file, true)
-		T.eq(moved, true)
+		added = read(tab, file, true)
 		T.eq(#tab.kids, 16)
 		T.ok(added.xml:find('x="62" y="0" width="73" height="27" id="eptTaskboard"', 1, true))
 		T.eq(tab.kids[4].x, 124)

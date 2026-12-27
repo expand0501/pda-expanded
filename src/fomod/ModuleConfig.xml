@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.4.0 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.4.1 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -456,7 +456,7 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
-        <group name="Fatal Error 1.7.9.6 by Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Fatal Error 1.7.9.6 or 1.8 by Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="No">
             <description>No Fatal Error patches.</description>
             <image path="fomod\images\skip_en.jpg" />
@@ -466,7 +466,7 @@ The screen of the 3D PDA looks like a real one: glow, vignette and glass that re
           <plugin name="Yes, install the patches">
             <description>Disable: Fatal Error Patches and Improvements.
 
-Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.</description>
+Only with Fatal Error 1.7.9.6 or 1.8: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.</description>
             <image path="fomod\images\tiers_limit_en.jpg" />
             <conditionFlags><flag name="en_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -557,6 +557,13 @@ Only with Fatal Error 1.7.9.6: without it the game will not work. Adds PDA limit
             <description>Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Fatal Error 1.8: engine fix">
+            <description>Disable: Fatal Error 1.8 Engine Fix.
+
+Fatal Error 1.8 uses three new engine functions for the PDA (two for the screen brightness, one for the tab bar). Engines without them, such as Quark 1.5.5, crash as soon as a PDA loads. This fix adds harmless stand-ins for the missing ones, so the game runs. The only limit: on such an engine the brightness slider in the PDA BIOS changes battery use, not the picture. If your engine has the functions, or you use Fatal Error 1.7.9.6, it does nothing. It does not replace the engine version Fatal Error asks for: a build of December 2026 or later.</description>
+            <conditionFlags><flag name="en_feengine">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Fix Advantech zoom (only if you have zoom bug)">
@@ -1074,7 +1081,7 @@ There is nothing to choose here: press Install.</description>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
-        <group name="Fatal Error 1.7.9.6 от Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
+        <group name="Fatal Error 1.7.9.6 или 1.8 от Ncenka" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Нет">
             <description>Без патчей для Fatal Error.</description>
             <image path="fomod\images\skip_ru.jpg" />
@@ -1084,7 +1091,7 @@ There is nothing to choose here: press Install.</description>
           <plugin name="Да, установить патчи">
             <description>Отключите: Fatal Error Patches and Improvements.
 
-Только вместе с Fatal Error 1.7.9.6: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.</description>
+Только вместе с Fatal Error 1.7.9.6 или 1.8: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.</description>
             <image path="fomod\images\tiers_limit_ru.jpg" />
             <conditionFlags><flag name="ru_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -1175,6 +1182,13 @@ There is nothing to choose here: press Install.</description>
             <description>Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
+            <typeDescriptor><type name="Recommended" /></typeDescriptor>
+          </plugin>
+          <plugin name="Fatal Error 1.8: исправление для движка">
+            <description>Отключите: Fatal Error 1.8 Engine Fix.
+
+Fatal Error 1.8 использует три новые функции движка для КПК (две для яркости экрана, одну для панели вкладок). Движки без них, например Quark 1.5.5, вылетают, как только загружается КПК. Исправление добавляет безопасные замены недостающих функций, и игра работает. Единственное ограничение: на таком движке ползунок яркости в BIOS КПК меняет расход батареи, но не картинку. Если в вашем движке эти функции есть или у вас Fatal Error 1.7.9.6, исправление ничего не делает. Требование Fatal Error к версии движка остаётся: сборка от декабря 2026 года или новее.</description>
+            <conditionFlags><flag name="ru_feengine">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="Приближение Advantech (только если есть баг)">
@@ -1474,6 +1488,16 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="en" />
+          <flagDependency flag="en_fe" value="on" />
+          <flagDependency flag="en_feengine" value="on" />
+        </dependencies>
+        <files>
+          <folder source="103 FE 1.8 Engine Fix\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2221,6 +2245,16 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="lang" value="ru" />
+          <flagDependency flag="ru_fe" value="on" />
+          <flagDependency flag="ru_feengine" value="on" />
+        </dependencies>
+        <files>
+          <folder source="103 FE 1.8 Engine Fix\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

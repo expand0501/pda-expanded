@@ -94,9 +94,8 @@ function create_overrides()
 
 	local original_give_talk_message2 = db.actor.give_talk_message2
 	db.actor.give_talk_message2 = function(...)
-		local menu = ActorMenu and ActorMenu.get_pda_menu and ActorMenu.get_pda_menu()
-		local is_pda_shown = menu and menu.IsShown and menu:IsShown()
-		if is_pda_shown and pda_taskboard.get_tasks_details_capture_next() then
+		-- only true while a captured event runs, also when the PDA was closed during the refresh
+		if pda_taskboard.get_tasks_details_capture_next() then
 			local _, task_title, task_details, task_icon = ...
 			pda_taskboard.add_tasks_details({
 				task_title = task_title,

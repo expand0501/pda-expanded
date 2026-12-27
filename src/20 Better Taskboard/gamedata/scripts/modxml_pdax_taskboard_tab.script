@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: Better Taskboard, a tab button in the PDA where the game has none
+-- PDA Expanded 3.4.1 by Expand: Better Taskboard, a tab button in the PDA where the game has none
 -- GAMMA has the button, Fatal Error a hidden one for its launcher, plain Anomaly none. It is added after the map tab and the
 -- buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
 -- MCM pda_taskboard/taskboard_tab (on, only with the launcher): the hidden button is replaced by a visible one.
@@ -11,9 +11,6 @@ for _, name in ipairs({ "pda", "pda_zero", "pda_one", "pda_two" }) do
 	FILES["ui\\" .. name .. ".xml"], FILES["ui\\" .. name .. "_16.xml"] = true, true
 end
 local MORE_ROOM = 14 -- free space between the last button and the battery
-
--- true: our visible button took the place of the launcher's icon (mac_mcm asks)
-moved_from_launcher = false
 
 local BUTTON = '<button x="%s" y="%s" width="%s" height="%s" id="' .. TAB_ID .. '" frame_mode="0">'
 	.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_taskboard</text>'
@@ -48,7 +45,6 @@ local function tab_wanted()
 end
 
 local function add_button(xml_obj)
-	moved_from_launcher = false
 	local tab = xml_obj:query("tab")[1]
 	if not tab then return end
 	local buttons = xml_obj:query("tab > button")
@@ -74,10 +70,7 @@ local function add_button(xml_obj)
 	for i, b in ipairs(row) do
 		xml_obj:setElementAttr(b.el, { x = first.x + new_step * (i == 1 and 0 or i), width = new_step + overlap })
 	end
-	if hidden then
-		xml_obj:removeElement(hidden)
-		moved_from_launcher = true
-	end
+	if hidden then xml_obj:removeElement(hidden) end
 	-- a button outside its parent gets no clicks
 	local width, used = tonumber((xml_obj:getElementAttr(tab) or {}).width), first.x + new_step * (#row + 1) + overlap
 	if width and width < used then xml_obj:setElementAttr(tab, { width = used }) end

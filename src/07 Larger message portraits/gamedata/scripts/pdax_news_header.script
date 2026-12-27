@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 3.4.1 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, name, faction. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
@@ -22,8 +22,8 @@ local FACTIONS = { "stalker", "bandit", "csky", "dolg", "freedom", "killer", "ar
 local NO_PATCH = { zombied = true, trader = true }
 
 local places = {}	-- sender's name -> { text = location or nil, community, time = time_global() }; one per NPC heard of since the last load
-local distant = {}	-- sender's name .. community of the caption -> { id = server object found in the squads, twin }: the squads are searched once per name
-local missing = {}	-- the same keys: names that no squad member has, or members of different factions
+local distant = {}	-- sender's name .. community of the caption -> { id = the person found first or nil, twin, mixed }: the squads are searched once per name
+local senders = {}	-- name -> id of the person whose faction text was asked for, false when two people of that name were
 local trader_faction = {}	-- trader's name -> faction of their squad
 local point_of	-- dynamic_news_helper.GetPointDescription before we wrap it
 local xml
@@ -63,7 +63,21 @@ local function remember(obj, place, name)
 	trader_faction[name] = community == "trader" and squad_faction(obj) or nil
 end
 
+local function id_of(obj)	-- game or server object
+	return type(obj.id) == "function" and obj:id() or obj.id
+end
+
+-- Only the id: base GAMMA (425) asks for the faction text of every stalker nearby, not only of senders
+local function note_sender(obj)
+	if not (obj and IsStalker(obj)) then return end
+	local name, id = obj:character_name(), id_of(obj)
+	senders[name] = (senders[name] == nil or senders[name] == id) and id
+end
+
+local installed = false
 local function install()
+	if installed then return end		-- -keep_lua
+	installed = true
 	local helper = dynamic_news_helper
 	local point, community = helper and helper.GetPointDescription, helper and helper.GetCommunityDescription
 	if not (point and community) then
@@ -80,7 +94,7 @@ local function install()
 	-- index 6 = the faction text of a caption, asked for with the sender
 	helper.GetCommunityDescription = function(obj, index, ...)
 		if index == 6 then
-			local ok, err = pcall(function() remember(obj, point(obj)) end)
+			local ok, err = pcall(note_sender, obj)
 			if not ok then log_once("sender location failed: %s", tostring(err)) end
 		end
 		return community(obj, index, ...)
@@ -107,6 +121,7 @@ local function check(hit, obj)
 	local community = get_object_community(obj)
 	if hit.community and community ~= hit.community then return end
 	if hit.obj then
+		if id_of(obj) == id_of(hit.obj) then return end		-- the same person, met again in their squad
 		hit.twin = true
 		hit.mixed = hit.mixed or community ~= hit.found
 		return
@@ -128,22 +143,23 @@ end
 -- What is known of the living person with this name (an entry of `places`), nil when there is none. A location from the
 -- news stays; one from here is read again for every message, the sender may have moved.
 local function find_person(name, community)
-	local place = remembered(name)
-	if place and not place.searched and (not community or place.community == community) then return place end
+	-- A caption with a faction comes from the news, which asked for this very person. A name alone can be anybody's.
+	local place = community and remembered(name)
+	if place and not place.searched and place.community == community then return place end
 	local hit = { name = name, community = community }
-	search_online(hit)
-	local key = name .. "," .. (community or "")
-	local known = distant[key]
-	if not hit.obj and known then
-		check(hit, alife_object(known.id))
-		hit.twin = known.twin
+	if community and senders[name] then
+		check(hit, level.object_by_id(senders[name]) or alife_object(senders[name]))
 	end
-	if not hit.obj and not missing[key] and not hpio_mcm.get("senders_nearby_only") then
-		search_squads(hit)
-		if not hit.obj or hit.mixed then
-			missing[key] = true
-		else
-			distant[key] = { id = hit.obj.id, twin = hit.twin }
+	if not hit.obj then
+		search_online(hit)
+		local key = name .. "," .. (community or "")
+		local known = distant[key]
+		if known then
+			if not hit.obj and known.id then check(hit, alife_object(known.id)) end
+			hit.twin, hit.mixed = hit.twin or known.twin, hit.mixed or known.mixed
+		elseif not hpio_mcm.get("senders_nearby_only") then
+			search_squads(hit)
+			distant[key] = { id = hit.obj and id_of(hit.obj), twin = hit.twin, mixed = hit.mixed }
 		end
 	end
 	if not hit.obj or hit.mixed then return nil end
@@ -207,6 +223,7 @@ end
 function sender_place(caption)
 	local name, _, community = split(caption)
 	name = name or companion(caption)
+	if name then find_person(name, community) end		-- asked before our own header is built
 	return name and shown_place(caption, name, community)
 end
 
@@ -299,6 +316,6 @@ end
 function on_game_start()
 	install()
 	RegisterScriptCallback("on_game_load", function()	-- with -keep_lua the module outlives a load
-		places, trader_faction, distant, missing = {}, {}, {}, {}
+		places, trader_faction, distant, senders = {}, {}, {}, {}
 	end)
 end

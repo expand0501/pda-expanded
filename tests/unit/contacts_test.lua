@@ -20,7 +20,7 @@ local function setup()
 		w.people[id] = p
 		return p
 	end
-	w.env = T.load_script(DIR .. "pdax_contacts", {
+	local shared = {
 		AC_ID = 0,
 		clsid = { online_offline_group_s = "squad" },
 		alife_object = function(id) return w.people[id] end,
@@ -44,7 +44,9 @@ local function setup()
 			advance_debts = function() return w.debts or {} end,
 		},
 		RegisterScriptCallback = function(name, fn) w.callbacks[name] = fn end,
-	})
+	}
+	shared.pdax_task_state = T.load_script("../../00 Core/gamedata/scripts/pdax_task_state", shared)
+	w.env = T.load_script(DIR .. "pdax_contacts", shared)
 	w.env.on_game_start()
 	w.task = function(id, giver, ready) w.tasks[#w.tasks + 1] = { id = id, is_ready = ready, obj = { task_giver_id = giver } } end
 	w.names = function()

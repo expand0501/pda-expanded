@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.0 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
+-- PDA Expanded 3.4.1 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
 -- MCM pdax_messages/messages_follow_pda (on): own faction and neutrals are always heard, enemies and the four factions whose
 -- channels the game keeps private only while the PDA can show them on the map (pdax_pda.faction_rule). Off, or without a rule:
 -- the game's own channels. A faction muted in the PDA (ui_pdax_networks, saved with the game) is silent either way.
@@ -15,6 +15,9 @@ local KEEP_MS = 1000		-- an answer about a faction is reused this long: speakers
 FACTIONS = { "stalker", "dolg", "freedom", "csky", "ecolog", "killer", "army", "bandit", "renegade", "monolith", "greh", "isg" }
 local KNOWN = {}
 for _, comm in ipairs(FACTIONS) do KNOWN[comm] = true end
+-- Characters of Lost to the Zone, shown as "Military" and "Sin"
+local SAME_AS = { army_npc = "army", greh_npc = "greh" }
+for alias in pairs(SAME_AS) do KNOWN[alias] = true end
 local PRIVATE = { army = true, monolith = true, greh = true, isg = true }
 
 local muted = {}	-- community -> true, saved
@@ -34,7 +37,9 @@ local function forget() kept_until = 0 end
 
 -- Function(community) -> the PDA can show it; nil while the messages don't follow the PDA
 local function active_rule()
-	return hpio_mcm.get("messages_follow_pda") and pdax_pda.faction_rule() or nil
+	-- the rule first: without it the option isn't in MCM, and asking for it writes an error line
+	local rule = pdax_pda.faction_rule()
+	return rule and hpio_mcm.get("messages_follow_pda") and rule or nil
 end
 
 function is_active() return active_rule() ~= nil end
@@ -75,6 +80,7 @@ end
 
 local NOTHING = {}
 local function listens(comm)
+	comm = SAME_AS[comm] or comm
 	local now = time_global()
 	if now >= kept_until or now < kept_until - KEEP_MS then
 		kept, kept_until = {}, now + KEEP_MS
@@ -98,6 +104,7 @@ end
 
 -- Whether the header of a message may name the sender's location
 function shows_place(comm)
+	comm = SAME_AS[comm] or comm
 	if not KNOWN[comm] or comm == get_actor_true_community() then return true end
 	local sees = active_rule()
 	return not sees or sees(comm) and true or false
@@ -230,7 +237,21 @@ local function from_companion(message)
 	return type(message) == "table" and type(message.Se) == "string" and message.Se:sub(-#label) == label
 end
 
+-- Messages wait in the queue for up to a minute, and UDE puts its welcome after joining a faction straight into it
+local function drop_muted(queue)
+	for name, messages in pairs(queue) do
+		if muted[SAME_AS[name] or name] then
+			for i = #messages, 1, -1 do
+				if not from_companion(messages[i]) then table.remove(messages, i) end
+			end
+		end
+	end
+end
+
+local installed = false
 local function install()
+	if installed then return end
+	installed = true
 	local class_table = dynamic_news_manager and dynamic_news_manager.DynamicNewsManager
 	if not (class_table and class_table.PushToChannel and class_table.__init) then
 		printf("! %s the Zone news have changed, messages don't follow the PDA", TAG)
@@ -249,6 +270,18 @@ local function install()
 		if KNOWN[name] and listens(name) == false and not from_companion(message) then return false end
 		return push(self, name, message, ...)
 	end
+	-- TickNews sends a message; UDE's CheckFactionChange runs at its start
+	for _, method in ipairs({ "TickNews", "CheckFactionChange" }) do
+		local original = class_table[method]
+		if original then
+			class_table[method] = function(self, ...)
+				if method == "TickNews" then drop_muted(self.queue) end
+				local result = original(self, ...)
+				if method == "CheckFactionChange" then drop_muted(self.queue) end
+				return result
+			end
+		end
+	end
 end
 
 local function save_state(m_data)
@@ -262,6 +295,7 @@ local function load_state(m_data)
 end
 
 function on_game_start()
+	muted, warned, explained = {}, {}, false		-- -keep_lua keeps them; a new game has no load_state
 	install()
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)

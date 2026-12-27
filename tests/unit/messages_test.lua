@@ -180,10 +180,18 @@ local function near(a, b) T.ok(math.abs(a - b) < 0.01, tostring(a) .. " ~= " .. 
 
 local ROW2 = 27 * 1.4
 
+-- An NPC near the player whose faction text the news asks for
+local asked = {}
+shared.level = { object_by_id = function(id) return asked[id] end }
+local function ask(npc)
+	npc.id, npc.stalker, npc.alive = #asked + 1, true, function() return true end
+	asked[npc.id] = npc
+	return shared.dynamic_news_helper.GetCommunityDescription(npc, 6)
+end
+
 T.test("sender: time and location, then patch, name and faction; the caption keeps its text", function()
 	shift = 0
-	local npc = { stalker = true, place = "in Cordon,", character_name = function() return "Dr. Who, Jr" end }
-	T.eq(shared.dynamic_news_helper.GetCommunityDescription(npc, 6), "Ecologist")
+	T.eq(ask({ community = "ecolog", place = "in Cordon,", character_name = function() return "Dr. Who, Jr" end }), "Ecologist")
 	local w = send("Dr. Who, Jr, Ecologist")
 	T.eq(#made, 3)
 	local place, patch, name = made[1], made[2], made[3]
@@ -230,27 +238,28 @@ end)
 T.test("a faction the PDA can't show: the position is encrypted, also for other mods; unknown stays unknown", function()
 	encrypted = { ecolog = true }
 	local place = shared.pdax_news_header.sender_place
-	shared.dynamic_news_helper.GetPointDescription({ stalker = true, place = "in Bar", character_name = function() return "Hidden One" end })
+	ask({ community = "ecolog", place = "in Bar", character_name = function() return "Hidden One" end })
 	send("Hidden One, Ecologist")
 	T.eq(made[1].text, "st_pdax_net_encrypted")
 	T.eq(place("Hidden One, Ecologist"), "st_pdax_net_encrypted")
 	T.eq(place("Nobody Known, Ecologist"), nil)
 	-- a trader counts as their squad's faction
-	shared.dynamic_news_helper.GetCommunityDescription({ stalker = true, community = "trader", squad = "doctor_squad",
-		place = "in Bar", character_name = function() return "Doc" end }, 6)
+	local doc = { community = "trader", squad = "doctor_squad", place = "in Bar", character_name = function() return "Doc" end }
+	ask(doc)
 	T.eq(place("Doc, Trader"), "st_pdax_net_encrypted")
 	encrypted = {}
+	doc.alive = function() return false end
 	T.eq(place("Hidden One, Ecologist"), "In Bar")
 end)
 
 T.test("a trader gets the patch of their squad's faction, none when it is unknown", function()
 	for _, case in ipairs({ { "doctor_squad", "ui_mm_faction_ecolog" }, { "other_squad" }, {} }) do
-		shared.dynamic_news_helper.GetCommunityDescription({ stalker = true, community = "trader", squad = case[1],
-			place = "in Bar", character_name = function() return "Doc" end }, 6)
-		send("Doc, Trader")
+		local name = "Doc " .. tostring(case[1])
+		ask({ community = "trader", squad = case[1], place = "in Bar", character_name = function() return name end })
+		send(name .. ", Trader")
 		T.eq(#made, case[2] and 3 or 2)
 		T.eq(made[2].texture, case[2])
-		T.eq(made[#made].text, "Doc, Trader")
+		T.eq(made[#made].text, name .. ", Trader")
 	end
 end)
 
@@ -258,8 +267,10 @@ shared.alife_object = function(id)
 	for _, obj in ipairs(squad_people) do if obj.id == id then return obj end end
 end
 
+local last_id = 100
 local function person(name, community, place, dead)
-	return { id = name .. community, stalker = true, community = community, place = place, character_name = function() return name end,
+	last_id = last_id + 1
+	return { id = last_id, stalker = true, community = community, place = place, character_name = function() return name end,
 		alive = function() return not dead end }
 end
 
@@ -270,9 +281,9 @@ local function world(online, squads)
 	end
 end
 
-T.test("a name alone: faction, patch and location of the online NPC, without the squads", function()
-	world({ person("Other Guy", "zombied", "in Bar"), person("Miroha Dulin", "ecolog", "in Cordon,") },
-		{ person("Miroha Dulin", "zombied", "in Bar") })
+T.test("a name alone: faction, patch and location of the online NPC; met again in the squads they stay one person", function()
+	local miroha = person("Miroha Dulin", "ecolog", "in Cordon,")
+	world({ person("Other Guy", "zombied", "in Bar"), miroha }, { miroha })
 	local w = send("Miroha Dulin")
 	T.eq(made[1].text, "In Cordon")
 	T.eq(made[2].texture, "ui_mm_faction_ecolog")
@@ -280,7 +291,17 @@ T.test("a name alone: faction, patch and location of the online NPC, without the
 	T.eq(w.caption.text, "Miroha Dulin, Ecologist")
 	T.eq(w.caption.hidden, true)
 	T.eq(shared.pdax_news_header.sender_place(w.caption.text), "In Cordon")
-	T.eq(squad_searches, 0)
+	send("Miroha Dulin")
+	T.eq(squad_searches, 2, "once for the name, once for the name with its faction")
+end)
+
+T.test("a name alone, one near and one far away: no location, with different factions no change", function()
+	world({ person("Pair One", "ecolog", "in Cordon") }, { person("Pair One", "ecolog", "in Bar") })
+	send("Pair One")
+	T.eq(made[2].text, "Pair One, Ecologist")
+	world({ person("Pair Two", "ecolog", "in Cordon") }, { person("Pair Two", "zombied", "in Bar") })
+	send("Pair Two")
+	T.eq(#made, 0)
 end)
 
 T.test("a distant sender comes from the squads, also with a string id as name, not with the switch on", function()
