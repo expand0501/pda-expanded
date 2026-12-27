@@ -2,7 +2,7 @@
 
 ## 3.4.4
 
-Tested offline only, not in game.
+Tested offline and in game automatically (Quark, English, run 20261228-000537): the chatter rule, and the layouts read while MCM collects its options. Not tested in game: Russian texts, the mod list of the crash report.
 
 - Fixed: crash while the game loads, "ui_mcm.get() cannot be called during script load or on_mcm_load()". It happened when another mod made the game read the map icons while MCM was still collecting the options.
 - With "Faction messages follow the PDA", the random messages of the "Communication Center" that are signed by a known character of a faction (Sultan, Voronin, Lukash and others) follow the same rule as other faction messages; a blocked one is replaced by another. Muting a faction also silences them, with the switch on or off. Anonymous messages always arrive.
