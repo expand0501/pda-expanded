@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.2
+
+Installer only, the mod itself is unchanged.
+
+- "Active Task Info" is now called "Active Task UI Enhancements" in the installer and has a picture.
+- "Fatal Error 1.8: engine fix" is now called "Fatal Error 1.8 for older Modded Exes and Quark 1.5.5"; its text no longer asks to disable the separate mod.
+- "Simplified Personal Adjustable Waypoints" has a picture.
+
 ## 3.4.1
 
 Tested in game automatically (Fatal Error 1.8, Quark): a task taken elsewhere, the PDA closed during "Updating...", the "task finished" message, the taskboard key, the launcher and the counter. The other changes are tested offline only.

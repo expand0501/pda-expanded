@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.4.1 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.4.2 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -77,18 +77,19 @@ Adds a list of your tasks to the PDA map tab, with filters. You can make a task 
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Active Task Info">
+    <installStep name="Active Task UI Enhancements">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Active Task Info - credits: simonwdev" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Active Task Info">
-            <description>Disable: Active Task UI Enhancements.
+        <group name="Active Task UI Enhancements - credits: simonwdev" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Active Task UI Enhancements">
+            <description>Disable: Active Task UI Enhancements, the separate mod.
 
 Shows what each of your tasks needs next: finished tasks are marked and stand first, with the name and place of the person to return to, and their map marker turns green. The task list also shows the target, how many of the wanted items you carry and the expected reward. A message tells you when a task is finished, and a counter shows active and finished tasks. Works with Better Tasklist and Better Contacts and without them. Can be switched off later in MCM.</description>
+            <image path="fomod\images\shot_taskinfo.jpg" />
             <conditionFlags><flag name="en_taskinfo">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -202,6 +203,7 @@ Choose the sound and volume of every type of PDA notification in MCM, or mute it
             <description>Disable: 330- Personal Adjustable Waypoint - Catspaw; Waypoint and Map Pins.
 
 A lighter version of the mod "Personal Adjustable Waypoint". I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.</description>
+            <image path="fomod\images\shot_waypoints.jpg" />
             <conditionFlags><flag name="en_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -559,10 +561,8 @@ Only with Fatal Error 1.7.9.6 or 1.8: without it the game will not work. Adds PD
             <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Fatal Error 1.8: engine fix">
-            <description>Disable: Fatal Error 1.8 Engine Fix.
-
-Fatal Error 1.8 uses three new engine functions for the PDA (two for the screen brightness, one for the tab bar). Engines without them, such as Quark 1.5.5, crash as soon as a PDA loads. This fix adds harmless stand-ins for the missing ones, so the game runs. The only limit: on such an engine the brightness slider in the PDA BIOS changes battery use, not the picture. If your engine has the functions, or you use Fatal Error 1.7.9.6, it does nothing. It does not replace the engine version Fatal Error asks for: a build of December 2026 or later.</description>
+          <plugin name="Fatal Error 1.8 for older Modded Exes and Quark 1.5.5">
+            <description>Fatal Error 1.8 uses three new engine functions for the PDA (two for the screen brightness, one for the tab bar). Engines without them, such as Quark 1.5.5, crash as soon as a PDA loads. This fix adds harmless stand-ins for the missing ones, so the game runs. The only limit: on such an engine the brightness slider in the PDA BIOS changes battery use, not the picture. If your engine has the functions, or you use Fatal Error 1.7.9.6, it does nothing. It does not replace the engine version Fatal Error asks for: a build of December 2026 or later.</description>
             <conditionFlags><flag name="en_feengine">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -702,18 +702,19 @@ There is nothing to choose here: press Install.</description>
         </plugins></group>
       </optionalFileGroups>
     </installStep>
-    <installStep name="Active Task Info: состояние заданий">
+    <installStep name="Active Task UI Enhancements: состояние заданий">
       <visible>
         <dependencies operator="And">
           <flagDependency flag="lang" value="ru" />
         </dependencies>
       </visible>
       <optionalFileGroups order="Explicit">
-        <group name="Active Task Info - авторы: simonwdev" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Active Task Info (состояние заданий)">
-            <description>Отключите: Active Task UI Enhancements.
+        <group name="Active Task UI Enhancements - авторы: simonwdev" type="SelectAny"><plugins order="Explicit">
+          <plugin name="Active Task UI Enhancements (состояние заданий)">
+            <description>Отключите: Active Task UI Enhancements, the separate mod.
 
 Показывает, что осталось сделать по каждому заданию: выполненные помечены и стоят первыми, с именем и местом того, к кому вернуться, а их метка на карте становится зелёной. В списке заданий видны также цель, сколько нужных предметов у вас с собой и ожидаемая награда. О выполнении задания приходит сообщение, а счётчик показывает активные и готовые задания. Работает с Better Tasklist и Better Contacts и без них. Позже можно выключить в MCM.</description>
+            <image path="fomod\images\shot_taskinfo.jpg" />
             <conditionFlags><flag name="ru_taskinfo">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -827,6 +828,7 @@ There is nothing to choose here: press Install.</description>
             <description>Отключите: 330- Personal Adjustable Waypoint - Catspaw; Waypoint and Map Pins.
 
 Облегчённая версия мода «Personal Adjustable Waypoint». Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.</description>
+            <image path="fomod\images\shot_waypoints.jpg" />
             <conditionFlags><flag name="ru_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -1184,10 +1186,8 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Fatal Error 1.8: исправление для движка">
-            <description>Отключите: Fatal Error 1.8 Engine Fix.
-
-Fatal Error 1.8 использует три новые функции движка для КПК (две для яркости экрана, одну для панели вкладок). Движки без них, например Quark 1.5.5, вылетают, как только загружается КПК. Исправление добавляет безопасные замены недостающих функций, и игра работает. Единственное ограничение: на таком движке ползунок яркости в BIOS КПК меняет расход батареи, но не картинку. Если в вашем движке эти функции есть или у вас Fatal Error 1.7.9.6, исправление ничего не делает. Требование Fatal Error к версии движка остаётся: сборка от декабря 2026 года или новее.</description>
+          <plugin name="Fatal Error 1.8 для старых Modded Exes и Quark 1.5.5">
+            <description>Fatal Error 1.8 использует три новые функции движка для КПК (две для яркости экрана, одну для панели вкладок). Движки без них, например Quark 1.5.5, вылетают, как только загружается КПК. Исправление добавляет безопасные замены недостающих функций, и игра работает. Единственное ограничение: на таком движке ползунок яркости в BIOS КПК меняет расход батареи, но не картинку. Если в вашем движке эти функции есть или у вас Fatal Error 1.7.9.6, исправление ничего не делает. Требование Fatal Error к версии движка остаётся: сборка от декабря 2026 года или новее.</description>
             <conditionFlags><flag name="ru_feengine">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
