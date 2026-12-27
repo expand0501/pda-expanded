@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.5
+
+Tested offline only; the new place was not yet seen in game.
+
+- Fixed: the task counter on the map ("3 ACTIVE / 1 COMPLETE") was drawn over the "Important Objects" filter button. It is back in the line above the filters, at the right end, next to the title of the active task.
+
 ## 3.4.4
 
 Tested offline and in game automatically (Quark, English, run 20261228-000537): the chatter rule, and the layouts read while MCM collects its options. Not tested in game: Russian texts, the mod list of the crash report.

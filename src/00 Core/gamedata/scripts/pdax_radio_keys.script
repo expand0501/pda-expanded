@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.4 by Expand: the game's keys "Next track" and "Previous track" also change the station of the radio
+-- PDA Expanded 3.4.5 by Expand: the game's keys "Next track" and "Previous track" also change the station of the radio
 -- The game uses them only for the music player; for the radio it has one key ("Switch channel / playlist"), forward only.
 -- Radio and player never run together, and the game's functions do nothing while their device is off or a click still
 -- sounds. So the player's branch stays the game's, ours only asks for another station. Any number of stations works.
