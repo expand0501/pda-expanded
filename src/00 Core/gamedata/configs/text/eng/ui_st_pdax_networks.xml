@@ -45,6 +45,12 @@
 	<string id="st_pdax_net_encrypted">
 		<text>Position encrypted</text>
 	</string>
+	<string id="st_pdax_net_check_news">
+		<text>Show News</text>
+	</string>
+	<string id="st_pdax_net_check_talk">
+		<text>Show Dialogues</text>
+	</string>
 	<string id="st_pdax_net_filter_button">
 		<text>Factions</text>
 	</string>

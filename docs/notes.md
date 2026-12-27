@@ -243,9 +243,12 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Two-row header (Expand, 2026-12-22; `pdax_news_header.script`, **fixed**): time + location, then patch + faction + name. Only for captions
   "name, faction" whose end is a known `st_dyn_news_comm_<faction>_6` text. The caption holds no sender object, so the location comes from wraps of
   `dynamic_news_helper.GetCommunityDescription` (index 6, called with the sender) and `GetPointDescription`, kept by name: it is the place at writing time
-  (news wait in a queue). Unknown, or older than 5 minutes (real time, **fixed**) = time alone. If building the rows fails, the one-row header stays (one log line). The caption widget is hidden, not changed: Wearable Devices and the message history read its text.
+  (news wait in a queue). Unknown, or older than 5 minutes (real time, **fixed**) = time alone. If building the rows fails, the one-row header stays (one log line). The caption widget is hidden, not changed: Wearable Devices reads its text.
   Patches `ui_mm_faction_*`; traders (community `trader`) get the patch of `faction` in their squad's
   section (Expand, 2026-12-22), none when it is unknown; zombied has none.
+- Message history (Expand, 2026-12-27, 3.4.3): its entry gets "name, faction - location" through `game.update_pda_news_from_uiwindow`, which finds the entry by its
+  time only: not during a conversation or for a second message in one frame. No faction patch there (Expand): the rows are engine windows, and Quark 1.5.5 has no `FindChild`.
+  Spacing, line and check boxes: `modxml_pdax_header` (00), **fixed**.
 - Disabled mod 449 (Dynamic Aspect Ratio Tweaks) scales the same list; not checked together.
 
 ## Picture decisions

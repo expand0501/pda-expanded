@@ -1,8 +1,9 @@
--- PDA Expanded 3.4.2 by Expand: frames in the PDA message history and on pictures in dialogs
--- The history (Messages tab, logs_item node of pda_logs*.xml) and the dialog window (msg_icon nodes of talk*.xml) are
+-- PDA Expanded 3.4.3 by Expand: frames in the PDA message history, on the map's task pop-up and on pictures in dialogs
+-- The history (Messages tab, logs_item node of pda_logs*.xml), the pop-up of a task on the map (map_hint_item node of
+-- pda_tasks*.xml) and the dialog window (msg_icon nodes of talk*.xml) are
 -- built by the engine, out of reach of scripts. The engine creates the auto_static children of the picture node
 -- together with each picture, so the frame layers of the HUD notification frame go in there.
--- History follows the MCM option hpio/pda_frames; dialogs follow hpio/notify_frames and hpio/notify_frame_style, as the
+-- History and pop-up follow the MCM option hpio/pda_frames; dialogs follow hpio/notify_frames and hpio/notify_frame_style, as the
 -- HUD notifications do. Both use hpio/brightness. The engine reads these XML files when it builds the window, so a
 -- changed setting applies after loading a save.
 -- Named modxml_zzz_* so it runs after other mods that set these layouts (DXML sorts by name).
@@ -11,6 +12,11 @@ local LOGS = {
 	[ [[ui\pda_logs.xml]] ]    = true,
 	[ [[ui\pda_logs_16.xml]] ] = true,
 	[ [[ui\pda_logs_21.xml]] ] = true,
+}
+local TASKS = {
+	[ [[ui\pda_tasks.xml]] ]    = true,
+	[ [[ui\pda_tasks_16.xml]] ] = true,
+	[ [[ui\pda_tasks_21.xml]] ] = true,
 }
 local TALK = {
 	[ [[ui\talk.xml]] ]    = true,
@@ -63,6 +69,10 @@ function on_xml_read()
 		if LOGS[xml_file_name] then
 			if hpio_mcm.get("pda_frames") then
 				frame(xml_obj, "logs_item > image", bevel, xml_file_name)
+			end
+		elseif TASKS[xml_file_name] then
+			if hpio_mcm.get("pda_frames") then
+				frame(xml_obj, "map_hint_item > t_icon", bevel, xml_file_name)
 			end
 		elseif TALK[xml_file_name] and hpio_mcm.get("notify_frames") then
 			local make = hpio_mcm.get("notify_frame_style") == "plain" and plain or bevel

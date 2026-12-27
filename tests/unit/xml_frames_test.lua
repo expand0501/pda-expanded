@@ -48,4 +48,11 @@ T.test("each window follows its own switch", function()
 	T.eq(#read(callback, [[ui\inventory.xml]], { { "42", "29" } }), 0)
 end)
 
+T.test("the task pop-up on the map gets the bevelled frame, with the PDA switch", function()
+	local added = read(load({ pda_frames = true, brightness = 140 }), [[ui\pda_tasks_16.xml]], { { "49", "35" } })
+	T.eq(#added, 1)
+	T.eq(count(added[1], "tbif_news_"), 2)
+	T.eq(#read(load({ pda_frames = false, brightness = 140 }), [[ui\pda_tasks_16.xml]], { { "49", "35" } }), 0)
+end)
+
 return T.run()

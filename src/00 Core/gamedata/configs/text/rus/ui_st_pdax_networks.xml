@@ -45,6 +45,12 @@
 	<string id="st_pdax_net_encrypted">
 		<text>Координаты зашифрованы</text>
 	</string>
+	<string id="st_pdax_net_check_news">
+		<text>Новости</text>
+	</string>
+	<string id="st_pdax_net_check_talk">
+		<text>Диалоги</text>
+	</string>
 	<string id="st_pdax_net_filter_button">
 		<text>Группировки</text>
 	</string>

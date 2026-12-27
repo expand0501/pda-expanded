@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.2 by Expand: icon frames
+-- PDA Expanded 3.4.3 by Expand: icon frames
 -- Draws a thin frame with a bevelled bottom-right corner around the giver portrait and the task picture of every
 -- task card of "PDA Taskboard Redesign", and around the icon of every HUD PDA notification (there MCM can choose a plain one)
 -- (callback on_news_received). The taskboard part wraps pda_taskboard_tab:DrawTaskList and
@@ -284,18 +284,24 @@ local function frame_my_task(row)
 	add_frame(row, row.task_icon, "task", PAD, corner, line)
 end
 
--- Active task above the map (pda_map_tasks_active): a plain frame, the picture is too small for the cut corner. Sync runs
--- whenever the map is shown.
+-- Active task above the map (pda_map_tasks_active): the frame with the cut corner, as in the message history. Sync runs whenever
+-- the map is shown.
 local function frame_active_task(active)
 	local icon = active.icon
 	local on = hpio_mcm and hpio_mcm.get("frames")
 	if on and not active.hpio_frame then
 		load_xml()
-		active.hpio_frame = add_rect(icon, 0, 0, icon:GetWidth(), icon:GetHeight(), line_color())
+		local w, h = icon:GetWidth(), icon:GetHeight()
+		active.hpio_frame = {
+			corner = add_static(icon, "ui\\tbif_news_corner", color(PANEL_COLOR), 0, 0, w, h),
+			line = add_static(icon, "ui\\tbif_news_line", line_color(), 0, 0, w, h),
+		}
 	end
-	for _, s in ipairs(active.hpio_frame or {}) do
-		s:Show(on)
-		s:SetTextureColor(line_color())
+	local f = active.hpio_frame
+	if f then
+		f.corner:Show(on)
+		f.line:Show(on)
+		f.line:SetTextureColor(line_color())
 	end
 end
 

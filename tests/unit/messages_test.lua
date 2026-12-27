@@ -61,7 +61,14 @@ end }
 shared.get_object_community = function(obj) return obj.community end
 shared.get_object_squad = function(obj) return obj.squad and { section_name = function() return obj.squad end } end
 shared.ini_sys = { r_string_ex = function(_, section) return section == "doctor_squad" and "ecolog" or nil end }
-shared.game = { translate_string = function(id)
+local frame, talking, history = 0, false, {}
+shared.db.actor = { is_talking = function() return talking end }
+shared.game = { update_pda_news_from_uiwindow = function(message) history[#history + 1] = message.caption.text end,
+get_game_time = function()
+	local at = frame * 60	-- seconds; the engine's clock runs on inside a frame
+	return { at = at, diffSec = function(s, other) return s.at - other.at end,
+		dateToString = function() return "day" end, timeToString = function() return tostring(at) end }
+end, translate_string = function(id)
 	return ({ st_dyn_news_comm_ecolog_6 = "Ecologist", st_dyn_news_comm_zombied_6 = "Zombie",
 		st_dyn_news_comm_trader_6 = "Trader",
 		st_faction_ecolog = "Scientists", st_dyn_news_sender_companion = "Companion", garik_name = "Garik" })[id] or id
@@ -168,10 +175,11 @@ end
 shared.new_widget = widget
 
 local function send(caption, icon_h)
-	made = {}
+	made, frame = {}, frame + 1
 	local w = { message = widget(0, 0, 994, 83), time = widget(46, 0, 25, 14), caption = widget(75, 0, 408, 14),
 		msg = widget(46, 20, 500, 60) }
 	w.caption.text = caption
+	w.message.caption = w.caption
 	received(w.message, w.time, w.caption, w.msg, widget(0, 0, 41, icon_h or 29))
 	return w
 end
@@ -318,6 +326,37 @@ T.test("a distant sender comes from the squads, also with a string id as name, n
 	send("Garik")
 	T.eq(made[1].text, "In Bar")
 	T.eq(squad_searches, 1)
+end)
+
+T.test("message history: name, faction and location; the caption on the screen stays as it was", function()
+	world({ person("Miroha Dulin", "ecolog", "in Cordon,") })
+	history = {}
+	local w = send("Miroha Dulin")
+	T.eq(history[1], "Miroha Dulin, Ecologist - In Cordon")
+	T.eq(w.caption.text, "Miroha Dulin, Ecologist")
+	encrypted = { ecolog = true }
+	send("Miroha Dulin")
+	T.eq(history[2], "Miroha Dulin, Ecologist - st_pdax_net_encrypted")
+	encrypted = {}
+	send("New task")
+	T.eq(#history, 2, "no sender, no change")
+	send("Nobody Known, Ecologist")
+	T.eq(history[3], "Nobody Known, Ecologist")
+end)
+
+T.test("message history: an entry that shares its time with another one is left alone", function()
+	world({ person("Miroha Dulin", "ecolog", "in Cordon,") })
+	history = {}
+	send("New task")
+	frame = frame - 1 + 0.0001	-- the next one comes in the same frame, milliseconds later
+	send("Miroha Dulin")
+	T.eq(#history, 0)
+	talking = true
+	send("Miroha Dulin")
+	T.eq(#history, 0)
+	talking = false
+	send("Miroha Dulin")
+	T.eq(#history, 1)
 end)
 
 T.test("nobody has the name, or only a dead NPC: one row, the squads are searched once", function()

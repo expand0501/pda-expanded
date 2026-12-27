@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.2 by Expand: two-row header of HUD PDA messages from a person
+-- PDA Expanded 3.4.3 by Expand: two-row header of HUD PDA messages from a person
 -- Row 1: time and the sender's location; row 2: faction patch, name, faction. Messages without a sender keep their one row.
 -- The engine gives only the finished caption ("name, faction"). The faction is found by its text in the caption; the
 -- location is remembered by name when the Zone news builds that caption or a location text (dynamic_news_helper is wrapped).
@@ -8,7 +8,7 @@
 -- name nobody in the squads has ("New task") is not searched there again until the next load. Location unknown = row 1
 -- shows the time alone; faction unknown = the game's one row stays.
 -- The game's caption is only hidden: other mods read it ("UI Patches by Expand" measures it). A name alone becomes
--- "name, faction" in it.
+-- "name, faction" in it. The message history (Messages tab) gets "name, faction - location".
 
 local TAG = "[HPIO]"
 local GAP = 1			-- between the rows
@@ -258,6 +258,26 @@ local function move(wnd, x, y)
 	wnd:SetWndPos(vector2():set(x, y))
 end
 
+-- Game time of the message before: the engine finds an entry of the message history by its time alone
+local last_time, shares_time
+
+local function check_time()
+	local now = game.get_game_time()
+	-- a second, not equality: this clock runs on between the message and its callback
+	shares_time = last_time and now:diffSec(last_time) < 1
+	last_time = now
+end
+
+-- The Messages tab shows the caption as it was sent. Its entry gets faction and location too. Not when another entry can have
+-- the same time (sent in the same frame, or a line of an open conversation): the engine would overwrite that one.
+local function to_history(message, caption_text, place)
+	if shares_time or db.actor:is_talking() then return end
+	local caption = caption_text:GetText()
+	caption_text:SetText(place and caption .. " - " .. place or caption)
+	game.update_pda_news_from_uiwindow(message)
+	caption_text:SetText(caption)
+end
+
 -- made: receives every window that is created
 local function build_rows(made, message, time_text, caption_text, color)
 	local caption = caption_text:GetText()
@@ -271,6 +291,7 @@ local function build_rows(made, message, time_text, caption_text, color)
 	time_text:AdjustHeightToText()
 	local left, row1 = time_text:GetWndPos().x, time_text:GetHeight()
 	local place, place_x = shown_place(caption, name, community), caption_text:GetWndPos().x
+	to_history(message, caption_text, place)
 	local place_wnd = place and line(made, message, caption_text, place, place_x, color)
 
 	if community == "trader" then community = trader_faction[name] or community end
@@ -304,6 +325,7 @@ end
 -- nil when the message has no sender or the rows failed (the game's one row stays).
 function build(message, time_text, caption_text, color)
 	local made = {}
+	check_time()
 	local ok, height, place = pcall(build_rows, made, message, time_text, caption_text, color)
 	if ok then return height, place end
 	log_once("message header failed: %s", tostring(height))

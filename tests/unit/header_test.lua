@@ -91,4 +91,25 @@ T.test("the map begins below its filter buttons, its bottom and the navigation b
 	T.eq(156 + y, 149 + 458)
 end)
 
+T.test("Messages tab: the check boxes stand in line with the buttons and end before them", function()
+	local text = patched("pda_logs_16.xml")
+	for name, left in pairs({ filter_news = 35, filter_talk = 123 }) do
+		local x, y, h = node(text, name)
+		T.eq(x, left)
+		T.eq(y + h / 2, 97 + 21 / 2)
+		T.ok(text:match("<" .. name .. "%s.-<text[^>]*>%s*st_pdax_net_check_"), name)
+	end
+end)
+
+T.test("Messages tab: more room and a line between the messages", function()
+	local text = patched("pda_logs_16.xml")
+	T.ok(text:match('<logs_list[^>]-vert_interval="4"'))
+	local item = text:match("<logs_item.-</logs_item>")
+	T.ok(item:match('<auto_static[^>]-width="724"'))
+	for name, want in pairs({ date_static = 9, caption_static = 9, text_static = 24, image = 10 }) do
+		local _, y = node(item, name)
+		T.eq(y, want)
+	end
+end)
+
 return T.run()

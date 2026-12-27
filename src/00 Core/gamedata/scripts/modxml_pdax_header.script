@@ -1,15 +1,28 @@
--- PDA Expanded 3.4.2 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.4.3 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
 -- are handled too, as long as the panel is where the game has it.
--- The map window also gets a gap below its filter buttons.
+-- The map window also gets a gap below its filter buttons. In the Messages tab the two check boxes make room for the buttons of
+-- ui_pdax_networks.script and stand in line with them; the messages get more room and a line between them.
 
 local TAG = "[PDAX]"
 local CONTENT_Y = 87		-- PDA units: just below the tab buttons
 local BAND_BOTTOM = 135		-- a panel that ends above this holds nothing but the buttons
 
 local MAP_Y = 156			-- top of the map: its border ran into the filter buttons above it (they end at 151)
+
+local CHECKS_Y = 92.5		-- a check box is 30 high: its middle is that of the buttons (y 97, height 21)
+-- own labels: the game's Russian ones are too long for the room before the buttons (x 222)
+local CHECKS = {
+	filter_news = { x = 35, text = "st_pdax_net_check_news" },
+	filter_talk = { x = 123, text = "st_pdax_net_check_talk" },
+}
+
+local ROW_DOWN = 8			-- content of a message moves down below its line
+local ROW_GAP = 4			-- added below a message: 48 from one to the next in place of 36
+local ROW_LINE = '<auto_static x="0" y="0" width="724" height="1" stretch="1">'
+	.. '<texture r="66" g="72" b="75">ui_inGame2_white_rect</texture></auto_static>'
 
 local PANELS = {
 	pda_tasks = "background", pda_logs = "background", pda_ranking = "background", pda_relations = "frame",
@@ -70,6 +83,15 @@ local function lower_map(xml_obj)
 	end
 end
 
+local function space_messages(xml_obj)
+	xml_obj:setElementAttr(xml_obj:query("logs_list")[1], { vert_interval = ROW_GAP })
+	for _, name in ipairs({ "date_static", "caption_static", "text_static", "image" }) do
+		local el = xml_obj:query("logs_item > " .. name)[1]
+		xml_obj:setElementAttr(el, { y = tonumber(xml_obj:getElementAttr(el).y) + ROW_DOWN })
+	end
+	xml_obj:insertFromXMLString(ROW_LINE, xml_obj:query("logs_item")[1])
+end
+
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		local file = xml_file_name:lower():match("^ui\\(pda_%a+)_?1?6?%.xml$")
@@ -84,6 +106,13 @@ function on_xml_read()
 					xml_obj:setElementAttr(el, { x = -5000, y = -5000 })
 				end
 				lower_map(xml_obj)
+			elseif file == "pda_logs" then
+				for name, check in pairs(CHECKS) do
+					local el = xml_obj:query(name)[1]
+					xml_obj:setElementAttr(el, { x = check.x, y = CHECKS_Y })
+					xml_obj:setText(xml_obj:query("text", el)[1], check.text)
+				end
+				space_messages(xml_obj)
 			end
 		end)
 		if not ok then

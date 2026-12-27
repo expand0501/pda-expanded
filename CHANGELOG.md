@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.4.3
+
+Not tested in game.
+
+- PDA, Messages tab: more room and a thin line between the messages.
+- PDA, Messages tab: a message from a person shows the sender's faction and location, with the same rules as the message on the screen. Only for messages received from now on; one that arrives during a conversation or together with another message keeps its old line.
+- PDA, Messages tab: "Show News" and "Show Dialogues" no longer overlap the "Factions" button. Their Russian labels are shorter.
+- Map: the picture of the active task and the one in the task pop-up have the icon frame with the cut corner.
+
 ## 3.4.2
 
 Installer only, the mod itself is unchanged.
