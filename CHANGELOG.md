@@ -2,7 +2,7 @@
 
 ## 3.4.5
 
-Tested offline only; the new place was not yet seen in game.
+Tested in game by Expand (2026-12-28).
 
 - Fixed: the task counter on the map ("3 ACTIVE / 1 COMPLETE") was drawn over the "Important Objects" filter button. It is back in the line above the filters, at the right end, next to the title of the active task.
 
