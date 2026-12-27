@@ -2,7 +2,7 @@
 
 ## 3.4.3
 
-Not tested in game.
+Tested in game automatically (Quark, English, run 20261227-224300): sender lines, spacing and button row of the Messages tab, both icon frames. Not tested in game: the Russian labels.
 
 - PDA, Messages tab: more room and a thin line between the messages.
 - PDA, Messages tab: a message from a person shows the sender's faction and location, with the same rules as the message on the screen. Only for messages received from now on; one that arrives during a conversation or together with another message keeps its old line.
