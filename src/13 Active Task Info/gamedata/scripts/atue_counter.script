@@ -1,5 +1,5 @@
--- PDA Expanded 3.5.9 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
--- "3 ACTIVE / 1 COMPLETE" on the task tab of the PDA. The text is a child of the PDA window, a HUD window would be behind the PDA.
+-- PDA Expanded 3.5.10 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- "3 ACTIVE / 2 UNCONFIRMED / 1 COMPLETE" on the task tab of the PDA (UNCONFIRMED: only with contracts of Immersive Tasks). The text is a child of the PDA window, a HUD window would be behind the PDA.
 
 local INTERVAL = 100		-- ms between two looks whether the task tab is open
 local RECOUNT = 1000		-- ms between two updates of the text while it is
@@ -12,6 +12,12 @@ local RETRY = 5000
 local text, menu, menu_xml, shown, last_line, list
 local other_window = false		-- the task tab shows another mod's window, such as Fatal Error's "no signal"
 local next_look, next_count = 0, 0
+local width = 0
+
+-- Width of the line, for the title of the active task beside it (Better Tasklist)
+function get_width()
+	return width
+end
 
 local function forget()
 	text, menu, shown, last_line, next_count = nil, nil, false, nil, 0
@@ -37,14 +43,14 @@ end
 
 -- The engine can't align a line of several colours to the right: its width is measured without the colour codes
 local function set_line(line)
-	if list then
-		text:SetTextComplexMode(false)
-		text:SetText((line:gsub("%%c%[.-%]", "")))
-		text:AdjustWidthToText()
-		text:SetWndPos(vector2():set(LIST_RIGHT - text:GetWidth(), Y))
-		text:SetWndSize(vector2():set(LIST_WIDTH, text:GetHeight()))
-		text:SetTextComplexMode(true)
-	end
+	text:SetTextComplexMode(false)
+	text:SetText((line:gsub("%%c%[.-%]", "")))
+	text:AdjustWidthToText()
+	width = text:GetWidth()
+	local x = LIST_RIGHT - width
+	text:SetWndPos(vector2():set(list and x or math.min(X, x), Y))
+	text:SetWndSize(vector2():set(LIST_WIDTH, text:GetHeight()))
+	text:SetTextComplexMode(true)
 	text:SetText(line)
 end
 
@@ -63,10 +69,12 @@ local function on_update()
 	local open = wanted and not other_window and menu:IsShown() and menu:GetActiveSection() == "eptTasks" or false
 	if open and (not shown or now >= next_count) then
 		next_count = now + RECOUNT
-		local active, ready = atue_journal.get_counts()
+		local active, ready, secret = atue_journal.get_counts()
 		local tr = game.translate_string
-		local line = "%c[255,105,175,255]" .. active .. " " .. tr("st_atue_counter_active") .. "%c[255,210,210,210]  /  %c[255,90,210,110]"
-			.. ready .. " " .. tr("st_atue_counter_complete")
+		local slash = "%c[255,210,210,210]  /  "
+		local line = "%c[255,105,175,255]" .. active .. " " .. tr("st_atue_counter_active")
+			.. (secret > 0 and slash .. "%c[255,235,175,70]" .. secret .. " " .. tr("st_atue_counter_unconfirmed") or "")
+			.. slash .. "%c[255,90,210,110]" .. ready .. " " .. tr("st_atue_counter_complete")
 		if line ~= last_line then
 			last_line = line
 			set_line(line)

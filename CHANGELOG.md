@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.10
+
+- Task counter: with Immersive Tasks its contracts have their own amber number, UNCONFIRMED, and no longer count as ACTIVE: the game never says whether they are done, you decide when to report. Hidden without such contracts.
+- Map: the title of the active task ends before the counter also when the counter is long.
+
 ## 3.5.9
 
 - PDA: with UI Rework G.A.M.M.A. Style the last button of the rows on Map, Messages and Taskboard has the same dot as the others.

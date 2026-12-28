@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.5.9 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.5.10 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -832,7 +832,7 @@ local active_update_interval = 1000
 local active_title_x = 40			-- right of the picture
 local active_text_x = 4				-- "No active task" has no picture
 local active_width = 739
-local active_width_counter = 529	-- ends before the counter of Active Task Info (atue_counter.script)
+local active_width_counter = 529	-- ends before the counter of Active Task Info (atue_counter.script), earlier when that is long
 local active_gap = 10				-- between the title and the distance
 
 -- The active task as { id, obj, game_task }, nil without one
@@ -932,7 +932,7 @@ end
 function pda_map_tasks_active:Sync()
 	self.mode = hpio_mcm.get("map_task_title")
 	local counter = atue_journal and atue_journal.option("enabled") and atue_journal.option("counter")
-	self.limit = counter and active_width_counter or active_width
+	self.counter = counter
 	self.update_at = 0
 	self.shown = nil
 	self:Show(self.mode ~= "off")
@@ -958,10 +958,12 @@ function pda_map_tasks_active:Update()
 	CUIScriptWnd.Update(self)
 
 	local now = time_global()
-	if self.mode == "off" or now < self.update_at then
+	local limit = self.counter and math.min(active_width_counter, active_width - active_gap - atue_counter.get_width()) or active_width
+	if self.mode == "off" or (now < self.update_at and limit == self.limit) then
 		return
 	end
 	self.update_at = now + active_update_interval
+	self.limit = limit
 
 	local task = get_active_task()
 	self.target_id = task and get_task_spot(task)
@@ -971,7 +973,7 @@ function pda_map_tasks_active:Update()
 	local distance = task and self.mode == "distance" and get_target_distance(task, self.target_id) or ""
 	self.btn:Show(self.target_id ~= nil)
 
-	local shown = title .. "|" .. icon .. "|" .. distance
+	local shown = title .. "|" .. icon .. "|" .. distance .. "|" .. limit
 	if shown == self.shown then
 		return
 	end
@@ -983,7 +985,7 @@ function pda_map_tasks_active:Update()
 	end
 	local x = task and active_title_x or active_text_x
 	local distance_width = distance ~= "" and fit_width(self.distance, distance) or 0
-	local room = self.limit - x - (distance_width > 0 and distance_width + active_gap or 0)
+	local room = limit - x - (distance_width > 0 and distance_width + active_gap or 0)
 	local width = math.min(fit_width(self.title, title), room)
 	self.title:SetWndPos(vector2():set(x, self.title:GetWndPos().y))
 	set_width(self.title, width)

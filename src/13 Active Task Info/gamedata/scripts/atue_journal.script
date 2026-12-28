@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.9 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.5.10 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- Shows what a taken task needs next: "ready to hand in" or "package in hand" in its title, who to return to, the target, collected
 -- items and the reward, and a green marker at the giver of a finished task. Better Tasklist (10) draws the texts in its own rows
 -- (row_info); without it they go into the game's task list. The state of a task comes from pdax_task_state (00).
@@ -37,7 +37,7 @@ local BULLET = "\187 "		-- right guillemet in cp1251
 local C = {}				-- settings
 local gen = 0				-- goes up when every task must be built again (settings, language, resolution)
 local next_pass, pass = 0, 0
-local ready_count, active_count = 0, 0
+local ready_count, active_count, secret_count = 0, 0, 0
 local sort_dirty = true
 local own_list				-- Better Tasklist hides the game's list and draws its own rows
 local logged = {}
@@ -765,11 +765,13 @@ local function on_update()
 	count_inventory(now)
 	each_task(decorate, now)
 	each_task(announce, now)
-	ready_count, active_count = 0, 0
+	ready_count, active_count, secret_count = 0, 0, 0
 	for _, task in pairs(tasks()) do
 		local state = task._atue and task._atue.now
 		if state == "ready" then
 			ready_count = ready_count + 1
+		elseif state and task._atue.secret_now then
+			secret_count = secret_count + 1
 		elseif state then
 			active_count = active_count + 1
 		end
@@ -777,8 +779,9 @@ local function on_update()
 	if C.sort_complete and not own_list then sort_game_list() end
 end
 
+-- The third: contracts of Immersive Tasks, the game never says whether they are done (Expand, 2026-12-28)
 function get_counts()
-	return active_count, ready_count
+	return active_count, ready_count, secret_count
 end
 
 local function rebuild()

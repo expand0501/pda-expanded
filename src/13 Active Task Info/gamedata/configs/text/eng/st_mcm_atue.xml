@@ -67,6 +67,6 @@
 		<text>Task counter</text>
 	</string>
 	<string id="ui_mcm_atue_counter_desc">
-		<text>Shows on the task tab of the PDA how many tasks are active and how many are finished.</text>
+		<text>Shows on the task tab of the PDA how many tasks are active and how many are finished. With Immersive Tasks its contracts are counted apart as unconfirmed: the game never says whether they are done, you decide when to report.</text>
 	</string>
 </string_table>

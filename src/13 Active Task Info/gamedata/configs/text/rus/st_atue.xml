@@ -57,6 +57,7 @@
 
 	<!-- Счётчик над вкладкой заданий в КПК. -->
 	<string id="st_atue_counter_active"><text>АКТИВНЫХ</text></string>
+	<string id="st_atue_counter_unconfirmed"><text>НЕ ПОДТВЕРЖДЕНО</text></string>
 	<string id="st_atue_counter_complete"><text>ГОТОВО</text></string>
 
 	<!-- Виды мутантов. -->

@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.9 by Expand: Fatal Error 1.8 Engine Fix (was a mod of its own up to 0.1.0, same file name)
+-- PDA Expanded 3.5.10 by Expand: Fatal Error 1.8 Engine Fix (was a mod of its own up to 0.1.0, same file name)
 -- Fatal Error 1.8 calls engine methods that Quark 1.5.5 doesn't have: a PDA would crash the game when it loads.
 -- Adds a stand-in for each missing method; a method the engine has is never touched.
 local TAG = "[FE Engine Fix]"

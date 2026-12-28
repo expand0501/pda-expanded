@@ -61,6 +61,7 @@
 
 	<!-- Counter overlay over the PDA task tab. -->
 	<string id="st_atue_counter_active"><text>ACTIVE</text></string>
+	<string id="st_atue_counter_unconfirmed"><text>UNCONFIRMED</text></string>
 	<string id="st_atue_counter_complete"><text>COMPLETE</text></string>
 
 	<!-- Mutant species, matched as substrings of the target's section. -->

@@ -128,7 +128,7 @@ Work folder `reports/pda-hd` (generated). Needs `external/unpacked/textures_ui` 
   The game's own Encyclopedia caches its window too and keeps the old texts until a save is loaded; not ours.
 - Active task on the map (10, 3.3.0): laid out as the game's `storyline_task_item`; **MCM** `map_task_title`; position, colours, update once a second **fixed**. The distance
   on another level is `pdax_travel_distance` (20); without 20 only the level's name. None for secret targets (`pdax_task_state.is_secret`) or without a map spot.
-- Counter of Active Task Info: right end at 772 with 10, without 10 x 602, both y 70, in units of the PDA window, whose origin is 10, 34 from that of the tabs (3.4.5: it stood on the filter buttons). The title ends before it (`active_width_counter`). The engine draws coloured parts of a
+- Counter of Active Task Info: right end at 772 with 10, without 10 x 602, both y 70, in units of the PDA window, whose origin is 10, 34 from that of the tabs (3.4.5: it stood on the filter buttons). The title ends before it (`active_width_counter`, earlier when `atue_counter.get_width` says it is longer). Third number UNCONFIRMED (Expand, 2026-12-28): running contracts Immersive Tasks covers, dead target or not; hidden at 0. The engine draws coloured parts of a
   right-aligned line over each other, so the script measures the plain text and sets x.
 - Taskboard tab (20, 3.3.0, `modxml_pdax_taskboard_tab`): only when `pda.xml` has no `eptTaskboard` (plain Anomaly); GAMMA and Fatal Error have one, also hidden.
 - 3t buttons: a Lua `SetWndSize` doesn't resize their background (engine), so buttons get XML nodes of their own size

@@ -289,6 +289,10 @@ T.test("Immersive Tasks: nothing about the target, never ready, its text is kept
 	lacks(select(2, w.mod.row_info("bounty", task)), "Bruno")
 	w.cb.save_state({})
 	T.eq(t.descr, "text\\n \\nknown")
+	w.task("fetch", {}, { stage = 0 })
+	w.run(3000)
+	local active, ready, secret = w.mod.get_counts()
+	T.eq(active, 1) T.eq(ready, 0) T.eq(secret, 1)
 end)
 
 T.test("our lines come back after Immersive Tasks wrote the description", function()

@@ -52,6 +52,7 @@ local function world(opt)
 		pdax_task_state = { is_secret = function() return opt.secret end },
 		pdax_travel_distance = opt.board ~= false and { to_server_object = function() return 1700 end, text = function(m) return "~" .. m / 1000 .. " km" end },
 		atue_journal = opt.counter and { option = function() return true end } or false,
+		atue_counter = { get_width = function() return w.counter_width or 165 end },
 		hpio_mcm = { get = function() return opt.mode end },
 		task_manager = { get_task_manager = function() return { task_info = { t1 = task } } end },
 		db = { actor = { get_task = function() return engine_task end, is_active_task = function() return true end, position = function() return vec(0) end } },
@@ -101,6 +102,17 @@ T.test("a long title leaves room for the distance and the counter", function()
 	T.eq(wnd.distance.x + wnd.distance.w, 529)
 	T.eq(wnd.title.x + wnd.title.w + 10, wnd.distance.x)
 	T.eq(world({ mode = "title", task = long, spot = 5 }).wnd.title.w, 699)
+end)
+
+T.test("a longer counter shortens the title at once, a shorter one gives the room back", function()
+	local w = world({ mode = "title", task = string.rep("x", 100), spot = 5, counter = true })
+	T.eq(w.wnd.title.x + w.wnd.title.w, 529)
+	w.counter_width = 300
+	w.wnd:Update()
+	T.eq(w.wnd.title.x + w.wnd.title.w, 739 - 10 - 300)
+	w.counter_width = 165
+	w.wnd:Update()
+	T.eq(w.wnd.title.x + w.wnd.title.w, 529)
 end)
 
 T.test("no task: only the text; off: hidden and no work", function()

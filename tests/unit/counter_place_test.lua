@@ -7,7 +7,7 @@ local TAB_X, TAB_Y = MAIN_X - 10, MAIN_Y - 34	-- pda_16.xml: background_static, 
 local LINE_X, LINE_Y, LINE_W, LINE_H = 43, 96, 739, 27	-- pda_map_tasks_16.xml: active
 local TITLE_LIMIT = 529							-- ui_pda_map_tasks: active_width_counter
 
-local function world(better_tasklist)
+local function world(better_tasklist, secret)
 	local callbacks, now = {}, 1000
 	local text = { x = 0, y = 0, w = 360, h = 18, s = "" }
 	function text:SetText(s) self.s = s end
@@ -28,14 +28,14 @@ local function world(better_tasklist)
 		getFS = function() return { exist = function() return better_tasklist end } end,
 		vector2 = function() return { set = function(_, x, y) return { x = x, y = y } end } end,
 		time_global = function() return now end,
-		game = { translate_string = function(s) return s == "st_atue_counter_active" and "ACTIVE" or "COMPLETE" end },
-		atue_journal = { option = function() return true end, get_counts = function() return 13, 0 end },
+		game = { translate_string = function(s) return s:match("[^_]+$"):upper() end },
+		atue_journal = { option = function() return true end, get_counts = function() return 13, 0, secret or 0 end },
 		RegisterScriptCallback = function(name, f) callbacks[name] = f end,
 		pda = {},
 	})
 	mod.on_game_start()
 	callbacks.actor_on_update()
-	return text
+	return text, mod
 end
 
 T.test("counter: in the line of the active task, right of the title, above the filters", function()
@@ -51,6 +51,17 @@ T.test("counter: in the line of the active task, right of the title, above the f
 			T.ok(x >= LINE_X + TITLE_LIMIT, "x " .. x)
 		end
 	end
+end)
+
+T.test("counter: contracts of Immersive Tasks are a third number, the line still ends at the right margin", function()
+	for _, better_tasklist in ipairs({ true, false }) do
+		local text, mod = world(better_tasklist, 9)
+		local plain = "13 ACTIVE  /  9 UNCONFIRMED  /  0 COMPLETE"
+		T.eq((text.s:gsub("%%c%[.-%]", "")), plain)
+		T.eq(mod.get_width(), #plain * 7)
+		T.eq(text.x + #plain * 7, 772)
+	end
+	T.eq(world(false).x, 602)
 end)
 
 return T.run()
