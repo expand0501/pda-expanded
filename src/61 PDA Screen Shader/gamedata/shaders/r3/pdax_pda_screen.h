@@ -204,6 +204,35 @@ float screen_flicker(float amount)
 	return 1.0 + 0.012 * (sin(t * 1.7) + sin(t * 2.9 + 1.0)) * amount;
 }
 
+// ---- glossy screen ----
+// The same rectangle of the UI picture on every PDA model of Fatal Error (read from the models)
+#define SCREEN_MIN		float2(0.1113, 0.0473)
+#define SCREEN_MAX		float2(0.8885, 0.9632)
+#define SCREEN_ASPECT	1.5
+#define GLOSS_TINT		float3(0.86, 0.94, 1.0)
+#define GLOSS_MOVE		0.6		// farthest shift of the sheen when the PDA tilts
+#define GLOSS_DARK		0.25	// what is left of it in the dark
+
+// Soft diagonal shine, slides when the PDA tilts; with the edge also a thin bright rim. Nothing real is reflected.
+float3 screen_gloss(pss_cfg c, float2 tc, float3 N, float sky_vis)
+{
+	float2 at = (tc - SCREEN_MIN) / (SCREEN_MAX - SCREEN_MIN);
+	float2 tilt = mul((float3x3)m_V, N).xy;
+	float move = dot(tilt, float2(2.5, 1.5));
+	float t = at.x * 1.45 + at.y * 0.8 + GLOSS_MOVE * move / sqrt(1.0 + move * move);
+	float d = (t - 0.45) / 0.42;
+	float shine = 0.13 * exp(-d * d) + 0.05 * smoothstep(1.0, 2.2, t);
+	if (c.gloss > 1.5)
+	{
+		float2 near = max(min(at, 1.0 - at), 0.0) * float2(SCREEN_ASPECT, 1.0);
+		float edge = min(near.x, near.y);
+		shine = 0.8 * shine + 0.26 * exp(-edge / 0.012) * (0.45 + 0.55 * saturate(1.2 - t * 0.6)) + 0.07 * exp(-edge / 0.07);
+	}
+	float light = pss_lum(lerp(L_ambient.rgb, L_hemi_color.rgb, sky_vis));
+	light = lerp(GLOSS_DARK, 1.0, smoothstep(0.02, 0.15, light));
+	return GLOSS_TINT * shine * light * 2.0 * c.gloss_level * step(0.5, c.gloss);
+}
+
 _out main(v2p I)
 {
 	pss_cfg cfg = pss_get_cfg(PSS_DEVICE_PDA);
@@ -267,7 +296,7 @@ _out main(v2p I)
 	float3 L = -normalize(L_sun_dir_w);
 	float sun_vis = pss_sun_vis(cfg, I.Pw.w);
 	float sky_vis = pss_sky_vis(cfg, I.hemi);
-	float3 glass = pss_glass(cfg, N, V, L, sun_vis, sky_vis, 1.0);
+	float3 glass = pss_glass(cfg, N, V, L, sun_vis, sky_vis, 1.0) + screen_gloss(cfg, I.tc0, N, sky_vis);
 	col = pss_apply_glass(col, glass);
 	col = pss_debug(cfg, col, sun_vis, sky_vis, I.Pw.w, glass, ndv, saturate(dot(N, L)));
 

@@ -114,6 +114,27 @@
 	<string id="ui_mcm_pda_screen_shader_glass_title">
 		<text>Стекло экрана</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss">
+		<text>Глянцевый экран</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_desc">
+		<text>Блеск на стекле 3D КПК. Он скользит, когда КПК наклоняется, и слабее в темноте. Мягкий блеск: одно широкое мягкое пятно света. Мягкий блеск и кромка стекла: ещё и тонкая светлая линия вокруг экрана.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_level">
+		<text>Глянцевый экран: сила</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_level_desc">
+		<text>Насколько ярок блеск. 0 = выключено, 1 = вдвое сильнее, чем по умолчанию.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_off">
+		<text>Выключено</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_sheen">
+		<text>Мягкий блеск</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_edge">
+		<text>Мягкий блеск и кромка стекла</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_sunlight">
 		<text>Солнечный свет на экране</text>
 	</string>

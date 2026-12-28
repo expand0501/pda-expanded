@@ -28,13 +28,14 @@ T.test("defaults and saved values reach the shader", function()
 	T.eq(sent[1][1][2], 0.8)
 	T.eq(sent[1][1][3], 0.5)
 	T.eq(table.concat(sent[1][4], ","), "0.5,500,0.5,0.5")
-	T.eq(table.concat(sent[1][5], ","), "0.5,0,0,0")
+	T.eq(table.concat(sent[1][5], ","), "0.5,0,1,0.5")
 	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.5")
 	store.fe_line = true
+	store.gloss, store.gloss_level = 2, 0.8
 	store.use_pda = false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[2][3], ","), "0,1,1,0.5")
-	T.eq(table.concat(sent[2][5], ","), "0.5,1,0,0")
+	T.eq(table.concat(sent[2][5], ","), "0.5,1,2,0.8")
 	store.use_pda, store.enabled = nil, false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[3][3], ","), "0,0,0,0.5")
@@ -106,7 +107,7 @@ T.test("the shader's own defaults are the MCM ones", function()
 	local env = setup({})
 	local defaults = env.defaults
 	for name, key in pairs({ LINES = "lines", GLOW = "glow", VIGNETTE = "vignette",
-		ROUGHNESS = "roughness", REFLECTION = "reflection_level", FROST = "frost_level", SUN = "sunlight", DIRT = "dirt", ROWS = "pixel_rows", GRID = "pixel_grid", FRINGE = "fringing", FLICKER = "screen_flicker", OCCLUSION = "occlusion" }) do
+		ROUGHNESS = "roughness", REFLECTION = "reflection_level", FROST = "frost_level", SUN = "sunlight", DIRT = "dirt", ROWS = "pixel_rows", GRID = "pixel_grid", FRINGE = "fringing", FLICKER = "screen_flicker", GLOSS = "gloss", GLOSS_LEVEL = "gloss_level", OCCLUSION = "occlusion" }) do
 		local in_shader = tonumber(text:match("#define PSS_DEF_" .. name .. "%s+([%d%.]+)"))
 		T.eq(math.abs(in_shader - defaults[key] * (env.FULL[key] or 1)) < 1e-6, true, name)
 	end

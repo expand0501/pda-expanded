@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.5 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 3.5.6 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 
@@ -58,6 +58,8 @@ function mcm_page()
 	add(track("glow", 0, 1, 0.01))
 	add(track("vignette", 0, 1, 0.01))
 	add({ id = "glass_title", type = "title", text = "ui_mcm_pda_screen_shader_glass_title" })
+	add(list("gloss", { { 0, "pss_gloss_off" }, { 1, "pss_gloss_sheen" }, { 2, "pss_gloss_edge" } }))
+	add(track("gloss_level", 0, 1, 0.05))
 	add(track("sunlight", 0, 1, 0.05))
 	if fatal_error then
 		add(track("dirt", 0, 1, 0.05))

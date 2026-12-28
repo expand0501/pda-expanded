@@ -12,7 +12,7 @@
 //  [1] = (roughness, reflection, haze, shade detection)
 //  [2] = (PDA on, Vektor on, Promin on, sunlight)
 //  [3] = (dirt, pixel rows, pixel grid, color fringing)
-//  [4] = (flicker, Fatal Error's running line on, -, -)
+//  [4] = (flicker, Fatal Error's running line on, glossy screen 0 off | 1 sheen | 2 sheen + edge, its strength)
 //  Row [0].x == 0: the script has not run, the defaults below apply.
 // ---------------------------------------------------------------------
 #if defined(SHADER_BUS) && SHADER_BUS >= 7
@@ -34,6 +34,8 @@
 #define PSS_DEF_GRID        0.5
 #define PSS_DEF_FRINGE      0.5
 #define PSS_DEF_FLICKER     0.5
+#define PSS_DEF_GLOSS       1.0     // glossy screen of the 3D PDA: 0 off | 1 soft sheen | 2 soft sheen and glass edge
+#define PSS_DEF_GLOSS_LEVEL 0.5
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
 #define PSS_DEVICE_PDA      0
@@ -82,6 +84,7 @@ struct pss_cfg
 	float rough, refl, frost;
 	float debug, occlusion;
 	float rows, grid, fringe, flicker;
+	float gloss, gloss_level;
 };
 
 pss_cfg pss_get_cfg(int device)
@@ -92,6 +95,7 @@ pss_cfg pss_get_cfg(int device)
 	c.rough = PSS_DEF_ROUGHNESS; c.refl = PSS_DEF_REFLECTION; c.frost = PSS_DEF_FROST;
 	c.debug = 0.0; c.occlusion = PSS_DEF_OCCLUSION;
 	c.rows = PSS_DEF_ROWS; c.grid = PSS_DEF_GRID; c.fringe = PSS_DEF_FRINGE; c.flicker = PSS_DEF_FLICKER;
+	c.gloss = PSS_DEF_GLOSS; c.gloss_level = PSS_DEF_GLOSS_LEVEL;
 
 #ifdef PSS_BUS
 	float4 r0 = bus_pda_screen_shader[0];
@@ -103,6 +107,7 @@ pss_cfg pss_get_cfg(int device)
 		c.rough = r1.x; c.refl = r1.y; c.frost = r1.z; c.occlusion = r1.w;
 		float4 r3 = bus_pda_screen_shader[3];
 		c.rows = r3.y; c.grid = r3.z; c.fringe = r3.w; c.flicker = bus_pda_screen_shader[4].x;
+		c.gloss = bus_pda_screen_shader[4].z; c.gloss_level = bus_pda_screen_shader[4].w;
 		c.on = (device == PSS_DEVICE_PDA) ? r2.x : ((device == PSS_DEVICE_VEKTOR) ? r2.y : r2.z);
 	}
 #endif
@@ -113,6 +118,7 @@ pss_cfg pss_get_cfg(int device)
 		c.glow = 0.0; c.vignette = 0.0;
 		c.refl = 0.0; c.frost = 0.0; c.debug = 0.0;
 		c.grid = 0.0; c.fringe = 0.0; c.flicker = 0.0;
+		c.gloss = 0.0;
 	}
 
 	c.lines = max(c.lines, 16.0);

@@ -114,6 +114,27 @@
 	<string id="ui_mcm_pda_screen_shader_glass_title">
 		<text>Screen glass</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss">
+		<text>Glossy screen</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_desc">
+		<text>A shine on the glass of the 3D PDA. It slides when the PDA tilts and is weaker in the dark. Soft sheen: one wide, soft shine. Soft sheen and glass edge: also a thin bright line around the screen.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_level">
+		<text>Glossy screen: strength</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_gloss_level_desc">
+		<text>How bright the shine is. 0 = off, 1 = twice the default.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_off">
+		<text>Off</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_sheen">
+		<text>Soft sheen</text>
+	</string>
+	<string id="ui_mcm_lst_pss_gloss_edge">
+		<text>Soft sheen and glass edge</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_sunlight">
 		<text>Sunlight on the screen</text>
 	</string>

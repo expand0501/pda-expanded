@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.6
+
+Tested offline (unit tests, shaders compile), not run in game yet.
+
+- PDA Screen Shader: new option "Glossy screen", a shine on the glass of the 3D PDA (Fatal Error PDAs included): Soft sheen (default), Soft sheen and glass edge, or Off, with a strength slider. It slides when the PDA tilts and is weaker in the dark.
+
 ## 3.5.5
 
 Tested offline (unit tests, shaders compile), not run in game yet.
