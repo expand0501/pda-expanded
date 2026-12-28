@@ -22,20 +22,20 @@
 	uniform float4 bus_engine_sky_open;     // x = how open the sky is (0..1)
 #endif
 
-#define PSS_DEF_LINES       500.0
-#define PSS_DEF_GLOW        0.5
-#define PSS_DEF_VIGNETTE    0.5
+#define PSS_DEF_LINES       650.0
+#define PSS_DEF_GLOW        0.4
+#define PSS_DEF_VIGNETTE    0.6
 #define PSS_DEF_ROUGHNESS   0.5
 #define PSS_DEF_REFLECTION  1.5
 #define PSS_DEF_FROST       1.0
 #define PSS_DEF_SUN         0.5     // how much of the sunlight washes out the picture
 #define PSS_DEF_DIRT        0.5     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it
-#define PSS_DEF_ROWS        500.0   // pixel look of the 3D PDA: look "1080p" of pda_screen_shader.script
-#define PSS_DEF_GRID        0.5
-#define PSS_DEF_FRINGE      0.5
-#define PSS_DEF_FLICKER     0.5
-#define PSS_DEF_GLOSS       1.0     // glossy screen of the 3D PDA: 0 off | 1 soft sheen | 2 soft sheen and glass edge
-#define PSS_DEF_GLOSS_LEVEL 0.5
+#define PSS_DEF_ROWS        650.0   // pixel look of the 3D PDA: "1080p" of pda_screen_shader.script
+#define PSS_DEF_GRID        0.65
+#define PSS_DEF_FRINGE      0.4
+#define PSS_DEF_FLICKER     0.8
+#define PSS_DEF_GLOSS       2.0     // glossy screen of the 3D PDA: 0 off | 1 soft sheen | 2 soft sheen and glass edge
+#define PSS_DEF_GLOSS_LEVEL 1.0
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
 #define PSS_DEVICE_PDA      0

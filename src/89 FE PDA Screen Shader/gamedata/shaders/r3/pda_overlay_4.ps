@@ -2,4 +2,6 @@
 #define PDAX_FE_SCREEN
 #define FE_LINE_THRESHOLD	0.60	// glitch strength from which the moving line shows
 #define FE_NOISE			0.50	// static noise
+#define FE_COVER			float4(0.0074, 0.0074, 0.0103, 0.0103)	// how far the case reaches over the screen: top, bottom, left, right (tools/fatal-error/screen_opening.py)
+#define FE_ASPECT			1.505
 #include "pdax_pda_screen.h"

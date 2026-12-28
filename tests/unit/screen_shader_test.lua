@@ -24,49 +24,41 @@ T.test("defaults and saved values reach the shader", function()
 	local store = { glow = 0.8 }
 	local _, callbacks, sent = setup(store)
 	callbacks.actor_on_first_update()
-	T.eq(sent[1][1][1], 500)
+	T.eq(sent[1][1][1], 650)
 	T.eq(sent[1][1][2], 0.8)
-	T.eq(sent[1][1][3], 0.5)
-	T.eq(table.concat(sent[1][4], ","), "0.5,500,0.5,0.5")
-	T.eq(table.concat(sent[1][5], ","), "0.5,0,1,0.5")
+	T.eq(sent[1][1][3], 0.6)
+	T.eq(table.concat(sent[1][4], ","), "0.5,650,0.65,0.4")
+	T.eq(table.concat(sent[1][5], ","), "0.8,0,2,1")
 	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.5")
 	store.fe_line = true
-	store.gloss, store.gloss_level = 2, 0.8
+	store.gloss, store.gloss_level = 1, 0.7
 	store.use_pda = false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[2][3], ","), "0,1,1,0.5")
-	T.eq(table.concat(sent[2][5], ","), "0.5,1,2,0.8")
+	T.eq(table.concat(sent[2][5], ","), "0.8,1,1,0.7")
 	store.use_pda, store.enabled = nil, false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[3][3], ","), "0,0,0,0.5")
 end)
 
-T.test("the screen look decides, the sliders only count with Custom", function()
-	local store = { pixel_rows = 200, pixel_grid = 1, fringing = 0.8, screen_flicker = 0 }
-	local _, callbacks, sent = setup(store)
-	for look, want in pairs({ [0] = "0.5,285,0,0", [1] = "0.5,340,0.5,0.22", [2] = "0.5,285,0.75,0.42", [3] = "0.5,200,1,0.8",
-		[4] = "0.5,500,0.5,0.5", [5] = "0.5,400,0.25,0.5", [6] = "0.5,480,0.25,0.5" }) do
-		store.look = look
-		callbacks.on_option_change()
-		T.eq(table.concat(sent[#sent][4], ","), want)
-		T.eq(sent[#sent][5][1], 0)
-	end
+T.test("the sliders decide, the resolution alone changes nothing", function()
+	local _, callbacks, sent = setup({ resolution = 2160, rows = 200, grid = 1, fringe = 0.8 })
+	callbacks.on_option_change()
+	T.eq(table.concat(sent[1][4], ","), "0.5,200,1,0.8")
 end)
 
-T.test("without a saved look the height of the screen decides, a saved one stays", function()
-	for height, want in pairs({ [768] = 4, [1080] = 4, [1200] = 4, [1440] = 5, [1600] = 5, [2160] = 6 }) do
+T.test("without saved values the height of the screen decides", function()
+	for height, want in pairs({ [768] = 1080, [1080] = 1080, [1200] = 1080, [1440] = 1440, [1600] = 1440, [2160] = 2160 }) do
 		local env, callbacks, sent = setup({}, nil, height)
-		T.eq(env.defaults.look[1](), want)
+		T.eq(env.defaults.resolution[1](), want)
 		callbacks.actor_on_first_update()
-		T.eq(sent[1][4][3], ({ [4] = 0.5, [5] = 0.25, [6] = 0.25 })[want])
+		T.eq(sent[1][4][2], env.RESOLUTIONS[want].rows)
+		T.eq(sent[1][4][3], env.RESOLUTIONS[want].grid)
 	end
-	local _, callbacks, sent = setup({ look = 4 }, nil, 2160)
-	callbacks.actor_on_first_update()
-	T.eq(sent[1][4][3], 0.5)
 end)
 
 T.test("both 0-1000 sliders at 0 stay usable", function()
-	local _, callbacks, sent = setup({ look = 3, pixel_rows = 0, lines = 0 })
+	local _, callbacks, sent = setup({ rows = 0, lines = 0 })
 	callbacks.on_option_change()
 	T.eq(sent[1][1][1], 50)
 	T.eq(sent[1][4][2], 50)
@@ -105,11 +97,14 @@ T.test("the shader's own defaults are the MCM ones", function()
 	local text = file:read("*a")
 	file:close()
 	local env = setup({})
-	local defaults = env.defaults
+	local function default(key)
+		local v = env.defaults[key]
+		return type(v) == "table" and v[1]() or v
+	end
 	for name, key in pairs({ LINES = "lines", GLOW = "glow", VIGNETTE = "vignette",
-		ROUGHNESS = "roughness", REFLECTION = "reflection_level", FROST = "frost_level", SUN = "sunlight", DIRT = "dirt", ROWS = "pixel_rows", GRID = "pixel_grid", FRINGE = "fringing", FLICKER = "screen_flicker", GLOSS = "gloss", GLOSS_LEVEL = "gloss_level", OCCLUSION = "occlusion" }) do
+		ROUGHNESS = "roughness", REFLECTION = "reflection_level", FROST = "frost_level", SUN = "sunlight", DIRT = "dirt", ROWS = "rows", GRID = "grid", FRINGE = "fringe", FLICKER = "screen_flicker", GLOSS = "gloss", GLOSS_LEVEL = "gloss_level", OCCLUSION = "occlusion" }) do
 		local in_shader = tonumber(text:match("#define PSS_DEF_" .. name .. "%s+([%d%.]+)"))
-		T.eq(math.abs(in_shader - defaults[key] * (env.FULL[key] or 1)) < 1e-6, true, name)
+		T.eq(math.abs(in_shader - default(key) * (env.FULL[key] or 1)) < 1e-6, true, name)
 	end
 end)
 

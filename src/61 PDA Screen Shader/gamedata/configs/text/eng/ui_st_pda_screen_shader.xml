@@ -36,35 +36,35 @@
 	<string id="ui_mcm_pda_screen_shader_crt_title">
 		<text>Picture</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_look">
-		<text>Screen look</text>
+	<string id="ui_mcm_pda_screen_shader_resolution">
+		<text>Adapt shader for your monitor resolution</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_look_desc">
-		<text>How much the 3D PDA looks like a real display: visible pixels and colors that drift apart towards the edges. 1080p, 1440p, 4K: the same look for each screen resolution; yours is chosen the first time and by the button Default. Subtle: fine pixels. LCD: big, clear pixels. Custom: the three sliders below decide. Off: a plain picture.</text>
+	<string id="ui_mcm_pda_screen_shader_resolution_desc">
+		<text>Sets the sliders for rows of pixels and pixel grid below, so that the PDA screen looks the same on each monitor. You can change them afterwards. Yours is chosen the first time and by the button Default. A monitor between two sizes: take the nearer one.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_rows">
-		<text>Custom: rows of pixels</text>
+	<string id="ui_mcm_pda_screen_shader_rows">
+		<text>Rows of pixels</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
-		<text>Only with the look Custom. Size of the pixels: how many rows of them the screen has, rounded so that each one covers whole pixels of your monitor. Lower: bigger pixels, small text is harder to read; below 50 nothing changes. Very high: too small to see, the grid fades out.</text>
+	<string id="ui_mcm_pda_screen_shader_rows_desc">
+		<text>Size of the pixels: how many rows of them the screen has, rounded so that each one covers whole pixels of your monitor. Lower: bigger pixels, small text is harder to read; below 50 nothing changes. Very high: too small to see, the grid fades out.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_grid">
-		<text>Custom: pixel grid</text>
+	<string id="ui_mcm_pda_screen_shader_grid">
+		<text>Pixel grid</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_grid_desc">
-		<text>Only with the look Custom. Strength of the pixels, not their size: how dark the gaps between them are and how blocky the picture is. 0 = no pixels at all.</text>
+	<string id="ui_mcm_pda_screen_shader_grid_desc">
+		<text>Strength of the pixels, not their size: how dark the gaps between them are and how blocky the picture is. 0 = no pixels at all.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_fringing">
-		<text>Custom: color fringing</text>
+	<string id="ui_mcm_pda_screen_shader_fringe">
+		<text>Color fringing</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_fringing_desc">
-		<text>Only with the look Custom. Red and blue edges around bright things, none in the middle of the screen, most in the corners. 0 = off.</text>
+	<string id="ui_mcm_pda_screen_shader_fringe_desc">
+		<text>Red and blue edges around bright things, none in the middle of the screen, most in the corners. 0 = off.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker">
 		<text>Screen flicker</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
-		<text>Everyday life of the display, with every look: the backlight breathes slowly. 0 = off. Interference from emissions is separate and stays.</text>
+		<text>Everyday life of the display: the backlight breathes slowly. 0 = off. Interference from emissions is separate and stays.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_fe_line">
 		<text>Fatal Error: running line</text>
@@ -72,26 +72,14 @@
 	<string id="ui_mcm_pda_screen_shader_fe_line_desc">
 		<text>The thin line that runs down the screen of Fatal Error's PDAs every 5 seconds and bends the picture. Off: no line, also during emissions. Fatal Error's other interference stays.</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_1080p">
+	<string id="ui_mcm_lst_pss_1080p">
 		<text>1080p</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_1440p">
+	<string id="ui_mcm_lst_pss_1440p">
 		<text>1440p</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_4k">
-		<text>4K</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_off">
-		<text>Off</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_subtle">
-		<text>Subtle</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_lcd">
-		<text>LCD</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_custom">
-		<text>Custom</text>
+	<string id="ui_mcm_lst_pss_2160p">
+		<text>2160p</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_lines">
 		<text>Fine detail</text>

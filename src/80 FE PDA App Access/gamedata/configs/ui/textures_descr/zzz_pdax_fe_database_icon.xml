@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<w>
+	<!-- The Database app of the launcher always has Fatal Error's neutral icon, never an army's emblem. Loaded after
+	     ui_icon_settings.xml. The rects skip the frame drawn around each state. -->
+	<file name="ui\database">
+		<texture id="database_e" x="4" y="4" width="248" height="248" />
+		<texture id="database_h" x="260" y="4" width="248" height="248" />
+		<texture id="database_t" x="4" y="260" width="248" height="248" />
+		<texture id="database_d" x="4" y="260" width="248" height="248" />
+		<texture id="afu_database_e" x="4" y="4" width="248" height="248" />
+		<texture id="afu_database_h" x="260" y="4" width="248" height="248" />
+		<texture id="afu_database_t" x="4" y="260" width="248" height="248" />
+		<texture id="afu_database_d" x="4" y="260" width="248" height="248" />
+		<texture id="nato_database_e" x="4" y="4" width="248" height="248" />
+		<texture id="nato_database_h" x="260" y="4" width="248" height="248" />
+		<texture id="nato_database_t" x="4" y="260" width="248" height="248" />
+		<texture id="nato_database_d" x="4" y="260" width="248" height="248" />
+	</file>
+</w>

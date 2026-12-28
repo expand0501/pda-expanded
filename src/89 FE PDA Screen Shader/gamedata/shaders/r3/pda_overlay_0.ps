@@ -3,4 +3,10 @@
 #define FE_LINE_THRESHOLD	0.00	// glitch strength from which the moving line shows
 #define FE_FLASH_THRESHOLD	0.05	// glitch strength from which the screen flashes black
 #define FE_NOISE			0.30	// static noise
+#define FE_COVER			float4(-0.0007, -0.0007, 0.0153, 0.0069)	// how far the case reaches over the screen: top, bottom, left, right (tools/fatal-error/screen_opening.py)
+#define FE_ASPECT			1.508
+// with part 102 the screen is lower; second: Fatal Error's own model
+#define FE_COVER_2			float4(0.0018, 0.0048, 0.0131, 0.0059)
+#define FE_ASPECT_2			1.292
+#define FE_CORNER_2			float2(-0.0383, 0.0399)	// its corners lie farther out
 #include "pdax_pda_screen.h"

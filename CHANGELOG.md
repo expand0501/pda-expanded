@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.11
+
+- PDA Screen Shader: "Screen look" is now "Adapt shader for your monitor resolution" with 1080p, 1440p and 2160p. A choice moves the sliders for rows of pixels and pixel grid, which now always count. New defaults. Values of the look Custom are kept, Off stays off; players of the other looks get the new defaults.
+- Fatal Error PDAs: the black frame around the screen has the same width on all sides.
+- Kulon: no white flash while the screen lights up.
+- Launcher: the Database app has its icon again (a blue square before), always the neutral one. The option without BIOS frame no longer replaces Fatal Error's whole icon list.
+- Map: the picture of the active task is smooth at its small size.
+
 ## 3.5.10
 
 - Task counter: with Immersive Tasks its contracts have their own amber number, UNCONFIRMED, and no longer count as ACTIVE: the game never says whether they are done, you decide when to report. Hidden without such contracts.

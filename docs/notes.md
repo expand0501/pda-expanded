@@ -2,7 +2,7 @@
 
 Moved here from the retired mod `hd-pda-notification-icons` on 2026-12-16 (its tools are in `tools/`, its git history in the
 archive folder `D:\Claude Mods\hd-pda-notification-icons\retired-mod-folder-2026-12-16`). Paths below are relative to this mod; `pack.py` writes the Painted sheet
-and `zzzz_hdpni_icons.xml` straight into `src/01 HD pictures/gamedata`. After changing a sheet, run `tools/scanlines.py` (09).
+and `zzzz_hdpni_icons.xml` straight into `src/01 HD pictures/gamedata`. After changing a sheet, run `tools/scanlines.py` (09) and `tools/make_small_icons.py` (half size copies for the active task, 3.5.11).
 
 ## Art decisions (from HD PDA Notification Icons)
 - No scripts, no MCM, no replaced files: one new sheet `textures/ui/ui_hdpni_icons.dds` and one description
@@ -308,18 +308,21 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 
 ### Screen look (3.5.0)
 
-- Expand (2026-12-28) wanted pixels and color fringing back, "but better made". Subtle (A) and LCD (B) are `look` 1 and 2 (`LOOKS` in `pda_screen_shader.script`); he compares both in game, LCD is the default until then. Heavy was dropped.
+- Expand (2026-12-28) wanted pixels and color fringing back, "but better made". The looks Subtle, LCD, Custom and Off are gone since 3.5.11.
 - `pix_*` in `pdax_pda_screen.h`: the picture is sampled per display pixel (4 taps), gaps and stripes are the exact covered share of the screen pixel, fringing in 5 spectral steps growing from the middle.
 - The grid is locked to the monitor's pixels (`pix_lock`, `SV_Position`; 3.5.5): a cell is a whole number of them. Fixed to the glass (until 3.5.4) a cell of 1.9 pixels beat with the monitor's
   own, and Expand saw ripples when the hands swayed (his clip of 2026-12-28, bands 15-20 pixels apart). Do not tie the grid to `I.tc0` again. Numbers: `reports/pda-355/lock.py`.
 - `SCREEN_BOTTOM` 0.9577 (3.5.5): below it the UI picture shows the 2D PDA's case; the 3D screen reaches just past it.
-- `look` 4, 5, 6 = 1080p, 1440p, 4K (3.5.3, Expand): his own values (500 rows, grid 0.5, fringing 0.5) and their match on denser screens: 400 / 0.25 and 480 / 0.25 (3.5.5, for the locked grid: cells of 2, 3 and 4 pixels; before 400 / 0.4 and 400 / 0.3). On 1080p
-  500 rows are 1.7 screen pixels each and show as a coarser, softer pattern; with the same numbers a denser screen draws them clean and too fine. Fitted offline to the same visible strength and
-  fineness (monitors of one size at 60 cm, `reports/pda-353/fit.py`), not seen on real 1440p or 4K screens. Fringing, glow, haze and vignette are shares of the screen: no change needed (`lines` checked with `reports/pda-353/detail.py`: 500 is the closest match on 4K too, higher makes the glow thinner).
-  Default of `look` is a function (`look_of_screen`, limits 1260 and 1800 lines); MCM saves its result at the first read, so a later change of monitor needs Default.
-- Glossy screen (3.5.6, Expand: A and C of `reports/pda-355/gloss.png`): **MCM** `gloss` (0 off, 1 sheen, 2 sheen + edge; default 1 is ours) and `gloss_level` (0.5 = the picture he saw), row 4 z and w. Painted, reflects nothing.
+- **MCM** `resolution` (3.5.11, Expand; replaced `look`): a MCM preset 1080 / 1440 / 2160 that moves `rows` and `grid`: 650 / 0.65 (his own values on 1080p), 400 / 0.15, 480 / 0.2 = cells of 2, 3 and 4 screen pixels
+  with the same visible strength (`reports/pda-358/lock2.py`, monitors of one size at 60 cm; not seen on real 1440p or 4K screens). The other sliders are shares of the screen. The sliders always count; first values by screen
+  height (limits 1260 and 1800 lines), MCM saves them at the first read, so a later change of monitor needs a click. `look` 3 (Custom) hands its values over, 0 (Off) = grid and fringe 0.
+- Frame of Fatal Error's screens (3.5.11): the case covers up to 2% of the screen, more on one side than on the other, so the black frame painted in the UI picture came out uneven. `pda_window_get` leaves it out and
+  draws one of `FRAME_WIDTH` inside the opening. Numbers per model: `tools/fatal-error/screen_opening.py`; again when Fatal Error changes a model. Shaders 0, 1 and 5 serve two models each, told apart by the corner's x.
+- Kulon (3.5.11): the engine fades the display in over 0.75 s (`pda_params.x`, `CPda::UpdateCL`). Behind the half clear screen its case is shiny (gloss 85 of 255 in `item_kpk_bump`; the other models 0 to 12), which showed
+  as a white flash. The screen now covers the case at once and gets brighter from black.
+- Glossy screen (3.5.6, Expand: A and C of `reports/pda-355/gloss.png`): **MCM** `gloss` (0 off, 1 sheen, 2 sheen + edge; default 2) and `gloss_level` (default 1; both Expand, 3.5.11; 0.5 = the picture he saw), row 4 z and w. Painted, reflects nothing.
   Window bands (B) were dropped. The screen is one rectangle of the UI picture, u 0.1113-0.8885, v 0.0473-0.9632, on all PDA models of Fatal Error 1.8 (the vanilla model was not read) (`reports/pda-356/ogf_uv.py`). Tilt and light limits are not tuned in game.
-- New option ids (`look`, `pixel_rows`, `pixel_grid`, `fringing`, `screen_flicker`): `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
+- Option ids `resolution`, `rows`, `grid`, `fringe`, `screen_flicker`: up to 3.5.10 `look`, `pixel_rows`, `pixel_grid`, `fringing`; `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
 - The twitch of 3.5.0 (every 11 s, torn strip) was removed in 3.5.1 (Expand, 2026-12-28).
 - **MCM** `fe_line` (off since 3.5.3; row 4 y; 3.5.1, Expand): the moving line of `screen_distort`, also during emissions. Measured in Expand's clip: 0.2 screens per second = `FE_LINE_SPEED`. Like `sunlight` and `dirt` it also counts with the effect switched off.
 - Flicker (`screen_flicker`): fixed times in the shader, MCM strength only; works with every look; only the slow breathing since 3.5.5 (Expand wanted the rolling band gone). Emission and psi glitches are the game's and Fatal Error's own.

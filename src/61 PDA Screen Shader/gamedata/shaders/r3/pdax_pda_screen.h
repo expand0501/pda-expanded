@@ -17,6 +17,7 @@ struct v2p
 	float4 vel_prev	: TEXCOORD3;
 	float4 Pw		: TEXCOORD4;	// xyz = position, world space | w = sun on the model
 	float  hemi		: TEXCOORD5;	// sky light on the model
+	nointerpolation float corner : TEXCOORD6;	// place in the model, metres
 	float4 c0		: COLOR0;
 	float4 hpos		: SV_Position;	// screen pixel; last, as in pda_overlay.vs
 };
@@ -204,19 +205,61 @@ float screen_flicker(float amount)
 	return 1.0 + 0.012 * (sin(t * 1.7) + sin(t * 2.9 + 1.0)) * amount;
 }
 
-// ---- glossy screen ----
+// ---- the screen in its case ----
 // The same rectangle of the UI picture on every PDA model of Fatal Error (read from the models)
 #define SCREEN_MIN		float2(0.1113, 0.0473)
 #define SCREEN_MAX		float2(0.8885, 0.9632)
-#define SCREEN_ASPECT	1.5
+
+#ifdef PDAX_FE_SCREEN
+// The case covers more of the screen on one side than on the other, so the black frame in the picture came out uneven.
+// It is left out, and an even one drawn along the edge of the opening.
+#define PIC_MIN			float2(0.1207, 0.0625)	// the picture inside its frame, the same for all PDA pictures
+#define PIC_MAX			float2(0.8795, 0.9480)
+#define PIC_FRAME		float2(0.1152, 0.5)		// a place in the frame, for its color
+#define FRAME_WIDTH		0.008					// all in heights of the screen, as FE_COVER and FE_ASPECT
+
+struct pda_window
+{
+	float2 at;		// 0..1 in the opening of the case
+	float2 uv;		// place in the UI picture
+	float  inside;	// 0 on the frame
+	float  aspect;
+};
+
+pda_window pda_window_get(float2 tc, float corner)
+{
+	float4 cover = FE_COVER;	// top, bottom, left, right
+	float aspect = FE_ASPECT;
+#ifdef FE_COVER_2
+	if (corner > FE_CORNER_2.y || corner < FE_CORNER_2.x)
+	{
+		cover = FE_COVER_2;
+		aspect = FE_ASPECT_2;
+	}
+#endif
+	float2 unit = float2(aspect, 1.0);
+	float2 p = (tc - SCREEN_MIN) / (SCREEN_MAX - SCREEN_MIN) * unit;
+	float2 lo = cover.zx, size = unit - cover.wy - lo;
+	pda_window w;
+	w.at = (p - lo) / size;
+	w.aspect = size.x / size.y;
+	float2 in_frame = (p - lo - FRAME_WIDTH) / (size - 2.0 * FRAME_WIDTH);
+	w.uv = lerp(PIC_MIN, PIC_MAX, in_frame);
+	float2 edge = saturate(min(in_frame, 1.0 - in_frame) / max(fwidth(in_frame), 1e-5) + 0.5);
+	w.inside = edge.x * edge.y;
+	return w;
+}
+#endif
+
+// ---- glossy screen ----
 #define GLOSS_TINT		float3(0.86, 0.94, 1.0)
 #define GLOSS_MOVE		0.6		// farthest shift of the sheen when the PDA tilts
 #define GLOSS_DARK		0.25	// what is left of it in the dark
 
 // Soft diagonal shine, slides when the PDA tilts; with the edge also a thin bright rim. Nothing real is reflected.
-float3 screen_gloss(pss_cfg c, float2 tc, float3 N, float sky_vis)
+// at = place on the visible screen, 0..1
+float3 screen_gloss(pss_cfg c, float2 at, float aspect, float3 N, float sky_vis)
 {
-	float2 at = (tc - SCREEN_MIN) / (SCREEN_MAX - SCREEN_MIN);
 	float2 tilt = mul((float3x3)m_V, N).xy;
 	float move = dot(tilt, float2(2.5, 1.5));
 	float t = at.x * 1.45 + at.y * 0.8 + GLOSS_MOVE * move / sqrt(1.0 + move * move);
@@ -224,7 +267,7 @@ float3 screen_gloss(pss_cfg c, float2 tc, float3 N, float sky_vis)
 	float shine = 0.13 * exp(-d * d) + 0.05 * smoothstep(1.0, 2.2, t);
 	if (c.gloss > 1.5)
 	{
-		float2 near = max(min(at, 1.0 - at), 0.0) * float2(SCREEN_ASPECT, 1.0);
+		float2 near = max(min(at, 1.0 - at), 0.0) * float2(aspect, 1.0);
 		float edge = min(near.x, near.y);
 		shine = 0.8 * shine + 0.26 * exp(-edge / 0.012) * (0.45 + 0.55 * saturate(1.2 - t * 0.6)) + 0.07 * exp(-edge / 0.07);
 	}
@@ -237,6 +280,15 @@ _out main(v2p I)
 {
 	pss_cfg cfg = pss_get_cfg(PSS_DEVICE_PDA);
 
+#ifdef PDAX_FE_SCREEN
+	pda_window window = pda_window_get(I.tc0, I.corner);
+	float2 tc = window.uv, at = window.at;
+	float aspect = window.aspect;
+#else
+	float2 tc = I.tc0, at = (I.tc0 - SCREEN_MIN) / (SCREEN_MAX - SCREEN_MIN);
+	float aspect = 1.5;
+#endif
+
 	// blur and glow are measured in virtual pixels, their grid follows the aspect of the UI texture
 	float2 dims;
 	s_pdascreen.GetDimensions(dims.x, dims.y);
@@ -244,12 +296,12 @@ _out main(v2p I)
 
 	// pixels of the display; the derivatives stay outside any branch
 	float2 cells = float2(round(cfg.rows * dims.x / max(dims.y, 1.0)), cfg.rows);
-	float2 dx = ddx(I.tc0), dy = ddy(I.tc0);
+	float2 dx = ddx(tc), dy = ddy(tc);
 	float2 size = 1.0 / max(float2(length(float2(dx.x, dy.x)), length(float2(dx.y, dy.y))) * cells, 0.001);
 	pix_lock lock = pix_lock_get(I.hpos.xy, size);
 	float2 cell = lock.n + step(0.5, lock.next);
 	float2 step_px = (floor(lock.px / cell) + 0.5) * cell - (lock.px + 0.5);	// from here to the middle of the cell
-	float2 middle = I.tc0 + dx * step_px.x + dy * step_px.y;
+	float2 middle = tc + dx * step_px.x + dy * step_px.y;
 
 	// glass geometry, world space
 	float3 V = normalize(eye_position - I.Pw.xyz);
@@ -259,7 +311,7 @@ _out main(v2p I)
 
 	// HUD Rain drops - SSS Update 17
 	// https://www.moddb.com/mods/stalker-anomaly/addons/screen-space-shaders/
-	float2 uv = I.tc0;
+	float2 uv = tc;
 	float extra_col = 0;
 	if (ssfx_hud_drops_1.y > 0)
 	{
@@ -276,7 +328,7 @@ _out main(v2p I)
 	}
 	uv = screen_distort(uv);
 
-	float3 col = pix_fringed(uv, middle + uv - I.tc0, cells, cfg, min(lock.fade.x, lock.fade.y));
+	float3 col = pix_fringed(uv, middle + uv - tc, cells, cfg, min(lock.fade.x, lock.fade.y));
 
 	// neighbours: glow and blur of the matte glass
 	float frost_angle = pss_frost_angle(cfg, ndv);
@@ -288,6 +340,9 @@ _out main(v2p I)
 
 	col += extra_col;
 	col = screen_glitch(col, uv, I.tc0);
+#ifdef PDAX_FE_SCREEN
+	col = lerp(screen_tex0(PIC_FRAME), col, window.inside);
+#endif
 
 	col *= pix_grid(lock, col, cfg.grid);
 	col *= pss_screen_mul(cfg, uv) * screen_flicker(cfg.flicker);
@@ -296,13 +351,16 @@ _out main(v2p I)
 	float3 L = -normalize(L_sun_dir_w);
 	float sun_vis = pss_sun_vis(cfg, I.Pw.w);
 	float sky_vis = pss_sky_vis(cfg, I.hemi);
-	float3 glass = pss_glass(cfg, N, V, L, sun_vis, sky_vis, 1.0) + screen_gloss(cfg, I.tc0, N, sky_vis);
+	float3 glass = pss_glass(cfg, N, V, L, sun_vis, sky_vis, 1.0) + screen_gloss(cfg, at, aspect, N, sky_vis);
 	col = pss_apply_glass(col, glass);
 	col = pss_debug(cfg, col, sun_vis, sky_vis, I.Pw.w, glass, ndv, saturate(dot(N, L)));
 
 	_out O;
 #ifdef PDAX_FE_SCREEN
-	O.render = float4(col * pda_params.z, pda_params.x);
+	// The display takes 0.75 s to light up. It covers the case behind it at once: through a half lit screen the shiny
+	// metal of the Kulon showed as a white flash.
+	float opaque = saturate(pda_params.x * 12.0);
+	O.render = float4(col * pda_params.z * pda_params.x / max(opaque, 0.001), opaque);
 #else
 	O.render = float4(col, pda_params.x) * pda_params.z;
 #endif

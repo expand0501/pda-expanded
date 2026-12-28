@@ -15,8 +15,9 @@ In-game check: tick both; the log has `[MTTI] installed`; a low-tier PDA still s
 
 ## 1.0.8 launcher icon options
 
-Both unticked by default, on installer page "Optional fixes". `18 No BIOS Frame` replaces
-Fatal Error's `ui_icon_settings.xml` with rects 4 px inside each state (no art shipped).
+Both unticked by default, on installer page "Optional fixes". `18 No BIOS Frame` gives
+the BIOS icon rects 4 px inside each state (no art shipped). Up to 3.5.10 it replaced Fatal Error's `ui_icon_settings.xml`
+and lost the other icons in it (Database, BIOS buttons); since then `zzz_pdax_fe_bios_icon.xml`, loaded after it.
 `19 Transparent Task Board Icon` ships Fatal Error's `taskboard_app.dds` with the black
 fill keyed out; rebuild with `tools/build-fe-taskboard-icon.py <source dds>`.
 In-game check: patch below Fatal Error; both icons idle and hovered.

@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.5.10 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.5.11 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -982,6 +982,11 @@ function pda_map_tasks_active:Update()
 	self.icon:Show(task ~= nil)
 	if task then
 		self.icon:InitTexture(icon)
+		-- our HD pictures, known by their size, have a small version (tools/make_small_icons.py): the big one looks torn here
+		local rect = self.icon:GetTextureRect()
+		if rect.x2 - rect.x1 == 252 and rect.y2 - rect.y1 == 143 then
+			self.icon:InitTexture(icon .. "_pdax_small")
+		end
 	end
 	local x = task and active_title_x or active_text_x
 	local distance_width = distance ~= "" and fit_width(self.distance, distance) or 0

@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.10 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 3.5.11 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 
@@ -26,6 +26,21 @@ local function level(id, old)
 	return item
 end
 
+-- Up to 3.5.10 these sliders only counted with the "Screen look" Custom (3): only then are their values the player's.
+-- Off (0) stays off, the other looks are gone
+local function pixels(id, old, ...)
+	local item = track(id, ...)
+	item.migrate = function(config)
+		for _, root in ipairs({ "pdax/pda_screen_shader/", "pda_screen_shader/" }) do
+			local look = config:r_value("mcm", root .. "look", 2)
+			if look == 3 then return config:r_value("mcm", root .. old, 2) end
+			if look == 0 and id ~= "rows" then return 0 end
+			if look then return end
+		end
+	end
+	return item
+end
+
 function mcm_page()
 	local gr = {
 		{ id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_pda_screen_shader_title", size = { 512, 50 }, spacing = 20 },
@@ -43,11 +58,13 @@ function mcm_page()
 		end
 	end
 	add({ id = "crt_title", type = "title", text = "ui_mcm_pda_screen_shader_crt_title" })
-	add(list("look", { { 4, "pss_look_1080p" }, { 5, "pss_look_1440p" }, { 6, "pss_look_4k" }, { 1, "pss_look_subtle" }, { 2, "pss_look_lcd" },
-		{ 3, "pss_look_custom" }, { 0, "pss_look_off" } }))
-	add(track("pixel_rows", 0, 1000, 5))
-	add(track("pixel_grid", 0, 1, 0.05))
-	add(track("fringing", 0, 1, 0.02))
+	-- picking one moves the sliders "rows" and "grid"
+	local presets = list("resolution", { { 1080, "pss_1080p" }, { 1440, "pss_1440p" }, { 2160, "pss_2160p" } })
+	presets.type, presets.presets = "preset", pda_screen_shader.RESOLUTIONS
+	add(presets)
+	add(pixels("rows", "pixel_rows", 0, 1000, 5))
+	add(pixels("grid", "pixel_grid", 0, 1, 0.05))
+	add(pixels("fringe", "fringing", 0, 1, 0.02))
 	add(track("screen_flicker", 0, 1, 0.05))
 	-- line and dust are Fatal Error's, part 89 draws them; installed together with part 80
 	local fatal_error = getFS():exist("$game_scripts$", "expand_fe_pda_app_access.script")

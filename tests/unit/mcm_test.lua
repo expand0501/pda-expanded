@@ -13,7 +13,7 @@ local function setup(store, foreign)
 	function config:w_value(_, key, value) store[key] = value end
 	function config:save() self.saves = self.saves + 1 end
 	local stubs = {
-		axr_main = { config = config },
+		axr_main = { config = config }, device = function() return { height = 1080 } end,
 
 		atue_journal = { DEFAULTS = setmetatable({}, { __index = function() return true end }) },
 		pdax_map_zoom = { register = function() end },
@@ -107,11 +107,38 @@ T.test("glass sliders of the PDA screen: a value of the old scale moves to 0-1, 
 	T.eq(config.saves, 1)
 end)
 
-T.test("PDA screen: every slider starts in the middle", function()
-	for path, item in pairs(options(setup({}).on_mcm_load(), "pdax", {})) do
-		if path:find("^pdax/pda_screen_shader/") and item.type == "track" then
-			T.eq((item.def - item.min) / (item.max - item.min), 0.5, path)
+T.test("PDA screen: a resolution moves the sliders that exist, the defaults are those of the monitor", function()
+	local all = options(setup({}).on_mcm_load(), "pdax", {})
+	local item = all["pdax/pda_screen_shader/resolution"]
+	T.eq(item.type, "preset")
+	T.eq(#item.content, 3)
+	for _, entry in ipairs(item.content) do
+		local n = 0
+		for id, value in pairs(item.presets[entry[1]]) do
+			local slider = all["pdax/pda_screen_shader/" .. id]
+			T.eq(slider.type, "track")
+			T.eq(value >= slider.min and value <= slider.max, true)
+			T.eq(math.abs(value / slider.step - math.floor(value / slider.step + 0.5)) < 1e-6, true)
+			n = n + 1
 		end
+		T.eq(n, 2)
+	end
+	T.eq(all["pdax/pda_screen_shader/rows"].def[1](), 650)
+	T.eq(all["pdax/pda_screen_shader/grid"].def[1](), 0.65)
+end)
+
+T.test("PDA screen: values of the look Custom are kept, Off stays off, the other looks get the defaults", function()
+	local function values(look, root)
+		local store = { [root .. "look"] = look, [root .. "pixel_rows"] = 200, [root .. "pixel_grid"] = 0.9, [root .. "fringing"] = 0.7 }
+		setup(store).on_mcm_load()
+		local p = "pdax/pda_screen_shader/"
+		return tostring(store[p .. "rows"]) .. " " .. tostring(store[p .. "grid"]) .. " " .. tostring(store[p .. "fringe"])
+	end
+	for _, root in ipairs({ "pdax/pda_screen_shader/", "pda_screen_shader/" }) do
+		T.eq(values(3, root), "200 0.9 0.7")
+		T.eq(values(0, root), "nil 0 0")
+		T.eq(values(2, root), "nil nil nil")
+		T.eq(values(4, root), "nil nil nil")
 	end
 end)
 

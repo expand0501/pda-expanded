@@ -2,4 +2,10 @@
 #define PDAX_FE_SCREEN
 #define FE_LINE_THRESHOLD	0.75	// glitch strength from which the moving line shows
 #define FE_NOISE			0.50	// static noise
+#define FE_COVER			float4(0.0018, 0.0018, 0.0079, 0.0)	// how far the case reaches over the screen: top, bottom, left, right (tools/fatal-error/screen_opening.py)
+#define FE_ASPECT			1.505
+// Milspec PDA; second: Kulon
+#define FE_COVER_2			float4(0.0140, 0.0140, 0.0185, 0.0185)
+#define FE_ASPECT_2			1.329
+#define FE_CORNER_2			float2(-0.0311, 0.0312)	// its corners lie farther out
 #include "pdax_pda_screen.h"

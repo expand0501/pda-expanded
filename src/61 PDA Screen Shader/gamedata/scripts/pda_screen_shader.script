@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.10 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- PDA Expanded 3.5.11 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
 -- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[5], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
@@ -6,20 +6,21 @@
 local TAG = "[PDAX screen]"
 local LANE = "pda_screen_shader"
 
--- MCM "Screen look" -> pixel rows, pixel grid, color fringing; 3 = the player's own sliders. 4-6 look alike, each on its
--- screen: more screen pixels draw the grid clearer, so there it is weaker (docs/notes.md, "Screen look")
-local LOOKS = {
-	[0] = { 285, 0, 0 },
-	[1] = { 340, 0.5, 0.22 },
-	[2] = { 285, 0.75, 0.42 },
-	[4] = { 500, 0.5, 0.5 },	-- 1080p
-	[5] = { 400, 0.25, 0.5 },	-- 1440p
-	[6] = { 480, 0.25, 0.5 },	-- 4K
+-- MCM "Adapt shader for your monitor resolution": lines of the screen -> values of these sliders that look alike on it.
+-- Pixels cover whole pixels of the monitor (2, 3 and 4 here), and bigger ones draw a clearer grid (docs/notes.md, "Screen look")
+RESOLUTIONS = {
+	[1080] = { rows = 650, grid = 0.65 },
+	[1440] = { rows = 400, grid = 0.15 },
+	[2160] = { rows = 480, grid = 0.2 },
 }
 
-local function look_of_screen()
+local function resolution()
 	local height = device().height
-	return height < 1260 and 4 or height < 1800 and 5 or 6
+	return height < 1260 and 1080 or height < 1800 and 1440 or 2160
+end
+
+local function for_screen(key)
+	return function() return RESOLUTIONS[resolution()][key] end
 end
 
 defaults = {
@@ -27,20 +28,21 @@ defaults = {
 	use_pda = true,
 	use_vektor = true,
 	use_promin = true,
-	lines = 500,
-	glow = 0.5,
-	vignette = 0.5,
-	look = { look_of_screen },	-- MCM calls it when nothing is saved yet and for the button Default
-	pixel_rows = 500,
-	pixel_grid = 0.5,
-	fringing = 0.5,
-	screen_flicker = 0.5,
+	lines = 650,
+	glow = 0.4,
+	vignette = 0.6,
+	-- MCM calls a function when nothing is saved yet and for the button Default
+	resolution = { resolution },
+	rows = { for_screen("rows") },
+	grid = { for_screen("grid") },
+	fringe = 0.4,
+	screen_flicker = 0.8,
 	fe_line = false,
 	roughness = 0.5,
 	reflection_level = 0.5,
 	frost_level = 0.5,
-	gloss = 1,
-	gloss_level = 0.5,
+	gloss = 2,
+	gloss_level = 1,
 	sunlight = 0.5,
 	dirt = 0.5,
 	occlusion = 2,
@@ -63,7 +65,7 @@ end
 -- the sliders of the glass all go from 0 to 1; what the shader gets at 1
 FULL = { reflection_level = 3, frost_level = 2 }
 local MIN_ROUGHNESS = 0.05
-local MIN_ROWS = 50		-- also for "Fine detail"; both sliders start at 0 to have 500 in the middle
+local MIN_ROWS = 50		-- also for "Fine detail"; both sliders start at 0
 
 local token, no_bus
 
@@ -97,13 +99,12 @@ local function apply()
 	local function device(name)
 		return registered_devices[name] and switch(device_options[name]) or (on and 1 or 0)
 	end
-	local look = LOOKS[get("look")] or { get("pixel_rows"), get("pixel_grid"), get("fringing") }
 	shader_bus.set_array(token, 0, {
 		{ math.max(get("lines"), MIN_ROWS), get("glow"), get("vignette"), get("debug") },
 		{ math.max(get("roughness"), MIN_ROUGHNESS), get("reflection_level") * FULL.reflection_level,
 			get("frost_level") * FULL.frost_level, get("occlusion") },
 		{ switch("use_pda"), device("vektor"), device("promin"), get("sunlight") },
-		{ get("dirt"), math.max(look[1], MIN_ROWS), look[2], look[3] },
+		{ get("dirt"), math.max(get("rows"), MIN_ROWS), get("grid"), get("fringe") },
 		{ get("screen_flicker"), get("fe_line") and 1 or 0, get("gloss"), get("gloss_level") },
 	})
 end

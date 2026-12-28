@@ -14,6 +14,10 @@ local function widget(x, y, w, h)
 	function o:SetEllipsis() end
 	function o:Show(b) self.shown = b end
 	function o:InitTexture(s) self.texture = s end
+	function o:GetTextureRect()
+		local hd = self.texture == "hd_icon"
+		return { x1 = 2, y1 = 4, x2 = hd and 254 or 128, y2 = hd and 147 or 75 }
+	end
 	return o
 end
 
@@ -21,7 +25,7 @@ local function vec(x) return { x = x, y = 0, distance_to = function(self, o) ret
 
 local function world(opt)
 	local w = { now = 0, panned = {} }
-	local task = opt.task and { current_title = opt.task, current_target = 5, get_icon_name = function() return "icon" end }
+	local task = opt.task and { current_title = opt.task, current_target = 5, get_icon_name = function() return opt.icon or "icon" end }
 	local engine_task = { get_title = function() return "engine" end, get_icon_name = function() end }
 	local env
 	env = {
@@ -81,6 +85,10 @@ T.test("title only: picture, title and a click area as long as both", function()
 	T.eq(wnd.btn.w, 40 + 52)
 	wnd:OnClick()
 	T.eq(w.panned[1], 5)
+end)
+
+T.test("an HD picture of ours is shown by its small version", function()
+	T.eq(world({ mode = "title", task = "Noise", spot = 5, icon = "hd_icon" }).wnd.icon.texture, "hd_icon_pdax_small")
 end)
 
 T.test("distance: metres on this level, level and way on another one, the name alone without Better Taskboard", function()

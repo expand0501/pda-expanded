@@ -36,35 +36,35 @@
 	<string id="ui_mcm_pda_screen_shader_crt_title">
 		<text>Изображение</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_look">
-		<text>Вид экрана</text>
+	<string id="ui_mcm_pda_screen_shader_resolution">
+		<text>Настроить шейдер под разрешение монитора</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_look_desc">
-		<text>Насколько 3D-КПК похож на настоящий дисплей: видимые пиксели и цвета, которые расходятся к краям. 1080p, 1440p, 4K: один и тот же вид для разных разрешений экрана; подходящий выбирается при первом запуске и кнопкой сброса на значения по умолчанию. Слабый: мелкие пиксели. ЖК: крупные, заметные пиксели. Свой: решают три ползунка ниже. Выкл.: обычная картинка.</text>
+	<string id="ui_mcm_pda_screen_shader_resolution_desc">
+		<text>Выставляет ползунки рядов пикселей и сетки пикселей ниже так, чтобы экран КПК выглядел одинаково на любом мониторе. После этого их можно менять. Ваше разрешение выбирается при первом запуске и кнопкой «По умолчанию». Если монитор между двумя размерами, берите ближайший.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_rows">
-		<text>Свой вид: строк пикселей</text>
+	<string id="ui_mcm_pda_screen_shader_rows">
+		<text>Строк пикселей</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
-		<text>Только при виде «Свой». Размер пикселей: сколько их рядов на экране, с округлением, чтобы каждый занимал целое число пикселей монитора. Меньше: пиксели крупнее, мелкий текст читать труднее; ниже 50 ничего не меняется. Очень много: пикселей не разглядеть, сетка исчезает.</text>
+	<string id="ui_mcm_pda_screen_shader_rows_desc">
+		<text>Размер пикселей: сколько их рядов на экране, с округлением, чтобы каждый занимал целое число пикселей монитора. Меньше: пиксели крупнее, мелкий текст читать труднее; ниже 50 ничего не меняется. Очень много: пикселей не разглядеть, сетка исчезает.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_grid">
-		<text>Свой вид: сетка пикселей</text>
+	<string id="ui_mcm_pda_screen_shader_grid">
+		<text>Сетка пикселей</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_pixel_grid_desc">
-		<text>Только при виде «Свой». Сила пикселей, а не их размер: насколько тёмные промежутки между ними и насколько картинка разбита на квадраты. 0 = пикселей нет совсем.</text>
+	<string id="ui_mcm_pda_screen_shader_grid_desc">
+		<text>Сила пикселей, а не их размер: насколько тёмные промежутки между ними и насколько картинка разбита на квадраты. 0 = пикселей нет совсем.</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_fringing">
-		<text>Свой вид: цветная кайма</text>
+	<string id="ui_mcm_pda_screen_shader_fringe">
+		<text>Цветная кайма</text>
 	</string>
-	<string id="ui_mcm_pda_screen_shader_fringing_desc">
-		<text>Только при виде «Свой». Красные и синие края у ярких деталей: в центре экрана их нет, в углах больше всего. 0 = выкл.</text>
+	<string id="ui_mcm_pda_screen_shader_fringe_desc">
+		<text>Красные и синие края у ярких деталей: в центре экрана их нет, в углах больше всего. 0 = выкл.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker">
 		<text>Мерцание экрана</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
-		<text>Обычная жизнь дисплея, при любом виде: подсветка медленно и чуть заметно дышит. 0 = выкл. Помехи от выбросов отдельные и остаются.</text>
+		<text>Обычная жизнь дисплея: подсветка медленно и чуть заметно дышит. 0 = выкл. Помехи от выбросов отдельные и остаются.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_fe_line">
 		<text>Fatal Error: бегущая полоска</text>
@@ -72,26 +72,14 @@
 	<string id="ui_mcm_pda_screen_shader_fe_line_desc">
 		<text>Тонкая полоска, которая каждые 5 секунд пробегает сверху вниз по экрану КПК из Fatal Error и искажает картинку. Выкл.: полоски нет, в том числе при выбросах. Остальные помехи Fatal Error остаются.</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_1080p">
+	<string id="ui_mcm_lst_pss_1080p">
 		<text>1080p</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_1440p">
+	<string id="ui_mcm_lst_pss_1440p">
 		<text>1440p</text>
 	</string>
-	<string id="ui_mcm_lst_pss_look_4k">
-		<text>4K</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_off">
-		<text>Выкл.</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_subtle">
-		<text>Слабый</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_lcd">
-		<text>ЖК</text>
-	</string>
-	<string id="ui_mcm_lst_pss_look_custom">
-		<text>Свой</text>
+	<string id="ui_mcm_lst_pss_2160p">
+		<text>2160p</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_lines">
 		<text>Чёткость деталей</text>
