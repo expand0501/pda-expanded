@@ -12,7 +12,7 @@
 //  [1] = (roughness, reflection, haze, shade detection)
 //  [2] = (PDA on, Vektor on, Promin on, sunlight)
 //  [3] = (dirt, pixel rows, pixel grid, color fringing)
-//  [4] = (flicker, -, -, -)
+//  [4] = (flicker, Fatal Error's running line on, -, -)
 //  Row [0].x == 0: the script has not run, the defaults below apply.
 // ---------------------------------------------------------------------
 #if defined(SHADER_BUS) && SHADER_BUS >= 7
@@ -61,6 +61,16 @@ float pss_dirt_strength()
 		return bus_pda_screen_shader[3].x;
 #endif
 	return PSS_DEF_DIRT;
+}
+
+// the thin line that runs down the screen of Fatal Error's PDAs
+bool pss_fe_line_on()
+{
+#ifdef PSS_BUS
+	if (bus_pda_screen_shader[0].x > 0.5)
+		return bus_pda_screen_shader[4].y > 0.5;
+#endif
+	return true;
 }
 
 float pss_lum(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }

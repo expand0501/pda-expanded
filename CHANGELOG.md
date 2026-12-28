@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.1
+
+Tested offline: the shaders compile with the game's headers, unit tests. Not run in game yet.
+
+- PDA Screen Shader: new option "Fatal Error: running line" (shown with Fatal Error, on by default). Off removes the thin line that runs down the screen of Fatal Error's PDAs every 5 seconds and bends the picture.
+- PDA Screen Shader: the short twitch of the picture is gone from "Screen flicker". The breathing backlight and the soft band stay.
+- PDA Screen Shader: "Screen glow" goes up to 1 (was 0.5) and "Custom: rows of pixels" up to 1000 (was 500). The hints of "rows of pixels" and "pixel grid" say how the two differ.
+- Installer: the HD Map options no longer name map mods to disable.
+
 ## 3.5.0
 
 Tested offline: the shaders compile with the game's headers and Screen Space Shaders 23 and 24, unit tests. Not run in game yet.

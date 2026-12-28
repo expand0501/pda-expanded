@@ -78,13 +78,12 @@ CREDITS_PAGE = (('Credits', 'Авторы'), {}, [('Thank you to the authors!', 
     for i, (names, who, text) in enumerate(THANKS)])])
 
 # HD Map: 70 has every map in half size; the levels where that is less than GAMMA's own map come in full size with Enhanced
-MAP_OFF = ('IL BetterMaps Grey', 'Meadow Grey PDA Map')
 MAP_NEW = ('Redrawn maps of all levels and the whole Zone, with new colours and clouds. ', 'Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. ')
 MAP_DX = (' Needs DirectX 10/11.', ' Нужен DirectX 10/11.')
 FULL_SIZE = [('72 HD Map Sharp Levels/gamedata/textures/map/map_%s.dds' % level, 1)
              for level in ('escape', 'jupiter', 'k02_trucks_cemetery', 'marsh', 'pripyat', 'zaton')]
 def map_text(en, ru):
-    return t(MAP_OFF, MAP_NEW[0] + en + MAP_DX[0], MAP_NEW[1] + ru + MAP_DX[1])
+    return t(None, MAP_NEW[0] + en + MAP_DX[0], MAP_NEW[1] + ru + MAP_DX[1])
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [

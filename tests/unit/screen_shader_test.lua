@@ -26,11 +26,13 @@ T.test("defaults and saved values reach the shader", function()
 	T.eq(sent[1][1][1], 400)
 	T.eq(sent[1][1][3], 1)
 	T.eq(table.concat(sent[1][4], ","), "1,285,0.75,0.42")
-	T.eq(table.concat(sent[1][5], ","), "0.5,0,0,0")
+	T.eq(table.concat(sent[1][5], ","), "0.5,1,0,0")
 	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.4")
+	store.fe_line = false
 	store.use_pda = false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[2][3], ","), "0,1,1,0.4")
+	T.eq(table.concat(sent[2][5], ","), "0.5,0,0,0")
 	store.use_pda, store.enabled = nil, false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[3][3], ","), "0,0,0,0.4")

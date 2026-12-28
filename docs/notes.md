@@ -311,6 +311,8 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Expand (2026-12-28) wanted pixels and color fringing back, "but better made". Subtle (A) and LCD (B) are `look` 1 and 2 (`LOOKS` in `pda_screen_shader.script`); he compares both in game, LCD is the default until then. Heavy was dropped.
 - `pix_*` in `pdax_pda_screen.h`: the picture is sampled per display pixel (4 taps), gaps and stripes are the exact covered share of the screen pixel (no moire), fringing in 5 spectral steps growing from the middle, grid fixed to the glass (`I.tc0`).
 - New option ids (`look`, `pixel_rows`, `pixel_grid`, `fringing`, `screen_flicker`): `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
+- The twitch of 3.5.0 (every 11 s, torn strip) was removed in 3.5.1 (Expand, 2026-12-28).
+- **MCM** `fe_line` (on; row 4 y; 3.5.1, Expand): the moving line of `screen_distort`, also during emissions. Measured in Expand's clip: 0.2 screens per second = `FE_LINE_SPEED`. Like `sunlight` and `dirt` it also counts with the effect switched off.
 - Flicker (`screen_flicker`): fixed times in the shader, MCM strength only; works with every look. Emission and psi glitches are the game's and Fatal Error's own.
 - 3D PDA only; the hooks for Vektor and Promin still draw only vignette and glass.
 

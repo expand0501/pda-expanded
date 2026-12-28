@@ -43,10 +43,10 @@ float3 screen_tex(float2 uv)
 
 Texture2D s_noise_colored;
 
-// moving line that bends the picture
+// moving line that bends the picture, MCM "Fatal Error: running line"
 float2 screen_distort(float2 uv)
 {
-	if (pda_params.y > FE_LINE_THRESHOLD)
+	if (pss_fe_line_on() && pda_params.y > FE_LINE_THRESHOLD)
 	{
 		float dist = abs(uv.y - frac(timers.x * FE_LINE_SPEED));
 		if (dist < FE_LINE_WIDTH)
@@ -164,17 +164,10 @@ float3 pix_grid(float2 pos, float2 fw, float3 col, float grid)
 }
 
 // ---- flicker ----
-#define FLICK_SLOT		11.0	// s, one hiccup of the picture at a random moment of each slot
-#define FLICK_TIME		0.14	// s, length of the hiccup
 #define FLICK_BAND		14.0	// s between two soft bands that roll down
 
-float flick_hash(float n)
-{
-	return frac(sin(n * 12.9898) * 43758.5453);
-}
-
-// x = brightness, y = sideways shift of the picture (a thin torn strip during the hiccup)
-float2 screen_flicker(float amount, float y)
+// brightness: the backlight breathes, now and then a soft band
+float screen_flicker(float amount, float y)
 {
 	float t = timers.x;
 	float light = 0.006 * (sin(t * 1.7) + sin(t * 2.9 + 1.0));
@@ -182,13 +175,7 @@ float2 screen_flicker(float amount, float y)
 	float band = (y - frac(t / FLICK_BAND) * 4.0 + 0.3) / 0.1;
 	light += 0.05 * exp(-band * band);
 
-	float slot = floor(t / FLICK_SLOT) % 4096.0;
-	float age = (frac(t / FLICK_SLOT) * FLICK_SLOT - flick_hash(slot) * (FLICK_SLOT - 1.0)) / FLICK_TIME;
-	float now = (age > 0.0 && age < 1.0) ? abs(sin(age * 2.0 * PSS_PI)) : 0.0;
-	light -= 0.10 * now;
-	float strip = abs(y - flick_hash(slot + 0.5)) < 0.025 ? 1.0 : 0.0;
-
-	return float2(1.0 + light * 2.0 * amount, 0.012 * now * strip * amount);
+	return 1.0 + light * 2.0 * amount;
 }
 
 _out main(v2p I)
@@ -231,8 +218,6 @@ _out main(v2p I)
 		extra_col = saturate(Layer0.x + Layer1.x) * result.z * 0.25f;
 	}
 	uv = screen_distort(uv);
-	float2 flicker = screen_flicker(cfg.flicker, I.tc0.y);
-	uv.x += flicker.y;
 
 	float3 col = pix_fringed(uv, middle + uv - I.tc0, cells, cfg);
 
@@ -248,7 +233,7 @@ _out main(v2p I)
 	col = screen_glitch(col, uv, I.tc0);
 
 	col *= pix_grid(pos, fw, col, cfg.grid);
-	col *= pss_screen_mul(cfg, uv) * flicker.x;
+	col *= pss_screen_mul(cfg, uv) * screen_flicker(cfg.flicker, I.tc0.y);
 
 	// glass: sun, sky and matte haze
 	float3 L = -normalize(L_sun_dir_w);

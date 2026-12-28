@@ -46,13 +46,13 @@
 		<text>Custom: rows of pixels</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
-		<text>Only with the look Custom. How many rows of pixels the screen has. Lower: bigger pixels, small text is harder to read.</text>
+		<text>Only with the look Custom. Size of the pixels: how many rows of them the screen has. Lower: bigger pixels, small text is harder to read. Very high: too small to see, the grid fades out.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_pixel_grid">
 		<text>Custom: pixel grid</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_pixel_grid_desc">
-		<text>Only with the look Custom. How clearly the single pixels and the gaps between them show. 0 = off.</text>
+		<text>Only with the look Custom. Strength of the pixels, not their size: how dark the gaps between them are and how blocky the picture is. 0 = no pixels at all.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_fringing">
 		<text>Custom: color fringing</text>
@@ -64,7 +64,13 @@
 		<text>Screen flicker</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
-		<text>Everyday life of the display, with every look: the backlight breathes, a soft band rolls down now and then, and about every 10 seconds the picture twitches for a moment. 0 = off. Interference from emissions is separate and stays.</text>
+		<text>Everyday life of the display, with every look: the backlight breathes and a soft band rolls down now and then. 0 = off. Interference from emissions is separate and stays.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fe_line">
+		<text>Fatal Error: running line</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fe_line_desc">
+		<text>The thin line that runs down the screen of Fatal Error's PDAs every 5 seconds and bends the picture. Off: no line, also during emissions. Fatal Error's other interference stays.</text>
 	</string>
 	<string id="ui_mcm_lst_pss_look_off">
 		<text>Off</text>
