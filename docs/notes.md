@@ -310,11 +310,15 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 
 - Expand (2026-12-28) wanted pixels and color fringing back, "but better made". Subtle (A) and LCD (B) are `look` 1 and 2 (`LOOKS` in `pda_screen_shader.script`); he compares both in game, LCD is the default until then. Heavy was dropped.
 - `pix_*` in `pdax_pda_screen.h`: the picture is sampled per display pixel (4 taps), gaps and stripes are the exact covered share of the screen pixel (no moire), fringing in 5 spectral steps growing from the middle, grid fixed to the glass (`I.tc0`).
+- `look` 4, 5, 6 = 1080p, 1440p, 4K (3.5.3, Expand): his own values (500 rows, grid 0.5, fringing 0.5) and their match on denser screens: 400 / 0.4 and 400 / 0.3. On 1080p
+  500 rows are 1.7 screen pixels each and show as a coarser, softer pattern; with the same numbers a denser screen draws them clean and too fine. Fitted offline to the same visible strength and
+  fineness (monitors of one size at 60 cm, `reports/pda-353/fit.py`), not seen on real 1440p or 4K screens. Fringing, glow, haze and vignette are shares of the screen: no change needed.
+  Default of `look` is a function (`look_of_screen`, limits 1260 and 1800 lines); MCM saves its result at the first read, so a later change of monitor needs Default.
 - New option ids (`look`, `pixel_rows`, `pixel_grid`, `fringing`, `screen_flicker`): `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
 - The twitch of 3.5.0 (every 11 s, torn strip) was removed in 3.5.1 (Expand, 2026-12-28).
-- **MCM** `fe_line` (on; row 4 y; 3.5.1, Expand): the moving line of `screen_distort`, also during emissions. Measured in Expand's clip: 0.2 screens per second = `FE_LINE_SPEED`. Like `sunlight` and `dirt` it also counts with the effect switched off.
+- **MCM** `fe_line` (off since 3.5.3; row 4 y; 3.5.1, Expand): the moving line of `screen_distort`, also during emissions. Measured in Expand's clip: 0.2 screens per second = `FE_LINE_SPEED`. Like `sunlight` and `dirt` it also counts with the effect switched off.
 - Flicker (`screen_flicker`): fixed times in the shader, MCM strength only; works with every look. Emission and psi glitches are the game's and Fatal Error's own.
-- **MCM** `reflection_level`, `frost_level` 0-1 (3.5.2) are shares of 3 and 2 (`FULL`), `roughness` starts at 0 and is sent as 0.05 at least; `lines` 120-1000 (500).
+- **MCM** `reflection_level`, `frost_level` 0-1 (3.5.2) are shares of 3 and 2 (`FULL`), `roughness` starts at 0 and is sent as 0.05 at least; `lines` and `pixel_rows` 0-1000 (500 in the middle; sent as 50 at least).
 - 3D PDA only; the hooks for Vektor and Promin still draw only vignette and glass.
 
 ### Dirt and sunlight (3.3.1)

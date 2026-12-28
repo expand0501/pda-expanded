@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.3
+
+Tested offline (unit tests, shaders compile), not run in game yet.
+
+- PDA Screen Shader: "Screen look" has three new entries, "1080p", "1440p" and "4K": the same look on each screen. The one for your resolution is chosen the first time and by MCM's Default button.
+- PDA Screen Shader: new default values, nearly all sliders in the middle; Fatal Error's running line is off. Values that are already saved stay: press Default on the page to get the new ones.
+- PDA Screen Shader: "Fine detail" and "Custom: rows of pixels" go from 0 to 1000, so that 500 is in the middle.
+
 ## 3.5.2
 
 Tested offline (unit tests, shaders compile), not run in game yet.

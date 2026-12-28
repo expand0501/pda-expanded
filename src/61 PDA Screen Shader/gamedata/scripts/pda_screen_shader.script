@@ -1,10 +1,26 @@
--- PDA Expanded 3.5.2 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- PDA Expanded 3.5.3 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
 -- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[5], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
 
 local TAG = "[PDAX screen]"
 local LANE = "pda_screen_shader"
+
+-- MCM "Screen look" -> pixel rows, pixel grid, color fringing; 3 = the player's own sliders. 4-6 look alike, each on its
+-- screen: more screen pixels draw the grid clearer, so there it is weaker (docs/notes.md, "Screen look")
+local LOOKS = {
+	[0] = { 285, 0, 0 },
+	[1] = { 340, 0.5, 0.22 },
+	[2] = { 285, 0.75, 0.42 },
+	[4] = { 500, 0.5, 0.5 },	-- 1080p
+	[5] = { 400, 0.4, 0.5 },	-- 1440p
+	[6] = { 400, 0.3, 0.5 },	-- 4K
+}
+
+local function look_of_screen()
+	local height = device().height
+	return height < 1260 and 4 or height < 1800 and 5 or 6
+end
 
 defaults = {
 	enabled = true,
@@ -14,26 +30,19 @@ defaults = {
 	lines = 500,
 	glow = 0.5,
 	vignette = 1,
-	look = 2,
-	pixel_rows = 285,
-	pixel_grid = 0.75,
-	fringing = 0.42,
+	look = { look_of_screen },	-- MCM calls it when nothing is saved yet and for the button Default
+	pixel_rows = 500,
+	pixel_grid = 0.5,
+	fringing = 0.5,
 	screen_flicker = 0.5,
-	fe_line = true,
-	roughness = 0.2,
-	reflection_level = 0.67,
+	fe_line = false,
+	roughness = 0.5,
+	reflection_level = 0.5,
 	frost_level = 0.5,
-	sunlight = 0.4,
-	dirt = 1,
+	sunlight = 0.5,
+	dirt = 0.5,
 	occlusion = 2,
 	debug = 0,
-}
-
--- MCM "Screen look" -> pixel rows, pixel grid, color fringing; 3 = the player's own sliders
-local LOOKS = {
-	[0] = { 285, 0, 0 },
-	[1] = { 340, 0.5, 0.22 },
-	[2] = { 285, 0.75, 0.42 },
 }
 
 -- devices of other mods -> their MCM switch, shown once the device is registered
@@ -52,6 +61,7 @@ end
 -- the sliders of the glass all go from 0 to 1; what the shader gets at 1
 FULL = { reflection_level = 3, frost_level = 2 }
 local MIN_ROUGHNESS = 0.05
+local MIN_ROWS = 50		-- also for "Fine detail"; both sliders start at 0 to have 500 in the middle
 
 local token, no_bus
 
@@ -71,8 +81,8 @@ end
 
 local function get(key)
 	local v = ui_mcm and ui_mcm.get("pdax/pda_screen_shader/" .. key)
-	if v == nil then return defaults[key] end
-	return v
+	if v == nil then v = defaults[key] end
+	return type(v) == "table" and v[1]() or v
 end
 
 local function apply()
@@ -87,11 +97,11 @@ local function apply()
 	end
 	local look = LOOKS[get("look")] or { get("pixel_rows"), get("pixel_grid"), get("fringing") }
 	shader_bus.set_array(token, 0, {
-		{ get("lines"), get("glow"), get("vignette"), get("debug") },
+		{ math.max(get("lines"), MIN_ROWS), get("glow"), get("vignette"), get("debug") },
 		{ math.max(get("roughness"), MIN_ROUGHNESS), get("reflection_level") * FULL.reflection_level,
 			get("frost_level") * FULL.frost_level, get("occlusion") },
 		{ switch("use_pda"), device("vektor"), device("promin"), get("sunlight") },
-		{ get("dirt"), look[1], look[2], look[3] },
+		{ get("dirt"), math.max(look[1], MIN_ROWS), look[2], look[3] },
 		{ get("screen_flicker"), get("fe_line") and 1 or 0, 0, 0 },
 	})
 end

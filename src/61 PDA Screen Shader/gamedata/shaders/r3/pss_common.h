@@ -25,14 +25,14 @@
 #define PSS_DEF_LINES       500.0
 #define PSS_DEF_GLOW        0.5
 #define PSS_DEF_VIGNETTE    1.0
-#define PSS_DEF_ROUGHNESS   0.2
-#define PSS_DEF_REFLECTION  2.01
+#define PSS_DEF_ROUGHNESS   0.5
+#define PSS_DEF_REFLECTION  1.5
 #define PSS_DEF_FROST       1.0
-#define PSS_DEF_SUN         0.4     // how much of the sunlight washes out the picture
-#define PSS_DEF_DIRT        1.0     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it
-#define PSS_DEF_ROWS        285.0   // pixel look of the 3D PDA: look "LCD" of pda_screen_shader.script
-#define PSS_DEF_GRID        0.75
-#define PSS_DEF_FRINGE      0.42
+#define PSS_DEF_SUN         0.5     // how much of the sunlight washes out the picture
+#define PSS_DEF_DIRT        0.5     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it
+#define PSS_DEF_ROWS        500.0   // pixel look of the 3D PDA: look "1080p" of pda_screen_shader.script
+#define PSS_DEF_GRID        0.5
+#define PSS_DEF_FRINGE      0.5
 #define PSS_DEF_FLICKER     0.5
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
@@ -70,7 +70,7 @@ bool pss_fe_line_on()
 	if (bus_pda_screen_shader[0].x > 0.5)
 		return bus_pda_screen_shader[4].y > 0.5;
 #endif
-	return true;
+	return false;
 }
 
 float pss_lum(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }
