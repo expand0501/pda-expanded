@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.1 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- PDA Expanded 3.5.2 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
 -- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[5], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
@@ -11,7 +11,7 @@ defaults = {
 	use_pda = true,
 	use_vektor = true,
 	use_promin = true,
-	lines = 450,
+	lines = 500,
 	glow = 0.5,
 	vignette = 1,
 	look = 2,
@@ -21,8 +21,8 @@ defaults = {
 	screen_flicker = 0.5,
 	fe_line = true,
 	roughness = 0.2,
-	reflection = 2,
-	frost = 1,
+	reflection_level = 0.67,
+	frost_level = 0.5,
 	sunlight = 0.4,
 	dirt = 1,
 	occlusion = 2,
@@ -48,6 +48,10 @@ function register_device(name)
 	registered_devices[name] = true
 	return true
 end
+
+-- the sliders of the glass all go from 0 to 1; what the shader gets at 1
+FULL = { reflection_level = 3, frost_level = 2 }
+local MIN_ROUGHNESS = 0.05
 
 local token, no_bus
 
@@ -84,7 +88,8 @@ local function apply()
 	local look = LOOKS[get("look")] or { get("pixel_rows"), get("pixel_grid"), get("fringing") }
 	shader_bus.set_array(token, 0, {
 		{ get("lines"), get("glow"), get("vignette"), get("debug") },
-		{ get("roughness"), get("reflection"), get("frost"), get("occlusion") },
+		{ math.max(get("roughness"), MIN_ROUGHNESS), get("reflection_level") * FULL.reflection_level,
+			get("frost_level") * FULL.frost_level, get("occlusion") },
 		{ switch("use_pda"), device("vektor"), device("promin"), get("sunlight") },
 		{ get("dirt"), look[1], look[2], look[3] },
 		{ get("screen_flicker"), get("fe_line") and 1 or 0, 0, 0 },

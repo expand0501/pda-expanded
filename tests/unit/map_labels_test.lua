@@ -5,7 +5,7 @@ local TEXTS = { village = "Rookie Village", bar = "100 Rads Bar", empty = "Old F
 
 -- Places 1-3 have a name, 4 has none. People: squads 10+ with leaders 100+.
 local function setup(options)
-	local w = { spots = {}, texts = {}, patches = {}, shadows = {}, commands = {}, callbacks = {}, circles = {}, hints = {}, added = 0, objects = {}, visited = {} }
+	local w = { nodes = {}, spots = {}, texts = {}, patches = {}, shadows = {}, commands = {}, callbacks = {}, circles = {}, hints = {}, added = 0, objects = {}, visited = {} }
 	local smarts = {}
 	local function place(id, name)
 		smarts[id] = { smrt = { name = function() return name end,
@@ -20,6 +20,7 @@ local function setup(options)
 		w.objects[id + 100] = { comm = community, clsid = function() return community == "monster" and "monster" or "stalker" end }
 	end
 	local function widget(kind)
+		w.nodes[kind] = true
 		local wnd = setmetatable({}, { __index = function() return function() end end })
 		wnd.SetText = function(_, text) w.texts[#w.texts + 1] = text end
 		wnd.GetWndPos = function() return { x = 0, y = 0 } end
@@ -37,7 +38,7 @@ local function setup(options)
 		game_statistics = { has_actor_visited_smart = function(name) return w.visited[name] or false end },
 		pdax_news_header = { has_patch = function(c) return c ~= "trader" and c ~= "zombied" end, square_width = function(h) return h end },
 		CScriptXmlInit = function()
-			return { ParseFile = function() end, InitTextWnd = widget, InitStatic = widget }
+			return { ParseFile = function() end, InitTextWnd = function(_, node) return widget(node) end, InitStatic = function(_, node) return widget(node) end }
 		end,
 		vector2 = function() return { set = function(self) return self end } end,
 		GetARGB = function() return 0 end,
@@ -105,6 +106,20 @@ T.test("named places get a label while the PDA is open, none afterwards", functi
 	w.info("ui_pda_hide")
 	T.eq(w.count(), 0)
 	T.eq(w.log, nil)
+end)
+
+T.test("every size of the place names is a node of the layout", function()
+	local f = assert(io.open(os.getenv("LUA_TEST_SRC") .. "/../../62 Map Labels/gamedata/configs/ui/pdax_map_labels.xml"))
+	local layout = f:read("*a")
+	f:close()
+	for _, size in ipairs({ false, "small", "normal", "large" }) do
+		local w = setup({ name_size = size or nil })
+		w.info("ui_pda") w.frames()
+		local node = "name_" .. (size or "normal")
+		T.eq(w.nodes[node], true)
+		T.eq(layout:find("<" .. node .. " ", 1, true) ~= nil, true)
+		T.eq(w.log, nil)
+	end
 end)
 
 T.test("labels are made in batches, and closing the PDA stops the rest", function()

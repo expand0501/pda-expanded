@@ -22,11 +22,11 @@
 	uniform float4 bus_engine_sky_open;     // x = how open the sky is (0..1)
 #endif
 
-#define PSS_DEF_LINES       450.0
+#define PSS_DEF_LINES       500.0
 #define PSS_DEF_GLOW        0.5
 #define PSS_DEF_VIGNETTE    1.0
 #define PSS_DEF_ROUGHNESS   0.2
-#define PSS_DEF_REFLECTION  2.0
+#define PSS_DEF_REFLECTION  2.01
 #define PSS_DEF_FROST       1.0
 #define PSS_DEF_SUN         0.4     // how much of the sunlight washes out the picture
 #define PSS_DEF_DIRT        1.0     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it

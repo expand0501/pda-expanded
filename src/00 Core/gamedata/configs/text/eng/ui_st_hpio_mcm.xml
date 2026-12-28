@@ -243,11 +243,14 @@
 	<string id="ui_mcm_hpio_labels_title">
 		<text>Map Labels</text>
 	</string>
+	<string id="st_pdax_legend_quest_npc">
+		<text>Quest character</text>
+	</string>
 	<string id="ui_mcm_hpio_map_icons_style">
 		<text>Icons on the PDA map and minimap (game restart required)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_style_desc">
-		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = one colour per role, in a frame or only the symbol. Pale and White = only the symbol. Symbols without a frame have a soft shadow. Game's own = the markers of the game or of another mod.</text>
+		<text>Markers of traders, barmen, technicians, medics, guides, quest characters, leaders, beds and storage boxes. Coloured = one colour per role, in a round or square frame or only the symbol. Round fits the ring of a waypoint set on the icon. Pale and White = only the symbol. Symbols without a frame have a soft shadow. Game's own = the markers of the game or of another mod.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_size">
 		<text>Size of these icons, % (game restart required)</text>
@@ -295,7 +298,10 @@
 		<text>Rectangle</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
-		<text>Coloured, framed</text>
+		<text>Coloured, round</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_square">
+		<text>Coloured, square</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_plain">
 		<text>Coloured, no frame</text>
@@ -310,7 +316,10 @@
 		<text>Game's own</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
-		<text>Coloured, framed</text>
+		<text>Coloured, round</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_square">
+		<text>Coloured, square</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_plain">
 		<text>Coloured, no frame</text>

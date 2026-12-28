@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.5.2
+
+Tested offline (unit tests, shaders compile), not run in game yet.
+
+- Fixed: crash "pdax_networks.script:123: attempt to call field 'get_faction_data'" about a minute after loading, with an older Milspec PDA (1.15, in the modpack Zona 1.38). The PDA hacking window and its warnings need a newer Milspec PDA and stay away there; everything else works.
+- Map icons: new style "Coloured, round", the default for map, minimap and compass. It fits the round marker that is put on an icon. The square icons stay as "Coloured, square"; whoever had the coloured framed icons gets the round ones. The style on the map changes after a game restart.
+- Map: the symbols list shows our icons in the chosen style, with new rows for quest characters and beds.
+- Map: new option "Place name size": Small, Normal, Large.
+- PDA Screen Shader: "Fine detail" goes up to 1000, default 500 (was 720 and 450).
+- PDA Screen Shader: "Sun and sky reflection" and "Matte haze" show 0 to 1 like the other sliders. The effect at both ends is the same as before, saved values are converted.
+
 ## 3.5.1
 
 Tested offline: the shaders compile with the game's headers, unit tests. Not run in game yet.

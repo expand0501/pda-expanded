@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.1 by Expand: names of places and faction patches on the PDA map
+-- PDA Expanded 3.5.2 by Expand: names of places and faction patches on the PDA map
 -- The names of the levels are drawn by the engine (configs/mod_game_pdax_map_labels.ltx).
 -- A label is a map spot on the place's own smart terrain. No game object is created and the spots are not saved. They exist
 -- only while the PDA is open, because the engine updates every map spot in every frame.
@@ -28,6 +28,7 @@ defaults = {
 	level_info = true,
 	mutants_need_upgrade = true,
 	location_names = true,
+	name_size = "normal",
 	text_opacity = 90,
 	only_visited = false,
 	patches = true,
@@ -242,8 +243,9 @@ local function update_circles(places)
 	end
 end
 
-local function add_text(spot, name, color, dx, dy)
-	local wnd = xml:InitTextWnd("name", spot)
+-- node: name_<MCM name_size>; the engine has no text scale, so every size is a font of its own
+local function add_text(spot, node, name, color, dx, dy)
+	local wnd = xml:InitTextWnd(node, spot)
 	wnd:SetText(name)
 	wnd:SetTextColor(color)
 	if dx then
@@ -276,7 +278,7 @@ local function add_patches(spot, factions, height)
 	end
 end
 
-local function add_label(place, alpha, patch_height)
+local function add_label(place, node, alpha, patch_height)
 	if level.map_has_object_spot(place.id, SPOT) == 0 then
 		level.map_add_object_spot(place.id, SPOT, "disable_hint")
 	end
@@ -286,10 +288,10 @@ local function add_label(place, alpha, patch_height)
 	if place.text then
 		local black = GetARGB(alpha, 0, 0, 0)
 		for _, dx in ipairs({ -1, 1 }) do	-- an outline, readable on bright ground too
-			add_text(spot, place.name, black, dx, -1)
-			add_text(spot, place.name, black, dx, 1)
+			add_text(spot, node, place.name, black, dx, -1)
+			add_text(spot, node, place.name, black, dx, 1)
 		end
-		add_text(spot, place.name, GetARGB(alpha, 255, 250, 235))
+		add_text(spot, node, place.name, GetARGB(alpha, 255, 250, 235))
 	end
 	add_patches(spot, place.factions, patch_height)
 end
@@ -321,7 +323,7 @@ local function step()
 				queue = nil
 				return
 			end
-			add_label(place, queue.alpha, queue.patch_height)
+			add_label(place, queue.node, queue.alpha, queue.patch_height)
 		end
 	end)
 	if not ok then fail(err) end
@@ -342,6 +344,7 @@ local function fill()
 	if #places == 0 then return end
 	queue = {
 		places = places,
+		node = "name_" .. get("name_size"),
 		alpha = math.floor(get("text_opacity") * 2.55 + .5),
 		patch_height = PATCH_SIZE * get("patch_size") / 100,
 	}

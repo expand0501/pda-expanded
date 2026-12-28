@@ -19,7 +19,7 @@ local function setup(store, foreign)
 		pdax_map_zoom = { register = function() end },
 		modxml_zzz_pdax_map_icons = {}, modxml_zzz_pdamps_portrait = {}, zzz_quest_item_pictures = {}, trop_offline_portraits = {},
 		dux_npc_portraits = {}, zzz_quest_item_pictures_scope = {}, taskboard_icon_frames = {}, zzz_xpr_pda_relations = {},
-		item_milpda = {},
+		item_milpda = {}, pdax_networks = { can_read_progress = function() return true end },
 		DIK_keys = setmetatable({}, { __index = function() return 1 end }),
 		socpda_core = { get_defaults = function() return setmetatable({}, { __index = function() return true end }) end },
 		zzz_pda_notif_sounds = {
@@ -58,7 +58,7 @@ T.test("every part is a page of one entry and keeps its string ids", function()
 	T.eq(table.concat(ids, " "), "hpio pdax_map_labels pawsys pdax_messages pdax_pictures pda_map_tasks atue pdax_contacts pda_taskboard socpda pdax_relations expand_pda_notes pda_notif_sounds pda_screen_shader")
 	local all = options(root, "pdax", {})
 	for _, path in ipairs({ "pda_map_tasks/compensation_percent", "pda_taskboard/taskboard_key", "pdax_contacts/nearby_radius",
-		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pda_screen_shader/lines", "pdax_map_labels/patch_size",
+		"socpda/socpda_stats/stats_tab", "expand_pda_notes/opacity", "pda_screen_shader/glow", "pdax_map_labels/patch_size",
 		"hpio/lower_pda_key" }) do
 		T.eq(all["pdax/" .. path] and all["pdax/" .. path].hint, (path:gsub("/", "_")))
 	end
@@ -88,6 +88,21 @@ T.test("old values move once, newer ones stay", function()
 	T.eq(store["pdax/pdax_pictures/frames"], false)
 	T.eq(store["pdax/pdax_map_labels/map_icons_style"], nil)
 	T.eq(config.saves, 1)
+	mcm.on_mcm_load()
+	T.eq(config.saves, 1)
+end)
+
+T.test("glass sliders of the PDA screen: a value of the old scale moves to 0-1, once", function()
+	local store = { ["pdax/pda_screen_shader/reflection"] = 1.55, ["pda_screen_shader/frost"] = 2 }
+	local mcm, config = setup(store)
+	local all = options(mcm.on_mcm_load(), "pdax", {})
+	T.eq(store["pdax/pda_screen_shader/reflection_level"], 0.52)
+	T.eq(store["pdax/pda_screen_shader/frost_level"], 1)
+	T.eq(all["pdax/pda_screen_shader/reflection_level"].hint, "pda_screen_shader_reflection")
+	for _, id in ipairs({ "sunlight", "roughness", "reflection_level", "frost_level", "glow" }) do
+		local item = all["pdax/pda_screen_shader/" .. id]
+		T.eq(item.min .. "-" .. item.max, "0-1")
+	end
 	mcm.on_mcm_load()
 	T.eq(config.saves, 1)
 end)
@@ -152,7 +167,7 @@ T.test("defaults and option counts of the sorted pages", function()
 		end
 	end
 	T.eq(counts.pda_taskboard, 14)
-	T.eq(counts.pdax_map_labels, 16)
+	T.eq(counts.pdax_map_labels, 17)
 	T.eq(counts.hpio, 6)
 	T.eq(counts.pdax_messages, 8)
 	T.eq(counts.pdax_pictures, 10)

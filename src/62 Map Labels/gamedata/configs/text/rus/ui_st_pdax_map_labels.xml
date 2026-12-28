@@ -27,6 +27,21 @@
 	<string id="ui_mcm_pdax_map_labels_location_names_desc">
 		<text>Показывает названия известных мест (Деревня новичков, База бандитов) при приближении карты. Игровые кружки на этих местах тогда не показывают подсказку с тем же названием.</text>
 	</string>
+	<string id="ui_mcm_pdax_map_labels_name_size">
+		<text>Размер названий мест</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_name_size_desc">
+		<text>Размер названий мест на карте. Названия локаций не меняются.</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_small">
+		<text>Мелкий</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_normal">
+		<text>Обычный</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_large">
+		<text>Крупный</text>
+	</string>
 	<string id="ui_mcm_pdax_map_labels_text_opacity">
 		<text>Непрозрачность названий мест</text>
 	</string>

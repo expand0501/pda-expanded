@@ -4,7 +4,8 @@ Every icon has a sprite for the PDA map and one for the minimap, at 2x the 19 an
 with mips a low texture quality would shift the rects. Also writes the installer picture. Look chosen by Expand
 (2026-12-25): dark square, frame and symbol in one muted colour per role. Since 3.1.0 also symbols without a
 square (2026-12-26): pale, white and (3.1.1) "_plain" in the colours of the framed icons; with a soft shadow for the map,
-"_compass" with a slight one, because the compass draws its own, very thin one."""
+"_compass" with a slight one, because the compass draws its own, very thin one. Since 3.5.2 "_round" (default): the framed
+icons in a circle, so that the ring of a waypoint fits around them."""
 import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -89,14 +90,20 @@ def square(r):
     return p.img
 
 
-def icon(name, frame, scale):
+def disc(r):
+    p = Pen()
+    p.disc(50, 50, r)
+    return p.img
+
+
+def icon(name, frame, scale, shape=square, part=64):
     """Premultiplied RGBA of the whole field."""
-    n = round(64 * scale * SS)
+    n = round(part * scale * SS)
     symbol = Image.new('L', (100 * SS,) * 2, 0)
     symbol.paste(glyph(name).resize((n, n), Image.LANCZOS), ((100 * SS - n) // 2,) * 2)
     colour = muted(ROLE[name])
     rgb, a = np.zeros((100 * SS, 100 * SS, 3)), np.zeros((100 * SS, 100 * SS, 1))
-    for mask, c, opacity in ((square(50), (0, 0, 0), .85), (square(47), colour, 1), (square(47 - frame), (6, 8, 12), 1),
+    for mask, c, opacity in ((shape(50), (0, 0, 0), .85), (shape(47), colour, 1), (shape(47 - frame), (6, 8, 12), 1),
                              (symbol, colour, 1)):
         m = np.array(mask, float)[..., None] / 255 * opacity
         rgb, a = np.array(c) * m + rgb * (1 - m), m + a * (1 - m)
@@ -146,6 +153,7 @@ def main():
     rows = [(suffix, cell, lambda name, f=frame, s=scale: icon(name, f, s)) for suffix, cell, frame, scale in SPRITES]
     rows += [(style + suffix, cell, lambda name, c=colour, s=shadow: symbol(name, c(name), s))
              for style, colour in STYLES for suffix, cell, shadow in SYMBOLS]
+    rows += [('_round' + suffix, cell, lambda name, f=frame, s=scale: icon(name, f, s, disc, 54)) for suffix, cell, frame, scale in SPRITES]
     for suffix, cell, draw in rows:
         for i, name in enumerate(ROLE):
             x = GAP + i * (cell + 2 * GAP)
@@ -158,7 +166,7 @@ def main():
         f.write('<w>\n\t<file name="ui\\ui_pdax_map_icons">\n%s\n\t</file>\n</w>\n' % '\n'.join(lines))
     picture = Image.new('RGB', (3 * 200 + 40, 3 * 200 + 40), (38, 40, 36))
     for i, name in enumerate(ROLE):
-        a = icon(name, *SPRITES[0][2:])
+        a = icon(name, *SPRITES[0][2:], disc, 54)
         im = Image.fromarray(np.dstack([a[..., :3], np.full(a.shape[:2], 255)]).clip(0, 255).astype('uint8')).convert('RGB')
         picture.paste(im.resize((150, 150), Image.LANCZOS), (45 + i % 3 * 200, 45 + i // 3 * 200))
     picture.save(os.path.join(ROOT, 'docs', 'images', 'map_icons.jpg'), quality=92)

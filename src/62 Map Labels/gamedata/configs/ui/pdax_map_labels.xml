@@ -1,8 +1,14 @@
 <w>
 	<!-- Labels on the PDA map, relative to the place; pdax_map_labels.script sets texts, colours, patches and their sizes -->
-	<name x="-100" y="7" width="200" height="16">
+	<name_small x="-100" y="7" width="200" height="14">
+		<text font="arial_14" align="c"/>
+	</name_small>
+	<name_normal x="-100" y="7" width="200" height="16">
 		<text font="letterica16" align="c"/>
-	</name>
+	</name_normal>
+	<name_large x="-200" y="7" width="400" height="26">
+		<text font="letterica25" align="c"/>
+	</name_large>
 	<patch x="0" y="0" width="1" height="1" stretch="1">
 		<texture>ui_mm_faction_stalker</texture>
 	</patch>

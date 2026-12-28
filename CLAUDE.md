@@ -54,7 +54,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
 - 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
 - 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/` (`enabled` = main switch); `docs/notes.md`, "Map Labels".
 - Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
-- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **MCM** `map_icons_style`, `map_icons_size` (100; ×1.15 without a frame), `compass_icons_style`; `docs/notes.md`, "Map Icons".
+- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **MCM** `map_icons_style` (`coloured` = round, default since 3.5.2; `square`), `map_icons_size` (100; ×1.15 without a frame), `compass_icons_style`; `docs/notes.md`, "Map Icons".
 - 65: **MCM** `pawsys/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".

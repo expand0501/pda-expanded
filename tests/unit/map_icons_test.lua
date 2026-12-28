@@ -39,8 +39,8 @@ end
 T.test("nine markers get a map and a minimap picture that the texture description has", function()
 	local set, n = read(load(), [[ui\map_spots_16.xml]])
 	T.eq(n, 18)
-	T.eq(set["ui_pda2_scout_location_spot > texture"], "ui_pdax_map_guide")
-	T.eq(set["ui_pda2_quest_npc_location_mini_spot > texture"], "ui_pdax_map_person_small")
+	T.eq(set["ui_pda2_scout_location_spot > texture"], "ui_pdax_map_guide_round")
+	T.eq(set["ui_pda2_quest_npc_location_mini_spot > texture"], "ui_pdax_map_person_round_small")
 	local known = ids()
 	for _, texture in pairs(set) do T.eq(known[texture], true) end
 end)
@@ -73,6 +73,12 @@ T.test("symbols without a frame: the shadow of the map on the map, the slight on
 	end
 end)
 
+T.test("the square of 3.5.1 is still there", function()
+	local set = read(load("square"), [[ui\map_spots_16.xml]])
+	T.eq(set["ui_pda2_scout_location_spot > texture"], "ui_pdax_map_guide")
+	T.eq(set["ui_pda2_scout_location_mini_spot > texture"], "ui_pdax_map_guide_small")
+end)
+
 T.test("map and compass have a choice of their own", function()
 	T.eq(select(2, read(load("game", "pale"), [[ui\map_spots_16.xml]])), 0)
 	T.eq(select(2, read(load("pale", "game"), [[ui\ui_dogma_gui_compass_markers_16.xml]])), 0)
@@ -97,10 +103,10 @@ T.test("a compass with its own list gets our small pictures, other pictures stay
 	}
 	local callback = load()
 	callback([[ui\ui_dogma_gui_compass_markers_16.xml]], xml)
-	T.eq(els[1].t, "ui_pdax_map_trader_small")
-	T.eq(els[2].t, "ui_pdax_map_mechanic_small")
-	T.eq(els[3].t, "ui_pdax_map_special_small")
-	T.eq(els[4].t, "ui_pdax_map_bed_small")
+	T.eq(els[1].t, "ui_pdax_map_trader_round_small")
+	T.eq(els[2].t, "ui_pdax_map_mechanic_round_small")
+	T.eq(els[3].t, "ui_pdax_map_special_round_small")
+	T.eq(els[4].t, "ui_pdax_map_bed_round_small")
 	T.eq(els[5].t, "ui_mm_faction_stalker")
 	local known = ids()
 	for i = 1, 4 do T.eq(known[els[i].t], true) end
@@ -117,6 +123,7 @@ T.test("size: the slider for all, 15% more without a frame", function()
 		return sizes["ui_pda2_scout_location_spot"]
 	end
 	T.eq(size("coloured", 100), "20x10")
+	T.eq(size("square", 100), "20x10")
 	T.eq(size("plain", 100), "23x11.5")
 	T.eq(size("coloured", 150), "30x15")
 	T.eq(size("game", 150), nil)

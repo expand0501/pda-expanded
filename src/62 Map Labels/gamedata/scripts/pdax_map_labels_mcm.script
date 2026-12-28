@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.1 by Expand: MCM options of Map Labels, on the page Map (hpio_mcm)
+-- PDA Expanded 3.5.2 by Expand: MCM options of Map Labels, on the page Map (hpio_mcm)
 local defaults = pdax_map_labels.defaults
 
 local function check(id)
@@ -24,6 +24,8 @@ function mcm_options()
 		check("mutants_need_upgrade"),
 		section("places"),
 		check("location_names"),
+		{ id = "name_size", type = "list", val = 0, def = defaults.name_size,
+			content = { { "small", "small" }, { "normal", "normal" }, { "large", "large" } } },
 		track("text_opacity", 10, 100, 5),
 		check("only_visited"),
 		section("patches"),

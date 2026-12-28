@@ -1,11 +1,12 @@
 -- PDA Expanded, Map Icons: own pictures for the markers of the map filter "Important objects" and the
 -- barmen and leaders beside them, on the PDA map and the minimap. Changes the texture and the size of the game's spots.
--- MCM, page Map: map_icons_style and compass_icons_style ("coloured" = framed, "plain" = the same
--- colours without a frame, "pale", "white"; "game" = the game's own pictures). The
+-- MCM, page Map: map_icons_style and compass_icons_style ("coloured" = in a round frame, "square" = in
+-- a square one, "plain" = the same colours without a frame, "pale", "white"; "game" = the game's own pictures). The
 -- engine reads the spots once, at the first level it loads: a change needs a game restart; D.O.G.M.A reads its list at every load.
 -- MCM map_icons_size: percent of the game's size; symbols without a frame are 15% bigger on top of that.
 -- Symbols without a frame have a shadow, on the compass a slighter one (D.O.G.M.A adds its own, very thin).
 -- Compass mods with their own list of the game's pictures (D.O.G.M.A) get ours too.
+-- The symbols list of the PDA map (pda_tasks*.xml, also Fatal Error's copies) shows the pictures of the chosen style.
 -- The name sorts behind the other modxml_ scripts (AlphaLion's map markers set the same textures): the last one wins.
 
 local ICONS = {
@@ -33,10 +34,52 @@ local COMPASS = {
 }
 
 -- end of a texture id by style
-local MAP_STYLE = { coloured = "", plain = "_plain", pale = "_pale", white = "_white" }
-local COMPASS_STYLE = { coloured = "_small", plain = "_plain_compass", pale = "_pale_compass", white = "_white_compass" }
+local MAP_STYLE = { coloured = "_round", square = "", plain = "_plain", pale = "_pale", white = "_white" }
+local COMPASS_STYLE = { coloured = "_round_small", square = "_small", plain = "_plain_compass", pale = "_pale_compass", white = "_white_compass" }
 
+local FRAMED = { [MAP_STYLE.coloured] = true, [MAP_STYLE.square] = true }
 local PLAIN_SCALE = 1.15
+
+-- rows of the symbols list by their text, which the game and other mods keep the same
+local LEGEND = {
+	st_ui_pda_legend_trader = "trader",
+	st_ui_pda_legend_barman = "barman",
+	st_ui_pda_legend_mechanic = "mechanic",
+	st_ui_pda_legend_medic = "medic",
+	st_ui_pda_legend_scout = "guide",
+	st_ui_pda_legend_special = "special",
+	st_ui_pda_actor_box = "box",
+}
+-- the game's list has no row for these two; they go below the medic
+local LEGEND_NEW = { { "person", "st_pdax_legend_quest_npc" }, { "bed", "st_ui_pda_sleep_place" } }
+local LEGEND_ROW = [[
+<item x="0" y="0" width="220" height="26">
+	<image x="8" y="0" width="15" height="19" stretch="1">
+		<texture>ui_pdax_map_%s</texture>
+	</image>
+	<text_static x="32" y="2" width="184" height="16" complex_mode="1">
+		<text align="l" font="letterica16" r="170" g="170" b="170">%s</text>
+	</text_static>
+</item>]]
+
+local function set_legend(xml_obj, style)
+	local list = xml_obj:query("map_legend_wnd > legend_list")[1]
+	if not list then return end
+	for _, item in ipairs(xml_obj:query("item", list)) do
+		local text = xml_obj:query("text_static > text", item)[1]
+		local icon = text and LEGEND[(xml_obj:getText(text) or ""):match("^%s*(.-)%s*$")]
+		local picture = icon and xml_obj:query("image > texture", item)[1]
+		if picture then
+			xml_obj:setText(picture, "ui_pdax_map_" .. icon .. style)
+			xml_obj:removeElementAttr(picture, { "color" })	-- the game tints its white pictures
+		end
+		if icon == "medic" then
+			for i, row in ipairs(LEGEND_NEW) do
+				xml_obj:insertFromXMLString(LEGEND_ROW:format(row[1] .. style, row[2]), list, xml_obj:getElementPosition(item) + i)
+			end
+		end
+	end
+end
 
 local function set_compass(xml_obj, style)
 	for _, el in ipairs(xml_obj:query("texture") or {}) do
@@ -70,10 +113,12 @@ function on_xml_read()
 			return
 		end
 		-- map_spots.xml, _16 and _21 (screen formats)
-		if not file:find("^ui\\map_spots_?%d*%.xml$") then return end
+		local legend = file:find("^ui\\pda_tasks[%w_]*%.xml$")
+		if not legend and not file:find("^ui\\map_spots_?%d*%.xml$") then return end
 		local style = MAP_STYLE[hpio_mcm.get("map_icons_style")]
 		if not style then return end
-		local scale = hpio_mcm.get("map_icons_size") / 100 * (style == MAP_STYLE.coloured and 1 or PLAIN_SCALE)
+		if legend then return set_legend(xml_obj, style) end
+		local scale = hpio_mcm.get("map_icons_size") / 100 * (FRAMED[style] and 1 or PLAIN_SCALE)
 		for spot, icon in pairs(ICONS) do
 			set_spot(xml_obj, "ui_pda2_" .. spot .. "_location_spot", "ui_pdax_map_" .. icon .. style, scale)
 			set_spot(xml_obj, "ui_pda2_" .. spot .. "_location_mini_spot", "ui_pdax_map_" .. icon .. style .. "_small", scale)

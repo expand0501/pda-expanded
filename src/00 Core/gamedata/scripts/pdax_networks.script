@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.1 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
+-- PDA Expanded 3.5.2 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
 -- MCM pdax_messages/messages_follow_pda (on): own faction and neutrals are always heard, enemies and the four factions whose
 -- channels the game keeps private only while the PDA can show them on the map (pdax_pda.faction_rule). Off, or without a rule:
 -- the game's own channels. A faction muted in the PDA (ui_pdax_networks, saved with the game) is silent either way.
@@ -116,7 +116,12 @@ end
 --							NETWORKS (Milspec PDA's progression)
 ------------------------------------------------------------------------------------------------------------------
 
-function has_progress() return item_milpda and item_milpda.progressive_vis and true or false end
+-- Milspec PDA 1.15 (modpack Zona 1.38) has the progression, but not these functions: no hacking window and warnings there
+function can_read_progress()
+	return item_milpda and item_milpda.get_faction_data and item_milpda.is_blacklisted and true or false
+end
+
+function has_progress() return can_read_progress() and item_milpda.progressive_vis and true or false end
 
 -- { have, need, unlocked = time of the access or nil, left = seconds of game time until it ends, nil when it doesn't }
 function progress(comm)

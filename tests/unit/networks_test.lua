@@ -119,6 +119,18 @@ T.test("a muted own faction: its conversations stop, also those of a Renegade's 
 	T.eq(net.overhears("bandit", "bandit"), false)
 end)
 
+T.test("an older Milspec PDA without the functions for the data (1.15, modpack Zona): no hacking, no crash", function()
+	for _, name in ipairs({ "get_faction_data", "is_blacklisted" }) do
+		local mil = { progressive_vis = true, access_time = 7, reset_time_coef = 24 * HOUR }
+		local env = setup({ on = true, warn = true, sees = {}, mil = mil })
+		mil[name] = nil
+		env.tick()
+		T.eq(env.net.has_progress(), false)
+		T.eq(env.net.progress("dolg"), nil)
+		T.eq(env.sent[1], "st_pdax_net_intro st_pdax_net_intro_where")
+	end
+end)
+
 T.test("the explanation comes once, without the hacking part when there is no progression", function()
 	local env = setup({ on = true, sees = {} })
 	env.tick() env.tick()

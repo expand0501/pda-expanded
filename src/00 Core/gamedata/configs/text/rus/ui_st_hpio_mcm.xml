@@ -243,11 +243,14 @@
 	<string id="ui_mcm_hpio_labels_title">
 		<text>Подписи на карте</text>
 	</string>
+	<string id="st_pdax_legend_quest_npc">
+		<text>Квестовый персонаж</text>
+	</string>
 	<string id="ui_mcm_hpio_map_icons_style">
 		<text>Значки на карте КПК и миникарте (нужен перезапуск игры)</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_style_desc">
-		<text>Метки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, кроватей и ящиков. Цветные = у каждой роли свой цвет, в рамке или только символ. Бледные и белые = только символ. У символов без рамки мягкая тень. Из игры = метки игры или другого мода.</text>
+		<text>Метки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, кроватей и ящиков. Цветные = у каждой роли свой цвет, в круглой или квадратной рамке или только символ. К круглым подходит кольцо метки, поставленной на значок. Бледные и белые = только символ. У символов без рамки мягкая тень. Из игры = метки игры или другого мода.</text>
 	</string>
 	<string id="ui_mcm_hpio_map_icons_size">
 		<text>Размер этих значков, % (нужен перезапуск игры)</text>
@@ -295,7 +298,10 @@
 		<text>Прямоугольник</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_coloured">
-		<text>Цветные в рамке</text>
+		<text>Цветные, круглые</text>
+	</string>
+	<string id="pdax_pdax_map_labels_map_icons_style_lst_square">
+		<text>Цветные, квадратные</text>
 	</string>
 	<string id="pdax_pdax_map_labels_map_icons_style_lst_plain">
 		<text>Цветные без рамки</text>
@@ -310,7 +316,10 @@
 		<text>Из игры</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_coloured">
-		<text>Цветные в рамке</text>
+		<text>Цветные, круглые</text>
+	</string>
+	<string id="pdax_pdax_map_labels_compass_icons_style_lst_square">
+		<text>Цветные, квадратные</text>
 	</string>
 	<string id="pdax_pdax_map_labels_compass_icons_style_lst_plain">
 		<text>Цветные без рамки</text>

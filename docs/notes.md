@@ -314,6 +314,7 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - The twitch of 3.5.0 (every 11 s, torn strip) was removed in 3.5.1 (Expand, 2026-12-28).
 - **MCM** `fe_line` (on; row 4 y; 3.5.1, Expand): the moving line of `screen_distort`, also during emissions. Measured in Expand's clip: 0.2 screens per second = `FE_LINE_SPEED`. Like `sunlight` and `dirt` it also counts with the effect switched off.
 - Flicker (`screen_flicker`): fixed times in the shader, MCM strength only; works with every look. Emission and psi glitches are the game's and Fatal Error's own.
+- **MCM** `reflection_level`, `frost_level` 0-1 (3.5.2) are shares of 3 and 2 (`FULL`), `roughness` starts at 0 and is sent as 0.05 at least; `lines` 120-1000 (500).
 - 3D PDA only; the hooks for Vektor and Promin still draw only vignette and glass.
 
 ### Dirt and sunlight (3.3.1)
@@ -330,6 +331,9 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - Styles since 3.1.0 (Expand, 2026-12-26): **MCM** `pdax_map_labels/map_icons_style` (map and minimap, game restart) and `compass_icons_style` (D.O.G.M.A
   parses its list at every load), each coloured (framed) / plain (same colours, no frame; 3.1.1) / pale / white / game (coloured); the switch `hpio/map_icons` off becomes "game" for both. Plain, pale and white are symbols without a square:
   with a baked shadow on the map, `_compass` with a slight one (Expand, 3.1.1; D.O.G.M.A's own is a copy .5 units off, hardly visible; it applies its own opacity).
+
+- Round frame since 3.5.2 (Expand, 2026-12-28), default on map and compass: the value `coloured` now means round, so saved defaults follow; `square` is the frame of before. Symbol 54 of 100 in the circle, 64 in the square.
+- Symbols list (3.5.2): rows of `pda_tasks*.xml` are found by their text id, rows for `quest_npc` and `actor_sleep` are added below the medic; style "game" leaves the list alone.
 
 Part 64 (Expand, 2026-12-25): pictures for the nine spot types `ui_pda2_{trader,barman,mechanic,medic,scout,quest_npc,special,actor_sleep,actor_box}_location`.
 - Look chosen by Expand: dark square, frame and symbol in one muted colour per role ("F"). Rejected: teal ring, solid badge, shape by group, bright
@@ -367,7 +371,7 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - Patches follow the PDA (**MCM** `patches_follow_pda`, on; Expand, 2026-12-24), rule in `pdax_pda.faction_rule` (00): `item_milpda.actor_pda_can_see_mapspot`, without Milspec PDA Fatal Error's `show_map_squads`,
   with neither every faction. On all levels, unlike the game's squad markers (Expand's choice). Off = every faction.
 - **Fixed**: zoom 3 (the one of the game's small markers) is the border between level names (`label_scale_max`) and places (`scale_min`); colours, offsets, 3 patches at most.
-- **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `text_opacity` (90), `patches` (on), `patches_follow_pda` (on), `patch_size` (100), `only_visited` (off; hides names and
+- **MCM** `pdax_map_labels/`: `area_names`, `location_names`, `name_size` (small, normal, large = `arial_14`, `letterica16`, `letterica25`; 3.5.2), `text_opacity` (90), `patches` (on), `patches_follow_pda` (on), `patch_size` (100), `only_visited` (off; hides names and
   patches; the game's record of visited smarts, within 50 m).
 
 ### Level info and circles (2.14.0; Expand, 2026-12-24)
@@ -514,7 +518,7 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - Buttons: attached to the engine's logs window at every opening of the tab, detached and deleted when the tab or the PDA closes (`ui_pda_hide`) and
   at `actor_on_net_destroy`, so the engine never holds windows of an ended Lua session. A panel is returned from `pda.set_active_subdialog` in place of
   the engine's window. Hidden children still take clicks in this engine: panels not in use get `Enable(false)`.
-- PDA hacking: read-only, only with Milspec's `progressive_vis`; fields `get_faction_data(comm)`: `progress`, `req`, `unlocked`, `reset` (game seconds).
+- PDA hacking: read-only, only with Milspec's `progressive_vis` and its functions `get_faction_data`, `is_blacklisted` (missing in 1.15.0, crash up to 3.5.1; there in 1.18.1); fields `get_faction_data(comm)`: `progress`, `req`, `unlocked`, `reset` (game seconds).
 - Notices, every 60 s: explanation once per playthrough (**fixed**); 12 h before an access expires (**fixed**), **MCM** `network_expiry_warning` (on), not for
   muted factions, not when the whole access lasts 12 h or less.
 - Decided against: injecting options into Milspec's MCM page, own lists per PDA, a tier ladder (Expand: the simple rule).

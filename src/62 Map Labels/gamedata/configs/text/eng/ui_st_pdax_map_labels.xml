@@ -27,6 +27,21 @@
 	<string id="ui_mcm_pdax_map_labels_location_names_desc">
 		<text>Shows the names of known places (Rookie Village, Bandit Base) when you zoom in. The game's circles on these places then have no pop-up with the same name.</text>
 	</string>
+	<string id="ui_mcm_pdax_map_labels_name_size">
+		<text>Place name size</text>
+	</string>
+	<string id="ui_mcm_pdax_map_labels_name_size_desc">
+		<text>Size of the place names on the map. Level names do not change.</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_small">
+		<text>Small</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_normal">
+		<text>Normal</text>
+	</string>
+	<string id="pdax_pdax_map_labels_name_size_lst_large">
+		<text>Large</text>
+	</string>
 	<string id="ui_mcm_pdax_map_labels_text_opacity">
 		<text>Place name opacity</text>
 	</string>

@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.1 by Expand: MCM entry and settings
+-- PDA Expanded 3.5.2 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -133,7 +133,8 @@ local function old_icon_switch(config)
 end
 
 local function icon_styles(id)
-	local item = list(id, "coloured", "plain", "pale", "white", "game")
+	-- "coloured" was the square up to 3.5.1: whoever had that default gets the new one
+	local item = list(id, "coloured", "square", "plain", "pale", "white", "game")
 	item.migrate = old_icon_switch
 	return item
 end
@@ -171,7 +172,7 @@ local function messages_page()
 	end
 	-- without these mods there is no rule to follow and no access that ends
 	if item_milpda or fatal_error_mcm then add(check("messages_follow_pda")) end
-	if item_milpda then add(check("network_expiry_warning")) end
+	if pdax_networks.can_read_progress() then add(check("network_expiry_warning")) end
 	add(check("hide_disassembly_messages"))
 	if pdax_news_header then add(check("senders_nearby_only")) end
 	return page
