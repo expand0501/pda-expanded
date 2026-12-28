@@ -1,10 +1,11 @@
--- PDA Expanded 3.6.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.6.1 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- Shows what a taken task needs next: "ready to hand in" or "package in hand" in its title, who to return to, the target, collected
 -- items and the reward, and a green marker at the giver of a finished task. Better Tasklist (10) draws the texts in its own rows
 -- (row_info); without it they go into the game's task list. The state of a task comes from pdax_task_state (00).
 -- One pass over the taken tasks, 4 times a second, changes a task only when something it shows has changed. Nothing of it is ever
 -- saved: every task gets its own title, text and marker back before the game writes a save, and ours again right after.
 
+-- luacheck: globals tc_defs
 local TAG = "[Active Task Info]"
 local INTERVAL = 250			-- ms between two passes
 local RECOUNT = 10000			-- ms: the inventory is counted again after this time even if nothing was seen to change (used up items)
@@ -830,9 +831,10 @@ end
 
 function on_game_start()
 	own_list = getFS():exist("$game_scripts$", "ui_pda_map_tasks.script") and true or false
-	-- D.O.G.M.A's compass shows only the task markers in its own table
-	local dogma = zzzz_dogma_gui_compass_02_defs
+	-- D.O.G.M.A's and explorerbee's Tactical Compass show only the task markers in their own tables
+	local dogma, tc = zzzz_dogma_gui_compass_02_defs, tc_defs
 	if dogma and dogma.spot_categories then dogma.spot_categories[RETURN_SPOT] = "secondary" end
+	if tc and tc.spot_categories then tc.spot_categories[RETURN_SPOT] = "secondary" end
 	read_config()
 	hook_messages()
 	RegisterScriptCallback("actor_on_update", on_update)

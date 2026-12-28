@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.1
+
+- Tactical Compass (explorerbee): the marker of a finished task shows on the compass again. The green "hand it in" marker was unknown to that compass.
+
 ## 3.6.0
 
 - Map: the button "Task List" (on the list: "Map") is light and solid with its own icon, so it no longer looks like one of the filter switches beside it.

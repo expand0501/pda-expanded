@@ -63,7 +63,7 @@ local function world(opt)
 		ui_mcm = { get = function(path) return opt.mcm and opt.mcm[path:match("[^/]+$")] end },
 		news_manager = { send_task = function(_, kind, t) w.sent = kind .. ":" .. t.title end },
 		printf = function(fmt, ...) w.logs[#w.logs + 1] = string.format(fmt, ...) end,
-		USE_MARSHAL = true, imt_core = opt.imt or {}, zzzz_dogma_gui_compass_02_defs = opt.dogma or {},		-- a missing name would become a stub that has everything
+		USE_MARSHAL = true, imt_core = opt.imt or {}, zzzz_dogma_gui_compass_02_defs = opt.dogma or {}, tc_defs = opt.tc or {},		-- a missing name would become a stub that has everything
 	}
 	env.pdax_task_state = T.load_script("../../00 Core/gamedata/scripts/pdax_task_state", env)
 	w.state = env.pdax_task_state
@@ -339,6 +339,12 @@ T.test("D.O.G.M.A's compass learns the green marker", function()
 	local dogma = { spot_categories = {} }
 	world({ dogma = dogma })
 	T.eq(dogma.spot_categories[GREEN_SPOT], "secondary")
+end)
+
+T.test("Tactical Compass learns the green marker", function()
+	local tc = { spot_categories = {} }
+	world({ tc = tc })
+	T.eq(tc.spot_categories[GREEN_SPOT], "secondary")
 end)
 
 T.test("the game's completed message shows the task's own title", function()

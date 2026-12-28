@@ -107,7 +107,7 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 - Yellow Stash Chance (ours): wraps `task_manager.task_callback`, `dialogs.relocate_money`.
 - AlphaLion's Reworked Stash Quest and Map Markers (base GAMMA): sets the same marker textures as 64, which runs after it.
 - active-task-ui-enhancements-v0.3.0: replaced by 13 (same file names).
-- D.O.G.M.A: 13 adds its marker to `zzzz_dogma_gui_compass_02_defs.spot_categories`.
+- D.O.G.M.A, Tactical Compass (explorerbee): 13 adds its marker to `zzzz_dogma_gui_compass_02_defs` and `tc_defs` `.spot_categories`.
 - Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
 - fatal-error-18-hotfix2 (1.7.9.6 the same): `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.
