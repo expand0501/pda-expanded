@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.0
+
+- Map: the button "Task List" (on the list: "Map") is light and solid with its own icon, so it no longer looks like one of the filter switches beside it.
+- Fatal Error, 2D PDA of the Dell Axim: the black frame around the screen is even, with clean edges and corners.
+
 ## 3.5.11
 
 - PDA Screen Shader: "Screen look" is now "Adapt shader for your monitor resolution" with 1080p, 1440p and 2160p. A choice moves the sliders for rows of pixels and pixel grid, which now always count. New defaults. Values of the look Custom are kept, Off stays off; players of the other looks get the new defaults.
@@ -29,13 +34,9 @@
 
 ## 3.5.6
 
-Tested offline (unit tests, shaders compile), not run in game yet.
-
 - PDA Screen Shader: new option "Glossy screen", a shine on the glass of the 3D PDA (Fatal Error PDAs included): Soft sheen (default), Soft sheen and glass edge, or Off, with a strength slider. It slides when the PDA tilts and is weaker in the dark.
 
 ## 3.5.5
-
-Tested offline (unit tests, shaders compile), not run in game yet.
 
 - PDA Screen Shader: no more faint bands that rippled over the screen while the hands moved. The pixel grid now sits on whole pixels of the monitor. The soft band that rolled down now and then ("Screen flicker") is gone too.
 - PDA Screen Shader: the looks "1440p" and "4K" were matched again to the new grid.
@@ -48,21 +49,15 @@ Tested offline (unit tests, shaders compile), not run in game yet.
 
 ## 3.5.4
 
-Tested offline (unit tests, shaders compile), not run in game yet.
-
 - PDA Screen Shader: "Vignette" is 0.5 by default (was 1). A saved value stays.
 
 ## 3.5.3
-
-Tested offline (unit tests, shaders compile), not run in game yet.
 
 - PDA Screen Shader: "Screen look" has three new entries, "1080p", "1440p" and "4K": the same look on each screen. The one for your resolution is chosen the first time and by MCM's Default button.
 - PDA Screen Shader: new default values, nearly all sliders in the middle; Fatal Error's running line is off. Values that are already saved stay: press Default on the page to get the new ones.
 - PDA Screen Shader: "Fine detail" and "Custom: rows of pixels" go from 0 to 1000, so that 500 is in the middle.
 
 ## 3.5.2
-
-Tested offline (unit tests, shaders compile), not run in game yet.
 
 - Fixed: crash "pdax_networks.script:123: attempt to call field 'get_faction_data'" about a minute after loading, with an older Milspec PDA (1.15, in the modpack Zona 1.38). The PDA hacking window and its warnings need a newer Milspec PDA and stay away there; everything else works.
 - Map icons: new style "Coloured, round", the default for map, minimap and compass. It fits the round marker that is put on an icon. The square icons stay as "Coloured, square"; whoever had the coloured framed icons gets the round ones. The style on the map changes after a game restart.
@@ -73,16 +68,12 @@ Tested offline (unit tests, shaders compile), not run in game yet.
 
 ## 3.5.1
 
-Tested offline: the shaders compile with the game's headers, unit tests. Not run in game yet.
-
 - PDA Screen Shader: new option "Fatal Error: running line" (shown with Fatal Error, on by default). Off removes the thin line that runs down the screen of Fatal Error's PDAs every 5 seconds and bends the picture.
 - PDA Screen Shader: the short twitch of the picture is gone from "Screen flicker". The breathing backlight and the soft band stay.
 - PDA Screen Shader: "Screen glow" goes up to 1 (was 0.5) and "Custom: rows of pixels" up to 1000 (was 500). The hints of "rows of pixels" and "pixel grid" say how the two differ.
 - Installer: the HD Map options no longer name map mods to disable.
 
 ## 3.5.0
-
-Tested offline: the shaders compile with the game's headers and Screen Space Shaders 23 and 24, unit tests. Not run in game yet.
 
 - PDA Screen Shader: the 3D PDA looks like a real display again. The picture is made of visible pixels with thin gaps and color stripes, and red and blue edges show towards the corners of the screen, none in the middle. Text and icons stay sharper than the map, and the pattern fades out when the PDA is far from the eyes. MCM, PDA Screen Shader, "Screen look": Off, Subtle, LCD (default), Custom with three sliders.
 - PDA Screen Shader: a light flicker in everyday use: the backlight breathes, a soft band rolls down now and then, and about every 10 seconds the picture twitches for a moment. MCM: "Screen flicker" (0 = off). Interference from emissions is unchanged.

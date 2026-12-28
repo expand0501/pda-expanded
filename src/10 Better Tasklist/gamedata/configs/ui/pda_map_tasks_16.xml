@@ -4,32 +4,29 @@
 
 	<!-- ================= TOP BAND (as on the map tab, which has no frame there: modxml_pdax_header.script) ================= -->
 
-	<!-- In place of the native btn_second_task, in the style of the filter buttons and right before
-	     them (filter_treasures x=190): switches between the task list and the map. Attached to the
+	<!-- In place of the native btn_second_task, right before the filter buttons (filter_treasures
+	     x=190), but light and with an icon, as it is no filter: switches between the task list and the map. Attached to the
 	     native map window too, so the coordinates are the same in both.
-	     The filter circle is empty on the map and filled on the task list, where the button reads "Map". -->
+	     On the task list the button reads "Map". Picture: tools/make_task_button.py. -->
 	<toggle x="43" y="132" width="147" height="19"/>
 	<toggle_btn x="0" y="0" width="147" height="19" stretch="1">
-		<texture>ui_inGame2_pda_smallbutton</texture>
+		<texture>ui_pdax_task_button_list</texture>
 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">missions_list</text>
 		<text_color>
-			<t r="255" g="255" b="255"/>
-			<d r="255" g="255" b="255"/>
-			<e r="170" g="170" b="170"/>
-			<h r="255" g="255" b="255"/>
+			<t r="24" g="26" b="30"/>
+			<d r="24" g="26" b="30"/>
+			<e r="24" g="26" b="30"/>
+			<h r="24" g="26" b="30"/>
 		</text_color>
 	</toggle_btn>
 	<toggle_btn_on x="0" y="0" width="147" height="19" stretch="1">
-		<texture_e>ui_inGame2_pda_smallbutton_t</texture_e>
-		<texture_t>ui_inGame2_pda_smallbutton_t</texture_t>
-		<texture_h>ui_inGame2_pda_smallbutton_t</texture_h>
-		<texture_d>ui_inGame2_pda_smallbutton_t</texture_d>
+		<texture>ui_pdax_task_button_map</texture>
 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">st_pmap_btn_map</text>
 		<text_color>
-			<t r="255" g="255" b="255"/>
-			<d r="255" g="255" b="255"/>
-			<e r="170" g="170" b="170"/>
-			<h r="255" g="255" b="255"/>
+			<t r="24" g="26" b="30"/>
+			<d r="24" g="26" b="30"/>
+			<e r="24" g="26" b="30"/>
+			<h r="24" g="26" b="30"/>
 		</text_color>
 	</toggle_btn_on>
 

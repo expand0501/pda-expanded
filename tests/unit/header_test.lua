@@ -61,11 +61,11 @@ end
 handler = fix_all
 local dxml = T.load_script(DXML .. "dxml_core", shared)
 
-local function patched(file)
+local function patched(file, as_file, change)
 	local f = assert(io.open(ROOT .. "reference/anomaly-1.5.3/configs/ui/" .. file, "rb"))
 	local text = f:read("*a")
 	f:close()
-	return dxml.COnXmlRead("ui\\" .. file, text)
+	return dxml.COnXmlRead("ui\\" .. (as_file or file), change and change(text) or text)
 end
 
 local function node(text, name)
@@ -219,6 +219,14 @@ T.test("the ends of the tab bar meet the first and the last button, also after t
 	x = tonumber(text:match('<button([^>]-id="eptLogs"[^>]*)>'):match('x="([^"]+)"'))
 	w = tonumber(text:match('<button([^>]-id="eptLogs"[^>]*)>'):match('width="([^"]+)"'))
 	check_ends(text, 142, 142 + x + w, w)
+end)
+
+T.test("the even frame is laid over the Axim's case only, below the ends of the tab bar", function()
+	local text = patched("pda_16.xml")
+	T.ok(not text:find("ui_pdax_case_frame", 1, true))
+	text = patched("pda_16.xml", "pda_one_16.xml", function(xml) return (xml:gsub("ui_inGame2_pda_texture", "ui_inGame1_pda_texture")) end)
+	local frame, ends_at = text:find("ui_pdax_case_frame", 1, true), text:find("ui_pdax_head", 1, true)
+	T.ok(frame and ends_at and frame < ends_at)
 end)
 
 return T.run()

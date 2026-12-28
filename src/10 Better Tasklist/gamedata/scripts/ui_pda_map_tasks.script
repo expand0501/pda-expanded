@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 3.5.11 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 3.6.0 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -884,7 +884,6 @@ function pda_map_tasks_toggle:__init(own_subtab) super()
 	self.own_subtab = own_subtab
 	-- The window is the size of the button, so it takes no clicks from the map around it
 	xml:InitWindow("toggle", 0, self)
-	-- Filter circle: filled on the task list
 	self.btn = xml:Init3tButton((own_subtab == "tasks") and "toggle_btn_on" or "toggle_btn", self)
 	-- CUIScriptWnd starts hidden (CUIDialogWnd); as a child it is not shown by ShowDialog.
 	-- Mouse input reaches hidden children, so the button worked while nothing was drawn.

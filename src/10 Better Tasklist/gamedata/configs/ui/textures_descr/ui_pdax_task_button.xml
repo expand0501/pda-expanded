@@ -1,0 +1,13 @@
+<w>
+	<!-- Picture and generator: tools/make_task_button.py -->
+	<file name="ui\ui_pdax_task_button">
+		<texture id="ui_pdax_task_button_list_e" x="2" y="2" width="552" height="54" />
+		<texture id="ui_pdax_task_button_list_d" x="2" y="2" width="552" height="54" />
+		<texture id="ui_pdax_task_button_list_h" x="2" y="62" width="552" height="54" />
+		<texture id="ui_pdax_task_button_list_t" x="2" y="122" width="552" height="54" />
+		<texture id="ui_pdax_task_button_map_e" x="560" y="2" width="552" height="54" />
+		<texture id="ui_pdax_task_button_map_d" x="560" y="2" width="552" height="54" />
+		<texture id="ui_pdax_task_button_map_h" x="560" y="62" width="552" height="54" />
+		<texture id="ui_pdax_task_button_map_t" x="560" y="122" width="552" height="54" />
+	</file>
+</w>

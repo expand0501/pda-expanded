@@ -559,3 +559,9 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 ## Notes icon
 
 - Drawn by `tools/make_notes_icon.py`.
+
+## Task List button and the Axim case (3.6.0)
+- Button between map and task list (Expand's pick C, light solid): `ui_pdax_task_button.dds` (10), ids `ui_pdax_task_button_list` / `_map` with states e, h, t, d; twice its 1080p size.
+  Own ids, so UI Rework does not restyle it.
+- `ui_pdax_case_frame.dds` (00): even frame laid over the opening of `ui_inGame1_pda_texture` by `modxml_pdax_header.even_case` (pda_one files). Drawn by us, no pixels of
+  Fatal Error's case. Both: `tools/make_task_button.py`.

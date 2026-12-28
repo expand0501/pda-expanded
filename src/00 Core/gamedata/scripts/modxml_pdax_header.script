@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.11 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.6.0 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -172,6 +172,15 @@ function fit_ends(xml_obj)
 	xml_obj:setElementAttr(right, { y = -5000 })
 end
 
+-- Fatal Error's PDA picture 1 (Dell Axim) has an uneven black frame around the screen: an even one is laid over it (make_task_button.py)
+local function even_case(xml_obj)
+	local back = xml_obj:query("background_static")[1]
+	if back and text_of(xml_obj, back) == "ui_inGame1_pda_texture" then
+		xml_obj:insertFromXMLString('<auto_static x="10" y="33" width="799" height="710" stretch="1">'
+			.. '<texture>ui\\ui_pdax_case_frame</texture></auto_static>', back)
+	end
+end
+
 local BARS = { ["pda"] = true, ["pda_zero"] = true, ["pda_one"] = true, ["pda_two"] = true }	-- Fatal Error has one per PDA model
 
 local function space_messages(xml_obj)
@@ -187,7 +196,11 @@ function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		local bar = xml_file_name:lower():match("^ui\\([%a_]-)_?1?6?%.xml$")
 		if bar and BARS[bar] then
-			local ok, err = pcall(fit_ends, xml_obj)
+			local ok, err = pcall(even_case, xml_obj)
+			if not ok then
+				printf("! %s %s: the frame of the case was not changed: %s", TAG, xml_file_name, tostring(err))
+			end
+			ok, err = pcall(fit_ends, xml_obj)
 			if not ok then
 				printf("! %s %s: the ends of the tab bar were not changed: %s", TAG, xml_file_name, tostring(err))
 			end
