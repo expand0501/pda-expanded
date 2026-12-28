@@ -107,10 +107,10 @@ T.test("glass sliders of the PDA screen: a value of the old scale moves to 0-1, 
 	T.eq(config.saves, 1)
 end)
 
-T.test("PDA screen: every slider starts in the middle, the vignette at full", function()
+T.test("PDA screen: every slider starts in the middle", function()
 	for path, item in pairs(options(setup({}).on_mcm_load(), "pdax", {})) do
 		if path:find("^pdax/pda_screen_shader/") and item.type == "track" then
-			T.eq((item.def - item.min) / (item.max - item.min), path:find("vignette") and 1 or 0.5, path)
+			T.eq((item.def - item.min) / (item.max - item.min), 0.5, path)
 		end
 	end
 end)

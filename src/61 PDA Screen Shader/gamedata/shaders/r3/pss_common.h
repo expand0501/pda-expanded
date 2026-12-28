@@ -24,7 +24,7 @@
 
 #define PSS_DEF_LINES       500.0
 #define PSS_DEF_GLOW        0.5
-#define PSS_DEF_VIGNETTE    1.0
+#define PSS_DEF_VIGNETTE    0.5
 #define PSS_DEF_ROUGHNESS   0.5
 #define PSS_DEF_REFLECTION  1.5
 #define PSS_DEF_FROST       1.0

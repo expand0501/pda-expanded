@@ -312,7 +312,7 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - `pix_*` in `pdax_pda_screen.h`: the picture is sampled per display pixel (4 taps), gaps and stripes are the exact covered share of the screen pixel (no moire), fringing in 5 spectral steps growing from the middle, grid fixed to the glass (`I.tc0`).
 - `look` 4, 5, 6 = 1080p, 1440p, 4K (3.5.3, Expand): his own values (500 rows, grid 0.5, fringing 0.5) and their match on denser screens: 400 / 0.4 and 400 / 0.3. On 1080p
   500 rows are 1.7 screen pixels each and show as a coarser, softer pattern; with the same numbers a denser screen draws them clean and too fine. Fitted offline to the same visible strength and
-  fineness (monitors of one size at 60 cm, `reports/pda-353/fit.py`), not seen on real 1440p or 4K screens. Fringing, glow, haze and vignette are shares of the screen: no change needed.
+  fineness (monitors of one size at 60 cm, `reports/pda-353/fit.py`), not seen on real 1440p or 4K screens. Fringing, glow, haze and vignette are shares of the screen: no change needed (`lines` checked with `reports/pda-353/detail.py`: 500 is the closest match on 4K too, higher makes the glow thinner).
   Default of `look` is a function (`look_of_screen`, limits 1260 and 1800 lines); MCM saves its result at the first read, so a later change of monitor needs Default.
 - New option ids (`look`, `pixel_rows`, `pixel_grid`, `fringing`, `screen_flicker`): `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
 - The twitch of 3.5.0 (every 11 s, torn strip) was removed in 3.5.1 (Expand, 2026-12-28).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.4
+
+Tested offline (unit tests, shaders compile), not run in game yet.
+
+- PDA Screen Shader: "Vignette" is 0.5 by default (was 1). A saved value stays.
+
 ## 3.5.3
 
 Tested offline (unit tests, shaders compile), not run in game yet.

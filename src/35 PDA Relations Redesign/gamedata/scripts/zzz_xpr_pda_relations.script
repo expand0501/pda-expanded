@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.3 by Expand: PDA Relations Redesign
+-- PDA Expanded 3.5.4 by Expand: PDA Relations Redesign
 -- Own layout for the PDA "Relations" tab while MCM pdax/hpio/relations_tab is on. Only ui_pda_relations_tab.get_ui is
 -- replaced; the companion update and tooltips are the stock ones. MCM, page Relations, read at every opening: relations_numbers
 -- and relations_auto preset the two checkboxes, relations_colours picks the colours.
