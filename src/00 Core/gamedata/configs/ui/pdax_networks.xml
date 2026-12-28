@@ -1,7 +1,7 @@
 <w>
 	<!-- Messages tab: two buttons in the row of its filters and the panels they open (ui_pdax_networks.script) -->
-	<strip x="222" y="97" width="296" height="21"/>
-	<btn x="0" y="0" width="145" height="21" stretch="1">
+	<strip x="236" y="97" width="284" height="21"/>
+	<btn x="0" y="0" width="142" height="21" stretch="1">
 		<texture>ui_inGame2_pda_smallbutton</texture>
 		<text align="c" vert_align="c" font="letterica16"/>
 		<text_color>
@@ -11,7 +11,7 @@
 			<h r="255" g="255" b="255"/>
 		</text_color>
 	</btn>
-	<btn_on x="0" y="0" width="145" height="21" stretch="1">
+	<btn_on x="0" y="0" width="142" height="21" stretch="1">
 		<texture_e>ui_inGame2_pda_smallbutton_t</texture_e>
 		<texture_h>ui_inGame2_pda_smallbutton_t</texture_h>
 		<texture_t>ui_inGame2_pda_smallbutton_t</texture_t>
@@ -24,6 +24,30 @@
 			<h r="255" g="255" b="255"/>
 		</text_color>
 	</btn_on>
+	<!-- the last one of a row and one that stands alone: round on both sides -->
+	<btn_end x="0" y="0" width="142" height="21" stretch="1">
+		<texture>ui_pdax_smallbutton_end</texture>
+		<text align="c" vert_align="c" font="letterica16"/>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="110" g="110" b="110"/>
+			<e r="170" g="170" b="170"/>
+			<h r="255" g="255" b="255"/>
+		</text_color>
+	</btn_end>
+	<btn_on_end x="0" y="0" width="142" height="21" stretch="1">
+		<texture_e>ui_pdax_smallbutton_end_t</texture_e>
+		<texture_h>ui_pdax_smallbutton_end_t</texture_h>
+		<texture_t>ui_pdax_smallbutton_end_t</texture_t>
+		<texture_d>ui_pdax_smallbutton_end_t</texture_d>
+		<text align="c" vert_align="c" font="letterica16"/>
+		<text_color>
+			<t r="255" g="255" b="255"/>
+			<d r="255" g="255" b="255"/>
+			<e r="255" g="255" b="255"/>
+			<h r="255" g="255" b="255"/>
+		</text_color>
+	</btn_on_end>
 
 	<!-- As center_background of the Messages tab -->
 	<frame x="28" y="137" width="764" height="571" stretch="1">

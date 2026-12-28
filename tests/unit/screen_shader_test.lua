@@ -44,7 +44,7 @@ T.test("the screen look decides, the sliders only count with Custom", function()
 	local store = { pixel_rows = 200, pixel_grid = 1, fringing = 0.8, screen_flicker = 0 }
 	local _, callbacks, sent = setup(store)
 	for look, want in pairs({ [0] = "0.5,285,0,0", [1] = "0.5,340,0.5,0.22", [2] = "0.5,285,0.75,0.42", [3] = "0.5,200,1,0.8",
-		[4] = "0.5,500,0.5,0.5", [5] = "0.5,400,0.4,0.5", [6] = "0.5,400,0.3,0.5" }) do
+		[4] = "0.5,500,0.5,0.5", [5] = "0.5,400,0.25,0.5", [6] = "0.5,480,0.25,0.5" }) do
 		store.look = look
 		callbacks.on_option_change()
 		T.eq(table.concat(sent[#sent][4], ","), want)
@@ -57,7 +57,7 @@ T.test("without a saved look the height of the screen decides, a saved one stays
 		local env, callbacks, sent = setup({}, nil, height)
 		T.eq(env.defaults.look[1](), want)
 		callbacks.actor_on_first_update()
-		T.eq(sent[1][4][3], ({ [4] = 0.5, [5] = 0.4, [6] = 0.3 })[want])
+		T.eq(sent[1][4][3], ({ [4] = 0.5, [5] = 0.25, [6] = 0.25 })[want])
 	end
 	local _, callbacks, sent = setup({ look = 4 }, nil, 2160)
 	callbacks.actor_on_first_update()

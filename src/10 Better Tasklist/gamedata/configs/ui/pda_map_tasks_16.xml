@@ -5,11 +5,11 @@
 	<!-- ================= TOP BAND (as on the map tab, which has no frame there: modxml_pdax_header.script) ================= -->
 
 	<!-- In place of the native btn_second_task, in the style of the filter buttons and right before
-	     them (filter_treasures x=186): switches between the task list and the map. Attached to the
+	     them (filter_treasures x=190): switches between the task list and the map. Attached to the
 	     native map window too, so the coordinates are the same in both.
 	     The filter circle is empty on the map and filled on the task list, where the button reads "Map". -->
-	<toggle x="43" y="132" width="143" height="19"/>
-	<toggle_btn x="0" y="0" width="143" height="19" stretch="1">
+	<toggle x="43" y="132" width="147" height="19"/>
+	<toggle_btn x="0" y="0" width="147" height="19" stretch="1">
 		<texture>ui_inGame2_pda_smallbutton</texture>
 		<text align="c" vert_align="c" x="0" y="0" font="letterica16">missions_list</text>
 		<text_color>
@@ -19,7 +19,7 @@
 			<h r="255" g="255" b="255"/>
 		</text_color>
 	</toggle_btn>
-	<toggle_btn_on x="0" y="0" width="143" height="19" stretch="1">
+	<toggle_btn_on x="0" y="0" width="147" height="19" stretch="1">
 		<texture_e>ui_inGame2_pda_smallbutton_t</texture_e>
 		<texture_t>ui_inGame2_pda_smallbutton_t</texture_t>
 		<texture_h>ui_inGame2_pda_smallbutton_t</texture_h>

@@ -1,0 +1,41 @@
+<w>
+	<!-- Picture and generator: tools/make_pda_parts.py -->
+	<file name="ui\ui_pdax_pda_parts">
+		<texture id="ui_pdax_smallbutton_end_e" x="2" y="2" width="179" height="19" />
+		<texture id="ui_pdax_smallbutton_end_h" x="2" y="2" width="179" height="19" />
+		<texture id="ui_pdax_smallbutton_end_d" x="2" y="2" width="179" height="19" />
+		<texture id="ui_pdax_smallbutton_end_t" x="2" y="24" width="179" height="19" />
+		<!-- in place of the game's arrow with a tail that stuck out of the frame; this file is read after the game's -->
+		<texture id="ui_inGame2_pda_map_scrollbar_vertical_bottom_arrow_E" x="190" y="2" width="17" height="26" />
+		<texture id="ui_inGame2_pda_map_scrollbar_vertical_bottom_arrow_H_T" x="212" y="2" width="17" height="26" />
+	</file>
+	<!-- The ends of the tab bar without their slanted line (modxml_pdax_header.script): left border, both lines, one line, right border -->
+	<file name="ui\ui_actor_pda">
+		<texture id="ui_pdax_head2_l" x="197" y="1" width="3" height="27" />
+		<texture id="ui_pdax_head2_both" x="201" y="1" width="8" height="27" />
+		<texture id="ui_pdax_head2_top" x="201" y="1" width="8" height="3" />
+		<texture id="ui_pdax_head2_bottom" x="270" y="25" width="16" height="3" />
+		<texture id="ui_pdax_head2_r" x="289" y="1" width="8" height="27" />
+	</file>
+	<file name="ui\ui_actor_pda_0">
+		<texture id="ui_pdax_head0_l" x="197" y="1" width="3" height="27" />
+		<texture id="ui_pdax_head0_both" x="201" y="1" width="8" height="27" />
+		<texture id="ui_pdax_head0_top" x="201" y="1" width="8" height="3" />
+		<texture id="ui_pdax_head0_bottom" x="270" y="25" width="16" height="3" />
+		<texture id="ui_pdax_head0_r" x="289" y="1" width="8" height="27" />
+	</file>
+	<file name="ui\ui_actor_pda_1">
+		<texture id="ui_pdax_head1_l" x="197" y="1" width="3" height="27" />
+		<texture id="ui_pdax_head1_both" x="201" y="1" width="8" height="27" />
+		<texture id="ui_pdax_head1_top" x="201" y="1" width="8" height="3" />
+		<texture id="ui_pdax_head1_bottom" x="270" y="25" width="16" height="3" />
+		<texture id="ui_pdax_head1_r" x="289" y="1" width="8" height="27" />
+	</file>
+	<file name="ui\ui_actor_pda_2">
+		<texture id="ui_pdax_head3_l" x="197" y="1" width="3" height="27" />
+		<texture id="ui_pdax_head3_both" x="201" y="1" width="8" height="27" />
+		<texture id="ui_pdax_head3_top" x="201" y="1" width="8" height="3" />
+		<texture id="ui_pdax_head3_bottom" x="270" y="25" width="16" height="3" />
+		<texture id="ui_pdax_head3_r" x="289" y="1" width="8" height="27" />
+	</file>
+</w>

@@ -46,7 +46,7 @@
 		<text>Custom: rows of pixels</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
-		<text>Only with the look Custom. Size of the pixels: how many rows of them the screen has. Lower: bigger pixels, small text is harder to read; below 50 nothing changes. Very high: too small to see, the grid fades out.</text>
+		<text>Only with the look Custom. Size of the pixels: how many rows of them the screen has, rounded so that each one covers whole pixels of your monitor. Lower: bigger pixels, small text is harder to read; below 50 nothing changes. Very high: too small to see, the grid fades out.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_pixel_grid">
 		<text>Custom: pixel grid</text>
@@ -64,7 +64,7 @@
 		<text>Screen flicker</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
-		<text>Everyday life of the display, with every look: the backlight breathes and a soft band rolls down now and then. 0 = off. Interference from emissions is separate and stays.</text>
+		<text>Everyday life of the display, with every look: the backlight breathes slowly. 0 = off. Interference from emissions is separate and stays.</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_fe_line">
 		<text>Fatal Error: running line</text>

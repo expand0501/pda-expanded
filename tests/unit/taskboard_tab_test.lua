@@ -13,6 +13,7 @@ end
 local function read(tab, file, wanted)
 	local callback, logs, added = nil, {}, nil
 	local env = T.load_script("../../20 Better Taskboard/gamedata/scripts/modxml_pdax_taskboard_tab", {
+		modxml_pdax_header = { fit_ends = function() end },
 		hpio_mcm = { read = function(_, default) return default end }, pda_taskboard_mcm = { has_our_launcher = function() return true end, config = { taskboard_tab = wanted or false } },
 		printf = function(fmt, ...) logs[#logs + 1] = string.format(fmt, ...) end,
 		RegisterScriptCallback = function(_, f) callback = f end,

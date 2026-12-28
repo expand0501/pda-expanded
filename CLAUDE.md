@@ -66,7 +66,7 @@ Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). 
   **MCM** `hpio/lower_pda_key_alone` (on). `docs/notes.md`, "Lower key".
 - Contacts map marker: spot type `pdax_contact_location` of our own (`modxml_pdax_contacts_spot`, VIP picture), never the game's VIP type.
 - Better Tasklist hides the cancel list of the standalone "Custom iTheon's PDA Taskboard Gamma" (not in GAMMA) only without our part 20.
-- No panel behind the tab buttons (Expand): `modxml_pdax_header` (00) moves the game's panels away, our own XMLs have none above y 87. **Fixed**.
+- No panel behind the tab buttons (Expand): `modxml_pdax_header` (00) moves the game's panels away, our own XMLs have none above y 87. **Fixed**. It also draws the ends of the tab bar (`fit_ends`; part 20 calls it after widening the row) and lays the map's filter row (3.5.5); round button end and scroll arrow: `tools/make_pda_parts.py`.
 - Map top, language change while playing, 3t buttons: **fixed**; details in
   `docs/notes.md`, "Layout details".
 - Taskboard cards (20; Expand, 2026-12-23): **fixed**, no MCM; distance = walked way, never the global map: `docs/notes.md`, "Distance to a task".

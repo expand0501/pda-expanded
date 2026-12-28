@@ -16,6 +16,7 @@ end
 local handler
 local shared = {
 	printf = function() end,
+	clamp = function(v, lo, hi) return math.max(lo, math.min(hi, v)) end,
 	printf_me = function() end,
 	is_empty = function(t) return not t or next(t) == nil end,
 	str_explode = explode,
@@ -37,7 +38,13 @@ local shared = {
 	bit_or = function(a, b) return a + b end,
 }
 shared.slaxml = T.load_script(DXML .. "slaxml", shared)
-T.load_script("../../00 Core/gamedata/scripts/modxml_pdax_header", shared).on_xml_read()
+local header = T.load_script("../../00 Core/gamedata/scripts/modxml_pdax_header", shared)
+header.on_xml_read()
+local fix = handler
+shared.modxml_pdax_header, shared.pda_taskboard_mcm = header, { has_our_launcher = function() return false end, config = {} }
+T.load_script("../../20 Better Taskboard/gamedata/scripts/modxml_pdax_taskboard_tab", shared).on_xml_read()
+local widen = handler
+handler = fix
 local dxml = T.load_script(DXML .. "dxml_core", shared)
 
 local function patched(file)
@@ -110,6 +117,56 @@ T.test("Messages tab: more room and a line between the messages", function()
 		local _, y = node(item, name)
 		T.eq(y, want)
 	end
+end)
+
+T.test("the map's filters fill the row, the last one has a round end, the ornament behind it is gone", function()
+	local text = patched("pda_tasks_16.xml")
+	T.ok(not text:find("smallbuttons_rightside", 1, true))
+	local at = 190
+	for _, name in ipairs({ "filter_treasures", "filter_primary_objects", "filter_secondary_tasks", "filter_quest_npcs" }) do
+		T.eq((node(text, name)), at)
+		T.eq(text:match("<" .. name .. '%s[^>]-width="(%d+)"'), "147")
+		at = at + 147
+	end
+	T.eq(at, 820 - 42)
+	T.ok(text:match("<filter_quest_npcs.-<texture[^>]*>%s*ui_pdax_smallbutton_end%s*<"))
+	T.ok(text:match("<filter_treasures.-<texture[^>]*>%s*ui_inGame2_pda_smallbutton%s*<"))
+end)
+
+-- the pieces of the tab bar: name = { x, width }, in the order of the file
+local function ends(text)
+	local out = {}
+	for x, w, name in text:gmatch('<auto_static x="([^"]+)" y="57.00" width="([^"]+)"[^>]*>%s*<texture>ui_pdax_head2_(%a+)<') do
+		out[#out + 1] = { name = name, x = tonumber(x), to = tonumber(x) + tonumber(w) }
+	end
+	return out
+end
+
+local function check_ends(text, first, last_end, width)
+	local p = ends(text)
+	T.eq(#p, 5)		-- the sixth is the lower line, further down
+	T.eq(p[1].x, 34)
+	T.eq(p[1].to, p[2].x)
+	T.ok(math.abs(p[2].to - (first + width * 2 / 172)) < 0.02)
+	T.ok(math.abs(p[3].to - (first + width * 28 / 172)) < 0.02)
+	T.ok(math.abs(p[4].x - (last_end - width * 2 / 172)) < 0.02)
+	T.eq(p[5].to, 785)
+	local count = select(2, text:gsub('<auto_frameline[^>]-y="%-5000"', ""))
+	T.eq(count, 2)
+end
+
+T.test("the ends of the tab bar meet the first and the last button, also after the Taskboard button was added", function()
+	local text = patched("pda_16.xml")
+	local _, _, x, w = text:find('<button x="([^"]+)" y="[^"]+" width="([^"]+)"[^>]-id="eptLogs"')
+	check_ends(text, 142, 142 + tonumber(x) + tonumber(w), tonumber(w))
+	handler = function(...) fix(...) widen(...) end
+	text = patched("pda_16.xml")
+	handler = fix
+	_, _, x, w = text:find('<button[^>]-x="([^"]+)"[^>]-id="eptLogs"')
+	T.ok(text:find('id="eptTaskboard"', 1, true))
+	x = tonumber(text:match('<button([^>]-id="eptLogs"[^>]*)>'):match('x="([^"]+)"'))
+	w = tonumber(text:match('<button([^>]-id="eptLogs"[^>]*)>'):match('width="([^"]+)"'))
+	check_ends(text, 142, 142 + x + w, w)
 end)
 
 return T.run()

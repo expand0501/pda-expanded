@@ -25,15 +25,16 @@
 	</debug_panel_text>
 
 	<!-- Quest cards are rolled back to the pre-redesign layout. -->
-	<!-- Order of the cards; the active button is disabled (colour d). -->
+	<!-- Order of the cards; as the filter buttons of the map; the active button is disabled (d). -->
 	<sort_label x="166" y="2" width="68" height="22" complex_mode="0">
 		<text align="l" vert_align="c" font="letterica16" r="125" g="131" b="131">st_pdax_tb_sort</text>
 	</sort_label>
 
-	<sort_default_bg x="236" y="2" width="78" height="22" stretch="1">
-		<texture>ui_inGame2_pda_buttons_background</texture>
-	</sort_default_bg>
-	<sort_default x="236" y="2" width="78" height="22">
+	<sort_default x="236" y="4" width="130" height="19" stretch="1">
+		<texture_e>ui_inGame2_pda_smallbutton_e</texture_e>
+		<texture_h>ui_inGame2_pda_smallbutton_e</texture_h>
+		<texture_t>ui_inGame2_pda_smallbutton_e</texture_t>
+		<texture_d>ui_inGame2_pda_smallbutton_t</texture_d>
 		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_default</text>
 		<text_color>
 			<e r="130" g="130" b="130"/>
@@ -43,10 +44,11 @@
 		</text_color>
 	</sort_default>
 
-	<sort_reward_bg x="318" y="2" width="78" height="22" stretch="1">
-		<texture>ui_inGame2_pda_buttons_background</texture>
-	</sort_reward_bg>
-	<sort_reward x="318" y="2" width="78" height="22">
+	<sort_reward x="366" y="4" width="130" height="19" stretch="1">
+		<texture_e>ui_inGame2_pda_smallbutton_e</texture_e>
+		<texture_h>ui_inGame2_pda_smallbutton_e</texture_h>
+		<texture_t>ui_inGame2_pda_smallbutton_e</texture_t>
+		<texture_d>ui_inGame2_pda_smallbutton_t</texture_d>
 		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_reward</text>
 		<text_color>
 			<e r="130" g="130" b="130"/>
@@ -56,10 +58,11 @@
 		</text_color>
 	</sort_reward>
 
-	<sort_distance_bg x="400" y="2" width="78" height="22" stretch="1">
-		<texture>ui_inGame2_pda_buttons_background</texture>
-	</sort_distance_bg>
-	<sort_distance x="400" y="2" width="78" height="22">
+	<sort_distance x="496" y="4" width="130" height="19" stretch="1">
+		<texture_e>ui_pdax_smallbutton_end_e</texture_e>
+		<texture_h>ui_pdax_smallbutton_end_e</texture_h>
+		<texture_t>ui_pdax_smallbutton_end_e</texture_t>
+		<texture_d>ui_pdax_smallbutton_end_t</texture_d>
 		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_sort_distance</text>
 		<text_color>
 			<e r="130" g="130" b="130"/>

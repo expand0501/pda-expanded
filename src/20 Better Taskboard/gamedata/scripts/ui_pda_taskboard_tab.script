@@ -394,7 +394,6 @@ function pda_taskboard_tab:InitControls()
 	self.sort_buttons = {}
 	for _, mode in ipairs(SORT_MODES) do
 		local name = "sort_" .. mode
-		xml:InitFrame(name .. "_bg", self.frame)
 		local btn = xml:Init3tButton(name, self.frame)
 		self:Register(btn, name)
 		self:AddCallback(name, ui_events.BUTTON_CLICKED, function() self:OnSortClicked(mode) end, self)

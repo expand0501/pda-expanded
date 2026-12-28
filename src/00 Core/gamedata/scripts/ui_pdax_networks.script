@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.4 by Expand: message filter and PDA hacking in the PDA's Messages tab
+-- PDA Expanded 3.5.5 by Expand: message filter and PDA hacking in the PDA's Messages tab
 -- Two buttons in the row of the tab's own filters. Each opens a panel in place of the messages, a second click closes it;
 -- the tab always opens on the messages. The data comes from pdax_networks and is read when a panel opens.
 -- The tab is an engine window, so pda.set_active_subdialog is wrapped (the engine asks it for a tab's window and offers no
@@ -6,8 +6,8 @@
 
 local TAG = "[PDAX NET]"
 local TAB = "eptLogs"
-local BTN_W, BTN_GAP = 145, 6
-local STRIP_X, STRIP_Y = 222, 97
+local BTN_W, BTN_GAP = 142, 6
+local STRIP_X, STRIP_Y = 236, 97
 local HEAD_Y, ROW_Y, ROW_H = 150, 172, 37
 local BAR_X, BAR_W = 230, 190
 
@@ -62,14 +62,15 @@ end
 
 -- window: a CUIScriptWnd; current = the panel it is, or nil
 local function add_buttons(window, x, y, current)
-	local function button(mode, left, handler)
-		local btn = place(xml:Init3tButton(current == mode and "btn_on" or "btn", window), left, y)
+	local function button(mode, left, last, handler)
+		local node = (current == mode and "btn_on" or "btn") .. (last and "_end" or "")
+		local btn = place(xml:Init3tButton(node, window), left, y)
 		window:Register(btn, "btn_" .. mode)
 		window:AddCallback("btn_" .. mode, ui_events.BUTTON_CLICKED, handler, window)
 		return btn
 	end
-	window.btn_filter = button("filter", x, window.OnFilter)
-	window.btn_hacking = button("hacking", x + BTN_W + BTN_GAP, window.OnHacking)
+	window.btn_filter = button("filter", x, not pdax_networks.has_progress(), window.OnFilter)
+	window.btn_hacking = button("hacking", x + BTN_W, true, window.OnHacking)
 	window.btn_hacking:TextControl():SetText(tr("hacking_button"))
 end
 
@@ -144,7 +145,7 @@ function pdax_networks_filter:__init() super()
 	local y = ROW_Y + #pdax_networks.FACTIONS * ROW_H
 	line(self, y)
 	for i, id in ipairs({ "all", "none" }) do
-		local btn = place(xml:Init3tButton("btn", self), 44 + (i - 1) * (BTN_W + BTN_GAP), y + 10)
+		local btn = place(xml:Init3tButton("btn_end", self), 44 + (i - 1) * (BTN_W + BTN_GAP), y + 10)
 		btn:TextControl():SetText(tr("btn_" .. id))
 		self:Register(btn, "btn_" .. id)
 		self:AddCallback("btn_" .. id, ui_events.BUTTON_CLICKED, function() self:SetAll(id == "none") end, self)

@@ -18,6 +18,7 @@ struct v2p
 	float4 Pw		: TEXCOORD4;	// xyz = position, world space | w = sun on the model
 	float  hemi		: TEXCOORD5;	// sky light on the model
 	float4 c0		: COLOR0;
+	float4 hpos		: SV_Position;	// screen pixel; last, as in pda_overlay.vs
 };
 
 struct _out
@@ -29,9 +30,12 @@ struct _out
 Texture2D s_pdascreen;
 float4 pda_params;		// x = alpha, y = glitch strength, z = brightness
 
+// The picture of the 2D PDA's case begins below this line and showed as a thin bright strip at the lower edge
+#define SCREEN_BOTTOM	0.9577
+
 float3 screen_tex(float2 uv)
 {
-	return s_pdascreen.Sample(smp_base, uv).rgb;
+	return s_pdascreen.Sample(smp_base, min(uv, float2(1.0, SCREEN_BOTTOM))).rgb;
 }
 
 #ifdef PDAX_FE_SCREEN
@@ -111,16 +115,43 @@ float3 screen_glitch(float3 col, float2 uv, float2 tc)
 // saturate: the shifted colors must not read the opposite edge of the screen
 float3 screen_tex0(float2 uv)
 {
-	return s_pdascreen.SampleLevel(smp_base, saturate(uv), 0).rgb;
+	return s_pdascreen.SampleLevel(smp_base, clamp(uv, 0.0, float2(1.0, SCREEN_BOTTOM)), 0).rgb;
 }
 
-// Share of the screen pixel that the stripe from..to of every cell covers. Exact, so the grid fades out
-// at a distance and makes no moire. x = position in cells, fw = size of the screen pixel in cells
+// Share of the screen pixel that the stripe from..to of every cell covers, exact. x = position in cells,
+// fw = size of the screen pixel in cells
 float pix_cover(float x, float fw, float from, float to)
 {
 	float2 e = x + float2(0.5, -0.5) * fw;
 	float2 f = floor(e) * (to - from) + clamp(frac(e) - from, 0.0, to - from);
 	return (f.x - f.y) / fw;
+}
+
+// The grid is locked to the pixels of the monitor: a cell is a whole number of them. A grid that follows the PDA is
+// about as fine as the monitor's own pixels; the two beat, and the bands ripple over the screen when the hands move.
+struct pix_lock
+{
+	float2 px;		// screen pixel
+	float2 n;		// cell size in screen pixels, at least 2
+	float2 next;	// 0..1: on the way to a cell of n + 1
+	float2 fade;	// 0 where a cell would be smaller than a screen pixel
+};
+
+// size = size of a cell in screen pixels, not rounded
+pix_lock pix_lock_get(float2 px, float2 size)
+{
+	pix_lock k;
+	k.px = floor(px);
+	k.n = max(floor(size), 2.0);
+	k.next = smoothstep(0.4, 0.6, size - k.n);
+	k.fade = smoothstep(1.0, 1.9, size) * lerp((k.n < 2.5) ? 0.9 : 1.0, 1.0, k.next);	// cells of two pixels have full contrast everywhere
+	return k;
+}
+
+float pix_lock_cover(float px, float n, float next, float fade, float from, float to)
+{
+	float c = lerp(pix_cover((px + 0.5) / n, 1.0 / n, from, to), pix_cover((px + 0.5) / (n + 1.0), 1.0 / (n + 1.0), from, to), next);
+	return lerp(to - from, c, fade);
 }
 
 // Picture made of pixels. at = middle of the pixel; thin bright strokes (text, icons) stay sharper
@@ -135,7 +166,7 @@ float3 pix_picture(float2 uv, float2 at, float2 cells, float grid)
 }
 
 // The same with the colors drifting apart like in a lens: nothing in the middle, most in the corners
-float3 pix_fringed(float2 uv, float2 at, float2 cells, pss_cfg c)
+float3 pix_fringed(float2 uv, float2 at, float2 cells, pss_cfg c, float fade)
 {
 	float2 from_mid = uv - 0.5;
 	float2 shift = from_mid * dot(from_mid, from_mid) * 2.0 * c.fringe * FRINGE_MAX;
@@ -144,38 +175,33 @@ float3 pix_fringed(float2 uv, float2 at, float2 cells, pss_cfg c)
 	{
 		float t = i * 2.0 / (FRINGE_STEPS - 1) - 1.0;
 		float3 w = saturate(1.0 - abs(t - float3(0.8, 0.0, -0.8)) / 0.9);
-		sum += pix_picture(uv + shift * t, at + shift * t, cells, c.grid) * w;
+		sum += pix_picture(uv + shift * t, at + shift * t, cells, c.grid * fade) * w;
 		weight += w;
 	}
 	return sum / weight;
 }
 
 // Gaps and color stripes. Bright pixels shine over their gaps: white stays white
-float3 pix_grid(float2 pos, float2 fw, float3 col, float grid)
+float3 pix_grid(pix_lock k, float3 col, float grid)
 {
 	float dark = 1.0 - 0.55 * saturate(pss_lum(col));
 	float2 gap = float2(0.6, 1.0) * PIX_GAP * grid;
-	float2 open = float2(pix_cover(pos.x, fw.x, 0.0, PIX_COLUMN), pix_cover(pos.y, fw.y, 0.0, PIX_LINE));
+	float2 open = float2(pix_lock_cover(k.px.x, k.n.x, k.next.x, k.fade.x, 0.0, PIX_COLUMN),
+	                     pix_lock_cover(k.px.y, k.n.y, k.next.y, k.fade.y, 0.0, PIX_LINE));
 	float2 m = 1.0 - gap * dark * (1.0 - open);
 	float2 lost = 1.0 - gap * float2(1.0 - PIX_COLUMN, 1.0 - PIX_LINE) * 0.75;
-	float3 rgb = 3.0 * float3(pix_cover(pos.x, fw.x, 0.0, 1.0 / 3.0), pix_cover(pos.x, fw.x, 1.0 / 3.0, 2.0 / 3.0),
-	                          pix_cover(pos.x, fw.x, 2.0 / 3.0, 1.0));
+	float3 rgb = 3.0 * float3(pix_lock_cover(k.px.x, k.n.x, k.next.x, k.fade.x, 0.0, 1.0 / 3.0),
+	                          pix_lock_cover(k.px.x, k.n.x, k.next.x, k.fade.x, 1.0 / 3.0, 2.0 / 3.0),
+	                          pix_lock_cover(k.px.x, k.n.x, k.next.x, k.fade.x, 2.0 / 3.0, 1.0));
 	return m.x * m.y / (lost.x * lost.y) * (1.0 + (rgb - 1.0) * PIX_STRIPE * grid * dark);
 }
 
 // ---- flicker ----
-#define FLICK_BAND		14.0	// s between two soft bands that roll down
-
-// brightness: the backlight breathes, now and then a soft band
-float screen_flicker(float amount, float y)
+// brightness: the backlight breathes, the whole screen at once
+float screen_flicker(float amount)
 {
 	float t = timers.x;
-	float light = 0.006 * (sin(t * 1.7) + sin(t * 2.9 + 1.0));
-
-	float band = (y - frac(t / FLICK_BAND) * 4.0 + 0.3) / 0.1;
-	light += 0.05 * exp(-band * band);
-
-	return 1.0 + light * 2.0 * amount;
+	return 1.0 + 0.012 * (sin(t * 1.7) + sin(t * 2.9 + 1.0)) * amount;
 }
 
 _out main(v2p I)
@@ -189,10 +215,12 @@ _out main(v2p I)
 
 	// pixels of the display; the derivatives stay outside any branch
 	float2 cells = float2(round(cfg.rows * dims.x / max(dims.y, 1.0)), cfg.rows);
-	float2 pos = I.tc0 * cells;
-	float2 fw = max(fwidth(pos), 0.001);
-	float2 seam = floor(pos + 0.5);
-	float2 middle = (seam + clamp((pos - seam) / fw, -0.5, 0.5)) / cells;
+	float2 dx = ddx(I.tc0), dy = ddy(I.tc0);
+	float2 size = 1.0 / max(float2(length(float2(dx.x, dy.x)), length(float2(dx.y, dy.y))) * cells, 0.001);
+	pix_lock lock = pix_lock_get(I.hpos.xy, size);
+	float2 cell = lock.n + step(0.5, lock.next);
+	float2 step_px = (floor(lock.px / cell) + 0.5) * cell - (lock.px + 0.5);	// from here to the middle of the cell
+	float2 middle = I.tc0 + dx * step_px.x + dy * step_px.y;
 
 	// glass geometry, world space
 	float3 V = normalize(eye_position - I.Pw.xyz);
@@ -219,7 +247,7 @@ _out main(v2p I)
 	}
 	uv = screen_distort(uv);
 
-	float3 col = pix_fringed(uv, middle + uv - I.tc0, cells, cfg);
+	float3 col = pix_fringed(uv, middle + uv - I.tc0, cells, cfg, min(lock.fade.x, lock.fade.y));
 
 	// neighbours: glow and blur of the matte glass
 	float frost_angle = pss_frost_angle(cfg, ndv);
@@ -232,8 +260,8 @@ _out main(v2p I)
 	col += extra_col;
 	col = screen_glitch(col, uv, I.tc0);
 
-	col *= pix_grid(pos, fw, col, cfg.grid);
-	col *= pss_screen_mul(cfg, uv) * screen_flicker(cfg.flicker, I.tc0.y);
+	col *= pix_grid(lock, col, cfg.grid);
+	col *= pss_screen_mul(cfg, uv) * screen_flicker(cfg.flicker);
 
 	// glass: sun, sky and matte haze
 	float3 L = -normalize(L_sun_dir_w);

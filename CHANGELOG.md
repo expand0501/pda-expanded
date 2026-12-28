@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.5.5
+
+Tested offline (unit tests, shaders compile), not run in game yet.
+
+- PDA Screen Shader: no more faint bands that rippled over the screen while the hands moved. The pixel grid now sits on whole pixels of the monitor. The soft band that rolled down now and then ("Screen flicker") is gone too.
+- PDA Screen Shader: the looks "1440p" and "4K" were matched again to the new grid.
+- PDA Screen Shader: the thin bright strip at the lower edge of the screen (part of the 2D PDA's case) no longer shows.
+- PDA: no doubled slanted line beside the first and the last tab button.
+- Map: the filter buttons fill the whole row evenly; the ornament behind the last one is gone, that button is round on both sides.
+- Taskboard: the three "Sort by" buttons look like the filter buttons of the map, the active one has a filled dot.
+- Messages: "PDA hacking" is round on both sides; the two buttons are joined and no longer touch "Show Dialogues".
+- Map and lists: the scroll bar's arrow down is a plain box; its tail stuck out of the frame.
+
 ## 3.5.4
 
 Tested offline (unit tests, shaders compile), not run in game yet.
