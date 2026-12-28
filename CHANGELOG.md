@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.8
+
+- Map: with UI Rework G.A.M.M.A. Style the filter button "Important Objects" no longer lies on "Secondary Tasks"; the row is even up to the right margin.
+
 ## 3.5.7
 
 - PDA: the frame of the tab bar is one clean line: no step in the lower line beside "Messages", a square corner at the clock like the one on the left.

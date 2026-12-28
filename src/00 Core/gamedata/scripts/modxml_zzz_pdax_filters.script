@@ -1,0 +1,15 @@
+-- PDA Expanded by Expand: the filter buttons of the map, laid out after the other mods' changes
+-- UI Rework G.A.M.M.A. Style moves the last button for the game's own row, onto our button before it. The game runs these
+-- scripts in the order of their names, so this one is late.
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if not xml_file_name:lower():find("^ui\\pda_tasks_?1?6?%.xml$") then
+			return
+		end
+		local ok, err = pcall(modxml_pdax_header.lay_filters, xml_obj)
+		if not ok then
+			printf("! [PDAX] %s: the filter buttons were not changed: %s", xml_file_name, tostring(err))
+		end
+	end)
+end

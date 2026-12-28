@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.7 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.5.8 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -101,8 +101,8 @@ local function square_corner(xml_obj)
 	end
 end
 
--- The last button gets a round end in place of the ornament that stood behind it
-local function lay_filters(xml_obj)
+-- The last button gets a round end in place of the ornament that stood behind it. Called by modxml_zzz_pdax_filters.script
+function lay_filters(xml_obj)
 	for _, el in ipairs(xml_obj:query("center_background > auto_static")) do
 		if text_of(xml_obj, el) == "ui_inGame2_pda_smallbuttons_rightside" then
 			xml_obj:removeElement(el)
@@ -205,7 +205,6 @@ function on_xml_read()
 					xml_obj:setElementAttr(el, { x = -5000, y = -5000 })
 				end
 				lower_map(xml_obj)
-				lay_filters(xml_obj)
 				square_corner(xml_obj)
 			elseif file == "pda_logs" then
 				for name, check in pairs(CHECKS) do

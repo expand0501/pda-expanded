@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.7 by Expand: Expanded PDA Statistic
+-- PDA Expanded 3.5.8 by Expand: Expanded PDA Statistic
 -- Player outcomes that must survive reloading an older save.
 
 local LEGACY_FILE = "socpda_deaths.ltx"

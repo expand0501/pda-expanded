@@ -44,7 +44,20 @@ local fix = handler
 shared.modxml_pdax_header, shared.pda_taskboard_mcm = header, { has_our_launcher = function() return false end, config = {} }
 T.load_script("../../20 Better Taskboard/gamedata/scripts/modxml_pdax_taskboard_tab", shared).on_xml_read()
 local widen = handler
-handler = fix
+T.load_script("../../00 Core/gamedata/scripts/modxml_zzz_pdax_filters", shared).on_xml_read()
+local lay = handler
+-- what UI Rework G.A.M.M.A. Style does to the row, between our two scripts
+local function ui_rework(_, xml_obj)
+	local last = xml_obj:query("filter_quest_npcs")[1]
+	if last then xml_obj:setElementAttr(last, { x = 615 }) end
+end
+local rework = false
+local function fix_all(name, xml_obj)
+	fix(name, xml_obj)
+	if rework then ui_rework(name, xml_obj) end
+	lay(name, xml_obj)
+end
+handler = fix_all
 local dxml = T.load_script(DXML .. "dxml_core", shared)
 
 local function patched(file)
@@ -121,7 +134,10 @@ T.test("Messages tab: more room and a line between the messages", function()
 end)
 
 T.test("the map's filters fill the row, the last one has a round end, the ornament behind it is gone", function()
+	for _, with_rework in ipairs({ false, true }) do
+	rework = with_rework
 	local text = patched("pda_tasks_16.xml")
+	rework = false
 	T.ok(not text:find("smallbuttons_rightside", 1, true))
 	local at = 190
 	for _, name in ipairs({ "filter_treasures", "filter_primary_objects", "filter_secondary_tasks", "filter_quest_npcs" }) do
@@ -132,6 +148,7 @@ T.test("the map's filters fill the row, the last one has a round end, the orname
 	T.eq(at, 820 - 42)
 	T.ok(text:match("<filter_quest_npcs.-<texture[^>]*>%s*ui_pdax_smallbutton_end%s*<"))
 	T.ok(text:match("<filter_treasures.-<texture[^>]*>%s*ui_inGame2_pda_smallbutton%s*<"))
+	end
 end)
 
 -- the pieces of the tab bar: name = { x, width }, in the order of the file
@@ -169,7 +186,7 @@ T.test("the ends of the tab bar meet the first and the last button, also after t
 	check_ends(text, 142, 142 + tonumber(x) + tonumber(w), tonumber(w))
 	handler = function(...) fix(...) widen(...) end
 	text = patched("pda_16.xml")
-	handler = fix
+	handler = fix_all
 	_, _, x, w = text:find('<button[^>]-x="([^"]+)"[^>]-id="eptLogs"')
 	T.ok(text:find('id="eptTaskboard"', 1, true))
 	x = tonumber(text:match('<button([^>]-id="eptLogs"[^>]*)>'):match('x="([^"]+)"'))
