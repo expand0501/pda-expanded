@@ -96,6 +96,7 @@ T.test("the map begins below its filter buttons, its bottom and the navigation b
 	T.eq(map:match('<main_map_frame.-<auto_frameline[^>]-height="(%d+)"'), "519")
 	_, y = node(text, "btn_nav_parent")
 	T.eq(156 + y, 149 + 458)
+	T.ok(map:match("<main_wnd.-<texture>%s*ui_pdax_map_background%s*<"))
 end)
 
 T.test("Messages tab: the check boxes stand in line with the buttons and end before them", function()
@@ -144,13 +145,20 @@ end
 
 local function check_ends(text, first, last_end, width)
 	local p = ends(text)
-	T.eq(#p, 5)		-- the sixth is the lower line, further down
+	T.eq(#p, 5)
+	T.eq(p[5].name, "slant")
+	T.ok(math.abs(p[5].to - last_end) < 0.02)
+	T.ok(not text:find(">%s*ui_inGame2_pda_button%s*<"))
 	T.eq(p[1].x, 34)
-	T.eq(p[1].to, p[2].x)
+	T.eq(p[2].x, 34)
+	T.ok(math.abs(p[1].to - (first + width * 28 / 172)) < 0.02)
 	T.ok(math.abs(p[2].to - (first + width * 2 / 172)) < 0.02)
-	T.ok(math.abs(p[3].to - (first + width * 28 / 172)) < 0.02)
-	T.ok(math.abs(p[4].x - (last_end - width * 2 / 172)) < 0.02)
-	T.eq(p[5].to, 785)
+	T.ok(math.abs(p[3].x - (last_end - width * 2 / 172)) < 0.02)
+	T.ok(math.abs(p[4].x - (last_end - width * 28 / 172)) < 0.02)
+	T.eq(p[3].to, 783)
+	T.eq(p[4].to, 783)
+	-- all as high as the bar: pieces of another height made the lower line jump by a pixel
+	for piece in text:gmatch("<auto_static[^>]*>%s*<texture>ui_pdax_head2_") do T.ok(piece:find('height="27"', 1, true)) end
 	local count = select(2, text:gsub('<auto_frameline[^>]-y="%-5000"', ""))
 	T.eq(count, 2)
 end

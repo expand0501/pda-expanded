@@ -1,4 +1,4 @@
--- PDA Expanded 3.5.6 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.5.7 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -92,6 +92,15 @@ local function text_of(xml_obj, el)
 	return node and xml_obj:getText(node) or ""
 end
 
+-- The panel behind the map had a cut corner that ran into the arrow of the scroll bar
+local function square_corner(xml_obj)
+	for _, el in ipairs(xml_obj:query("map_wnd > main_wnd > auto_frameline > texture")) do
+		if xml_obj:getText(el) == "ui_inGame2_pda_map_background" then
+			xml_obj:setText(el, "ui_pdax_map_background")
+		end
+	end
+end
+
 -- The last button gets a round end in place of the ornament that stood behind it
 local function lay_filters(xml_obj)
 	for _, el in ipairs(xml_obj:query("center_background > auto_static")) do
@@ -113,6 +122,7 @@ end
 -- The bar around the tab buttons: the game's two end pieces have a slanted line of their own, which stood beside that of the
 -- first and of the last button (how far depends on the screen resolution). Ours end at the buttons, wherever these are.
 -- Called again by modxml_pdax_taskboard_tab.script after it has moved the buttons.
+local BORDER = 2			-- the game's right border stands this far inside its piece
 local SLANT_TOP, SLANT_BOTTOM = 28 / 172, 2 / 172		-- where a button's left line ends, share of its width; mirrored on the right
 
 function fit_ends(xml_obj)
@@ -142,16 +152,21 @@ function fit_ends(xml_obj)
 	local top, bottom = SLANT_TOP * width, SLANT_BOTTOM * width
 	local x1, x2 = num(left, "x"), num(right, "x") + num(right, "width")
 
-	local function piece(name, x, x_end, down, h)
-		xml_obj:insertFromXMLString(string.format('<auto_static x="%.2f" y="%.2f" width="%.2f" height="%d" stretch="1">'
-			.. '<texture>ui_pdax_head%s_%s</texture></auto_static>', x, y + down, x_end - x, h, set, name), back)
+	-- each piece is as high as the bar: lines of pieces with another height could end up one pixel higher or lower
+	local function piece(name, x, x_end)
+		xml_obj:insertFromXMLString(string.format('<auto_static x="%.2f" y="%.2f" width="%.2f" height="27" stretch="1">'
+			.. '<texture>ui_pdax_head%s_%s</texture></auto_static>', x, y, x_end - x, set, name), back)
 	end
-	piece("l", x1, x1 + 2, 0, 27)
-	piece("both", x1 + 2, from + bottom, 0, 27)
-	piece("top", from + bottom, from + top, 0, 3)
-	piece("bottom", to - top, to - bottom, 24, 3)
-	piece("both", to - bottom, x2 - 5, 0, 27)
-	piece("r", x2 - 5, x2, 0, 27)
+	piece("left", x1, from + top)
+	piece("low", x1, from + bottom)
+	piece("up", to - bottom, x2 - BORDER)
+	piece("right", to - top, x2 - BORDER)
+	if set == "2" then		-- the game's own buttons; those of Fatal Error look different
+		for _, el in ipairs(xml_obj:query("tab > button > texture")) do
+			if xml_obj:getText(el) == "ui_inGame2_pda_button" then xml_obj:setText(el, "ui_pdax_tab") end
+		end
+		piece("slant", to - top, to)
+	end
 	-- out of the screen, not removed: the second call needs x and width
 	xml_obj:setElementAttr(left, { y = -5000 })
 	xml_obj:setElementAttr(right, { y = -5000 })
@@ -191,6 +206,7 @@ function on_xml_read()
 				end
 				lower_map(xml_obj)
 				lay_filters(xml_obj)
+				square_corner(xml_obj)
 			elseif file == "pda_logs" then
 				for name, check in pairs(CHECKS) do
 					local el = xml_obj:query(name)[1]

@@ -8,34 +8,32 @@
 		<!-- in place of the game's arrow with a tail that stuck out of the frame; this file is read after the game's -->
 		<texture id="ui_inGame2_pda_map_scrollbar_vertical_bottom_arrow_E" x="190" y="2" width="17" height="26" />
 		<texture id="ui_inGame2_pda_map_scrollbar_vertical_bottom_arrow_H_T" x="212" y="2" width="17" height="26" />
-	</file>
-	<!-- The ends of the tab bar without their slanted line (modxml_pdax_header.script): left border, both lines, one line, right border -->
-	<file name="ui\ui_actor_pda">
-		<texture id="ui_pdax_head2_l" x="197" y="1" width="3" height="27" />
-		<texture id="ui_pdax_head2_both" x="201" y="1" width="8" height="27" />
-		<texture id="ui_pdax_head2_top" x="201" y="1" width="8" height="3" />
-		<texture id="ui_pdax_head2_bottom" x="270" y="25" width="16" height="3" />
-		<texture id="ui_pdax_head2_r" x="289" y="1" width="8" height="27" />
-	</file>
-	<file name="ui\ui_actor_pda_0">
-		<texture id="ui_pdax_head0_l" x="197" y="1" width="3" height="27" />
-		<texture id="ui_pdax_head0_both" x="201" y="1" width="8" height="27" />
-		<texture id="ui_pdax_head0_top" x="201" y="1" width="8" height="3" />
-		<texture id="ui_pdax_head0_bottom" x="270" y="25" width="16" height="3" />
-		<texture id="ui_pdax_head0_r" x="289" y="1" width="8" height="27" />
-	</file>
-	<file name="ui\ui_actor_pda_1">
-		<texture id="ui_pdax_head1_l" x="197" y="1" width="3" height="27" />
-		<texture id="ui_pdax_head1_both" x="201" y="1" width="8" height="27" />
-		<texture id="ui_pdax_head1_top" x="201" y="1" width="8" height="3" />
-		<texture id="ui_pdax_head1_bottom" x="270" y="25" width="16" height="3" />
-		<texture id="ui_pdax_head1_r" x="289" y="1" width="8" height="27" />
-	</file>
-	<file name="ui\ui_actor_pda_2">
-		<texture id="ui_pdax_head3_l" x="197" y="1" width="3" height="27" />
-		<texture id="ui_pdax_head3_both" x="201" y="1" width="8" height="27" />
-		<texture id="ui_pdax_head3_top" x="201" y="1" width="8" height="3" />
-		<texture id="ui_pdax_head3_bottom" x="270" y="25" width="16" height="3" />
-		<texture id="ui_pdax_head3_r" x="289" y="1" width="8" height="27" />
+		<!-- tab buttons with a clear slanted line, on the left only; slant = the right one of the last button -->
+		<texture id="ui_pdax_tab_e" x="240" y="2" width="172" height="27" />
+		<texture id="ui_pdax_tab_h" x="416" y="2" width="172" height="27" />
+		<texture id="ui_pdax_tab_t" x="592" y="2" width="172" height="27" />
+		<texture id="ui_pdax_tab_d" x="592" y="2" width="172" height="27" />
+		<texture id="ui_pdax_head2_slant" x="772" y="2" width="28" height="27" />
+		<!-- panel behind the map with a square corner at the lower right -->
+		<texture id="ui_pdax_map_background_b" x="2" y="50" width="955" height="16" />
+		<texture id="ui_pdax_map_background_back" x="2" y="66" width="955" height="16" />
+		<texture id="ui_pdax_map_background_e" x="2" y="82" width="955" height="16" />
+		<!-- ends of the tab bar (modxml_pdax_header.script), one set for each colour of the PDA; 0, 1 and 3 are Fatal Error's -->
+		<texture id="ui_pdax_head2_left" x="2" y="104" width="256" height="27" />
+		<texture id="ui_pdax_head2_right" x="262" y="104" width="256" height="27" />
+		<texture id="ui_pdax_head2_low" x="522" y="104" width="8" height="27" />
+		<texture id="ui_pdax_head2_up" x="534" y="104" width="8" height="27" />
+		<texture id="ui_pdax_head0_left" x="2" y="136" width="256" height="27" />
+		<texture id="ui_pdax_head0_right" x="262" y="136" width="256" height="27" />
+		<texture id="ui_pdax_head0_low" x="522" y="136" width="8" height="27" />
+		<texture id="ui_pdax_head0_up" x="534" y="136" width="8" height="27" />
+		<texture id="ui_pdax_head1_left" x="2" y="168" width="256" height="27" />
+		<texture id="ui_pdax_head1_right" x="262" y="168" width="256" height="27" />
+		<texture id="ui_pdax_head1_low" x="522" y="168" width="8" height="27" />
+		<texture id="ui_pdax_head1_up" x="534" y="168" width="8" height="27" />
+		<texture id="ui_pdax_head3_left" x="2" y="200" width="256" height="27" />
+		<texture id="ui_pdax_head3_right" x="262" y="200" width="256" height="27" />
+		<texture id="ui_pdax_head3_low" x="522" y="200" width="8" height="27" />
+		<texture id="ui_pdax_head3_up" x="534" y="200" width="8" height="27" />
 	</file>
 </w>

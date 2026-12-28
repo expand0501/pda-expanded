@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.7
+
+- PDA: the frame of the tab bar is one clean line: no step in the lower line beside "Messages", a square corner at the clock like the one on the left.
+- PDA: the slanted lines between the tab buttons are clear lines of one strength; they fell apart into dots, and some were doubled.
+- Map: the panel has a square corner at the lower right, where a cut corner ran into the scroll bar; the scroll arrow there stands level with the one beside it.
+
 ## 3.5.6
 
 Tested offline (unit tests, shaders compile), not run in game yet.
