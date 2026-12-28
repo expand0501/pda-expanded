@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.9
+
+- PDA: with UI Rework G.A.M.M.A. Style the last button of the rows on Map, Messages and Taskboard has the same dot as the others.
+
 ## 3.5.8
 
 - Map: with UI Rework G.A.M.M.A. Style the filter button "Important Objects" no longer lies on "Secondary Tasks"; the row is even up to the right margin.

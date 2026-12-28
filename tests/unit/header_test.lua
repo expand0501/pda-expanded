@@ -53,6 +53,7 @@ local function ui_rework(_, xml_obj)
 end
 local rework = false
 local function fix_all(name, xml_obj)
+	shared.modxml_ui_pda_fixes = rework and {} or false
 	fix(name, xml_obj)
 	if rework then ui_rework(name, xml_obj) end
 	lay(name, xml_obj)
@@ -146,8 +147,34 @@ T.test("the map's filters fill the row, the last one has a round end, the orname
 		at = at + 147
 	end
 	T.eq(at, 820 - 42)
-	T.ok(text:match("<filter_quest_npcs.-<texture[^>]*>%s*ui_pdax_smallbutton_end%s*<"))
+	T.ok(text:match("<filter_quest_npcs.-<texture[^>]*>%s*" .. (with_rework and "ui_inGame2_pda_smallbutton" or "ui_pdax_smallbutton_end") .. "%s*<"))
 	T.ok(text:match("<filter_treasures.-<texture[^>]*>%s*ui_inGame2_pda_smallbutton%s*<"))
+	end
+end)
+
+T.test("with UI Rework the last buttons of Messages and Taskboard are the game's too, each state its own", function()
+	for name, part in pairs({ pdax_networks = "00 Core", pda_taskboard_16 = "20 Better Taskboard" }) do
+		local f = assert(io.open(ROOT .. "mods/pda-expanded/src/" .. part .. "/gamedata/configs/ui/" .. name .. ".xml", "rb"))
+		local source = f:read("*a")
+		f:close()
+		local _, ours = source:gsub("ui_pdax_smallbutton_end", "")
+		T.ok(ours > 0, name)
+		for _, with_rework in ipairs({ false, true }) do
+			rework = with_rework
+			local text = dxml.COnXmlRead("ui\\" .. name .. ".xml", source)
+			rework = false
+			local _, left = text:gsub("ui_pdax_smallbutton_end", "")
+			T.eq(left, with_rework and 0 or ours)
+			if with_rework then
+				local want = source:gsub("ui_pdax_smallbutton_end", "ui_inGame2_pda_smallbutton")
+				for _, state in ipairs({ "", "_e", "_t" }) do
+					local pattern = ">%s*ui_inGame2_pda_smallbutton" .. state .. "%s*<"
+					local _, a = want:gsub(pattern, "")
+					local _, b = text:gsub(pattern, "")
+					T.eq(b, a)
+				end
+			end
+		end
 	end
 end)
 

@@ -1,15 +1,37 @@
--- PDA Expanded by Expand: the filter buttons of the map, laid out after the other mods' changes
--- UI Rework G.A.M.M.A. Style moves the last button for the game's own row, onto our button before it. The game runs these
--- scripts in the order of their names, so this one is late.
+-- PDA Expanded by Expand: rows of round buttons in the PDA, after the other mods' changes
+-- UI Rework G.A.M.M.A. Style moves the last filter button of the map for the game's own row, onto our button before it. The
+-- game runs these scripts in the order of their names, so this one is late.
+-- Its own buttons are round on both sides and have a smaller dot: with it the last button of a row is one of them, not ours.
+
+local ROWS = { pda_tasks = true, pda_taskboard = true, pdax_networks = true }
+local OURS, GAMES = "ui_pdax_smallbutton_end", "ui_inGame2_pda_smallbutton"
+
+local function change(file, xml_obj)
+	if file == "pda_tasks" then
+		modxml_pdax_header.lay_filters(xml_obj)
+	end
+	if not modxml_ui_pda_fixes then		-- a script of UI Rework
+		return
+	end
+	for _, tag in ipairs({ "texture", "texture_e", "texture_h", "texture_t", "texture_d" }) do
+		for _, el in ipairs(xml_obj:query(tag)) do
+			local name = xml_obj:getText(el)
+			if name and name:sub(1, #OURS) == OURS then
+				xml_obj:setText(el, GAMES .. name:sub(#OURS + 1))
+			end
+		end
+	end
+end
 
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
-		if not xml_file_name:lower():find("^ui\\pda_tasks_?1?6?%.xml$") then
+		local file = xml_file_name:lower():match("^ui\\([%a_]-)_?1?6?%.xml$")
+		if not ROWS[file] then
 			return
 		end
-		local ok, err = pcall(modxml_pdax_header.lay_filters, xml_obj)
+		local ok, err = pcall(change, file, xml_obj)
 		if not ok then
-			printf("! [PDAX] %s: the filter buttons were not changed: %s", xml_file_name, tostring(err))
+			printf("! [PDAX] %s: the button row was not changed: %s", xml_file_name, tostring(err))
 		end
 	end)
 end
