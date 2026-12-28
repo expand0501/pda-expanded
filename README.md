@@ -21,7 +21,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
 - A key lowers the raised 3D PDA so you can walk (R by default, MCM configurable).
 - No disassembly messages: hides the result messages of taking items apart (MCM, on by default).
-- PDA Screen Shader: glow, vignette and reflecting glass on the screen of the 3D PDA, Fatal Error PDAs included (DirectX 10/11).
+- PDA Screen Shader: visible pixels, color fringing, light flicker, glow, vignette and reflecting glass on the screen of the 3D PDA, Fatal Error PDAs included (DirectX 10/11).
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three sizes. It changes the cursor in the whole game.
 - Patches for Fatal Error 1.7.9.6 and 1.8 (with an optional engine fix for 1.8) and Living Devices v1.6.
 

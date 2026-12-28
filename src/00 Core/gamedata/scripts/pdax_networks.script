@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.5 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
+-- PDA Expanded 3.5.0 by Expand: which factions the PDA receives in the Zone news, and faction networks (PDA hacking)
 -- MCM pdax_messages/messages_follow_pda (on): own faction and neutrals are always heard, enemies and the four factions whose
 -- channels the game keeps private only while the PDA can show them on the map (pdax_pda.faction_rule). Off, or without a rule:
 -- the game's own channels. A faction muted in the PDA (ui_pdax_networks, saved with the game) is silent either way.

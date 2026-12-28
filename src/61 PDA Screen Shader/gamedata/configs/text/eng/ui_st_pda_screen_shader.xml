@@ -36,6 +36,48 @@
 	<string id="ui_mcm_pda_screen_shader_crt_title">
 		<text>Picture</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_look">
+		<text>Screen look</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_look_desc">
+		<text>How much the 3D PDA looks like a real display: visible pixels and colors that drift apart towards the edges. Subtle: fine pixels. LCD: clear pixels. Custom: the three sliders below decide. Off: a plain picture.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_rows">
+		<text>Custom: rows of pixels</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
+		<text>Only with the look Custom. How many rows of pixels the screen has. Lower: bigger pixels, small text is harder to read.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_grid">
+		<text>Custom: pixel grid</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_grid_desc">
+		<text>Only with the look Custom. How clearly the single pixels and the gaps between them show. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fringing">
+		<text>Custom: color fringing</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fringing_desc">
+		<text>Only with the look Custom. Red and blue edges around bright things, none in the middle of the screen, most in the corners. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_screen_flicker">
+		<text>Screen flicker</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
+		<text>Everyday life of the display, with every look: the backlight breathes, a soft band rolls down now and then, and about every 10 seconds the picture twitches for a moment. 0 = off. Interference from emissions is separate and stays.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_off">
+		<text>Off</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_subtle">
+		<text>Subtle</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_lcd">
+		<text>LCD</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_custom">
+		<text>Custom</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_lines">
 		<text>Fine detail</text>
 	</string>
@@ -121,6 +163,6 @@
 		<text>Angles</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_about">
-		<text>Glow, vignette and reflecting glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change.</text>
+		<text>Visible pixels, color fringing, flicker, glow, vignette and reflecting glass on the screen of the 3D PDA. Works with DirectX 10/11 only. The 2D PDA does not change.</text>
 	</string>
 </string_table>

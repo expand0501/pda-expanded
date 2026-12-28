@@ -1,5 +1,5 @@
--- PDA Expanded 3.4.5 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
--- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[4], rows described in pss_common.h). Sun and sky come from
+-- PDA Expanded 3.5.0 by Expand: PDA Screen Shader, sends the MCM settings to the shaders
+-- Shader Bus lane "pda_screen_shader" (bus_pda_screen_shader[5], rows described in pss_common.h). Sun and sky come from
 -- the engine's own lanes. Script, lane and function names are those of the merged mod.
 -- Other mods that use pss_hook.h call pda_screen_shader.register_device("vektor") or ("promin") once in on_game_start.
 
@@ -14,6 +14,11 @@ defaults = {
 	lines = 450,
 	glow = 0.5,
 	vignette = 1,
+	look = 2,
+	pixel_rows = 285,
+	pixel_grid = 0.75,
+	fringing = 0.42,
+	screen_flicker = 0.5,
 	roughness = 0.2,
 	reflection = 2,
 	frost = 1,
@@ -21,6 +26,13 @@ defaults = {
 	dirt = 1,
 	occlusion = 2,
 	debug = 0,
+}
+
+-- MCM "Screen look" -> pixel rows, pixel grid, color fringing; 3 = the player's own sliders
+local LOOKS = {
+	[0] = { 285, 0, 0 },
+	[1] = { 340, 0.5, 0.22 },
+	[2] = { 285, 0.75, 0.42 },
 }
 
 -- devices of other mods -> their MCM switch, shown once the device is registered
@@ -43,7 +55,7 @@ local function register()
 	if no_bus then return false end
 	if shader_bus then
 		-- nil instead of a fatal error when another mod owns the lane
-		token = shader_bus.try_register(LANE, "PDA Expanded", "PDA Screen Shader: glow, vignette and glass settings")
+		token = shader_bus.try_register(LANE, "PDA Expanded", "PDA Screen Shader: pixels, glow, vignette and glass settings")
 	end
 	if token then return true end
 	no_bus = true
@@ -68,11 +80,13 @@ local function apply()
 	local function device(name)
 		return registered_devices[name] and switch(device_options[name]) or (on and 1 or 0)
 	end
+	local look = LOOKS[get("look")] or { get("pixel_rows"), get("pixel_grid"), get("fringing") }
 	shader_bus.set_array(token, 0, {
 		{ get("lines"), get("glow"), get("vignette"), get("debug") },
 		{ get("roughness"), get("reflection"), get("frost"), get("occlusion") },
 		{ switch("use_pda"), device("vektor"), device("promin"), get("sunlight") },
-		{ get("dirt"), 0, 0, 0 },
+		{ get("dirt"), look[1], look[2], look[3] },
+		{ get("screen_flicker"), 0, 0, 0 },
 	})
 end
 

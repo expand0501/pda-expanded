@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.5.0
+
+Tested offline: the shaders compile with the game's headers and Screen Space Shaders 23 and 24, unit tests. Not run in game yet.
+
+- PDA Screen Shader: the 3D PDA looks like a real display again. The picture is made of visible pixels with thin gaps and color stripes, and red and blue edges show towards the corners of the screen, none in the middle. Text and icons stay sharper than the map, and the pattern fades out when the PDA is far from the eyes. MCM, PDA Screen Shader, "Screen look": Off, Subtle, LCD (default), Custom with three sliders.
+- PDA Screen Shader: a light flicker in everyday use: the backlight breathes, a soft band rolls down now and then, and about every 10 seconds the picture twitches for a moment. MCM: "Screen flicker" (0 = off). Interference from emissions is unchanged.
+
 ## 3.4.5
 
 Tested in game by Expand (2026-12-28).

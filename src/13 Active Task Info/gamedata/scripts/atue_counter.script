@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.5 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 3.5.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- "3 ACTIVE / 1 COMPLETE" on the task tab of the PDA. The text is a child of the PDA window, a HUD window would be behind the PDA.
 
 local INTERVAL = 100		-- ms between two looks whether the task tab is open

@@ -1,4 +1,4 @@
-PDA Expanded 3.4.5 by Expand
+PDA Expanded 3.5.0 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -27,7 +27,7 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
 - HD Map: improved maps of all levels and of the whole Zone (upscaled, with clouds; 135, 245 or 510 MB of video memory, your choice), or leave the maps alone. An extra
   checkbox on the page "Patches for other mods", Redux × Meadow HD Map, replaces the Meadow map for the mod Redux X Meadow (only with HD Map; choose it only
   if you use that mod). Needs DirectX 10/11.
-- PDA Screen Shader: CRT lines, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.
+- PDA Screen Shader: visible pixels, color fringing, light flicker, glow and glass with sun and sky reflections on the screen of the 3D PDA, settings in MCM.
   Works on the Fatal Error PDAs too. Needs DirectX 10/11 and Screen Space Shaders 23 or newer (part of GAMMA).
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three
   sizes. It changes the cursor in the whole game; keep PDA Expanded below other cursor mods.

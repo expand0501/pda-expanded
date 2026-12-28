@@ -25,7 +25,8 @@ T.test("defaults and saved values reach the shader", function()
 	callbacks.actor_on_first_update()
 	T.eq(sent[1][1][1], 400)
 	T.eq(sent[1][1][3], 1)
-	T.eq(table.concat(sent[1][4], ","), "1,0,0,0")
+	T.eq(table.concat(sent[1][4], ","), "1,285,0.75,0.42")
+	T.eq(table.concat(sent[1][5], ","), "0.5,0,0,0")
 	T.eq(table.concat(sent[1][3], ","), "1,1,1,0.4")
 	store.use_pda = false
 	callbacks.on_option_change()
@@ -33,6 +34,17 @@ T.test("defaults and saved values reach the shader", function()
 	store.use_pda, store.enabled = nil, false
 	callbacks.on_option_change()
 	T.eq(table.concat(sent[3][3], ","), "0,0,0,0.4")
+end)
+
+T.test("the screen look decides, the sliders only count with Custom", function()
+	local store = { pixel_rows = 200, pixel_grid = 1, fringing = 0.8, screen_flicker = 0 }
+	local _, callbacks, sent = setup(store)
+	for look, want in pairs({ [0] = "1,285,0,0", [1] = "1,340,0.5,0.22", [2] = "1,285,0.75,0.42", [3] = "1,200,1,0.8" }) do
+		store.look = look
+		callbacks.on_option_change()
+		T.eq(table.concat(sent[#sent][4], ","), want)
+		T.eq(sent[#sent][5][1], 0)
+	end
 end)
 
 T.test("a registered device follows its own switch", function()
@@ -59,7 +71,7 @@ T.test("the shader's own defaults are the MCM ones", function()
 	file:close()
 	local defaults = setup({}).defaults
 	for name, key in pairs({ LINES = "lines", GLOW = "glow", VIGNETTE = "vignette",
-		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", SUN = "sunlight", DIRT = "dirt", OCCLUSION = "occlusion" }) do
+		ROUGHNESS = "roughness", REFLECTION = "reflection", FROST = "frost", SUN = "sunlight", DIRT = "dirt", ROWS = "pixel_rows", GRID = "pixel_grid", FRINGE = "fringing", FLICKER = "screen_flicker", OCCLUSION = "occlusion" }) do
 		T.eq(tonumber(text:match("#define PSS_DEF_" .. name .. "%s+([%d%.]+)")), defaults[key], name)
 	end
 end)

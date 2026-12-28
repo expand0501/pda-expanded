@@ -1,4 +1,4 @@
--- PDA Expanded 3.4.5 by Expand: PDA Screen Shader, MCM page
+-- PDA Expanded 3.5.0 by Expand: PDA Screen Shader, MCM page
 
 local defaults = pda_screen_shader.defaults
 
@@ -31,6 +31,11 @@ function mcm_page()
 		end
 	end
 	add({ id = "crt_title", type = "title", text = "ui_mcm_pda_screen_shader_crt_title" })
+	add(list("look", { { 0, "pss_look_off" }, { 1, "pss_look_subtle" }, { 2, "pss_look_lcd" }, { 3, "pss_look_custom" } }))
+	add(track("pixel_rows", 150, 500, 5))
+	add(track("pixel_grid", 0, 1, 0.05))
+	add(track("fringing", 0, 1, 0.02))
+	add(track("screen_flicker", 0, 1, 0.05))
 	add(track("lines", 120, 720, 10))
 	add(track("glow", 0, 0.5, 0.01))
 	add(track("vignette", 0, 1, 0.01))

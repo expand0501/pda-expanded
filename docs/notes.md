@@ -302,9 +302,17 @@ Part 07 (`modxml_zzz_pdamps_portrait.script`), through DXML and `on_news_receive
 - No `ssfx_taa_jitter` in the vertex shader (the separate mod had it): neither Screen Space Shaders 23 nor 24 jitters this screen, and the
   pixel shader masks it out of TAA.
 - Scanlines, RGB mask, color fringing, refresh bar and flicker were removed in 2.13.0 (Expand, 2026-12-24: every slider that Expand had at 0). `lines` stays: it scales the glow
-  and the matte blur. `pss_hook_crt` keeps its arguments and only draws the vignette. Bus lane: 3 rows.
+  and the matte blur. `pss_hook_crt` keeps its arguments and only draws the vignette. Bus lane: 5 rows since 3.5.0.
 - Without Shader Bus the shader uses the defaults in `pss_common.h`; keep them equal to `pda_screen_shader.defaults`.
 - Another mod's stub `pss_hook.h` must load above (lower priority than) PDA Expanded.
+
+### Screen look (3.5.0)
+
+- Expand (2026-12-28) wanted pixels and color fringing back, "but better made". Subtle (A) and LCD (B) are `look` 1 and 2 (`LOOKS` in `pda_screen_shader.script`); he compares both in game, LCD is the default until then. Heavy was dropped.
+- `pix_*` in `pdax_pda_screen.h`: the picture is sampled per display pixel (4 taps), gaps and stripes are the exact covered share of the screen pixel (no moire), fringing in 5 spectral steps growing from the middle, grid fixed to the glass (`I.tc0`).
+- New option ids (`look`, `pixel_rows`, `pixel_grid`, `fringing`, `screen_flicker`): `flicker`, `chroma`, `mask`, `scanlines`, `refresh` of 2.10 may still be saved in MCM with other ranges.
+- Flicker (`screen_flicker`): fixed times in the shader, MCM strength only; works with every look. Emission and psi glitches are the game's and Fatal Error's own.
+- 3D PDA only; the hooks for Vektor and Promin still draw only vignette and glass.
 
 ### Dirt and sunlight (3.3.1)
 

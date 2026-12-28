@@ -7,16 +7,17 @@
 #define PSS_COMMON_H
 
 // ---------------------------------------------------------------------
-//  Bus lane (4 rows):
+//  Bus lane (5 rows):
 //  [0] = (detail, glow, vignette, debug)
 //  [1] = (roughness, reflection, haze, shade detection)
 //  [2] = (PDA on, Vektor on, Promin on, sunlight)
-//  [3] = (dirt, -, -, -)
+//  [3] = (dirt, pixel rows, pixel grid, color fringing)
+//  [4] = (flicker, -, -, -)
 //  Row [0].x == 0: the script has not run, the defaults below apply.
 // ---------------------------------------------------------------------
 #if defined(SHADER_BUS) && SHADER_BUS >= 7
 	#define PSS_BUS 1
-	uniform float4 bus_pda_screen_shader[4];
+	uniform float4 bus_pda_screen_shader[5];
 	uniform float4 bus_engine_sun_los;      // x = 1 when nothing blocks the camera from the sun
 	uniform float4 bus_engine_sky_open;     // x = how open the sky is (0..1)
 #endif
@@ -29,6 +30,10 @@
 #define PSS_DEF_FROST       1.0
 #define PSS_DEF_SUN         0.4     // how much of the sunlight washes out the picture
 #define PSS_DEF_DIRT        1.0     // dust on the glass of Fatal Error's PDAs, 1 = as Fatal Error has it
+#define PSS_DEF_ROWS        285.0   // pixel look of the 3D PDA: look "LCD" of pda_screen_shader.script
+#define PSS_DEF_GRID        0.75
+#define PSS_DEF_FRINGE      0.42
+#define PSS_DEF_FLICKER     0.5
 #define PSS_DEF_OCCLUSION   2.0     // 0 none | 1 engine (sun + sky) | 2 engine + model light
 
 #define PSS_DEVICE_PDA      0
@@ -66,6 +71,7 @@ struct pss_cfg
 	float lines, glow, vignette;
 	float rough, refl, frost;
 	float debug, occlusion;
+	float rows, grid, fringe, flicker;
 };
 
 pss_cfg pss_get_cfg(int device)
@@ -75,6 +81,7 @@ pss_cfg pss_get_cfg(int device)
 	c.lines = PSS_DEF_LINES; c.glow = PSS_DEF_GLOW; c.vignette = PSS_DEF_VIGNETTE;
 	c.rough = PSS_DEF_ROUGHNESS; c.refl = PSS_DEF_REFLECTION; c.frost = PSS_DEF_FROST;
 	c.debug = 0.0; c.occlusion = PSS_DEF_OCCLUSION;
+	c.rows = PSS_DEF_ROWS; c.grid = PSS_DEF_GRID; c.fringe = PSS_DEF_FRINGE; c.flicker = PSS_DEF_FLICKER;
 
 #ifdef PSS_BUS
 	float4 r0 = bus_pda_screen_shader[0];
@@ -84,6 +91,8 @@ pss_cfg pss_get_cfg(int device)
 		float4 r2 = bus_pda_screen_shader[2];
 		c.lines = r0.x; c.glow = r0.y; c.vignette = r0.z; c.debug = r0.w;
 		c.rough = r1.x; c.refl = r1.y; c.frost = r1.z; c.occlusion = r1.w;
+		float4 r3 = bus_pda_screen_shader[3];
+		c.rows = r3.y; c.grid = r3.z; c.fringe = r3.w; c.flicker = bus_pda_screen_shader[4].x;
 		c.on = (device == PSS_DEVICE_PDA) ? r2.x : ((device == PSS_DEVICE_VEKTOR) ? r2.y : r2.z);
 	}
 #endif
@@ -93,6 +102,7 @@ pss_cfg pss_get_cfg(int device)
 		c.on = 0.0;
 		c.glow = 0.0; c.vignette = 0.0;
 		c.refl = 0.0; c.frost = 0.0; c.debug = 0.0;
+		c.grid = 0.0; c.fringe = 0.0; c.flicker = 0.0;
 	}
 
 	c.lines = max(c.lines, 16.0);

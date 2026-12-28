@@ -36,6 +36,48 @@
 	<string id="ui_mcm_pda_screen_shader_crt_title">
 		<text>Изображение</text>
 	</string>
+	<string id="ui_mcm_pda_screen_shader_look">
+		<text>Вид экрана</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_look_desc">
+		<text>Насколько 3D-КПК похож на настоящий дисплей: видимые пиксели и цвета, которые расходятся к краям. Слабый: мелкие пиксели. ЖК: заметные пиксели. Свой: решают три ползунка ниже. Выкл.: обычная картинка.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_rows">
+		<text>Свой вид: строк пикселей</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_rows_desc">
+		<text>Только при виде «Свой». Сколько строк пикселей на экране. Меньше: пиксели крупнее, мелкий текст читать труднее.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_grid">
+		<text>Свой вид: сетка пикселей</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_pixel_grid_desc">
+		<text>Только при виде «Свой». Насколько видны отдельные пиксели и промежутки между ними. 0 = выкл.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fringing">
+		<text>Свой вид: цветная кайма</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_fringing_desc">
+		<text>Только при виде «Свой». Красные и синие края у ярких деталей: в центре экрана их нет, в углах больше всего. 0 = выкл.</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_screen_flicker">
+		<text>Мерцание экрана</text>
+	</string>
+	<string id="ui_mcm_pda_screen_shader_screen_flicker_desc">
+		<text>Обычная жизнь дисплея, при любом виде: подсветка чуть дышит, изредка сверху вниз проходит мягкая полоса, и примерно раз в 10 секунд картинка на миг дёргается. 0 = выкл. Помехи от выбросов отдельные и остаются.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_off">
+		<text>Выкл.</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_subtle">
+		<text>Слабый</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_lcd">
+		<text>ЖК</text>
+	</string>
+	<string id="ui_mcm_lst_pss_look_custom">
+		<text>Свой</text>
+	</string>
 	<string id="ui_mcm_pda_screen_shader_lines">
 		<text>Чёткость деталей</text>
 	</string>
@@ -121,6 +163,6 @@
 		<text>Углы</text>
 	</string>
 	<string id="ui_mcm_pda_screen_shader_about">
-		<text>Свечение, виньетка и отражающее стекло на экране 3D КПК. Работает только с DirectX 10/11. 2D КПК не меняется.</text>
+		<text>Видимые пиксели, цветная кайма, мерцание, свечение, виньетка и отражающее стекло на экране 3D КПК. Работает только с DirectX 10/11. 2D КПК не меняется.</text>
 	</string>
 </string_table>
