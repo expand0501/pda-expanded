@@ -219,19 +219,19 @@ A lighter version of the mod "Personal Adjustable Waypoint". I kept only the way
       <optionalFileGroups order="Explicit">
         <group name="HD Map - credits: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Optimized Map (135 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton. Needs DirectX 10/11.</description>
+            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
             <image path="fomod\images\map_optimized_en.jpg" />
             <conditionFlags><flag name="en_map_light">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Enhanced Map (245 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Every level is at least as detailed as in GAMMA's maps, which use 181 MB. Needs DirectX 10/11.</description>
+            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Every level is at least as detailed as in GAMMA's maps, which use 181 MB. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
             <image path="fomod\images\map_enhanced_en.jpg" />
             <conditionFlags><flag name="en_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="HD Map (510 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB. Needs DirectX 10/11.</description>
+            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
             <image path="fomod\images\map_hd_en.jpg" />
             <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -838,19 +838,19 @@ There is nothing to choose here: press Install.</description>
       <optionalFileGroups order="Explicit">
         <group name="HD Map - авторы: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
           <plugin name="Optimized Map (135 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон. Нужен DirectX 10/11.</description>
+            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
             <image path="fomod\images\map_optimized_ru.jpg" />
             <conditionFlags><flag name="ru_map_light">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Enhanced Map (245 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ. Нужен DirectX 10/11.</description>
+            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
             <image path="fomod\images\map_enhanced_ru.jpg" />
             <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
           <plugin name="HD Map (510 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ. Нужен DirectX 10/11.</description>
+            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
             <image path="fomod\images\map_hd_ru.jpg" />
             <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>

@@ -18,6 +18,7 @@ All my PDA mods in one package for **G.A.M.M.A.**, with one MO2 installer (Engli
 - **Map Zoom**: zoom the PDA map much closer (on/off and limit MCM configurable, 6 to 30, default 15; works after a restart).
 - **Map Icons**: clearer markers for traders, technicians, medics, beds and other important objects, one colour per role; coloured, pale, white or the game's own, separately for map and compass (MCM configurable).
 - **HD Map** (by Invertlook): sharp maps of all levels and of the whole Zone, with clouds. Three qualities: *Optimized* (135 MB of video memory, less than GAMMA's maps), *Enhanced* (245 MB) and *HD* (510 MB). Needs DirectX 10/11. Choose *Keep my current maps* and the mod does not touch them. The HD map for the mod *Redux X Meadow* is on the installer page *Patches for other mods*.
+- **Compatibility:** our maps fit **only the default G.A.M.M.A. map** and the new Meadow map of *Redux X Meadow*. Other levels or maps you add to your modpack are **not supported**.
 
 ## Pictures
 - HD icons, notifications, achievements, money, items and task pictures.

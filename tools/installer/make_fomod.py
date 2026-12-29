@@ -82,8 +82,10 @@ MAP_NEW = ('Redrawn maps of all levels and the whole Zone, with new colours and 
 MAP_DX = (' Needs DirectX 10/11.', ' Нужен DirectX 10/11.')
 FULL_SIZE = [('72 HD Map Sharp Levels/gamedata/textures/map/map_%s.dds' % level, 1)
              for level in ('escape', 'jupiter', 'k02_trucks_cemetery', 'marsh', 'pripyat', 'zaton')]
+MAP_ONLY = (' Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.',
+            ' Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.')
 def map_text(en, ru):
-    return t(None, MAP_NEW[0] + en + MAP_DX[0], MAP_NEW[1] + ru + MAP_DX[1])
+    return t(None, MAP_NEW[0] + en + MAP_DX[0] + MAP_ONLY[0], MAP_NEW[1] + ru + MAP_DX[1] + MAP_ONLY[1])
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
