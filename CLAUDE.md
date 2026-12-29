@@ -87,7 +87,6 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 - Quest pictures: fetch and corpse items done; audit of the other task types (multifetch, delivery, fate, stash, scanner) not done.
 - Missing: installer picture of the shader, some real shots (`docs/installer-screenshots.md`).
 - Reviews (`docs/reviews/`): left open are only harmless leftovers (2026-12-17 no. 7, 2026-12-19 no. 10) and two known limits (2026-12-27).
-- Expand removes two MO2 live mods that point at nothing: `PDA Notification Sounds`, `SoC style PDA statistic window (Claude live)`.
 
 ## More detail
 
