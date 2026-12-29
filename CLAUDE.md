@@ -1,103 +1,68 @@
 # PDA Expanded
 
-Goal: all of Expand's PDA mods in one, with one installer (Expand, 2026-12-16). Continues HD PDA Icons Overhaul 1.0.5
-(git history included) since 2.0.0. 2.7.5 tested in game by Expand (2026-12-19). Discord texts: `docs/discord_en.md`, `docs/discord_ru.md` (up to 6000 characters each, Expand's OK).
+Goal: all of Expand's PDA mods in one, with one installer (2026-12-16). Continues HD PDA Icons Overhaul 1.0.5 since 2.0.0.
+GitHub `expand0501/pda-expanded`, public; 3.6.1 released 2026-12-28. Discord texts: `docs/discord_en.md`, `docs/discord_ru.md` (up to 6000 characters each, Expand's OK).
 
-## Decisions (Expand, 2026-12-16)
+Before changing scripts read `docs/rules.md` and `docs/game-facts.md`. Before changing a part, read its row here, then its section in `docs/notes.md`
+(named in quotes) and its lines in `docs/notes.md`, "Parts in detail".
 
-- Installer page order, conditions, credits: `docs/notes.md`, "Installer pages". Part 65 is an option again since 3.0.0
-  (hidden 2.8.2 to 2.14.4). Always installed, no option: 02, 03, 04, 06, 07, 08, 60, 62, 64 (MCM switches; Expand, 2026-12-26).
-- All authors gave permission for the merged parts (Expand, 2026-12-16), Catspaw (65) and DeadEnvoy (map ground, 70-71) included. PDA Screen Shader (61) is by pedrowav: credit them; permission granted (2026-12-23).
-- Reward: only tasks turned in from the PDA. **MCM** `pda_map_tasks/compensation_percent` (50); **fixed**: one message,
-  round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
-- **MCM** `hpio/<key>` in this file: since 3.1.0 the option can be on another page (`PAGE_OF` in `hpio_mcm`); scripts call `hpio_mcm.get("<key>")`.
-- Map zoom: **MCM** `hpio/map_zoom_on` (on), `hpio/map_zoom` 6-30 (15).
-- HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
-  `tools/hdmap/import_maps.py`, never edit by hand. Half size since 3.0.2 (155 MB of video memory in place of 595); full-size levels are an option since 3.0.3 (72, 73; about 510 MB) (Expand). Since 3.1.0 four choices: Optimized (70 + 74), Enhanced (70 + six files of 72), HD (70 + 72), keep. The global map has added ground texture since 3.0.4: run `tools/hdmap/ground_detail.py` after `import_maps.py`. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
-- HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
-- A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
-  and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
-- MCM: one entry `pdax` (2.1.3). Option paths in this file are written without that prefix. `hpio_mcm` collects the parts' `mcm_page()`,
-  keeps the old string ids through `hint` and copies values saved under the old paths once, builds the pages General (with the credits), Map, Messages, Pictures and Relations (3.1.0) and colours every part's `credits` line. Living Devices keeps its own page (its own mod).
-- Notes: **MCM** `expand_pda_notes/enabled` (main switch), `opacity` 30-100 (85), backgrounds only, also a slider in the window. No X: the exes always
-  draw it in a title bar, so the window has none.
-- The RF receiver exists only with MAC (Fatal Error ships it); it never touches the Radio tab. MAC is not bundled, no page for it.
-- Always installed, no option: black and white targets (05, with 20), launcher icon fixes (99 always; 90 and 98 with Fatal Error: Yes).
-  Scanlines are on by default.
-- Script names and save keys are those of the merged mods: saves stay, and a leftover old mod is
-  overridden instead of hooking twice. Only visible names changed.
-- 03-06, 09 and the tier limits: **fixed** by the installed option, switches in MCM as before.
+## Decisions (Expand)
+
+- **Always installed, no option:** 00, 02, 03, 04, 06, 07, 08, 60, 62, 64 (MCM switches), 05 with 20, launcher icon fixes (99; 90 and 98 with Fatal Error: Yes). 65 is an option.
+- 10 and 11 are separate options, both on, each works alone. Installer page order, conditions, credits: "Installer pages".
+- All authors gave permission for the merged parts, Catspaw (65), DeadEnvoy (map ground, 70-71) and pedrowav (61, credit them) included.
+- Merged mods keep their script names and save keys: saves stay, and a leftover old mod is overridden instead of hooking twice. Only visible names changed.
+- **MCM:** one entry `pdax`; paths in this file leave that prefix out. Scripts call `hpio_mcm.get("<key>")`, because an `hpio/` option can stand on another page
+  (`PAGE_OF`). A page lists only installed parts. Living Devices keeps its own page. One log switch: `hpio/verbose_log` (off) for 10, 12, 20, 30, 50; 65 has its own.
+- Painted HD pictures only. No panel behind the tab buttons: our own XMLs have none above y 87.
+- MAC (RF receiver) is not bundled and has no page.
 
 ## Parts (`src/<folder>/gamedata`)
 
-00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 13 Active Task Info, 20 Better Taskboard,
-30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size maps, 74 lighter global map, 80-99 Fatal Error,
-100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). 103 engine fix for Fatal Error 1.8 (from the mod `fatal-error-quark-fix`, same file name; installer option; Expand, 2026-12-27). Numbers are not the page order.
+Numbers are not the page order. Everything without an **MCM** entry is **fixed**.
 
-- Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
-  after a version change; `tools/installer/pictures.py` draws the pictures.
-- 10: `ui_pda_map_tasks.script` is ours now (from PDA My Tasks2). Its `pda.set_active_subdialog` hook is added on
-  `actor_on_first_update`: Fatal Error's own hook (on_game_load) doesn't call earlier ones for `eptTasks`.
-- Givers (`pdax_task_giver`): never write `task_giver_id`; `docs/notes.md`, "Task givers".
-- 10 and 11 are separate installer options, both on, each works alone (Expand). 12 holds `pdax_tasks` (rules, map spots, `show_on_map`,
-  time texts), `pdax_task_giver`, the reward message and the Better Tasklist MCM page (also the rules for Contacts); 11 has its own page. 10 checks for `pdax_contacts.script` (without it its buttons act at once).
-- Contacts (11): `ui_pdax_contacts`, `pdax_contacts`, `pdax_dialog`, `pdax_tasks`; **MCM** `pdax_contacts/nearby_radius` 20-300 m (150), `turn_in_item_tasks`. Phrases: edit `tools/contacts/phrases.txt`, run `make_lines.py`, never the XML. Suite `pdaxct`. `docs/notes.md`, "Contacts".
-- Active Task Info (13; Expand, 2026-12-26; "Active Task UI Enhancements" in the installer since 3.4.2): **MCM** `atue/` (ten switches); installer option, works with or without 10 and 11. `pdax_task_state` (00) is the only rule for the state of a task: `docs/notes.md`, "Active Task Info".
-- Reward hook (`news_manager.relocate_money`, `xr_effects.pmap_compensate_*`: keep those names): `docs/notes.md`, "Kept from CLAUDE.md".
-- 20 (3.3.1): **MCM** `pda_taskboard/taskboard_tab` (on; Expand, 2026-12-27; shown only with part 80): `modxml_pdax_taskboard_tab` makes the hidden button visible, `mac_mcm` (80) drops the icon. A card without details shows the task's `descr`.
-- 20: no "Cancel tasks" section (Expand), also without 10 and 11; its backend is gone since 3.0.1. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
-- 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
-  `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
-- 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
-  only matters without it. **MCM** `relations_tab` (on; off = the tab below ours), `relations_numbers`, `relations_auto` (off), `relations_colours`; layout **fixed**. Marks: `tools/make_relations_marks.py`.
-- 61 PDA Screen Shader (merged; Expand, 2026-12-22), 89 its Fatal Error screens (with "Fatal Error: Yes"). **MCM** `pda_screen_shader/`; one pixel shader, `pdax_pda_screen.h`; 89 also replaces Fatal Error's glass `pda_screen.ps` (`sunlight`, `dirt`). Defaults are Expand's own values (3.5.11), `fe_line` off; the preset `resolution` moves `rows` and `grid`, first by screen height. The black frame of Fatal Error's screens is drawn by the shader. `gloss` (3.5.6): painted shine, off / sheen / sheen and edge. Keep the merged names (other mods hook them): `docs/notes.md`, "PDA Screen Shader".
-- 63: mouse cursor, textures only, whole game; fixed by the installer (default: unchanged). `docs/notes.md`, "Mouse cursor".
-- 62: map spots only while the PDA is open; never game objects. `pdax_level_info`: pop-up of a level (per-frame check, Expand's OK). **MCM** `pdax_map_labels/` (`enabled` = main switch); `docs/notes.md`, "Map Labels".
-- Sun glare no longer shines through the raised PDA (00, `effects_flare.s`): **MCM** `hpio/sun_glare_fix` (on); `docs/notes.md`, "Sun glare behind the PDA".
-- 64: textures of the "Important objects" markers, also in compass mods with their own list (any `ui\*compass*.xml`; D.O.G.M.A), **MCM** `map_icons_style` (`coloured` = round, default since 3.5.2; `square`), `map_icons_size` (100; ×1.15 without a frame), `compass_icons_style`; `docs/notes.md`, "Map Icons".
-- 65: **MCM** `pawsys/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
-- Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
-  (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
-- 80 also wraps `pdax_tasks.can_turn_in` (h1930 only, `can_report`; cancel has no limit; reason `pda_tier`; Expand, 2026-12-24).
-- 80: waypoints and pins (65, or Catspaw's original) on every Fatal Error PDA but the h1930: ltx `cartography`, h1945 switched on (Expand, 2026-12-25), **fixed**.
-- 80 is installed only with "Fatal Error: Yes": its `mac_mcm.script` is a full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2
-  (its MCM texts are copied in `st_pdax_fe_launcher.xml`; its two options stand on our page General).
-- Lower key (`pdax_pda.script`): presses the bound reload action; keys other mods send meanwhile are dropped with
-  **MCM** `hpio/lower_pda_key_alone` (on). `docs/notes.md`, "Lower key".
-- Contacts map marker: spot type `pdax_contact_location` of our own (`modxml_pdax_contacts_spot`, VIP picture), never the game's VIP type.
-- Better Tasklist hides the cancel list of the standalone "Custom iTheon's PDA Taskboard Gamma" (not in GAMMA) only without our part 20.
-- No panel behind the tab buttons (Expand): `modxml_pdax_header` (00) moves the game's panels away, our own XMLs have none above y 87. **Fixed**. It also draws the ends of the tab bar (`fit_ends`; part 20 calls it after widening the row) and lays the map's filter row (3.5.5); round button end and scroll arrow: `tools/make_pda_parts.py`.
-- Map top, language change while playing, 3t buttons: **fixed**; details in
-  `docs/notes.md`, "Layout details".
-- Taskboard cards (20; Expand, 2026-12-23): **fixed**, no MCM; distance = walked way, never the global map: `docs/notes.md`, "Distance to a task".
-- Text fit (20): options are `pda_taskboard/text_fit_*`; `moved_from` in `taskboard_text_fit_mcm` brings old values over.
-- Dialog frames follow `hpio/notify_frames` and `notify_frame_style`.
-- Item notifications (00, `pdax_news_items`; Expand) and dialog picture frames (04): **fixed**, no own MCM; `docs/notes.md`, "Kept from CLAUDE.md".
-- "No disassembly messages" (00, `pdax_disassembly_messages`; Expand, 2026-12-23): **MCM** `hpio/hide_disassembly_messages` (on); blocked by string id on `actor_menu.set_item_news`, tool warnings stay.
-- Autolooter's "remote looting disabled" message is hidden (00, `pdax_autolooter`; Expand, 2026-12-25): wraps `news_manager.send_tip`; **fixed**, no MCM.
-- Radio (00, `pdax_radio_keys`; Expand, 2026-12-27): the track keys (kCUSTOM11, 12) also change the station; **fixed**, no MCM.
-- UDE stutter fix (00, `pdax_ude_perf`; Expand, 2026-12-25; the archived `ude-perf-patch`, UDE author's permission given): **fixed**; also conversations of the factions the player hears; silent without UDE: `docs/notes.md`, "UDE".
-- Faction messages follow the PDA (00, `pdax_networks`, `ui_pdax_networks`; Expand, 2026-12-27): rule table, mute list and hacking tracker in the Messages tab, notices; **MCM** `pdax_messages/messages_follow_pda`, `network_expiry_warning` (both on): `docs/notes.md`, "Faction networks".
-- HUD messages (07), **MCM** `hpio/message_font_size`, `message_header_above` (on), `message_header_brightness` 30-100 (85); two-row sender header (`pdax_news_header`, **fixed**): `docs/notes.md`, "HUD messages".
-- **MCM** `pda_taskboard/refresh_speed` (normal; values **fixed** in `pda_taskboard_refresh`), `hpio/verbose_log` (off): the one log switch of 10, 12, 20, 30, 50; 65 has its own (Expand, 2026-12-27).
-- Tests: `tests/unit` (offline; run by `lua-test.ps1`).
-- **Live link** (Expand, 2026-12-24): one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by
-  `tools/live.py`. Run it after every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
+| Part | What must be known | MCM |
+|---|---|---|
+| 00 Core | `hpio_mcm` (MCM entry, page General), `pdax_pda` (lower key, `faction_rule`), `pdax_task_state` = the only rule for the state of a task, `modxml_pdax_header` (tab bar, filter row). "Layout details" | below |
+| 00 lower key | a key lowers a raised 3D PDA; not the aim key (used in the map), not Esc or the PDA key (crash). "Lower key" | `hpio/lower_pda_key` (R), `lower_pda_key_alone` (on) |
+| 00 messages | item notifications (`pdax_news_items`), Autolooter's "remote looting disabled" hidden; results of taking apart hidden, tool warnings stay | `hpio/hide_disassembly_messages` (on) |
+| 00 faction networks | faction messages follow the PDA. "Faction networks" | `pdax_messages/messages_follow_pda`, `network_expiry_warning` (on) |
+| 00 others | track keys change the radio station; UDE stutter fix ("UDE"); no sun glare through the PDA ("Sun glare behind the PDA") | `hpio/sun_glare_fix` (on) |
+| 01-09 pictures | 01 HD, 02 quest items, 03 portraits, 04 frames, 05 targets, 06 reticle, 07 HUD messages, 08 NPC portraits, 09 scanlines (default on). "Picture options", "Picture decisions", "PDA frames", "Sniper reticle", "HUD messages" | `hpio/` |
+| 10 Better Tasklist | `ui_pda_map_tasks` is ours; its `pda.set_active_subdialog` hook is added on `actor_on_first_update` because Fatal Error's doesn't call earlier ones | page in 12 |
+| 11 Better Contacts | phrases: edit `tools/contacts/phrases.txt`, run `make_lines.py`, never the XML; own map spot type, never the game's VIP type; suite `pdaxct`. "Contacts" | `pdax_contacts/nearby_radius` (150 m, 20-300), `turn_in_item_tasks` |
+| 12 Task Rules | shared by 10 and 11, installed with either. Reward only for tasks turned in from the PDA: one message, rounded up to 50, no money = no message. Keep the names `news_manager.relocate_money`, `xr_effects.pmap_compensate_*`. "Task givers", "Kept from CLAUDE.md" | `pda_map_tasks/compensation_percent` (50) |
+| 13 Active Task Info | works with or without 10 and 11; "Active Task UI Enhancements" in the installer. "Active Task Info" | `atue/` (ten switches) |
+| 20 Better Taskboard | no "Cancel tasks" section; `tcd_cancel_details` only sizes the "i" pop-up, its name overrides a leftover old mod; distance = walked way ("Distance to a task") | `pda_taskboard/taskboard_tab` (on, shown only with 80), `refresh_speed`, `text_fit_*` |
+| 30 Expanded PDA Statistic | `docs/parts/` | own page |
+| 35 Relations Redesign | replaces `ui_pda_relations_tab.get_ui`; marks: `tools/make_relations_marks.py` | `relations_tab` (on), `relations_numbers`, `relations_auto` (off), `relations_colours` |
+| 40 PDA Notes | the window has no X: the exes always draw it in a title bar. "Notes icon" | `expand_pda_notes/enabled`, `opacity` (85, 30-100; backgrounds only) |
+| 50 Notification Sounds | "UDE", last items | `pda_notif_sounds/` |
+| 60 Map Zoom | the engine reads `max_zoom` only at start: the script rewrites our `mod_game_pdax_map_zoom.ltx`, no runtime change | `hpio/map_zoom_on` (on), `map_zoom` (15, 6-30) |
+| 61 PDA Screen Shader, 89 for Fatal Error | one pixel shader, `pdax_pda_screen.h`; defaults are Expand's own values; keep the merged names, other mods hook them. "PDA Screen Shader" | `pda_screen_shader/` |
+| 62 Map Labels | map spots only while the PDA is open, never game objects; level pop-up checks per frame (OK'd). "Map Labels" | `pdax_map_labels/` |
+| 63 Cursor (36 folders) | textures only, whole game, chosen in the installer (default: unchanged). "Mouse cursor" | |
+| 64 Map Icons | "Important objects" markers, compass mods too. "Map Icons" | `map_icons_style` (`coloured`), `map_icons_size` (100), `compass_icons_style` |
+| 65 Waypoint and Map Pins | Catspaw's names kept. "Waypoint and Map Pins" | `pawsys/` |
+| 70-74 HD Map | one set of four: Optimized (70 + 74), Enhanced (70 + six files of 72), HD (70 + 72), keep; 71 (73 full size) Redux X Meadow over it. Never edit by hand: `tools/hdmap/import_maps.py`, then `ground_detail.py`. Polish 30 %, keep both packages in `reports/`. "HD Map choices", "HD Map polish" | |
+| 80 Fatal Error access | `mac_mcm.script` = full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2 (texts: `st_pdax_fe_launcher.xml`); limits turning in tasks on the h1930; pins on every PDA but the h1930 | two options on General |
+| 81-99 Fatal Error | tiers, model names, icons, non-HD versions | |
+| 100, 101, 102, 103 | Living Devices patch; taskboard on GETAC, Advantech, Kulon (option, on); Pocket PC screen ("Pocket PC screen"); engine fix for Fatal Error 1.8 (option; same file name as mod `fatal-error-quark-fix`) | |
 
-### Pictures (01-09)
+Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any time; `pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`. "Remote report of Immersive Tasks".
 
-- 09 Scanline style: KVMA-like scanlines and saturation .65 baked into copies of the 01 and 02 sheets (`tools/scanlines.py`,
-  run again after either sheet changes).
-- Sniper picture `ui_inGame2_Odin_vistrel`: no reticle in the picture; 06 draws it (MCM `crosshair`,
-  `crosshair_opacity`). Details: `docs/notes.md`, "Sniper reticle".
-- **MCM** `hpio/`: the page lists only installed parts; without `00 Core` the parts stay off. Options and defaults: `docs/notes.md`, "Picture options".
-- Painted HD pictures only (Expand, 2026-12-16); item models, frame corners, notification pictures: `docs/notes.md`, "Picture decisions".
-- 04 also frames Contacts portraits, Encyclopedia pictures, our statistics tab and the message history (MCM `pda_frames`); details: `docs/notes.md`, "PDA frames".
-Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
+## Tools and tests
+
+- Installer: edit the table in `tools/installer/make_fomod.py`, never the XML; run it again after a version change. Pictures: `tools/installer/pictures.py`, screenshots `src/fomod/images/shot_*.jpg`.
+- After a change to the 01 or 02 sheet run `tools/scanlines.py` (09). Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
+- **Live link:** one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by `tools/live.py`. Run it after
+  every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
+- Offline tests: `tests/unit` (`lua-test.ps1`). Manual checks: `tests.md`.
+- Generators of the merged mods (`tools/notes/`, `relations/`, `waypoints/`, `hdmap/`, `fatal-error/`): not run since the merge; `fatal-error/` writes to `reports/` in the old layout, copy into 80-99 by hand.
 
 ## Dependencies and conflicts
 
-- 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6 or 1.8 (3.4.1).
+- 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6 or 1.8.
 - Replaces the mods listed in the readmes. Load below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
 
 ## Related installed mods
@@ -115,21 +80,16 @@ Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (
 
 ## Open items
 
-- Plain Anomaly: Better Taskboard fixed in 3.3.0 (tab, `blacklist_helper`), not run there; the shader stays GAMMA-only: `docs/reviews/2026-12-26-plain-anomaly-compatibility.md`.
-- PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels; the shader has no installer picture.
-- Level info runs on Quark 1.5.5 since 2.14.2 through map spots (seen in game by Claude, not by Expand): `docs/notes.md`, "Level info and circles". To run again: `pdaxmap` `follow`, `saveload`; `pdaxnew`.
-- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 3.0.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".
-- Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
-- `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 partly open (harmless leftovers); 2026-12-19 (2.7.4) fixed except 10 (leftovers); 2026-12-27 (3.4.0) fixed in 3.4.1 except two known limits; the ones between all fixed. Rules: `docs/rules.md`, game facts: `docs/game-facts.md`.
-- Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,
-  `SoC style PDA statistic window (Claude live)`) point at nothing: Expand removes them.
-- GitHub: `expand0501/pda-expanded`, public.
-- Installer pictures: `src/fomod/images/shot_*.jpg` (game screenshots, one per option) and `tools/installer/pictures.py`; missing real shots: `docs/installer-screenshots.md`.
+- Not run in game: plain Anomaly (`docs/reviews/2026-12-26-plain-anomaly-compatibility.md`; the shader stays GAMMA-only), remote report of Immersive Tasks.
+- PDA Screen Shader, Map Labels: tested by suite only in `pdaxmap` `basics` and labels.
+- To run again: suites `pdaxmap` (`follow`, `saveload`), `pdaxnew`. Level info seen in game by Claude, not by Expand: "Level info and circles".
+- Expand tested everything up to 2.7.5 (2026-12-19). Later versions: `tests.md`; older checks: `docs/history.md`, "Open in-game checks".
+- Quest pictures: fetch and corpse items done; audit of the other task types (multifetch, delivery, fate, stash, scanner) not done.
+- Missing: installer picture of the shader, some real shots (`docs/installer-screenshots.md`).
+- Reviews (`docs/reviews/`): left open are only harmless leftovers (2026-12-17 no. 7, 2026-12-19 no. 10) and two known limits (2026-12-27).
+- Expand removes two MO2 live mods that point at nothing: `PDA Notification Sounds`, `SoC style PDA statistic window (Claude live)`.
 
 ## More detail
 
-- `docs/notes.md`: art decisions of the 01 pictures, lower key, task givers, Contacts, sniper reticle, layout details. `docs/npc-portraits.md`, `docs/quest-pictures.md`.
-- `docs/history.md`: open in-game checks per version, test runs, changelog of HD PDA Notification Icons.
-- `docs/parts/<old folder>/`: the merged mods' last `CLAUDE.md` (`overview.md`), changelog, notes, test plans.
-- Their generators (paths changed, not run since): `tools/notes/`, `tools/relations/`, `tools/waypoints/`, `tools/hdmap/`
-  (HD-Map package: `build_hd_sets.py`), `tools/fatal-error/` (writes to `reports/` in the old layout; copy into 80-99 by hand).
+`docs/notes.md`: a section per topic. `docs/npc-portraits.md`, `docs/quest-pictures.md`, `docs/zoneos.md`. `docs/history.md`: test runs, old checks.
+`docs/parts/<old folder>/`: the merged mods' last `CLAUDE.md` (`overview.md`), changelog, notes, test plans; the mods themselves: `D:\Claude Mods\_retired-mods`.

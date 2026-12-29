@@ -234,3 +234,16 @@ equal to the source). 7 PASS, 2 FAIL, 0 UNCLEAR, no crash.
 ## 0.1.0
 
 - First version: 145 notification pictures at about 3x resolution.
+
+## Open items (moved from CLAUDE.md 2026-12-29, unchanged text)
+
+- Plain Anomaly: Better Taskboard fixed in 3.3.0 (tab, `blacklist_helper`), not run there; the shader stays GAMMA-only: `docs/reviews/2026-12-26-plain-anomaly-compatibility.md`.
+- PDA Screen Shader, Map Labels: not tested in game except `pdaxmap` `basics` and labels; the shader has no installer picture.
+- Level info runs on Quark 1.5.5 since 2.14.2 through map spots (seen in game by Claude, not by Expand): `docs/notes.md`, "Level info and circles". To run again: `pdaxmap` `follow`, `saveload`; `pdaxnew`.
+- In game: Expand tested 2.7.5 (2026-12-19) and everything up to it. 2.11.0 to 3.0.1: `tests.md`; older: `docs/history.md`, "Open in-game checks".
+- Quest pictures: all fetch and corpse quest items are done (2.6.1, accepted by Expand). Other task types (multifetch, delivery, fate, stash, scanner): audit not done.
+- `docs/reviews/`: 2026-12-17 (2.5.6) finding 7 partly open (harmless leftovers); 2026-12-19 (2.7.4) fixed except 10 (leftovers); 2026-12-27 (3.4.0) fixed in 3.4.1 except two known limits; the ones between all fixed. Rules: `docs/rules.md`, game facts: `docs/game-facts.md`.
+- Merged mods' folders archived in `D:\Claude Mods\_retired-mods`. Two MO2 live mods (`PDA Notification Sounds`,
+  `SoC style PDA statistic window (Claude live)`) point at nothing: Expand removes them.
+- GitHub: `expand0501/pda-expanded`, public.
+- Installer pictures: `src/fomod/images/shot_*.jpg` (game screenshots, one per option) and `tools/installer/pictures.py`; missing real shots: `docs/installer-screenshots.md`.
