@@ -7,6 +7,8 @@ The overhaul's own changelog is `CHANGELOG.md`.
 Suite `ldglow`, profile `Claude Test`, Quark, save `claude_test`: with Living Devices 1.6 all five detectors and the PDA passed (open game, runs 20261231-002405, -002816); with the
 1.7 files for Atmospherics laid into the live folder all six passed in a normal launch (20261231-003413), screenshots looked at. Not played: 1.7 installed through MO2, 1.7 with "Atmospherics: No"
 (same models as 1.6), the RF receiver, anomaly detector and dosimeter with 1.7.
+Living Devices 1.6 again, same profile and save, suite extended: RF receiver, anomaly detector, dosimeter and both artefact scenarios passed in the open game (20261231-020811),
+the artefact scenarios fail as they should with MCM `activity` off (-021225); the five artefact detectors and the PDA passed in a normal launch (-021353). Artefact reaction not run with 1.7.
 
 ## Open in-game checks (moved from CLAUDE.md, 2026-12-18)
 
