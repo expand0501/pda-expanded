@@ -33,7 +33,7 @@ All my PDA mods in one package for **G.A.M.M.A.**, with one MO2 installer (Engli
 
 ## Patches
 - **Fatal Error 1.7.9.6 / 1.8** (answer Yes only if you use it): PDA limits for turning in tasks (all but the h1930), the RF receiver and Artefact Almanac, the task board on GETAC, Advantech and Kulon (optional), a *Back to Launcher* button, one icon style, rendered icons of all Fatal Error PDAs with optional tier badges, new model names, Advantech zoom fix.
-- **Living Devices v1.6**: the PDA screen no longer lights what is behind it; broken or switched-off devices do not glow.
+- **Living Devices v1.6 and v1.7**: the PDA screen no longer lights what is behind it; broken or switched-off devices do not glow.
 
 All settings are in MCM under one entry, **PDA Expanded**, with a page for every installed part.
 

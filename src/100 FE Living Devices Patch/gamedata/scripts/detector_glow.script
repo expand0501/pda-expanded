@@ -1,4 +1,5 @@
--- Living Devices v1.6 by Erandis, patched by Living Devices Patch (Expand).
+-- Living Devices v1.7 by Erandis (works with v1.6 too), patched by Living Devices Patch (Expand).
+-- luacheck: globals zz_device_light_colors
 local C = {
     echo_globe   = { 1.00, 0.50, 0.00 },
     bear_globe   = { 1.00, 0.48, 0.12 },
@@ -182,6 +183,53 @@ end
 
 local function clamp(x, a, b) if x < a then return a elseif x > b then return b end return x end
 
+-- Living Devices 1.7 for Atmospherics: the globe, screen and Echo flash parts of the models have shaders of their own.
+-- They read their brightness minus 1 from the shader bus lane "ld_glow".
+local GLOW_ROLES = { ld_glow_globe = "globe", ld_glow_screen = "screen", ld_glow_flash = "flash" }
+local glow_token = nil
+local glow_vals = { globe = 1, screen = 1, flash = 1 }
+local glow_sent = { globe = -1, screen = -1, flash = -1 }    -- nothing sent yet
+local atmos_files = nil
+
+-- The lights of that version have their plain range, the others are stretched for the HUD field of view
+local function atmos_version()
+    if atmos_files == nil then
+        atmos_files = getFS():exist("$game_shaders$", "r3\\ld_glow_globe.ps") and true or false
+    end
+    return atmos_files
+end
+
+local function glow_ready()
+    if not glow_token and atmos_version() then
+        glow_token = shader_bus and shader_bus.try_register("ld_glow", "Living Devices",
+            "detector emissive glow multiplier minus 1: x globe, y screen, z Echo flash bar")
+    end
+    return glow_token
+end
+
+local function find_glow_parts(det)
+    local parts = {}
+    if not glow_ready() then return parts end
+    for _, m in pairs(det:get_shaders(true) or {}) do
+        local role = GLOW_ROLES[string.lower(tostring(m.shader)):match("(ld_glow_%a+)")]
+        if role then parts[role] = true end
+    end
+    return parts
+end
+
+local function glow_push()
+    if not glow_ready() then return end
+    local v, s = glow_vals, glow_sent
+    if math.abs(v.globe - s.globe) < 0.002 and math.abs(v.screen - s.screen) < 0.002 and math.abs(v.flash - s.flash) < 0.002 then return end
+    s.globe, s.screen, s.flash = v.globe, v.screen, v.flash
+    shader_bus.set(glow_token, v.globe - 1, v.screen - 1, v.flash - 1, 0)
+end
+
+local function glow_reset()
+    glow_vals.globe, glow_vals.screen, glow_vals.flash = 1, 1, 1
+    glow_push()
+end
+
 local function kill_lights()
 
     if cur and cur.glow and #cur.glow > 0 then
@@ -225,6 +273,43 @@ local function profile_key_for(sect)
     visual_cache[sect] = key
     dbg(tostring(sect) .. ": hud model " .. tostring(vis) .. " -> profile " .. tostring(key or "none"))
     return key or nil
+end
+
+local dar_taken = {}
+
+local function upvalue(fn, name)
+    if type(fn) ~= "function" or not (debug and debug.getupvalue) then return nil end
+    for i = 1, 100 do
+        local n, v = debug.getupvalue(fn, i)
+        if not n then return nil end
+        if n == name then return v end
+    end
+    return nil
+end
+
+local function dar_device_lights(take)
+    local ok, mod = pcall(function() return zz_device_light_colors end)
+    if not ok or type(mod) ~= "table" then return end
+    local devices = upvalue(mod.on_game_start, "DEVICES")
+    if type(devices) ~= "table" then return end
+    if take then
+        for sec, v in pairs(devices) do
+            if profile_key_for(sec) then
+                dar_taken[sec] = v
+                devices[sec] = nil
+                dbg(tostring(sec) .. ": coloured device lights from zz_device_light_colors switched off")
+            end
+        end
+    else
+        for sec, v in pairs(dar_taken) do
+            devices[sec] = v
+            pcall(function()
+                local t = detec_bone_hide.valid_detectors[sec]
+                if t and v.blink then t[v.blink.bone] = nil end
+            end)
+        end
+        dar_taken = {}
+    end
 end
 
 local ATT_PARENT_BONE = "l_hand"
@@ -282,7 +367,7 @@ local function make_attached_light(e, i)
         a:attach_light(l)
         a:set_light_bone(ATT_LIGHT_BONE)
         return { kind = "att", att = a, l = l, name = name,
-                 range = set_range(l, e.range * cfg.range * 1.65, nil) }
+                 range = set_range(l, e.range * cfg.range * (atmos_version() and 1 or 1.65), nil) }
     end)
     if ok and w then return w end
     pcall(function() db.actor:remove_attachment(name) end)
@@ -513,6 +598,7 @@ local function build(det, sect)
     end
     cur.glow = (cfg.dimtex and breathes) and find_glow_pieces(det) or {}
     cur.fin = find_fin(det)
+    cur.emis = find_glow_parts(det)
     dbg(tostring(sect) .. ": " .. #cur.glow .. " glow texture piece(s) for globe dimming")
     local n = 0
     for i, e in ipairs(prof.lights) do
@@ -633,6 +719,7 @@ end
 
 local k_cache, k_next = 1.65, 0
 local function hud_stretch()
+    if atmos_version() then return 1 end
     local now = time_global()
     if now < k_next then return k_cache end
     k_next = now + 1000
@@ -701,12 +788,14 @@ end
 local function on_update()
     if not cfg.enabled then
         if cur then kill_lights() end
+        glow_reset()
         return
     end
 
     local det = db.actor and db.actor:active_detector()
     if not det then
         if cur then kill_lights() end
+        glow_reset()
         if phase_id then end_phase(time_global()) end
         last_ms = nil
         prev_cam = nil
@@ -728,7 +817,12 @@ local function on_update()
     if not cur or cur.id ~= det:id() or cur.sect ~= sect then
         kill_lights()
         build(det, sect)
-        if not cur then return end
+        if not cur then
+            -- the bones have not settled yet: dark, like the lights
+            glow_vals.globe, glow_vals.screen = 0, 0
+            glow_push()
+            return
+        end
     end
     local prof = cur.prof
     if not prof then return end
@@ -893,6 +987,18 @@ local function on_update()
     end
     if cur.fin then set_fin_glow(det, powered) end
 
+    for _, e in ipairs(prof.lights) do
+        local role = (e.breathe and "globe") or (e.screen and "screen")
+        if role and cur.emis[role] then
+            local k = cfg.brightness * level_now * flick_for(e)
+            if e.screen then k = k * cfg.screen end
+            if e.breathe then k = k * breathe_mul end
+            if e.flare then k = k * flare_mul end
+            glow_vals[role] = k
+        end
+    end
+    glow_push()
+
     local range_mul = cfg.range * hud_stretch()
     local dev = device()
     local cam = dev.cam_pos
@@ -991,7 +1097,7 @@ local function on_update()
 
                 local r = e.range * range_mul
                 local dcam = math.sqrt((x - cam.x) ^ 2 + (y - cam.y) ^ 2 + (z - cam.z) ^ 2)
-                if dcam - r > NEAR_REACH then r = dcam - NEAR_REACH end
+                if not atmos_version() and dcam - r > NEAR_REACH then r = dcam - NEAR_REACH end
 
                 if log_now then
                     local root = det:bone_position("wpn_body", true)
@@ -1035,6 +1141,7 @@ function on_option_change()
     if not (cfg.enabled and cfg.textures) then
         release_bones()
     end
+    dar_device_lights(cfg.enabled)
 
     kill_lights()
 end
@@ -1193,6 +1300,7 @@ local function flash_update()
         if not ok then on = false end
     end
     local k = on and cfg.echo_flash_brightness or 0
+    glow_vals.flash = device_enabled(det) and cfg.echo_flash_brightness / DEFAULTS.echo_flash_brightness or 0
     flash_light.range = cfg.echo_flash_range * hud_stretch()
     flash_light.color = fcolor():set(FLASH_RGB[1] * k, FLASH_RGB[2] * k, FLASH_RGB[3] * k, 1)
     flash_light:update()
@@ -1206,6 +1314,7 @@ function on_game_start()
     RegisterScriptCallback("on_key_press", on_key_press)
     RegisterScriptCallback("on_key_release", on_key_release)
     load_settings()
+    RegisterScriptCallback("actor_on_first_update", function() if cfg.enabled then dar_device_lights(true) end end)
     RegisterScriptCallback("actor_on_update", on_update)
     RegisterScriptCallback("actor_on_net_destroy", reset)
     RegisterScriptCallback("on_option_change", on_option_change)

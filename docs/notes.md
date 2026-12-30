@@ -659,3 +659,12 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - Painted HD pictures only (Expand, 2026-12-16); item models, frame corners, notification pictures: `docs/notes.md`, "Picture decisions".
 - 04 also frames Contacts portraits, Encyclopedia pictures, our statistics tab and the message history (MCM `pda_frames`); details: `docs/notes.md`, "PDA frames".
 Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
+
+## Living Devices versions
+
+Part 100 is one set of scripts for Living Devices 1.6, 1.7 with "Atmospherics: No" (differs from 1.6 only in the two scripts we replace) and 1.7 with "Atmospherics: Yes".
+- The last one is told by its file `shaders\r3\ld_glow_globe.ps` (`atmos_version()`): lights without the HUD stretch, as its author does it, and the globe, screen and Echo flash parts
+  (shaders `ld_glow_*`) get their brightness minus 1 through the shader bus lane `ld_glow`, sent only when it changed.
+- Ours, not in 1.7: no glow on a broken or switched-off device (Fatal Error), PDA light range, held textures. From 1.7: no PDA flicker up to 0.50 interference with Fatal Error,
+  `dar_device_lights` (switches off the lights of `zz_device_light_colors`; not installed here).
+- Tests: `tests/unit/detector_glow_test.lua`, suite `ldglow`.

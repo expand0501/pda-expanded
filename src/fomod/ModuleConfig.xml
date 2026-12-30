@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.6.1 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.7.0-test1 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -446,7 +446,7 @@ The screen of the 3D PDA looks like a real one: visible pixels, color fringing t
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Living Devices patch">
-            <description>Requires the mod Living Devices v1.6 by Erandis. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.</description>
+            <description>Requires the mod Living Devices v1.6 or v1.7 by Erandis, with either choice of its installer. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.</description>
             <image path="fomod\images\shot_living_after.jpg" />
             <conditionFlags><flag name="en_living">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -1065,7 +1065,7 @@ There is nothing to choose here: press Install.</description>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
           <plugin name="Патч для Living Devices">
-            <description>Нужен мод Living Devices v1.6 от Erandis. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.</description>
+            <description>Нужен мод Living Devices v1.6 или v1.7 от Erandis, с любым вариантом его установщика. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.</description>
             <image path="fomod\images\shot_living_after.jpg" />
             <conditionFlags><flag name="ru_living">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>

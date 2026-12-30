@@ -76,7 +76,7 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 - Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
 - fatal-error-18-hotfix2 (1.7.9.6 the same): `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.
-- UI Rework G.A.M.M.A. Style: message layout that 07 scales. Living Devices v1.6: replaced by 100.
+- UI Rework G.A.M.M.A. Style: message layout that 07 scales. Living Devices v1.6 or v1.7 (both installer choices): its scripts replaced by 100; "Living Devices versions".
 
 ## Open items
 

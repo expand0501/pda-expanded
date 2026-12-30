@@ -1,4 +1,4 @@
--- Living Devices v1.6 by Erandis, patched by Living Devices Patch (Expand).
+-- Living Devices v1.7 by Erandis (works with v1.6 too), patched by Living Devices Patch (Expand).
 local SCREEN      = { x = 0.0004, y = 0.0153, z = 0.0070 }
 local POWER       = 0.40
 local BASE_RANGE  = 0.13
@@ -342,6 +342,7 @@ local function stress(now, pda)
         local v = drx_da_main and drx_da_main.pda_glitch_value
         if type(v) == "number" and v > s then s = v end
     end)
+    if fatal_error_mcm and s <= 0.50 then return 0 end
     return math.max(0, math.min(1, s))
 end
 

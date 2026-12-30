@@ -1,4 +1,4 @@
--- PDA Expanded 3.6.1 by Expand: Better Taskboard, a tab button in the PDA where the game has none
+-- PDA Expanded 3.7.0-test1 by Expand: Better Taskboard, a tab button in the PDA where the game has none
 -- GAMMA has the button, Fatal Error a hidden one for its launcher, plain Anomaly none. It is added after the map tab and the
 -- buttons are made narrower, as in GAMMA. A tab bar with another layout is left alone: the key still opens the board.
 -- MCM pda_taskboard/taskboard_tab (on, only with the launcher): the hidden button is replaced by a visible one.

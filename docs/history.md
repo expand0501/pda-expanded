@@ -2,6 +2,12 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 3.7.0-test1: Living Devices 1.7 (2026-12-31)
+
+Suite `ldglow`, profile `Claude Test`, Quark, save `claude_test`: with Living Devices 1.6 all five detectors and the PDA passed (open game, runs 20261231-002405, -002816); with the
+1.7 files for Atmospherics laid into the live folder all six passed in a normal launch (20261231-003413), screenshots looked at. Not played: 1.7 installed through MO2, 1.7 with "Atmospherics: No"
+(same models as 1.6), the RF receiver, anomaly detector and dosimeter with 1.7.
+
 ## Open in-game checks (moved from CLAUDE.md, 2026-12-18)
 
 - Pin rework (65, 2026-12-19, not built, not tested): add-pin window (name, description, icon button + chooser grid; the
