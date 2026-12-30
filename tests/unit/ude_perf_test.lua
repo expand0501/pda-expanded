@@ -105,7 +105,7 @@ local function talks(opt)
 		game_graph = function() return { vertex = function() return { level_id = function() return 1 end } end } end,
 		level = { name = function() return "here" end }, db = { actor = { position = function() end } },
 		game = { get_game_time = function() return 0 end, translate_string = function(s)
-			return (string.find(s, "renegade") or string.find(s, "zombied")) and s or (string.find(s, "_1_turn_1$") or string.find(s, "_msg_1$")) and "text" or s
+			return (string.find(s, "renegade") and not opt.renegade_texts or string.find(s, "zombied")) and s or (string.find(s, "_1_turn_1$") or string.find(s, "_msg_1$")) and "text" or s
 		end },
 		ranks = { get_obj_rank_name = function() return "novice" end }, item_device = { is_pda_charged = function() return true end },
 		get_actor_true_community = function() return opt.own or "stalker" end, ResetTimeEvent = function() end,
@@ -168,6 +168,82 @@ T.test("a Renegade player always hears Bandits, UDE has nothing for Renegades", 
 	end
 	local h = talks({ on = true, sees = all, own = "renegade" })
 	T.eq(h.bandit > 70 and h.loner + h.dolg > 70, true)
+end)
+
+T.test("a Renegade player hears Renegades once their texts exist (UDE Russian Revised)", function()
+	local h = talks({ on = false, sees = all, own = "renegade", renegade_texts = true })
+	T.eq(h.renegade > 160, true)
+	h.renegade = nil
+	T.eq(next(h), nil)
+	h = talks({ on = true, sees = all, renegade_texts = true })
+	T.eq(h.renegade > 20, true) -- and other factions' players can overhear them
+end)
+
+-- Gossip about the player, four turns long. state.off = emission, state.empty = PDA without charge.
+-- Returns the text ids sent; before_turn(turn, state) runs before each delayed turn
+local function gossip(reputation, before_turn)
+	local state, sent, events = {}, {}, {}
+	local people, members = {}, {}
+	for i = 1, 3 do
+		people[i] = { id = i, group_id = 1, clsid = function() return 2 end, alive = function() return true end,
+			community = function() return "stalker" end, character_name = function() return "Name" end, character_icon = function() return "icon" end }
+		members[i] = { id = i }
+	end
+	people[9] = { clsid = function() return 1 end, squad_members = function()
+		local i = 0
+		return function() i = i + 1 return members[i] end
+	end }
+	local cls, methods = class_with(METHODS)
+	T.load_script("../../00 Core/gamedata/scripts/pdax_ude_perf", {
+		dynamic_news_manager = { DynamicNewsManager = cls },
+		clsid = { online_offline_group_s = 1 }, AC_ID = 0, printf = function() end, strformat = string.format,
+		SIMBOARD = { squads = { [9] = true } }, IsStalker = function(_, c) return c == 2 end,
+		alife = function() return { object = function(_, i) return people[i] end,
+			actor = function() return { character_name = function() return "Player" end } end } end,
+		db = { actor = { character_reputation = function() return 0 end } },
+		utils_obj = { get_reputation_name = function() return reputation end },
+		ranks = { get_obj_rank_name = function() return "novice" end },
+		game = { get_game_time = function() return 0 end, translate_string = function(s)
+			return string.find(s, "_conv_1_[1-4]$") and "text " .. s or s
+		end },
+		item_device = { is_pda_charged = function() return not state.empty end },
+		get_actor_true_community = function() return "stalker" end,
+		pdax_networks = { is_muted = function() return false end },
+		dynamic_news_helper = { send_tip = function(msg) sent[#sent + 1] = msg end },
+		CreateTimeEvent = function(_, _, _, f) events[#events + 1] = f end,
+	}).on_game_start()
+	methods.GossipAboutPlayer({ NewsToggle = function() return state.off or false end })
+	local turn = 1
+	while events[1] do
+		turn = turn + 1
+		if before_turn then before_turn(turn, state) end
+		T.eq(table.remove(events, 1)(), true) -- the event is over
+	end
+	return sent
+end
+
+T.test("gossip: every reputation gets its own tier", function()
+	local TIERS = { terrible = 1, really_bad = 1, very_bad = 1, bad = 1, neutral = 2, good = 2, very_good = 3, really_good = 3, excellent = 3 }
+	math.randomseed(7)
+	for name, tier in pairs(TIERS) do
+		local seen = 0
+		for _ = 1, 30 do
+			local found = string.match(gossip("st_reputation_" .. name)[1], "gossip_rep_(%d)")
+			if found then
+				seen = seen + 1
+				T.eq(found, tostring(tier))
+			end
+		end
+		T.eq(seen > 0, true)
+	end
+end)
+
+T.test("gossip: ends for good in an emission or without a charged PDA", function()
+	T.eq(#gossip("st_reputation_good"), 4)
+	for _, what in ipairs({ "off", "empty" }) do
+		-- the reason is there at turn 3 only: turn 4 must not come either
+		T.eq(#gossip("st_reputation_good", function(turn, state) state[what] = turn == 3 end), 2)
+	end
 end)
 
 return T.run()

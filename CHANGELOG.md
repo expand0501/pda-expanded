@@ -1,9 +1,12 @@
 # Changelog
 
-## 3.7.0-test1
+## 3.7.0-test2
 
 - Living Devices patch: made for Living Devices 1.7, still works with 1.6. Both choices of its installer are supported: with "Atmospherics: Yes" the glowing globes and screens of the detectors breathe, flicker and flare, and stay dark on a broken or switched-off detector.
 - Living Devices patch: with Fatal Error weak interference no longer makes the light of the PDA flicker.
+- UDE: when stalkers talk about you on the radio, a very good or really good reputation now gets the lines meant for it, not those for a merely good one.
+- UDE: this talk stops when an emission starts or the PDA runs out of power.
+- UDE: a Renegade player hears Renegades when the texts for them are installed (UDE Russian Revised), otherwise Bandits as before.
 
 ## 3.6.1
 

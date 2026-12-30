@@ -546,6 +546,9 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
   own faction only. The option `ude_overhear` was removed in 3.4.0 (Expand, 2026-12-27).
 - Own faction always includes its members in squads of other factions, as in UDE. Gossip about the player: own faction only (**fixed**).
 - A Renegade player hears Bandits as their own faction, whatever the PDA and the switch (**fixed**; Expand, 2026-12-25): UDE has no Renegade texts.
+  Only while `st_dyn_news_conversation_faction_renegade_1_turn_1` is missing (3.7.0): UDE Russian Revised (ours) has Renegade texts.
+- Gossip about the player (3.7.0): the reputation is looked up by its whole name (UDE's `string.match` gave "very good" and "really good" the tier of "good"),
+  and it ends for good when `NewsToggle()` is true or the PDA has no charge at the next message. Same rules as `ude-russian-revised`, `docs/rules.md` 6 and 9.
   Gossip picks 2 random members (UDE: always from the
   first 6 ids) and keeps ids, not server objects, between turns.
 - Still UDE's: the full scan in `GossipPlayerJoinedFaction` (only on a faction change), and server objects kept between the turns of a

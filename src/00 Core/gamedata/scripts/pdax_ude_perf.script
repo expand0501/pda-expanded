@@ -1,5 +1,5 @@
 --[[
-	PDA Expanded 3.7.0-test1 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
+	PDA Expanded 3.7.0-test2 by Expand: UDE stutter fix (was the standalone UDE Perf Patch 0.2.0)
 	For UDE, a mod whose dynamic_news_manager.script adds radio conversations between NPCs. Without UDE it does nothing.
 
 	UDE's DynamicNewsManager:TickConversation and GossipAboutPlayer build their speaker lists by calling
@@ -31,7 +31,8 @@ local REQUIRED = {
 	"ProcessConversationTurn",
 }
 
--- UDE has no conversations for Renegades: a Renegade player hears Bandits as their own faction, whatever the PDA
+-- UDE has no conversations for Renegades: a Renegade player hears Bandits as their own faction, whatever the PDA.
+-- Only while the texts are missing: UDE Russian Revised has them
 local STAND_IN = { renegade = "bandit" }
 
 local VALID_RANK = { novice = true, trainee = true, experienced = true }
@@ -90,6 +91,12 @@ end
 
 local function has_text(id)
 	return game.translate_string(id) ~= id
+end
+
+-- the faction whose conversations the player hears as their own
+local function own_faction(comm)
+	local other = STAND_IN[comm]
+	return other and not has_text("st_dyn_news_conversation_faction_" .. comm .. "_1_turn_1") and other or comm
 end
 
 -- wanted() for a conversation: the factions the player hears (pdax_networks: MCM, the PDA, the mute list). Only those UDE has
@@ -193,7 +200,7 @@ local function TickConversation(self)
 	local current_lvl  = level.name()
 	local actor_pos    = actor:position()
 
-	local comm, candidates = pick_faction(self, STAND_IN[player_comm] or player_comm, current_lvl, actor_pos, current_time)
+	local comm, candidates = pick_faction(self, own_faction(player_comm), current_lvl, actor_pos, current_time)
 	if not comm then return false end
 
 	table_sort(candidates, by_idle_time)
@@ -239,7 +246,7 @@ local function TickConversation(self)
 	return false
 end
 
-local REP_TBL  = { "terrible", "really_bad", "very_bad", "bad", "neutral", "good", "very_good", "really_good", "excellent" }
+local REP_TIER = { terrible = 1, really_bad = 1, very_bad = 1, bad = 1, neutral = 2, good = 2, very_good = 3, really_good = 3, excellent = 3 }
 local RANK_TBL = { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
 
 -- Speaker still exists and is alive (resolved by id: server objects are not kept across timers)
@@ -252,10 +259,12 @@ local function alive_speaker(id)
 	return nil
 end
 
--- UDE's DynamicNewsManager:GossipAboutPlayer with two changes:
+-- UDE's DynamicNewsManager:GossipAboutPlayer with four changes:
 --   1. speakers come from collect_members() instead of a 1..65534 loop; UDE stopped at the first 6
 --      matches (always the same lowest-id NPCs), here 2 are picked at random from all faction members.
 --   2. speakers are stored by id and looked up again for every delayed turn (UDE kept the server objects).
+--   3. the reputation is looked up by its whole name (UDE found "good" in "very_good" and took the middle tier).
+--   4. it ends for good when an emission starts or the PDA runs out (UDE sent the rest).
 -- Message choice, timing, texts and the cooldown stamp are UDE's.
 local function GossipAboutPlayer(self)
 	local actor = db.actor
@@ -277,19 +286,10 @@ local function GossipAboutPlayer(self)
 	local sp2_id = speakers[i2].id
 
 	-- Determine rep / rank tier (UDE)
-	local actor_rep  = utils_obj.get_reputation_name(actor:character_reputation())
+	local actor_rep  = string.gsub(utils_obj.get_reputation_name(actor:character_reputation()), "^st_reputation_", "")
 	local actor_rank = ranks.get_obj_rank_name(actor)
-	local rep_tier, rank_tier = 2, 2
+	local rep_tier, rank_tier = REP_TIER[actor_rep] or 2, 2
 
-	for i = 1, #REP_TBL do
-		if string.match(actor_rep, REP_TBL[i]) then
-			if i <= 4 then rep_tier = 1
-			elseif i <= 6 then rep_tier = 2
-			else rep_tier = 3
-			end
-			break
-		end
-	end
 	for i = 1, #RANK_TBL do
 		if string.match(actor_rank, RANK_TBL[i]) then
 			if i <= 2 then rank_tier = 1
@@ -366,6 +366,8 @@ local function GossipAboutPlayer(self)
 						end
 					end
 				end
+
+				if self:NewsToggle() or not item_device.is_pda_charged(true) then return true end
 
 				if alive_speaker(sp_id) then
 					dynamic_news_helper.send_tip(msg, hdr, 0, 10, icon, "news", "npc")
