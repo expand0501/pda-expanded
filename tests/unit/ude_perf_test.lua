@@ -181,7 +181,8 @@ end)
 
 -- Gossip about the player, four turns long. state.off = emission, state.empty = PDA without charge.
 -- Returns the text ids sent; before_turn(turn, state) runs before each delayed turn
-local function gossip(reputation, before_turn, extra)
+-- texts(id) = a text of its own for that id
+local function gossip(reputation, before_turn, extra, texts, player)
 	local state, sent, events = {}, {}, {}
 	local people, members = {}, {}
 	for i = 1, 3 do
@@ -199,13 +200,14 @@ local function gossip(reputation, before_turn, extra)
 		clsid = { online_offline_group_s = 1 }, AC_ID = 0, printf = function() end, strformat = string.format,
 		SIMBOARD = { squads = { [9] = true } }, IsStalker = function(_, c) return c == 2 end,
 		alife = function() return { object = function(_, i) return people[i] end,
-			actor = function() return { character_name = function() return "Player" end } end } end,
+			actor = function() return { character_name = function() return player or "Player" end } end } end,
 		db = { actor = { character_reputation = function() return 0 end } },
 		utils_obj = { get_reputation_name = function() return reputation end },
 		ranks = { get_obj_rank_name = function() return "novice" end },
 		game = { get_game_time = function() return 0 end, translate_string = function(s)
-			return string.find(s, "_conv_1_[1-4]$") and "text " .. s or s
+			return texts and texts(s) or string.find(s, "_conv_1_[1-4]$") and "text " .. s or s
 		end },
+		urr_names = texts and T.load_script("../../../../ude-russian-revised/src/gamedata/scripts/urr_names", {}) or nil,
 		item_device = { is_pda_charged = function() return not state.empty end },
 		get_actor_true_community = function() return "stalker" end,
 		pdax_networks = { is_muted = function() return false end },
@@ -252,6 +254,23 @@ T.test("gossip: the faction's own texts with UDE Russian Revised, the common one
 	T.eq(#sent, 4)
 	T.eq(string.match(sent[1], "^text own_stalker_r%a+_%d_conv_1_1$") ~= nil, true)
 	T.eq(string.match(gossip("st_reputation_good")[1], "^text st_dyn_news_player_gossip_r%a+_%d_conv_1_1$") ~= nil, true)
+end)
+
+-- cp1251: "u Volka", "so Strelkom" (join adds the o), Latin names stay
+T.test("gossip: UDE Russian Revised's _case lines decline the player's name, the others keep it", function()
+	local U, SO, S = "\243 ", "\241\238 ", "\241 "
+	local function lines(id)
+		if string.find(id, "_conv_1_1_case$") then return U .. "%player_name:gen%, %player_name%." end
+		if string.find(id, "_conv_1_2_case$") then return S .. "%player_name:ins%." end
+		if string.find(id, "_conv_1_3$") then return "%player_name%!" end
+	end
+	local STRELOK = "\209\242\240\229\235\238\234"
+	local sent = gossip("st_reputation_good", nil, nil, lines, STRELOK)
+	T.eq(sent[1], U .. "\209\242\240\229\235\234\224, " .. STRELOK .. ".")
+	T.eq(sent[2], SO .. "\209\242\240\229\235\234\238\236.")
+	T.eq(sent[3], STRELOK .. "!")
+	T.eq(#sent, 4)
+	T.eq(gossip("st_reputation_good", nil, nil, lines)[1], U .. "Player, Player.")
 end)
 
 return T.run()
