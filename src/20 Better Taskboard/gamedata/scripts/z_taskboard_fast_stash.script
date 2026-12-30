@@ -17,6 +17,11 @@ local function visible_variant_limit()
 	return configured
 end
 
+-- A box without a place on the game graph (65535) crashes the game in vertex(), here and in treasure_manager.box_in_valid_map
+local function is_placed_box(se_obj)
+	return se_obj and se_obj:clsid() == clsid.inventory_box_s and se_obj.m_game_vertex_id ~= 65535
+end
+
 local function stash_level(se_obj)
 	return se_obj and alife():level_name(game_graph():vertex(se_obj.m_game_vertex_id):level_id())
 end
@@ -91,7 +96,7 @@ end
 
 local function candidate_valid(stash_id, task_id, level_task, strict)
 	local se_obj = stash_id and alife_object(stash_id)
-	if not (se_obj and se_obj:clsid() == clsid.inventory_box_s) then return nil end
+	if not is_placed_box(se_obj) then return nil end
 	local caches = treasure_manager and treasure_manager.caches
 	-- A cached candidate is valid only while the stash is still unused. Once
 	-- set_random_stash changes this entry to a content string/true, a repeated
@@ -121,7 +126,7 @@ local function collect_candidates(level_task, strict)
 	for stash_id, state in pairs(caches) do
 		if state == false then
 			local se_obj = alife_object(stash_id)
-			if se_obj and se_obj:clsid() == clsid.inventory_box_s then
+			if is_placed_box(se_obj) then
 				local valid_map = not treasure_manager.box_in_valid_map or treasure_manager.box_in_valid_map(stash_id)
 				if valid_map and target_is_free(stash_id) then
 					local level_target = stash_level(se_obj)

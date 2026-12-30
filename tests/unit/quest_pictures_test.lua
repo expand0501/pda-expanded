@@ -15,7 +15,8 @@ local function setup(item_section, listed)
 		task_objects = { CGeneralTask = class },
 		hpio_mcm = { get = function() return true end },
 		db = { actor = {} },
-		task_manager = { task_ini = { r_string_ex = function(_, id)
+		task_manager = { task_ini = { r_string_ex = function(_, id, key)
+			if id:find("^multi") then return ({ status_functor = "multifetch_status_functor", required_item_1 = "prt_i_copper", required_item_2 = id:sub(7) })[key] end
 			return id == "rioc_task" and "recover_item_on_corpse_status_functor" or "other"
 		end } },
 		load_var = function(_, key) return vars[key] end,
@@ -56,6 +57,12 @@ end)
 T.test("other quests are not touched", function()
 	local class = setup("af_fireball", "af_fireball")
 	T.eq(class.get_icon_name({ id = "other_task" }), "ui_iconsTotal_storyline")
+end)
+
+T.test("a quest for several items shows the first required one that has a picture", function()
+	local class = setup(nil, "medkit_army")
+	T.eq(class.get_icon_name({ id = "multi_medkit_army" }), "qip_medkit_army")
+	T.eq(class.get_icon_name({ id = "multi_prt_i_scrap" }), "ui_iconsTotal_storyline")
 end)
 
 return T.run()

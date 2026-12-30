@@ -6,6 +6,8 @@
 - Living Devices patch: with Fatal Error weak interference no longer makes the light of the PDA flicker.
 - UDE: when stalkers talk about you on the radio, a very good or really good reputation now gets the lines meant for it, not those for a merely good one.
 - UDE: Monolith, Sin and ISG talk about you in their own words when UDE Russian Revised is installed.
+- Taskboard: a stash without a place on the map can no longer crash the game when a stash task is offered.
+- Quest pictures: a task that asks for several items shows the first of them that has a picture.
 - UDE: with UDE Russian Revised (1.0.0-test9 or newer) your name is declined in this talk.
 - UDE: this talk stops when an emission starts or the PDA runs out of power.
 - UDE: a Renegade player hears Renegades when the texts for them are installed (UDE Russian Revised), otherwise Bandits as before.

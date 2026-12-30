@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.0-test4 by Expand: MCM entry and settings
+-- PDA Expanded 3.7.0-test5 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
