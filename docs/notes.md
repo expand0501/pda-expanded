@@ -667,4 +667,4 @@ Part 100 is one set of scripts for Living Devices 1.6, 1.7 with "Atmospherics: N
   (shaders `ld_glow_*`) get their brightness minus 1 through the shader bus lane `ld_glow`, sent only when it changed.
 - Ours, not in 1.7: no glow on a broken or switched-off device (Fatal Error), PDA light range, held textures. From 1.7: no PDA flicker up to 0.50 interference with Fatal Error,
   `dar_device_lights` (switches off the lights of `zz_device_light_colors`; not installed here).
-- Tests: `tests/unit/detector_glow_test.lua`, suite `ldglow`.
+- Tests: `tests/unit/detector_glow_test.lua`, `tests/unit/pda_glow_test.lua` (interference, with and without Fatal Error), suite `ldglow`.
