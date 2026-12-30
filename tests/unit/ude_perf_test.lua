@@ -181,7 +181,7 @@ end)
 
 -- Gossip about the player, four turns long. state.off = emission, state.empty = PDA without charge.
 -- Returns the text ids sent; before_turn(turn, state) runs before each delayed turn
-local function gossip(reputation, before_turn)
+local function gossip(reputation, before_turn, extra)
 	local state, sent, events = {}, {}, {}
 	local people, members = {}, {}
 	for i = 1, 3 do
@@ -193,7 +193,7 @@ local function gossip(reputation, before_turn)
 		local i = 0
 		return function() i = i + 1 return members[i] end
 	end }
-	local cls, methods = class_with(METHODS)
+	local cls, methods = class_with(METHODS, extra)
 	T.load_script("../../00 Core/gamedata/scripts/pdax_ude_perf", {
 		dynamic_news_manager = { DynamicNewsManager = cls },
 		clsid = { online_offline_group_s = 1 }, AC_ID = 0, printf = function() end, strformat = string.format,
@@ -244,6 +244,14 @@ T.test("gossip: ends for good in an emission or without a charged PDA", function
 		-- the reason is there at turn 3 only: turn 4 must not come either
 		T.eq(#gossip("st_reputation_good", function(turn, state) state[what] = turn == 3 end), 2)
 	end
+end)
+
+T.test("gossip: the faction's own texts with UDE Russian Revised, the common ones with UDE", function()
+	local own = { GossipTexts = function(self, comm, kind) return "own_" .. comm .. "_" .. kind .. "_conv_" end }
+	local sent = gossip("st_reputation_good", nil, own)
+	T.eq(#sent, 4)
+	T.eq(string.match(sent[1], "^text own_stalker_r%a+_%d_conv_1_1$") ~= nil, true)
+	T.eq(string.match(gossip("st_reputation_good")[1], "^text st_dyn_news_player_gossip_r%a+_%d_conv_1_1$") ~= nil, true)
 end)
 
 return T.run()

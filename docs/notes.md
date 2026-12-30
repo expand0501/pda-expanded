@@ -549,6 +549,7 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
   Only while `st_dyn_news_conversation_faction_renegade_1_turn_1` is missing (3.7.0): UDE Russian Revised (ours) has Renegade texts.
 - Gossip about the player (3.7.0): the reputation is looked up by its whole name (UDE's `string.match` gave "very good" and "really good" the tier of "good"),
   and it ends for good when `NewsToggle()` is true or the PDA has no charge at the next message. Same rules as `ude-russian-revised`, `docs/rules.md` 6 and 9.
+  Its texts: `GossipTexts(comm, kind)` of `ude-russian-revised` when the class has it, else UDE's common ones.
   Gossip picks 2 random members (UDE: always from the
   first 6 ids) and keeps ids, not server objects, between turns.
 - Still UDE's: the full scan in `GossipPlayerJoinedFaction` (only on a faction change), and server objects kept between the turns of a
