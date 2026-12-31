@@ -8,7 +8,7 @@
 - UDE: Monolith, Sin and ISG talk about you in their own words when UDE Revised is installed.
 - Taskboard: a stash without a place on the map can no longer crash the game when a stash task is offered.
 - Quest pictures: delivery tasks show the package, stash and laboratory tasks the documents, case or PDA you have to bring, also in the message with the stash location. A task that asks for several items shows the first of them that has a picture; electronic parts have one now.
-- UDE: with UDE Revised (1.0.0-test9 or newer) your name is declined in this talk.
+- UDE: with UDE Revised your name is declined in this talk.
 - UDE: this talk stops when an emission starts or the PDA runs out of power.
 - UDE: a Renegade player hears Renegades when the texts for them are installed (UDE Revised), otherwise Bandits as before.
 
