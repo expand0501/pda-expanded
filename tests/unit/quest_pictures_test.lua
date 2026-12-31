@@ -97,4 +97,72 @@ T.test("a delivery quest shows the package that was drawn, and the new one when 
 	T.eq(class.get_icon_name({ id = "delivery" }), "ui_iconsTotal_storyline")
 end)
 
+-- 3.7.0-test7: the location message of a stash quest, sent by the game's own script or by the Better Taskboard's replacement
+local ANOMALY = "../../../../../reference/anomaly-1.5.3/scripts/"
+local function stash_message(sender, listed, broken)
+	local events, sent, vars = {}, {}, {}
+	local ini = { r_string_ex = function(_, _, key)
+		return ({ title = "stash_title", icon = "general_icon", status_functor = "drx_sl_quest_item_task_status",
+			on_job_descr = "%=drx_sl_create_quest_stash(stash_task:2)%" })[key]
+	end }
+	local on_load
+	local box = { clsid = function() return 5 end, m_game_vertex_id = 3 }
+	local G = {
+		printf = function() end, printdbg = function() end, printe = function() end,
+		xr_effects = {}, task_functor = {}, task_status_functor = {}, tasks_fetch = {}, clsid = { inventory_box_s = 5 },
+		blacklist_helper = false, pda_taskboard = false, pda_taskboard_cards = false, tasks_assault = false, task_objects = false,
+		ini_file = function() return { line_exist = function(_, _, key) return key == listed end } end,
+		hpio_mcm = { get = function() return true end },
+		task_manager = { task_ini = ini },
+		game = { translate_string = function(id) if broken then error("no text") end return id end },
+		db = { actor = { give_talk_message2 = function(_, title, text, icon, _, id) sent[#sent + 1] = { title = title, text = text, icon = icon, id = id } end } },
+		game_graph = function() return { vertex = function() return { level_id = function() return 3 end } end } end,
+		level = { name = function() return "level_9" end },
+		alife = function() return { level_name = function(_, id) return "level_" .. id end } end,
+		alife_object = function(id) return id == 11 and box or nil end,
+		treasure_manager = { caches = { [11] = false }, box_in_valid_map = function() return true end, get_random_stash = function() return 11 end },
+		load_var = function(_, k) return vars[k] end, save_var = function(_, k, v) vars[k] = v end,
+		RegisterScriptCallback = function(_, f) on_load = f end,
+		CreateTimeEvent = function(_, act, _, f, ...) events[#events + 1] = { act = act, f = f, p = { ... } } end,
+	}
+	G.tasks_stash = T.load_script(ANOMALY .. "tasks_stash", G)
+	T.load_script("../../02 Quest item pictures/gamedata/scripts/zzz_quest_item_pictures", G).on_game_start()
+	if sender == "taskboard" then
+		local original = G.xr_effects.drx_sl_create_quest_stash
+		T.load_script("../../20 Better Taskboard/gamedata/scripts/z_taskboard_fast_stash", G).on_game_start()
+		on_load()
+		T.ok(G.xr_effects.drx_sl_create_quest_stash ~= original, "the taskboard's function is in place")
+	end
+	G.xr_effects.drx_sl_create_quest_stash(G.db.actor, nil, { "stash_task", "2" })
+	T.eq(#events, 1)
+	T.eq(G.task_manager.task_ini, ini) -- nothing swapped while the message waits
+	local done = events[1].f(unpack(events[1].p))
+	T.eq(G.task_manager.task_ini, ini)
+	T.eq(done, true) -- else the game sends it again every frame
+	return sent, G, events
+end
+
+for _, sender in ipairs{ "game", "taskboard" } do
+	T.test("the stash location message shows the item, sent by the " .. sender, function()
+		local sent = stash_message(sender, "drx_sl_quest_item_2")
+		T.eq(#sent, 1)
+		T.eq(sent[1].icon, "qip_drx_sl_quest_item_2")
+		T.eq(sent[1].title, "stash_title")
+		T.eq(sent[1].text, "st_location level_3")
+		if sender == "taskboard" then T.eq(sent[1].id, "stash_task") end -- plain Anomaly sends none
+		T.eq(stash_message(sender, "other_item")[1].icon, "general_icon")
+	end)
+	T.test("an error in the stash message puts the real config back, sent by the " .. sender, function()
+		T.eq(#stash_message(sender, "drx_sl_quest_item_2", true), 0)
+	end)
+end
+
+T.test("other events of the stash script pass through unchanged", function()
+	local _, G, events = stash_message("game", "drx_sl_quest_item_2")
+	local f = function() end
+	G.tasks_stash.CreateTimeEvent(0, "something_else", 0, f, 7)
+	T.eq(events[2].f, f)
+	T.eq(events[2].p[1], 7)
+end)
+
 return T.run()

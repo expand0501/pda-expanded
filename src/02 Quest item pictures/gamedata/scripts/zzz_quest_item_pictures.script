@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.0-test6 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
+-- PDA Expanded 3.7.0-test7 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
 -- Pictures: textures ids "qip_<item section>" or "qip_hunt_<species>", listed in configs\items\settings\qip_pictures.ltx.
 -- Items not listed there keep the quest's own picture.
 
@@ -240,7 +240,7 @@ local function patch_give_task()
 		end
 		return original(self, ...)
 	end
-	-- The icon is not saved with the task: after a load the complete/fail/update messages ask here.
+	-- The Lua task loses its icon on a load; the task list asks here. The game's messages ask the engine's task, which saves it.
 	local get_icon_name = class.get_icon_name
 	if not get_icon_name then
 		printf("![QIP] task_objects.CGeneralTask.get_icon_name not found")
@@ -290,6 +290,34 @@ local function patch_assault_message()
 	end
 end
 
+-- The stash location message is sent a frame later by a local function of tasks_stash, or of the Better Taskboard (20) in its place.
+-- Both queue it through tasks_stash.CreateTimeEvent and read the icon from task_ini: a stand-in while the message is sent.
+local function patch_stash_message()
+	local create = tasks_stash and tasks_stash.CreateTimeEvent
+	if not create then
+		printf("![QIP] tasks_stash not found")
+		return
+	end
+	tasks_stash.CreateTimeEvent = function(ev_id, act_id, timer, send, ...)
+		if act_id ~= "setup_bounty_task" then
+			return create(ev_id, act_id, timer, send, ...)
+		end
+		return create(ev_id, act_id, timer, function(...)
+			local real = task_manager.task_ini
+			task_manager.task_ini = { r_string_ex = function(_, id, key)
+				return key == "icon" and picture(id) or real:r_string_ex(id, key)
+			end }
+			local ok, result = pcall(send, ...)
+			task_manager.task_ini = real
+			if not ok then
+				printf("![QIP] stash message failed: %s", result)
+				return true
+			end
+			return result
+		end, ...)
+	end
+end
+
 local patched = false
 
 function on_game_start()
@@ -306,5 +334,6 @@ function on_game_start()
 	patch_talk_message()
 	patch_give_task()
 	patch_assault_message()
+	patch_stash_message()
 	patch_taskboard()
 end

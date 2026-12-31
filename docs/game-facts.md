@@ -15,6 +15,7 @@ UDE = `dynamic_news_manager.script` of UDE, 425 = GAMMA's `dynamic_news_manager_
 - `inc_goodwill_by_tasker_id` pays only for an online giver stored as a person | V `xr_effects.script:1330-1348`
 - `commander_id()` of an empty squad is 65535 | X `alife_online_offline_group.cpp:380-385`
 - `change_map_location` puts the task's stored hint on the new marker | X `GameTask.cpp:72-128`
+- The messages "completed", "failed", "updated" take their picture from the engine's task, which is saved with it; the Lua task's `icon` is not saved | V `news_manager.script:181`, X `GameTask.cpp:224`
 - `save_state` runs before the engine writes tasks | X `alife_storage_manager.cpp` `save`
 - The map's filter for secondary tasks knows two fixed spot names | X `ui/UITaskWnd.cpp:173-205`
 - The game's task list sorts itself by priority each time it is built | X `ui/UISecondTaskWnd.cpp:67-68`, `ui/UIScrollView.cpp:149-152`

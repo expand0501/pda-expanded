@@ -2,6 +2,11 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 3.7.0-test7: picture in the stash location message (2026-12-31)
+
+Suite `pdaxnew`, scenario `carry_msg`, profile `Claude Test`, Quark, save `claude_test`, live link (run 20261231-051130): three stash quests described in an open talk window,
+each message with its item. Delivery quest taken, saved, loaded, failed: the message shows the package, without any change for it (the open point in test6 was a wrong reading of the code).
+
 ## 3.7.0-test6: pictures for delivery, stash and laboratory tasks (2026-12-31)
 
 Suite `pdaxnew`, scenario `carry`, profile `Claude Test`, Quark, save `claude_test`, live link: ten real quests, Tasklist rows and message pictures all right, screenshots

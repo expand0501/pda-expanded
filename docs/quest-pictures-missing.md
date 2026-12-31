@@ -17,5 +17,5 @@ Other task types, checked 2026-12-31 in the winning task configs of the same pro
 | Fate (find a person), measurement, anomaly scanner | 9 + 5 + 2 | nothing to bring: the general picture fits |
 
 `tools/quest-items/list_carry.py "Claude Test"` lists the delivery, stash and laboratory tasks with their item ("(none)" = no picture; 2026-12-31: none left).
-Still the general picture, on purpose: the talk window message with the stash location (`tasks_stash` reads the icon in a local function), and the
-"failed" message of a delivery task when a save was loaded after taking it (the quest clears its saved package first).
+The talk window message with the stash location shows the item since 3.7.0-test7. The "failed" message of a delivery task was right all along, also after
+a load: the engine saves the picture with its task, and the message goes out before the quest clears its data (run 20261231-051130).

@@ -54,7 +54,7 @@ Addition (Expand, 2026-12-14): kill-mutant quests show the mutant.
   The species read from a squad is saved in pstor `<task>_qip` (`{squad_id, kind}`): the squad dies before the quest ends.
   `<task>_fetch` can be a number (DRX money quests).
   Hooks: `task_objects.CGeneralTask.give_task`, `CGeneralTask.get_icon_name`,
-  `tasks_assault.postpone_for_next_frame`.
+  `tasks_assault.postpone_for_next_frame`, `tasks_stash.CreateTimeEvent` (location message, also of the Better Taskboard's replacement).
 
 ## Rebuild
 

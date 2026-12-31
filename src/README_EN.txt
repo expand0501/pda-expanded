@@ -1,4 +1,4 @@
-PDA Expanded 3.7.0-test6 by Expand
+PDA Expanded 3.7.0-test7 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
