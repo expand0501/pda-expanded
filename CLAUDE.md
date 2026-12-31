@@ -1,7 +1,7 @@
 # PDA Expanded
 
 Goal: all of Expand's PDA mods in one, with one installer (2026-12-16). Continues HD PDA Icons Overhaul 1.0.5 since 2.0.0.
-GitHub `expand0501/pda-expanded`, public; 3.6.1 released 2026-12-28. Discord texts: `docs/discord_en.md`, `docs/discord_ru.md` (up to 6000 characters each, Expand's OK).
+GitHub `expand0501/pda-expanded`, public; 3.7.0 released 2026-12-31. Discord texts: `docs/discord_en.md`, `docs/discord_ru.md` (up to 6000 characters each, Expand's OK).
 
 Before changing scripts read `docs/rules.md` and `docs/game-facts.md`. Before changing a part, read its row here, then its section in `docs/notes.md`
 (named in quotes) and its lines in `docs/notes.md`, "Parts in detail".
