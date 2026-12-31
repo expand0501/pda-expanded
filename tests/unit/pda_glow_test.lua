@@ -54,7 +54,7 @@ T.test("below the engine's power saving charge the screen light dims with the sc
 	end
 	local full = light(1)
 	T.ok(math.abs(light(0.2) - full) < 1e-9, "at 20 % as full")
-	T.ok(math.abs(light(0.12) - 0.6 * full) < 1e-9, "at 12 % dimmed to 60 %")
+	T.ok(math.abs(light(0.12) - 0.5 * full) < 1e-9, "at 12 % dimmed to 50 %")
 end)
 
 for _, fe in ipairs({ false, true }) do

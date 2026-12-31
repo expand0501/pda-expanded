@@ -1,0 +1,36 @@
+-- Example for PDA Expanded, Contacts: a conversation with Sidorovich. Copy this file to gamedata\scripts of your own mod,
+-- rename it and change the ids. All fields: docs/pda-dialogues.md.
+
+local PAID = "pda_dialogue_example_paid"
+
+local function not_paid()
+	return not has_alife_info(PAID)
+end
+
+local function pay()
+	db.actor:give_money(500)
+	give_info(PAID)
+end
+
+function on_game_start()
+	if not pdax_chat then	-- PDA Expanded with the Contacts tab isn't installed
+		return
+	end
+	pdax_chat.register("pda_dialogue_example", {
+		person = "esc_m_trader",
+		title = "A word with Sidorovich",		-- a string id, or plain text as here
+		start = "hello",
+		phrases = {
+			hello = { text = "It's me. Got a minute?", next = { "well" } },
+			well = { npc = true, text = "I'm listening. Keep it short.", next = { "ask_money", "ask_name", "bye" } },
+
+			ask_money = { text = "I'm broke. Can you spare something?", condition = not_paid, next = { "money" } },
+			money = { npc = true, text = "Five hundred. Once. Don't ask again.", action = pay, next = { "ask_name", "bye" } },
+
+			ask_name = { text = "Who am I writing to?", next = { "name" } },
+			name = { npc = true, text = function(ctx) return ctx.name .. ". Who else would it be?" end, next = { "ask_money", "ask_name", "bye" } },
+
+			bye = { text = "That's all." },		-- no next: the conversation ends
+		},
+	})
+end

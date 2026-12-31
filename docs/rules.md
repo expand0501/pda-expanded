@@ -26,6 +26,14 @@ Rule | kept by, or where it applies | source. Numbers: `docs/reviews/2026-12-27-
 
 - Code that can run while an XML file is read (`modxml_*`) takes MCM values only through `hpio_mcm.get` / `read`: another mod can make the game read it while MCM collects the options, and `ui_mcm.get` then ends the game | `hpio_mcm.read` | crash report, 3.4.3
 
+## Conversations of other mods (`docs/pda-dialogues.md`)
+- An error in another mod's function costs that phrase, never the game | `pdax_chat.run` | Expand, 2026-12-31
+- A phrase's action runs once, when the phrase is said, never when a conversation goes on after closing the tab or loading | `pdax_chat.go_on` | design
+- Only people with something to say are listed and offered; an unfinished conversation is offered even when `available` is off | `pdax_chat.offers` | Expand, 2026-12-31
+- Someone listed only for a conversation (never met, not nearby, no task) shows no level, distance, map button, restock time or pin button | `stranger` in `pdax_contacts.build_list` | Expand, 2026-12-31
+- PDA model and faction network count, unless the definition says `always` | `pdax_chat.blocked` | Expand, 2026-12-31
+- Nothing is said to or done for someone dead, gone or with a reused id | `pdax_chat.same_person` | design
+
 ## State
 
 | State | Set by | Cleared by | In the save |
@@ -34,3 +42,5 @@ Rule | kept by, or where it applies | source. Numbers: `docs/reviews/2026-12-27-
 | titles, texts and marker of tasks | 13 `decorate` | `on_save`, `on_task_end` | no, taken off before |
 | placed waypoint | 65 | `end_waypoint_task` | yes |
 | board: tasks, details | `pda_taskboard_refresh` | next refresh, language change | no |
+| unfinished conversations | `pdax_chat.go_on` | its end; on save when the person or the other mod is gone | yes (`m_data.pdax_chat.open`) |
+| last conversation per person | `pdax_chat.keep` | next one; contact removed; on save: person gone, or 7 days and no contact | yes (`m_data.pdax_chat.last`) |

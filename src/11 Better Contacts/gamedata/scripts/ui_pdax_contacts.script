@@ -1,7 +1,8 @@
--- PDA Expanded 3.7.1-test3 by Expand: Contacts tab
+-- PDA Expanded 3.8.0-test1 by Expand: Contacts tab
 -- Replaces ui_pda_contacts_tab.get_ui. Left: people (pdax_contacts.build_list), right: the selected person with the tasks
--- taken from them and advances to pay back, or the conversation about one of them (pdax_dialog).
+-- taken from them, advances to pay back and conversations of other mods (pdax_chat), or the open conversation (pdax_dialog, pdax_chat).
 
+-- luacheck: globals pdax_chat
 local TAG = "[PDAX Contacts]"
 local tr = function(id) return game.translate_string("st_pdax_ct_" .. id) end
 local log = pdax_tasks.log_debug
@@ -12,7 +13,7 @@ local TASK_TIMEOUT = 15000		-- ms, a task still in progress after it is given up
 local REOPEN_GUARD = 500		-- ms, the PDA may ask for the same tab twice while switching to it
 
 local FILTERS = { "all", "tasks", "service", "nearby" }
-local MAX_REPLIES = 3
+local MAX_REPLIES = pdax_chat.MAX_REPLIES
 local MARKER = "pdax_contact_location"		-- our own spot type: modxml_pdax_contacts_spot.script
 
 local CLR = {
@@ -86,6 +87,8 @@ local function place_text(e)
 		return ""
 	elseif not e.alive then
 		return tr("dead")
+	elseif e.stranger then
+		return ""
 	elseif pdax_contacts.is_place_live(e) or not e.seen then
 		return game.translate_string(e.level)
 	end
@@ -134,6 +137,8 @@ function pdax_contact_row:__init(e, selected) super()
 		state, color = tr("debt_state"), CLR.red
 	elseif #e.tasks > 0 then
 		state = strformat(tr("count"), #e.tasks)
+	elseif #e.chats > 0 then
+		state = tr("chat_state")
 	elseif e.nearby then
 		state, color = tr("near"), CLR.dim
 	end
@@ -193,6 +198,19 @@ function pdax_debt_row:__init(debt, locked) super()
 	self.btn_pay = button_at(self, 10, 56, 110, 26)
 	self.btn_pay:TextControl():SetText(tr("advance_pay"))
 	self.btn_pay:Enable(not locked)
+	hline(self, 0, TASK_H - 1, TASK_W)
+end
+
+-- A conversation to start or go on with (pdax_chat), or the last one to read
+class "pdax_chat_row" (CUIWindow)
+function pdax_chat_row:__init(title, state, line, caption, blocked) super()
+	self:SetWndSize(vector2():set(TASK_W, TASK_H))
+	text(self, "txt_big", 10, 8, 320, title, CLR.white)
+	text(self, "txt_r", TASK_W - 146, 9, 140, state, CLR.gold)
+	text(self, "txt_l", 10, 30, 450, line, blocked and CLR.red or CLR.dim)
+	self.btn = button_at(self, 10, 56, 110, 26)
+	self.btn:TextControl():SetText(caption)
+	self.btn:Enable(not blocked)
 	hline(self, 0, TASK_H - 1, TASK_W)
 end
 
@@ -389,7 +407,7 @@ function pdax_contacts_tab:DrawContact()
 	self.icon:Show(e ~= nil)
 	self.name:SetText(e and e.name or "")
 	self.btn_map:Show(person and e.alive and pdax_contacts.can_locate(e))
-	self.btn_pin:Show(person and e.alive)
+	self.btn_pin:Show(person and e.alive and not e.stranger)	-- pinning makes a known contact, whose place is shown
 	self.btn_remove:Show(person and pdax_contacts.is_known(e.id))
 	self.hint = ""
 	if e then
@@ -414,7 +432,7 @@ function pdax_contacts_tab:DrawContact()
 	if e.alive and se_obj and e.level == level.name() and pdax_contacts.can_locate(e) then
 		where = where .. ", " .. string.format(game.translate_string("st_pmap_distance"), math.floor(se_obj.position:distance_to(db.actor:position())))
 	end
-	local hours = e.alive and e.service and pdax_contacts.restock_hours(e.id)	-- ordinary stalkers have a trade profile too
+	local hours = e.alive and e.service and not e.stranger and pdax_contacts.restock_hours(e.id)	-- ordinary stalkers have a trade profile too
 	if hours then
 		where = where .. "    " .. (hours > 0 and strformat(tr("restock"), hours) or tr("restock_now"))
 	end
@@ -473,12 +491,24 @@ function pdax_contacts_tab:DrawBody()
 	end
 
 	local e = self.entry
-	self.caption:SetText(e and tr("caption_tasks") or "")
-	self.no_tasks:Show(e ~= nil and #e.tasks + #e.debts == 0)
+	local chats, history = e and e.chats or {}, e and pdax_chat.history(e)
+	local has_talk = #chats > 0 or history ~= nil
+	self.caption:SetText(e and tr(has_talk and "caption_all" or "caption_tasks") or "")
+	self.no_tasks:Show(e ~= nil and #e.tasks + #e.debts == 0 and not has_talk)
+	local function add_chat_row(name, fn, ...)
+		local row = pdax_chat_row(...)
+		self.task_rows[#self.task_rows + 1] = row
+		self:Bind(row.btn, name, fn)
+		self.tasks:AddWindow(row, false)
+	end
+	for i, chat in ipairs(chats) do
+		add_chat_row("pdax_ct_chat_" .. i, function() self:OnChat(i) end, chat.title, chat.unfinished and tr("chat_unfinished") or "",
+			chat.blocked and game.translate_string(chat.blocked) or "", tr(chat.unfinished and "chat_go_on" or "chat_write"), chat.blocked)
+	end
 	local locked = self.processing ~= nil
 	for i, task in ipairs(e and e.tasks or {}) do
 		local row = pdax_task_row(task, locked)
-		self.task_rows[i] = row
+		self.task_rows[#self.task_rows + 1] = row
 		if row.btn_finish then
 			self:Bind(row.btn_finish, "pdax_ct_finish_" .. i, function() self:OnTalk(i, "finish") end)
 		end
@@ -498,6 +528,9 @@ function pdax_contacts_tab:DrawBody()
 		self.task_rows[#self.task_rows + 1] = row
 		self:Bind(row.btn_pay, "pdax_ct_debt_" .. i, function() self:OnDebt(i) end)
 		self.tasks:AddWindow(row, false)
+	end
+	if history then
+		add_chat_row("pdax_ct_history", function() self:OnHistory() end, tr("chat_last"), "", history.title, tr("chat_read"))
 	end
 end
 
@@ -588,6 +621,24 @@ function pdax_contacts_tab:OnDebt(i)
 	local debt = self.entry and self.entry.debts[i]
 	if debt and not self.processing then
 		self.talk = pdax_dialog.start_debt(debt, self.entry)
+		self:AfterTalkStep()
+		self.pending = true
+	end
+end
+
+function pdax_contacts_tab:OnChat(i)
+	local chat = self.entry and self.entry.chats[i]
+	if chat then
+		self.talk = pdax_chat.start(chat, self.entry)
+		self:AfterTalkStep()
+		self.pending = true
+	end
+end
+
+function pdax_contacts_tab:OnHistory()
+	local h = self.entry and pdax_chat.history(self.entry)
+	if h then
+		self.talk = { title = h.title, giver = self.entry, log = h.log, replies = {} }
 		self.pending = true
 	end
 end
@@ -611,6 +662,7 @@ function pdax_contacts_tab:AfterTalkStep()
 		talk.title = pdax_dialog.cancel_title(task)
 	end
 	talk.title = talk.title or ""
+	pdax_chat.keep(talk)
 	if talk.processing then
 		self.processing = { id = talk.processing, started = time_global() }
 		talk.processing = nil
@@ -622,7 +674,8 @@ function pdax_contacts_tab:OnReply(i)
 	if not talk then
 		return
 	end
-	pdax_dialog.choose(talk, i)
+	local source = talk.chat and pdax_chat or pdax_dialog
+	source.choose(talk, i)
 	self:AfterTalkStep()
 	if talk.closed then
 		self.talk = nil

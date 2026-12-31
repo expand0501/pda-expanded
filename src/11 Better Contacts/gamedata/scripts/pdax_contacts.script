@@ -1,6 +1,7 @@
--- PDA Expanded 3.7.1-test3 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
+-- PDA Expanded 3.8.0-test1 by Expand: Contacts, the people behind the tab (the window is ui_pdax_contacts.script)
 -- People the player has talked to are remembered here; givers of taken tasks and people nearby are added when the list is built.
 
+-- luacheck: globals pdax_chat
 local SAVE_KEY = "pdax_contacts"
 local KEEP_SECONDS = 7 * 24 * 3600		-- ordinary stalkers are forgotten after this game time, unless pinned
 local UNKNOWN = 0						-- key of the entry for tasks whose giver is unknown
@@ -33,7 +34,7 @@ function role_of(object_name, section)
 end
 
 -- Game seconds since the start of the playthrough
-local function now_seconds()
+function now_seconds()
 	return game.get_game_time():diffSec(level.get_start_time())
 end
 
@@ -45,7 +46,7 @@ end
 
 local get_person = pdax_task_state.get_person
 
-local function is_alive(se_obj)
+function is_alive(se_obj)
 	return not se_obj.alive or se_obj:alive()	-- trader objects have no alive()
 end
 
@@ -122,6 +123,7 @@ end
 
 function remove(id)
 	contacts[id] = nil
+	pdax_chat.forget(id)
 end
 
 -- People that are gone, and ordinary stalkers not met for a week. The dead are kept for one look at the tab.
@@ -186,11 +188,11 @@ local function nearby_ids()
 	return list
 end
 
--- Order of the list: ready tasks, other tasks, pinned, service people, people nearby, the rest; then by name
+-- Order of the list: ready tasks, other tasks, pinned and people with a conversation (pdax_chat), service people, people nearby, the rest; then by name
 function sort_weight(e)
 	if e.ready > 0 then return 1 end
 	if #e.tasks + #e.debts > 0 then return 2 end
-	if e.pinned then return 3 end
+	if e.pinned or #e.chats > 0 then return 3 end
 	if e.service then return 4 end
 	return e.nearby and 5 or 6
 end
@@ -216,7 +218,8 @@ function matches(e, filter)
 	return true
 end
 
--- Every contact, sorted. Entry: describe() plus tasks, debts (pdax_tasks.advance_debts), ready (count), nearby, pinned, known, seen (last meeting).
+-- Every contact, sorted. Entry: describe() plus tasks, debts (pdax_tasks.advance_debts), ready (count), chats (pdax_chat.offers), nearby, pinned, known, seen (last meeting),
+-- stranger (listed only for a conversation: never met, not nearby, no task; the tab keeps their place secret).
 function build_list()
 	local entries, list = {}, {}
 	local function entry(id)
@@ -269,17 +272,28 @@ function build_list()
 			e.seen = c
 		end
 	end
+	for _, id in ipairs(pdax_chat.story_people()) do
+		local e = entries[id] == nil and describe(id)
+		if e and #pdax_chat.offers(e) > 0 then
+			entry(id).stranger = true
+		end
+	end
+	for _, e in ipairs(list) do
+		e.chats = pdax_chat.offers(e)
+	end
 	return sort_entries(list)
 end
 
 -- The place is live for people the player would know about: task givers, service people and people nearby
 function is_place_live(e)
+	if e.stranger then return false end
 	return e.nearby or e.service or #e.tasks + #e.debts > 0
 end
 
 -- Whether the tab may give the exact location (distance, map marker). People who are only nearby: if the equipped PDA could
 -- show their faction on the map (Expand, 2026-12-24)
 function can_locate(e)
+	if e.stranger then return false end	-- Expand, 2026-12-31
 	if e.service or #e.tasks + #e.debts > 0 then
 		return true
 	end

@@ -108,6 +108,33 @@
 	<string id="st_pdax_ct_role_leader">
 		<text>Leader</text>
 	</string>
+	<string id="st_pdax_ct_caption_all">
+		<text>Tasks and conversations</text>
+	</string>
+	<string id="st_pdax_ct_chat_state">
+		<text>messages</text>
+	</string>
+	<string id="st_pdax_ct_chat_unfinished">
+		<text>Unfinished</text>
+	</string>
+	<string id="st_pdax_ct_chat_write">
+		<text>Write</text>
+	</string>
+	<string id="st_pdax_ct_chat_go_on">
+		<text>Continue</text>
+	</string>
+	<string id="st_pdax_ct_chat_last">
+		<text>Last conversation</text>
+	</string>
+	<string id="st_pdax_ct_chat_read">
+		<text>Read</text>
+	</string>
+	<string id="st_pdax_ct_chat_pda">
+		<text>This PDA model can't be used for it</text>
+	</string>
+	<string id="st_pdax_ct_chat_network">
+		<text>No access to this faction's network</text>
+	</string>
 	<string id="ui_mcm_menu_pdax_contacts">
 		<text>Better Contacts</text>
 	</string>

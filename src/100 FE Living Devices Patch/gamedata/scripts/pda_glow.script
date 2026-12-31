@@ -83,7 +83,7 @@ local next_log = 0
 local led_cache = {}
 local psi_area, next_env = false, 0
 local charged, low, lowf, next_batt = true, false, 0, 0
-local dim = 1		-- screen light: the engine's "power saving" of the screen (CPda::UpdateCL)
+local dim = 1		-- screen light at low battery, from the engine's "power saving" charge on (CPda::UpdateCL)
 local powered = true
 
 -- false only when the engine or a mod switched the device off (broken or shut down, e.g. Fatal Error)
@@ -358,7 +358,7 @@ local function battery(pda, now)
         local sec = pda:section()
         -- the engine's own keys and defaults
         if pda:condition() < (ini_sys:r_float_ex(sec, "power_saving_charge") or 0.15) then
-            dim = ini_sys:r_float_ex(sec, "power_saving_brightness") or 0.6
+            dim = 0.5    -- of the player's own brightness; lower than the engine's 0.6 for the screen (Expand)
         end
     end)
     pcall(function()

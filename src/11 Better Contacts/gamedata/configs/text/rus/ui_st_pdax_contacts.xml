@@ -108,6 +108,33 @@
 	<string id="st_pdax_ct_role_leader">
 		<text>Лидер</text>
 	</string>
+	<string id="st_pdax_ct_caption_all">
+		<text>Задания и переписка</text>
+	</string>
+	<string id="st_pdax_ct_chat_state">
+		<text>переписка</text>
+	</string>
+	<string id="st_pdax_ct_chat_unfinished">
+		<text>Не закончено</text>
+	</string>
+	<string id="st_pdax_ct_chat_write">
+		<text>Написать</text>
+	</string>
+	<string id="st_pdax_ct_chat_go_on">
+		<text>Продолжить</text>
+	</string>
+	<string id="st_pdax_ct_chat_last">
+		<text>Последняя переписка</text>
+	</string>
+	<string id="st_pdax_ct_chat_read">
+		<text>Читать</text>
+	</string>
+	<string id="st_pdax_ct_chat_pda">
+		<text>Эта модель КПК для этого не подходит</text>
+	</string>
+	<string id="st_pdax_ct_chat_network">
+		<text>Нет доступа к сети этой группировки</text>
+	</string>
 	<string id="ui_mcm_menu_pdax_contacts">
 		<text>Better Contacts</text>
 	</string>

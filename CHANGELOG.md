@@ -1,9 +1,11 @@
 # Changelog
 
-## 3.7.1-test1
+## 3.8.0-test1
 
+- Contacts: other mods can add their own conversations with NPCs, with replies to choose, conditions and actions, also for people far away. An unfinished conversation goes on where it stopped, after loading a save too. Guide for modders: `docs/pda-dialogues.md`.
+- Contacts: the last conversation with a person can be read again.
 - PDA battery: point at the icon to see the usable charge in percent. One alarm when it falls to 15 % (MCM, General; 0 = off).
-- Living Devices patch: the light of the PDA screen dims together with the screen at low battery.
+- Living Devices patch: at low battery the light of the PDA screen dims to half of your brightness setting, together with the screen.
 - Battery icon: on every PDA model the bar now goes from green over yellow to red as the battery runs down, inside a grey outline (before, its colour depended on the PDA). The icon stands a little further right.
 - Taskboard: the key bound to the task board works with Fatal Error again. Fatal Error switched it off at every game start.
 

@@ -5,7 +5,7 @@ local HOUR, DAY = 3600, 24 * 3600
 
 -- A small world: people = { [id] = { name, section, alive, ... } }, tasks in progress, game seconds
 local function setup()
-	local w = { now = 0, people = {}, tasks = {}, stories = {}, callbacks = {} }
+	local w = { now = 0, people = {}, tasks = {}, stories = {}, story_ids = {}, log = {}, callbacks = {} }
 	w.add = function(id, name, section, extra)
 		local p = { id = id, dead = false }
 		p.name = function() return name end
@@ -43,10 +43,21 @@ local function setup()
 			is_task_ready = function(t) return t.is_ready end,
 			advance_debts = function() return w.debts or {} end,
 		},
-		RegisterScriptCallback = function(name, fn) w.callbacks[name] = fn end,
+		RegisterScriptCallback = function(name, fn)
+			local before = w.callbacks[name]
+			w.callbacks[name] = before and function(...) before(...) fn(...) end or fn
+		end,
 	}
 	shared.pdax_task_state = T.load_script("../../00 Core/gamedata/scripts/pdax_task_state", shared)
+	shared.story_objects.object_id_by_story_id = w.story_ids
+	shared.pdax_networks = { is_open = function(c) return not w.closed or not w.closed[c] end }
+	shared.pdax_tasks.pda_allowed = function() return not w.weak_pda end
+	shared.printf = function(fmt, ...) w.log[#w.log + 1] = string.format(fmt, ...) end
+	w.chat = T.load_script(DIR .. "pdax_chat", shared)
+	shared.pdax_chat = w.chat
 	w.env = T.load_script(DIR .. "pdax_contacts", shared)
+	shared.pdax_contacts = w.env
+	w.chat.on_game_start()
 	w.env.on_game_start()
 	w.task = function(id, giver, ready) w.tasks[#w.tasks + 1] = { id = id, is_ready = ready, obj = { task_giver_id = giver } } end
 	w.names = function()

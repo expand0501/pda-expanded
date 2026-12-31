@@ -1,0 +1,295 @@
+-- PDA Expanded 3.8.0-test1 by Expand: conversations other mods add to the Contacts tab
+-- pdax_chat.register("my_mod_name", { person, title, start, phrases, ... }); the guide for modders is docs/pda-dialogues.md.
+-- A conversation is a graph of phrases like the game's XML dialogues. The game's own dialogues are not used: they need the NPC next to the player.
+
+-- luacheck: globals pdax_task_state pdax_networks
+local TAG = "[PDAX Chat]"
+local SAVE_KEY = "pdax_chat"
+local LOG_LINES = 40					-- a conversation can loop forever, its log can't
+local MAX_CHAIN = 20					-- NPC lines in a row; more is a loop without a player line
+local KEEP_SECONDS = 7 * 24 * 3600		-- game time, the last conversation with people who are no contacts
+MAX_REPLIES = 6							-- as many buttons as the tab has
+
+local tr = game.translate_string
+local get_person = pdax_task_state.get_person
+
+local dialogs, order = {}, {}	-- [id] = definition; ids in the order they were added
+local open = {}					-- ["<dialogue>@<person id>"] = { dialog, person, name, at, log }: unfinished, saved
+local last = {}					-- [person id] = { name, time, title, log }: the last conversation, saved
+local reported = {}				-- errors already written to the log
+
+------------------------------------------------------------------------------------------------------------------
+--							OTHER MODS' CODE
+------------------------------------------------------------------------------------------------------------------
+local function complain(id, what, err)
+	local key = id .. what
+	if not reported[key] then
+		reported[key] = true
+		printf("! %s conversation %s, %s: %s", TAG, id, what, tostring(err))
+	end
+end
+
+-- An error in a function of the other mod costs that phrase, not the game. nil after an error.
+local function run(d, what, fn, ctx)
+	local ok, result = pcall(fn, ctx)
+	if ok then
+		return result
+	end
+	complain(d.id, what, result)
+	return nil
+end
+
+local function text_of(d, what, value, ctx)
+	if type(value) == "function" then
+		return tostring(run(d, what, value, ctx) or "...")
+	end
+	return tr(value)
+end
+
+local function is_text(value)
+	return type(value) == "string" or type(value) == "function"
+end
+
+local function is_function(value)
+	return value == nil or type(value) == "function"
+end
+
+-- What is wrong with a definition, nil when nothing is
+local function fault(id, d)
+	if type(id) ~= "string" or type(d) ~= "table" then return "register(id, definition) needs a string and a table" end
+	if dialogs[id] then return "the id is taken" end
+	if not is_text(d.person) then return "person must be a story id or a function" end
+	if not is_text(d.title) then return "title is missing" end
+	if not is_function(d.available) then return "available must be a function" end
+	if type(d.phrases) ~= "table" then return "phrases is missing" end
+	if d.start == nil or not d.phrases[d.start] then return "there is no start phrase " .. tostring(d.start) end
+	for pid, p in pairs(d.phrases) do
+		local name = "phrase " .. tostring(pid)
+		if type(p) ~= "table" or not is_text(p.text) then return name .. " has no text" end
+		if not (is_function(p.condition) and is_function(p.action)) then return name .. ": condition and action must be functions" end
+		if p.next ~= nil and type(p.next) ~= "table" then return name .. ": next must be a list" end
+		for _, n in ipairs(p.next or {}) do
+			if not d.phrases[n] then return name .. " leads to a missing phrase " .. tostring(n) end
+		end
+	end
+	return nil
+end
+
+-- true when the conversation was added; a faulty one is left out with a line in the log
+function register(id, definition)
+	local err = fault(id, definition)
+	if err then
+		complain(tostring(id), "not added", err)
+		return false
+	end
+	definition.id = id
+	dialogs[id] = definition
+	order[#order + 1] = id
+	return true
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							WHO CAN BE WRITTEN TO
+------------------------------------------------------------------------------------------------------------------
+-- What the functions of a definition get. npc is nil while the person is far away.
+local function context(d, e)
+	return { id = e.id, npc = level.object_by_id(e.id), name = e.name, community = e.community, dialog = d.id }
+end
+
+local function key_of(d, e)
+	return d.id .. "@" .. e.id
+end
+
+-- The server object, if it is still the same living person
+local function same_person(id, name)
+	local se_obj = get_person(id)
+	return se_obj and se_obj:name() == name and pdax_contacts.is_alive(se_obj) and se_obj or nil
+end
+
+local function is_with(d, e)
+	if type(d.person) == "string" then
+		return story_objects.object_id_by_story_id[d.person] == e.id
+	end
+	return run(d, "person", d.person, context(d, e))
+end
+
+local function unfinished(d, e)
+	local o = open[key_of(d, e)]
+	return o and d.phrases[o.at] and same_person(o.person, o.name) and o or nil
+end
+
+-- Why this PDA can't be used for the conversation (a string id), nil when it can
+local function blocked(d, e)
+	if d.always then return nil end
+	if not pdax_tasks.pda_allowed() then return "st_pdax_ct_chat_pda" end
+	if not pdax_networks.is_open(e.community) then return "st_pdax_ct_chat_network" end
+	return nil
+end
+
+-- Conversations with a person of pdax_contacts.describe: { id, title, unfinished, blocked }. An unfinished one stays even when
+-- `available` has turned false: its own actions often do that.
+function offers(e)
+	local list = {}
+	if e.id == 0 or not e.alive then
+		return list
+	end
+	for _, id in ipairs(order) do
+		local d = dialogs[id]
+		if is_with(d, e) then
+			local going = unfinished(d, e) ~= nil
+			if going or not d.available or run(d, "available", d.available, context(d, e)) then
+				list[#list + 1] = { id = id, title = text_of(d, "title", d.title, context(d, e)), unfinished = going, blocked = blocked(d, e) }
+			end
+		end
+	end
+	return list
+end
+
+-- Ids of the people conversations name by story id: they can be written to from anywhere
+function story_people()
+	local list = {}
+	for _, id in ipairs(order) do
+		local person = dialogs[id].person
+		list[#list + 1] = type(person) == "string" and story_objects.object_id_by_story_id[person] or nil
+	end
+	return list
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							CONVERSATION
+------------------------------------------------------------------------------------------------------------------
+-- Same shape as in pdax_dialog, plus chat = id of the definition and at = phrase said last
+
+local function say(talk, me, text)
+	local log = talk.log
+	log[#log + 1] = { me = me, text = text }
+	if #log > LOG_LINES then
+		table.remove(log, 1)
+	end
+end
+
+local function finish(talk)
+	open[talk.chat .. "@" .. talk.giver.id] = nil
+	talk.replies = { { text = tr("st_pdax_ct_close"), act = "close" } }
+end
+
+-- The next NPC phrase, or nil and the lines the player can pick. The first phrase whose condition holds decides who speaks.
+local function answers(d, pid, ctx)
+	local replies = {}
+	for _, n in ipairs(d.phrases[pid].next or {}) do
+		local p = d.phrases[n]
+		if not p.condition or run(d, "condition of " .. tostring(n), p.condition, ctx) then
+			if not p.npc then
+				replies[#replies + 1] = { text = text_of(d, "text of " .. tostring(n), p.text, ctx), phrase = n }
+			elseif #replies == 0 then
+				return n
+			end
+		end
+		if #replies == MAX_REPLIES then break end
+	end
+	return nil, replies
+end
+
+-- Says a phrase and everything the NPC adds, up to the player's next choice. pid nil: goes on after the phrase said last.
+local function go_on(talk, pid, text)
+	local d, e = dialogs[talk.chat], talk.giver
+	local ctx = context(d, e)
+	for _ = 1, MAX_CHAIN do
+		if pid ~= nil then
+			local p = d.phrases[pid]
+			say(talk, not p.npc, text or text_of(d, "text of " .. tostring(pid), p.text, ctx))
+			text = nil
+			talk.at = pid
+			if p.action then
+				run(d, "action of " .. tostring(pid), p.action, ctx)
+			end
+		end
+		pid, talk.replies = answers(d, talk.at, ctx)
+		if pid == nil then
+			if #talk.replies == 0 then
+				finish(talk)
+			else
+				open[key_of(d, e)] = { dialog = d.id, person = e.id, name = talk.person_name, at = talk.at, log = talk.log }
+			end
+			return
+		end
+	end
+	complain(d.id, "phrase " .. tostring(talk.at), "NPC lines without end")
+	finish(talk)
+end
+
+-- offer: entry of offers(e). nil when the person is gone or died since the list was drawn.
+function start(offer, e)
+	local d, se_obj = dialogs[offer.id], get_person(e.id)
+	if not se_obj or not pdax_contacts.is_alive(se_obj) or offer.blocked then
+		return nil
+	end
+	local o = unfinished(d, e)
+	local talk = { chat = d.id, title = offer.title, giver = e, person_name = se_obj:name(), log = o and o.log or {}, replies = {}, at = o and o.at }
+	go_on(talk, not o and d.start or nil)
+	return talk
+end
+
+function choose(talk, i)
+	local r = talk.replies[i]
+	if not r then
+		return
+	end
+	if r.act == "close" then
+		talk.closed = true
+	elseif same_person(talk.giver.id, talk.person_name) then
+		go_on(talk, r.phrase, r.text)
+	else
+		say(talk, false, tr("st_pdax_ct_no_answer"))
+		finish(talk)
+	end
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							LAST CONVERSATION
+------------------------------------------------------------------------------------------------------------------
+-- Conversations about tasks (pdax_dialog) are kept as well
+function keep(talk)
+	local se_obj = talk.giver.id ~= 0 and get_person(talk.giver.id)
+	if se_obj then
+		last[se_obj.id] = { name = se_obj:name(), time = pdax_contacts.now_seconds(), title = talk.title, log = talk.log }
+	end
+end
+
+-- { title, log } or nil
+function history(e)
+	local h = last[e.id]
+	return h and same_person(e.id, h.name) and h or nil
+end
+
+function forget(id)
+	last[id] = nil
+end
+
+------------------------------------------------------------------------------------------------------------------
+--							SAVE
+------------------------------------------------------------------------------------------------------------------
+local function save_state(m_data)
+	for key, o in pairs(open) do
+		if not (dialogs[o.dialog] and same_person(o.person, o.name)) then
+			open[key] = nil
+		end
+	end
+	for id, h in pairs(last) do
+		local old = pdax_contacts.seconds_since(h.time) > KEEP_SECONDS and not pdax_contacts.is_known(id)
+		if old or not same_person(id, h.name) then
+			last[id] = nil
+		end
+	end
+	m_data[SAVE_KEY] = { version = 1, open = open, last = last }
+end
+
+local function load_state(m_data)
+	local data = m_data[SAVE_KEY] or {}
+	open, last = data.open or {}, data.last or {}
+end
+
+function on_game_start()
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end
