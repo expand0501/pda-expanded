@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.1-test1 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.7.1-test2 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -181,6 +181,25 @@ local function even_case(xml_obj)
 	end
 end
 
+-- The battery icon: on every PDA model the same grey outline, and a bar that fades from green over yellow to red
+local BATTERY_RIGHT = 5		-- PDA units
+local OUTLINE = { r = 135, g = 135, b = 135 }
+local CHARGE = { min_color = { r = 196, g = 18, b = 18 }, middle_color = { r = 205, g = 175, b = 25 },
+	max_color = { r = 60, g = 165, b = 50 } }
+
+local function color_battery(xml_obj)
+	local bar = xml_obj:query("battery_bar")[1]
+	if not bar then return end
+	xml_obj:setElementAttr(bar, { x = tonumber(xml_obj:getElementAttr(bar).x) + BATTERY_RIGHT })
+	for name, color in pairs(CHARGE) do
+		xml_obj:setElementAttr(xml_obj:query(name, bar)[1], color)
+	end
+	local back = xml_obj:query("background > texture", bar)[1]
+	xml_obj:setText(back, "ui_pdax_battery_bar_background")
+	xml_obj:setElementAttr(back, OUTLINE)
+	xml_obj:setText(xml_obj:query("progress > texture", bar)[1], "ui_pdax_battery_bar")
+end
+
 local BARS = { ["pda"] = true, ["pda_zero"] = true, ["pda_one"] = true, ["pda_two"] = true }	-- Fatal Error has one per PDA model
 
 local function space_messages(xml_obj)
@@ -203,6 +222,10 @@ function on_xml_read()
 			ok, err = pcall(fit_ends, xml_obj)
 			if not ok then
 				printf("! %s %s: the ends of the tab bar were not changed: %s", TAG, xml_file_name, tostring(err))
+			end
+			ok, err = pcall(color_battery, xml_obj)
+			if not ok then
+				printf("! %s %s: the battery icon was not changed: %s", TAG, xml_file_name, tostring(err))
 			end
 			return
 		end

@@ -1,0 +1,7 @@
+<w>
+	<!-- Picture and generator: tools/make_battery.py -->
+	<file name="ui\ui_pdax_battery">
+		<texture id="ui_pdax_battery_bar_background" x="0" y="0" width="256" height="123" />
+		<texture id="ui_pdax_battery_bar" x="0" y="133" width="132" height="59" />
+	</file>
+</w>

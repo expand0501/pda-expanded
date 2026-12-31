@@ -1,4 +1,4 @@
-PDA Expanded 3.7.1-test1 by Expand
+PDA Expanded 3.7.1-test2 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, картинки нужных

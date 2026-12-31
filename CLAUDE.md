@@ -25,6 +25,7 @@ Numbers are not the page order. Everything without an **MCM** entry is **fixed**
 |---|---|---|
 | 00 Core | `hpio_mcm` (MCM entry, page General), `pdax_pda` (lower key, `faction_rule`), `pdax_task_state` = the only rule for the state of a task, `modxml_pdax_header` (tab bar, filter row). "Layout details" | below |
 | 00 lower key | a key lowers a raised 3D PDA; not the aim key (used in the map), not Esc or the PDA key (crash). "Lower key" | `hpio/lower_pda_key` (R), `lower_pda_key_alone` (on) |
+| 00 battery icon | `modxml_pdax_header`: grey outline, green-yellow-red bar, 5 units right, on every PDA model (Expand, 2026-12-31). Picture: `tools/make_battery.py` | |
 | 00 messages | item notifications (`pdax_news_items`), Autolooter's "remote looting disabled" hidden; results of taking apart hidden, tool warnings stay | `hpio/hide_disassembly_messages` (on) |
 | 00 faction networks | faction messages follow the PDA. "Faction networks" | `pdax_messages/messages_follow_pda`, `network_expiry_warning` (on) |
 | 00 others | track keys change the radio station; UDE stutter fix ("UDE"); no sun glare through the PDA ("Sun glare behind the PDA") | `hpio/sun_glare_fix` (on) |

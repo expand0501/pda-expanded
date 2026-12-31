@@ -229,4 +229,14 @@ T.test("the even frame is laid over the Axim's case only, below the ends of the 
 	T.ok(frame and ends_at and frame < ends_at)
 end)
 
+T.test("the battery icon: grey outline, green to red bar, 5 units further right", function()
+	local text = patched("pda_16.xml")
+	T.ok(text:find('<battery_bar[^>]-x="708"'))
+	T.ok(text:find(">%s*ui_pdax_battery_bar_background%s*<") and text:find(">%s*ui_pdax_battery_bar%s*<"))
+	for name, rgb in pairs({ min = { 196, 18, 18 }, middle = { 205, 175, 25 }, max = { 60, 165, 50 } }) do
+		local node = text:match("<" .. name .. "_color[^>]*>")
+		T.ok(node:find('r="' .. rgb[1] .. '"', 1, true) and node:find('g="' .. rgb[2] .. '"', 1, true) and node:find('b="' .. rgb[3] .. '"', 1, true))
+	end
+end)
+
 return T.run()

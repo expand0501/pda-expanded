@@ -2,6 +2,7 @@
 
 ## 3.7.1-test1
 
+- Battery icon: on every PDA model the bar now goes from green over yellow to red as the battery runs down, inside a grey outline (before, its colour depended on the PDA). The icon stands a little further right.
 - Taskboard: the key bound to the task board works with Fatal Error again. Fatal Error switched it off at every game start.
 
 ## 3.7.0
