@@ -87,4 +87,20 @@ T.test("taskboard key: opens only with a free HUD, always closes", function()
 	T.eq(shown, false)
 end)
 
+T.test("taskboard key: still registered after Fatal Error removed it at game start", function()
+	local callbacks = {}
+	local stubs = {
+		RegisterScriptCallback = function(name, fn)
+			callbacks[name] = callbacks[name] or {}
+			callbacks[name][fn] = true
+		end,
+	}
+	stubs.class = function(name) stubs[name] = {} return function() end end
+	local env = T.load_script(DIR .. "ui_pda_taskboard_tab", stubs)
+	env.on_game_start()
+	callbacks.on_key_release[env.on_key_release] = nil	-- zzzzzzzzzz_fatal_error_overrides.on_game_start
+	for fn in pairs(callbacks.actor_on_first_update or {}) do fn() end
+	T.eq(callbacks.on_key_release[env.on_key_release], true)
+end)
+
 return T.run()

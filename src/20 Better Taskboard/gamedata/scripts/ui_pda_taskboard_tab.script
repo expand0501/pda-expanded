@@ -1141,4 +1141,8 @@ function on_game_start()
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)
 	RegisterScriptCallback("on_key_release", on_key_release)
+	-- Fatal Error removes it in its own on_game_start, which runs after ours. Registering a function twice adds it once.
+	RegisterScriptCallback("actor_on_first_update", function()
+		RegisterScriptCallback("on_key_release", on_key_release)
+	end)
 end

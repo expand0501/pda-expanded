@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.7.1-test1
+
+- Taskboard: the key bound to the task board works with Fatal Error again. Fatal Error switched it off at every game start.
+
 ## 3.7.0
 
 - Living Devices patch: made for Living Devices 1.7, still works with 1.6. Both choices of its installer are supported: with "Atmospherics: Yes" the glowing globes and screens of the detectors breathe, flicker and flare, and stay dark on a broken or switched-off detector.
