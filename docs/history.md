@@ -21,6 +21,8 @@ Suite `ldglow`, profile `Claude Test`, Quark, save `claude_test`: with Living De
 (same models as 1.6), the RF receiver, anomaly detector and dosimeter with 1.7.
 Living Devices 1.6 again, same profile and save, suite extended: RF receiver, anomaly detector, dosimeter and both artefact scenarios passed in the open game (20261231-020811),
 the artefact scenarios fail as they should with MCM `activity` off (-021225); the five artefact detectors and the PDA passed in a normal launch (-021353). Artefact reaction not run with 1.7.
+Living Devices 1.7 installed through MO2 (Atmospherics: Yes, its 1.6 disabled), same profile and save: RF receiver, anomaly detector, dosimeter, both artefact scenarios and the
+PDA passed (20261231-052844). The five globe detectors were not replayed with the installed copy.
 
 ## Open in-game checks (moved from CLAUDE.md, 2026-12-18)
 
