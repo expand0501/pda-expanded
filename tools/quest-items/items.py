@@ -75,6 +75,7 @@ EXTRA['darkwood']=PROPS['darkwood']=_slab('wood/wood_old',.6,.32)
 def place(n):
     """(set name, position within its group): set by group, in turn."""
     if n=='o_cleaning': return 'oldwood',3
+    if n in NEW: return NEW[n][1:3]                        # packages.py; not in MODEL, so the others keep their places
     g=group(n); same=sorted(x for x in MODEL if group(x)==g); i=same.index(n)
     s=SETS[g][i%len(SETS[g])]
     return SET.get(n,INDOOR.get(s,s)),sorted(MODEL).index(n)
@@ -85,7 +86,7 @@ def sized(n,rot,size):
     if n in REMADE:
         k=REMADE[n](); a,b=bounds(k); R=Matrix.Rotation(math.radians(rot[2]),4,'Z')
         for o in k: o.data.transform(R@Matrix.Translation(-(a+b)/2))
-        real={'sewing_kit_h':.22,'vodka_quality':.24,'bread':.3,'itm_sleepbag':.55,'cards':.2,'duct_tape':.13,'steel_wool':.14,'morphine':.16,'cooking':.34,'cleaning_kit_p':.34,'cleaning_kit_s':.34,'ramrod_tool':.34,'o_cleaning':.34,'cleaning_kit_r7':.3,'guitar_a':1.0,'harmonica_a':.11,'hand_watch':.2,'cog_family_album':.6,'device_torch_nv_1':.22,'device_torch_nv_2':.22,'rioc_sid_item_1':.5,'rioc_sid_item_2':.5,'rioc_duty_item':.15,'rioc_ecolog_item':.45}.get(n,.12)
+        real={'sewing_kit_h':.22,'vodka_quality':.24,'bread':.3,'itm_sleepbag':.55,'cards':.2,'duct_tape':.13,'steel_wool':.14,'morphine':.16,'cooking':.34,'cleaning_kit_p':.34,'cleaning_kit_s':.34,'ramrod_tool':.34,'o_cleaning':.34,'cleaning_kit_r7':.3,'guitar_a':1.0,'harmonica_a':.11,'hand_watch':.2,'cog_family_album':.6,'device_torch_nv_1':.22,'device_torch_nv_2':.22,'rioc_sid_item_1':.5,'rioc_sid_item_2':.5,'rioc_duty_item':.15,'rioc_ecolog_item':.45}.get(n,NEW[n][6] if n in NEW else .12)
         a,b=bounds(k); s=size/max(b-a)
         for o in k: o.data.transform(Matrix.Scale(s,4)); o.data.update()
         a,b=bounds(k)
@@ -154,7 +155,8 @@ def part(n):
     got=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith(('front','back','bar'))]
     scene_set(n,kind,got,u,i,margin=.45); sunlight(i)
     B.light('AREA',(-1.4,1.4,2.2),45,.6,(1,.96,.9)); depth_of_field((0,0,.2),.8)
-a=sys.argv[sys.argv.index('--')+1:]; mask=a[:1]==['mask']; names=a[mask:] or sorted(MODEL)
+exec(open(HERE+'/packages.py').read())
+a=sys.argv[sys.argv.index('--')+1:]; mask=a[:1]==['mask']; names=a[mask:] or sorted([*MODEL,*NEW])
 for n in names:
     out=f"{WORK}/out/{'' if n.startswith('o_') else 'i_'}{n}{'_mask' if mask else ''}.png"
     try:
@@ -164,6 +166,7 @@ for n in names:
             s.cycles.samples=8; s.cycles.max_bounces=0; s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'
             s.camera.data.dof.use_dof=False
             for o in [o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith(('Plane','nail'))]: bpy.data.objects.remove(o)
+        if os.environ.get('DRAFT'): s.cycles.samples=int(os.environ['DRAFT'])
         s.view_settings.exposure=.55; B.render(out,664,376); print('DONE',n)
     except Exception as e:
         import traceback; traceback.print_exc(); print('FAILED',n,e)

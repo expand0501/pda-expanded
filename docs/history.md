@@ -2,6 +2,13 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 3.7.0-test6: pictures for delivery, stash and laboratory tasks (2026-12-31)
+
+Suite `pdaxnew`, scenario `carry`, profile `Claude Test`, Quark, save `claude_test`, live link: ten real quests, Tasklist rows and message pictures all right, screenshots
+looked at (run 20261231-045803). In the test any squad may receive a package: this early save has none far away, so the quest picked no package before (run 20261231-045420).
+Not played: the quests taken in a real conversation, handing in, after save and load. `claude_test_pda` no longer loads ("Saved game doesn't correspond to the spawn",
+run 20261231-045149): the PDA suites need it made again by Expand.
+
 ## 3.7.0-test1: Living Devices 1.7 (2026-12-31)
 
 Suite `ldglow`, profile `Claude Test`, Quark, save `claude_test`: with Living Devices 1.6 all five detectors and the PDA passed (open game, runs 20261231-002405, -002816); with the

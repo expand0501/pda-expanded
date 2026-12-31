@@ -357,9 +357,31 @@
 		<texture id="qip_device_torch_nv_2" x="1794" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_sid_item_1" x="2050" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_sid_item_2" x="2306" y="2278" width="252" height="143" />
+		<texture id="qip_drx_sl_quest_item_2" x="2306" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_duty_item" x="2562" y="2278" width="252" height="143" />
 		<texture id="qip_rioc_ecolog_item" x="2818" y="2278" width="252" height="143" />
 		<texture id="qip_cog_family_album" x="3074" y="2278" width="252" height="143" />
 		<texture id="qip_cog_party_radio" x="3330" y="2278" width="252" height="143" />
+		<texture id="qip_prt_i_transistors" x="3586" y="2278" width="252" height="143" />
+		<texture id="qip_quest_package_1" x="3842" y="2278" width="252" height="143" />
+		<texture id="qip_quest_package_2" x="514" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_3" x="770" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_4" x="1026" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_5" x="1282" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_6" x="1538" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_7" x="1538" y="2426" width="252" height="143" />
+		<texture id="qip_quest_package_8" x="1538" y="2426" width="252" height="143" />
+		<texture id="qip_drx_sl_quest_item_1" x="1794" y="2426" width="252" height="143" />
+		<texture id="qip_drx_sl_quest_item_3" x="2050" y="2426" width="252" height="143" />
+		<texture id="qip_drx_x8_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_drx_x16_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_drx_x18_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_drx_x19_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_drx_agr_u_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_drx_jup_u_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_lx8_history_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_lx8_history_2_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_lx8_history_3_documents" x="2306" y="2426" width="252" height="143" />
+		<texture id="qip_main_story_7_mon_con_documents" x="2562" y="2426" width="252" height="143" />
 	</file>
 </w>

@@ -361,7 +361,7 @@ def _print(name,k,tw=420,th=300):
     b*=(1+.1*fbm(th+36,tw+36,70,70+k))[...,None]
     return textured('print%d'%k,image('print%d'%k,np.clip(b,0,1)),.45,0)
 
-def _sheet(name,x0,x1,y0,y1,zf,m,lift=0.,ang=0.,n=24):
+def _page(name,x0,x1,y0,y1,zf,m,lift=0.,ang=0.,n=24):
     """A thin rectangle lying on the surface zf(x,y), turned by ang, with 0..1 UVs."""
     cx,cy=(x0+x1)/2,(y0+y1)/2; c,s=math.cos(math.radians(ang)),math.sin(math.radians(ang)); V=[]; UV=[]; F=[]
     for j in range(n+1):
@@ -398,7 +398,7 @@ def cog_family_album():
     for name,cx,cy,w,h,ang in (('l01_escape_1',-.54,.3,.74,.54,3),('jupiter_1',-.52,-.31,.74,.54,-4),
             ('l10_limansk_5',.53,.29,.76,.55,-3),('l01_escape_7',.56,-.33,.7,.51,11)):
         loose=k==3; lift=.02 if loose else .004
-        out.append(_sheet('photo%d'%k,cx-w/2,cx+w/2,cy-h/2,cy+h/2,top,_print(name,k),lift,ang))
+        out.append(_page('photo%d'%k,cx-w/2,cx+w/2,cy-h/2,cy+h/2,top,_print(name,k),lift,ang))
         if not loose:
             c,s=math.cos(math.radians(ang)),math.sin(math.radians(ang))
             for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1)):

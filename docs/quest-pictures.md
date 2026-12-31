@@ -103,3 +103,15 @@ Artefacts stand over 3D grounds (`tools/ground.py`: meadow, forest floor, gravel
 - `simulation_task_666o/p/q` have fixed items (table in the script; they save no `_fetch`). The album is our own open one with
   sepia loading-screen photos, no people (`tools/quest-items/remade.py`); added with `add_pictures.py`. The title of 666p is
   overridden (`zzz_qip_quest_titles.xml`, sorts after the mod's text file). Not run in game.
+
+## Packages, stash items, laboratory documents (Expand, 2026-12-31, accepted)
+
+- Own models in `tools/quest-items/packages.py`, shaped after the GRIP icons, no lettering, seals or faction marks; its table `NEW` holds background, turn,
+  camera, fill and real size. Items with the same icon share a picture: packages 6-8; all laboratory documents (one shared picture, Expand's choice);
+  `drx_sl_quest_item_2` = the blue case of `rioc_sid_item_2`. `drx_sl_quest_item_3` is the handheld of `rioc_duty_item` with a lit padlock screen, to tell them apart.
+  `main_story_7_mon_con_documents` has another icon, a thick brown book, so its own picture.
+- Electronic parts: a tray of loose parts dropped by physics; resting places in `art/parts_heap.json` (delete it to drop them again, over 2 min).
+- Render: Blender on `items.py -- <name>` and `-- mask <name>` (environment `DRAFT` = samples for a quick look), then `add_pictures.py <name>=Instrumenti <sections>`,
+  the ids into `qip_pictures.ltx`, `tools/scanlines.py`, `tools/make_small_icons.py`.
+- The script finds the item by the quest's `status_functor` (`carried_item`): delivery from the quest's saved package, stash from the number in `on_job_descr`,
+  laboratory from `status_functor_params`.

@@ -54,7 +54,7 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 ## Tools and tests
 
 - Installer: edit the table in `tools/installer/make_fomod.py`, never the XML; run it again after a version change. Pictures: `tools/installer/pictures.py`, screenshots `src/fomod/images/shot_*.jpg`.
-- After a change to the 01 or 02 sheet run `tools/scanlines.py` (09). Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
+- After a change to the 01 or 02 sheet run `tools/scanlines.py` (09) and `tools/make_small_icons.py`. Generators: `tools/` (01, 09), `quest-items/` (02), `frames/` (04), `scope.py` (06), `npc-map/` (08).
 - **Live link:** one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by `tools/live.py`. Run it after
   every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
 - Offline tests: `tests/unit` (`lua-test.ps1`). Manual checks: `tests.md`.
@@ -85,7 +85,7 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 - PDA Screen Shader, Map Labels: tested by suite only in `pdaxmap` `basics` and labels.
 - To run again: suites `pdaxmap` (`follow`, `saveload`), `pdaxnew`. Level info seen in game by Claude, not by Expand: "Level info and circles".
 - Expand tested everything up to 2.7.5 (2026-12-19). Later versions: `tests.md`; older checks: `docs/history.md`, "Open in-game checks".
-- Quest pictures: every task type checked (`docs/quest-pictures-missing.md`). No own picture yet: electronic parts, the 8 delivery packages, the 3 stash items, laboratory documents.
+- Quest pictures: every task type checked, no item without a picture (`docs/quest-pictures-missing.md`; `tools/quest-items/list_fetch.py`, `list_carry.py`).
 - Missing: installer picture of the shader, some real shots (`docs/installer-screenshots.md`).
 - Reviews (`docs/reviews/`): left open are only harmless leftovers (2026-12-17 no. 7, 2026-12-19 no. 10) and two known limits (2026-12-27).
 

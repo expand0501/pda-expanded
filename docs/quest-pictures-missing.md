@@ -9,9 +9,13 @@ Other task types, checked 2026-12-31 in the winning task configs of the same pro
 | Type | Tasks | State |
 |---|---|---|
 | Fetch a weapon for Warfare | 2 | use `<task>_fetch`: covered |
-| Several items (`tasks_multifetch`) | 2 | had none (the game's default). Freedom's shows the medkit now; `army_south_mechan_mlr_task_4` (`prt_i_transistors`, `prt_i_copper`, `prt_i_scrap`) still needs a picture |
-| Delivery | 7 | the game's general picture; `quest_package_1` to `_8` have none |
-| Stash (`drx_sl_quest_item_1` to `_3`) | 21 | the game's general pictures; the three items have none |
+| Several items (`tasks_multifetch`) | 2 | covered since 3.7.0: Freedom's shows the medkit, `army_south_mechan_mlr_task_4` the electronic parts (`prt_i_transistors`) |
+| Delivery | 7 | covered since 3.7.0: the package the quest picked (`quest_package_1` to `_8`; 6, 7 and 8 share one) |
+| Stash (`drx_sl_quest_item_1` to `_3`) | 21 | covered since 3.7.0 |
 | Stash (New Tasks Addon: `nta_quest_documents`, `nta_quest_pda`) | 3 | the quest's own picture |
-| Laboratory documents (`drx_*_documents`) | 10 | the game's general picture |
+| Laboratory documents (`drx_*_documents`, `lx8_history*_documents`, `main_story_7_mon_con_documents`) | 10 | covered since 3.7.0: one shared picture, the last one its own |
 | Fate (find a person), measurement, anomaly scanner | 9 + 5 + 2 | nothing to bring: the general picture fits |
+
+`tools/quest-items/list_carry.py "Claude Test"` lists the delivery, stash and laboratory tasks with their item ("(none)" = no picture; 2026-12-31: none left).
+Still the general picture, on purpose: the talk window message with the stash location (`tasks_stash` reads the icon in a local function), and the
+"failed" message of a delivery task when a save was loaded after taking it (the quest clears its saved package first).

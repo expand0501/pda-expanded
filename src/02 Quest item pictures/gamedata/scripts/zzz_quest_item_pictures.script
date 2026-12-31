@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.0-test5 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
+-- PDA Expanded 3.7.0-test6 by Expand: quest item pictures: "bring item" quests show the requested item, mutant hunts the mutant.
 -- Pictures: textures ids "qip_<item section>" or "qip_hunt_<species>", listed in configs\items\settings\qip_pictures.ltx.
 -- Items not listed there keep the quest's own picture.
 
@@ -131,6 +131,21 @@ local function multifetch_picture(task_id)
 	end
 end
 
+-- Quests that hand over or point to one item without saving a "<task>_fetch".
+local function carried_item(task_id)
+	local task_ini = task_manager.task_ini
+	local functor = task_ini:r_string_ex(task_id, "status_functor")
+	if functor == "delivery_task" then -- tasks_delivery picks the package and saves it when the job is described
+		local var = load_var(db.actor, task_id)
+		return type(var) == "table" and var.item_1_sec
+	elseif functor == "drx_sl_quest_item_task_status" then -- tasks_stash: the item's number is fixed by the quest
+		local typ = (task_ini:r_string_ex(task_id, "on_job_descr") or ""):match("drx_sl_create_quest_stash%([^:)]*:%s*(%d+)")
+		return typ and "drx_sl_quest_item_" .. typ
+	elseif functor == "drx_sl_retrieve_item_task_status" then -- laboratory documents; one quest lists three, the first counts
+		return (task_ini:r_string_ex(task_id, "status_functor_params") or ""):match("[%w_%-]+")
+	end
+end
+
 -- Cities of Ghosts: the requested item is fixed by the quest, which saves no "<task>_fetch".
 local fixed_items = {
 	simulation_task_666o = "cog_family_album",
@@ -142,7 +157,8 @@ local function picture(task_id)
 	if not (db.actor and task_id and hpio_mcm and hpio_mcm.get("quest_pictures")) then
 		return
 	end
-	local pic = texture(fixed_items[task_id]) or texture(load_var(db.actor, task_id .. "_fetch")) or texture(corpse_item(task_id)) or multifetch_picture(task_id)
+	local pic = texture(fixed_items[task_id]) or texture(load_var(db.actor, task_id .. "_fetch")) or texture(corpse_item(task_id))
+		or multifetch_picture(task_id) or texture(carried_item(task_id))
 	if pic then
 		return pic
 	end

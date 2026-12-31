@@ -1,6 +1,6 @@
 """Contact sheet of renders: python contact.py <out.png> <prefix> [columns]."""
 import sys,glob,os,cv2,numpy as np
-W='/'.join(os.path.dirname(os.path.abspath(__file__)).split(os.sep)[:-3])+'/reports/pda-items/'
+W='/'.join(os.path.dirname(os.path.abspath(__file__)).split(os.sep)[:-4])+'/reports/pda-items/'
 fs=[f for f in sorted(glob.glob(W+'out/'+sys.argv[2]+'*.png')) if not f.endswith(('_mask.png','_item.png'))]
 c=int(sys.argv[3]) if len(sys.argv)>3 else 6; cells=[]
 for f in fs:

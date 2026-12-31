@@ -358,9 +358,31 @@
 		<texture id="qip_device_torch_nv_2_pdax_small" x="897" y="1139" width="126" height="71" />
 		<texture id="qip_rioc_sid_item_1_pdax_small" x="1025" y="1139" width="126" height="71" />
 		<texture id="qip_rioc_sid_item_2_pdax_small" x="1153" y="1139" width="126" height="71" />
+		<texture id="qip_drx_sl_quest_item_2_pdax_small" x="1153" y="1139" width="126" height="71" />
 		<texture id="qip_rioc_duty_item_pdax_small" x="1281" y="1139" width="126" height="71" />
 		<texture id="qip_rioc_ecolog_item_pdax_small" x="1409" y="1139" width="126" height="71" />
 		<texture id="qip_cog_family_album_pdax_small" x="1537" y="1139" width="126" height="71" />
 		<texture id="qip_cog_party_radio_pdax_small" x="1665" y="1139" width="126" height="71" />
+		<texture id="qip_prt_i_transistors_pdax_small" x="1793" y="1139" width="126" height="71" />
+		<texture id="qip_quest_package_1_pdax_small" x="1921" y="1139" width="126" height="71" />
+		<texture id="qip_quest_package_2_pdax_small" x="257" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_3_pdax_small" x="385" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_4_pdax_small" x="513" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_5_pdax_small" x="641" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_6_pdax_small" x="769" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_7_pdax_small" x="769" y="1213" width="126" height="71" />
+		<texture id="qip_quest_package_8_pdax_small" x="769" y="1213" width="126" height="71" />
+		<texture id="qip_drx_sl_quest_item_1_pdax_small" x="897" y="1213" width="126" height="71" />
+		<texture id="qip_drx_sl_quest_item_3_pdax_small" x="1025" y="1213" width="126" height="71" />
+		<texture id="qip_drx_x8_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_drx_x16_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_drx_x18_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_drx_x19_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_drx_agr_u_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_drx_jup_u_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_lx8_history_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_lx8_history_2_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_lx8_history_3_documents_pdax_small" x="1153" y="1213" width="126" height="71" />
+		<texture id="qip_main_story_7_mon_con_documents_pdax_small" x="1281" y="1213" width="126" height="71" />
 	</file>
 </w>
