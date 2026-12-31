@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.1-test2 by Expand: MCM entry and settings
+-- PDA Expanded 3.7.1-test3 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -6,6 +6,7 @@ local defaults = {
 	lower_pda_key = DIK_keys.DIK_R,
 	lower_pda_key_alone = true,
 	sun_glare_fix = true,
+	low_battery_percent = 15,
 	verbose_log = false,
 	hide_disassembly_messages = true,
 	messages_follow_pda = true,
@@ -112,6 +113,7 @@ local function general_page()
 	add(option("lower_pda_key", { type = "key_bind", val = 2 }))
 	add(check("lower_pda_key_alone"))
 	add(check("sun_glare_fix"))
+	add(track("low_battery_percent", 0, 50, 5))
 	add(check("verbose_log"))
 	-- without part 80 this can be Fatal Error's own launcher, which shows its own entry
 	if mac_mcm and mac_mcm.mcm_options then

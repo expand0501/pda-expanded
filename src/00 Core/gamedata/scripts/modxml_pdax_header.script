@@ -1,4 +1,4 @@
--- PDA Expanded 3.7.1-test2 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.7.1-test3 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -187,10 +187,15 @@ local OUTLINE = { r = 135, g = 135, b = 135 }
 local CHARGE = { min_color = { r = 196, g = 18, b = 18 }, middle_color = { r = 205, g = 175, b = 25 },
 	max_color = { r = 60, g = 165, b = 50 } }
 
+battery = nil	-- where the icon is, for pdax_battery: { x, y, width, height } in PDA units
+
 local function color_battery(xml_obj)
 	local bar = xml_obj:query("battery_bar")[1]
 	if not bar then return end
-	xml_obj:setElementAttr(bar, { x = tonumber(xml_obj:getElementAttr(bar).x) + BATTERY_RIGHT })
+	local attr = xml_obj:getElementAttr(bar)
+	local x = tonumber(attr.x) + BATTERY_RIGHT
+	battery = { x = x, y = tonumber(attr.y), width = tonumber(attr.width), height = tonumber(attr.height) }
+	xml_obj:setElementAttr(bar, { x = x })
 	for name, color in pairs(CHARGE) do
 		xml_obj:setElementAttr(xml_obj:query(name, bar)[1], color)
 	end

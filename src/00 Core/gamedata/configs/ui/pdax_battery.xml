@@ -1,0 +1,7 @@
+<w>
+	<!-- PDA battery: pdax_battery.script sets position and size -->
+	<area x="0" y="0" width="1" height="1"/>
+	<percent x="0" y="0" width="60" height="16">
+		<text font="letterica16" align="c" r="220" g="220" b="220"/>
+	</percent>
+</w>

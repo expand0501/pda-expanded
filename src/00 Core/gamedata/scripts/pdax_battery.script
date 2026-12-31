@@ -1,0 +1,108 @@
+-- PDA Expanded by Expand: the battery of the PDA
+-- 1. The mouse over the battery icon shows the usable charge: 0 % is where the PDA stops working.
+-- 2. One alarm when that charge falls to the MCM threshold, a flat battery included. Again only after it was above it.
+-- The icon is the engine's own: modxml_pdax_header remembers where it is (modxml_pdax_header.battery).
+
+local PDA_SLOT = 8
+local STEP, WARN_STEP = 100, 2000		-- ms: the hover, the warning
+local LABEL_W, LABEL_UP = 60, 15		-- PDA units
+
+local next_step, next_warn = 0, 0
+local shown = false
+local area, label		-- on the PDA window while it is open
+local built			-- the layout file they were added over
+local warned			-- id of the PDA whose warning was given
+
+-- 0..100, and the PDA
+local function charge()
+	local pda = db.actor:item_in_slot(PDA_SLOT)
+	local critical = pda and item_device.get_power_critical(pda:section())
+	if not critical then return end
+	return math.floor(clamp((pda:condition() - critical) / (1 - critical), 0, 1) * 100 + 0.5), pda
+end
+
+local function remove_label(menu)
+	if area then
+		menu:DetachChild(area)	-- the engine deletes them: never touch them again
+		menu:DetachChild(label)
+		area, label = nil, nil
+	end
+end
+
+-- New at every opening and layout change: another PDA model builds the window again, on top of what was attached before
+local function add_label(menu)
+	remove_label(menu)
+	built = menu:GetPdaXml()
+	local bar = modxml_pdax_header.battery
+	if not bar then return end
+	local xml = CScriptXmlInit()
+	xml:ParseFile("pdax_battery.xml")
+	area = xml:InitStatic("area", menu)
+	area:SetWndPos(vector2():set(bar.x, bar.y))
+	area:SetWndSize(vector2():set(bar.width, bar.height))
+	label = xml:InitTextWnd("percent", menu)
+	-- above the icon: the cursor's arrow hangs down from the pointed spot
+	label:SetWndPos(vector2():set(bar.x + (bar.width - LABEL_W) / 2, bar.y - LABEL_UP))
+	label:Show(false)
+end
+
+local function hover()
+	local menu = ActorMenu.get_pda_menu()
+	if not menu:IsShown() then
+		shown = false
+		return
+	end
+	if not shown or built ~= menu:GetPdaXml() then
+		shown = true
+		add_label(menu)
+	end
+	if not label then return end
+	local percent = area:IsCursorOverWindow() and charge()
+	if percent then label:SetText(percent .. "%") end
+	label:Show(percent and true or false)
+end
+
+local function warn()
+	local percent, pda = charge()
+	if not percent then return end
+	if percent > hpio_mcm.get("low_battery_percent") then
+		if warned == pda:id() then warned = nil end
+		return
+	end
+	if warned == pda:id() or hpio_mcm.get("low_battery_percent") == 0 then return end
+	-- not while the player is in a window: the next step tries again
+	if not main_hud_shown() or ActorMenu.get_pda_menu():IsShown() or actor_menu.inventory_opened() then return end
+	warned = pda:id()
+	actor_menu.set_notification(nil, "ui_inGame2_notify_low_battery", 20, "device\\pda\\pda_alarm")
+end
+
+local function update()
+	local now = time_global()
+	if now < next_step then return end
+	next_step = now + STEP
+	hover()
+	if now >= next_warn then
+		next_warn = now + WARN_STEP
+		warn()
+	end
+end
+
+-- The engine builds the game's windows anew: ours are deleted with them
+local function forget_label()
+	area, label, shown = nil, nil, false
+end
+
+local function save_state(m_data)
+	m_data.pdax_battery_warned = warned
+end
+
+local function load_state(m_data)
+	warned = m_data.pdax_battery_warned
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_update", update)
+	RegisterScriptCallback("on_screen_resolution_changed", forget_label)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

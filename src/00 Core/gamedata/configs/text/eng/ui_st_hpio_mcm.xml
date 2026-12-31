@@ -15,6 +15,12 @@
 	<string id="ui_mcm_hpio_sun_glare_fix_desc">
 		<text>When a raised 3D PDA covers the sun, the sun glare and lens flares fade out instead of shining through it. Off = the glare shines through as in the original game. Applies at once.</text>
 	</string>
+	<string id="ui_mcm_hpio_low_battery_percent">
+		<text>PDA: warn at low battery, %</text>
+	</string>
+	<string id="ui_mcm_hpio_low_battery_percent_desc">
+		<text>One alarm when the usable charge of your PDA falls to this value. Again only after you have recharged it above it. 0 = off.</text>
+	</string>
 	<string id="ui_mcm_hpio_hide_disassembly_messages">
 		<text>No disassembly messages</text>
 	</string>

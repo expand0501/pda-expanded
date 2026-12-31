@@ -15,6 +15,12 @@
 	<string id="ui_mcm_hpio_sun_glare_fix_desc">
 		<text>Когда поднятый 3D КПК закрывает солнце, солнечный ореол и блики гаснут, а не просвечивают сквозь него. Выкл. = просвечивают, как в исходной игре. Действует сразу.</text>
 	</string>
+	<string id="ui_mcm_hpio_low_battery_percent">
+		<text>КПК: предупреждать о низком заряде, %</text>
+	</string>
+	<string id="ui_mcm_hpio_low_battery_percent_desc">
+		<text>Один сигнал, когда рабочий заряд КПК падает до этого значения. Повторно только после зарядки выше него. 0 = выключено.</text>
+	</string>
 	<string id="ui_mcm_hpio_hide_disassembly_messages">
 		<text>Без сообщений о разборке</text>
 	</string>

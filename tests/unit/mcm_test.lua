@@ -203,7 +203,7 @@ T.test("defaults and option counts of the sorted pages", function()
 	end
 	T.eq(counts.pda_taskboard, 14)
 	T.eq(counts.pdax_map_labels, 17)
-	T.eq(counts.hpio, 6)
+	T.eq(counts.hpio, 7)
 	T.eq(counts.pdax_messages, 8)
 	T.eq(counts.pdax_pictures, 10)
 	T.eq(counts.pdax_relations, 4)

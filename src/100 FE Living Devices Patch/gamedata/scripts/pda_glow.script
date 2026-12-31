@@ -83,6 +83,7 @@ local next_log = 0
 local led_cache = {}
 local psi_area, next_env = false, 0
 local charged, low, lowf, next_batt = true, false, 0, 0
+local dim = 1		-- screen light: the engine's "power saving" of the screen (CPda::UpdateCL)
 local powered = true
 
 -- false only when the engine or a mod switched the device off (broken or shut down, e.g. Fatal Error)
@@ -352,7 +353,14 @@ local function battery(pda, now)
     local ok, c = pcall(function() return item_device and item_device.is_device_charged(pda) end)
     local was = charged
     charged = not (ok and c == false)
-    low, lowf = false, 0
+    low, lowf, dim = false, 0, 1
+    pcall(function()
+        local sec = pda:section()
+        -- the engine's own keys and defaults
+        if pda:condition() < (ini_sys:r_float_ex(sec, "power_saving_charge") or 0.15) then
+            dim = ini_sys:r_float_ex(sec, "power_saving_brightness") or 0.6
+        end
+    end)
     pcall(function()
         local cond = pda:condition()
         local crit = item_device.get_power_critical(pda:section()) or 0
@@ -421,12 +429,12 @@ local function place_one(e, f, cam, on, ring_mul)
     if e.screen then
         lx, ly, lz = SCREEN.x, SCREEN.y - cfg.pda_depth / 1000, SCREEN.z
         rgb = { cfg.pda_red, cfg.pda_green, cfg.pda_blue }
-        k = POWER * cfg.pda_brightness * level * ring_mul
+        k = POWER * cfg.pda_brightness * level * ring_mul * dim
         base = SCREEN_RANGE * cfg.pda_range / DEFAULTS.pda_range
     elseif e.frame then
         lx, ly, lz = SCREEN.x + FRAME_OFF.x, SCREEN.y + FRAME_OFF.y, SCREEN.z
         rgb = { cfg.pda_red, cfg.pda_green, cfg.pda_blue }
-        k = FRAME_POWER * cfg.pda_frame * level * ring_mul
+        k = FRAME_POWER * cfg.pda_frame * level * ring_mul * dim
         base = FRAME_RANGE * cfg.pda_range / DEFAULTS.pda_range
     else
         lx, ly, lz = e.x, e.y, e.z
