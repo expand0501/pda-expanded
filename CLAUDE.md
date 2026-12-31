@@ -69,7 +69,7 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 
 - Immersive Tasks (ours, optional): 10 shows `imt_core.task_info(task_id)` below the task's description.
 - 294- Autolooter (base GAMMA): `z_auto_looter` message `st_auto_looter_remote_looting_disabled`, hidden by 00.
-- UDE Russian Revised (ours, optional): 00 replaces two functions of its news manager; its `docs/rules.md` no. 9 must hold in `pdax_ude_perf`.
+- UDE Revised (ours, optional): 00 replaces two functions of its news manager; its `docs/rules.md` no. 9 must hold in `pdax_ude_perf`.
 - Yellow Stash Chance (ours): wraps `task_manager.task_callback`, `dialogs.relocate_money`.
 - AlphaLion's Reworked Stash Quest and Map Markers (base GAMMA): sets the same marker textures as 64, which runs after it.
 - active-task-ui-enhancements-v0.3.0: replaced by 13 (same file names).

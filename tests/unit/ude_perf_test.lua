@@ -170,7 +170,7 @@ T.test("a Renegade player always hears Bandits, UDE has nothing for Renegades", 
 	T.eq(h.bandit > 70 and h.loner + h.dolg > 70, true)
 end)
 
-T.test("a Renegade player hears Renegades once their texts exist (UDE Russian Revised)", function()
+T.test("a Renegade player hears Renegades once their texts exist (UDE Revised)", function()
 	local h = talks({ on = false, sees = all, own = "renegade", renegade_texts = true })
 	T.eq(h.renegade > 160, true)
 	h.renegade = nil
@@ -207,7 +207,7 @@ local function gossip(reputation, before_turn, extra, texts, player)
 		game = { get_game_time = function() return 0 end, translate_string = function(s)
 			return texts and texts(s) or string.find(s, "_conv_1_[1-4]$") and "text " .. s or s
 		end },
-		urr_names = texts and T.load_script("../../../../ude-russian-revised/src/gamedata/scripts/urr_names", {}) or nil,
+		urr_names = texts and T.load_script("../../../../ude-revised/src/gamedata/scripts/urr_names", {}) or nil,
 		item_device = { is_pda_charged = function() return not state.empty end },
 		get_actor_true_community = function() return "stalker" end,
 		pdax_networks = { is_muted = function() return false end },
@@ -248,7 +248,7 @@ T.test("gossip: ends for good in an emission or without a charged PDA", function
 	end
 end)
 
-T.test("gossip: the faction's own texts with UDE Russian Revised, the common ones with UDE", function()
+T.test("gossip: the faction's own texts with UDE Revised, the common ones with UDE", function()
 	local own = { GossipTexts = function(self, comm, kind) return "own_" .. comm .. "_" .. kind .. "_conv_" end }
 	local sent = gossip("st_reputation_good", nil, own)
 	T.eq(#sent, 4)
@@ -257,7 +257,7 @@ T.test("gossip: the faction's own texts with UDE Russian Revised, the common one
 end)
 
 -- cp1251: "u Volka", "so Strelkom" (join adds the o), Latin names stay
-T.test("gossip: UDE Russian Revised's _case lines decline the player's name, the others keep it", function()
+T.test("gossip: UDE Revised's _case lines decline the player's name, the others keep it", function()
 	local U, SO, S = "\243 ", "\241\238 ", "\241 "
 	local function lines(id)
 		if string.find(id, "_conv_1_1_case$") then return U .. "%player_name:gen%, %player_name%." end
