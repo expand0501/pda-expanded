@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test7 by Expand: MCM options of Map Labels, on the page Map (hpio_mcm)
+-- PDA Expanded 3.8.0-test8 by Expand: MCM options of Map Labels, on the page Map (hpio_mcm)
 local defaults = pdax_map_labels.defaults
 
 local function check(id)

@@ -26,6 +26,7 @@ local function setup(o)
 		CreateTimeEvent = function(_, name, _, f) if name == "lower_pda" then w.events[#w.events + 1] = f end end,
 		RegisterScriptCallback = function(name, f) w.callbacks[name] = f end,
 		level_input = input,
+		pda_inter_gui = o.inter or false,
 		-- the engine asks level_input first; another mod answers the PDA key with Escape
 		level = { press_action = function(k)
 				if k == F10 and o.escape and not input.on_key_press(1) then w.quit = true end
@@ -116,6 +117,17 @@ T.test("without such a window the keys go their usual way", function()
 	local w = setup({ handled = true })
 	T.eq(w.input.on_key_press(35, 0, false), true)
 	T.eq(w.sent, "on_key_press35")
+end)
+
+T.test("typing in Interactive 3D PDA: our key waits, the app's own key handlers still run", function()
+	local w = setup({ inter = { M_locked = true } })
+	T.eq(w.key(R), 0)
+	w.input.on_key_press(35, 0, false)
+	T.eq(w.sent, "on_key_press35")
+	w.input.on_key_hold(35, 0, false)
+	T.eq(w.sent, "on_key_hold35")
+	T.eq(setup({ inter = { M_locked = false } }).key(R), 1)
+	T.eq(setup({ window = "UIFindActivePDA" }).key(R), 0)
 end)
 
 return T.run()
