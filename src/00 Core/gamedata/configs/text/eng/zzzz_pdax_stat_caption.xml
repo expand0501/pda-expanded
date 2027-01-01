@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!-- the caption of the playtime on the statistic screen; zzzz: must load after the game's and translation mods' files -->
+<string_table>
+	<string id="pda_stat_1">
+		<text>Time in the Zone:</text>
+	</string>
+</string_table>
