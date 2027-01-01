@@ -46,7 +46,7 @@ Numbers are not the page order. Everything without an **MCM** entry is **fixed**
 | 62 Map Labels | map spots only while the PDA is open, never game objects; level pop-up checks per frame (OK'd). "Map Labels" | `pdax_map_labels/` |
 | 63 Cursor (36 folders) | textures only, whole game, chosen in the installer (default: unchanged). "Mouse cursor" | |
 | 64 Map Icons | "Important objects" markers, compass mods too. "Map Icons" | `map_icons_style` (`coloured`), `map_icons_size` (100), `compass_icons_style` |
-| 65 Waypoint and Map Pins | Catspaw's names kept. "Waypoint and Map Pins" | `pawsys/` |
+| 65 Waypoint and Map Pins | Catspaw's names kept. No `utils_catspaw_*` files since 2027-01-01 (names: `pdax_paw_names`). "Waypoint and Map Pins" | `pawsys/` |
 | 70-74 HD Map | one set of four: Optimized (70 + 74), Enhanced (70 + six files of 72), HD (70 + 72), keep; 71 (73 full size) Redux X Meadow over it. Never edit by hand: `tools/hdmap/import_maps.py`, then `ground_detail.py`. Polish 30 %, keep both packages in `reports/`. "HD Map choices", "HD Map polish" | |
 | 80 Fatal Error access | `mac_mcm.script` = full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2 (texts: `st_pdax_fe_launcher.xml`); limits turning in tasks on the h1930; pins on every PDA but the h1930 | two options on General |
 | 81-99 Fatal Error | tiers, model names, icons, non-HD versions | |

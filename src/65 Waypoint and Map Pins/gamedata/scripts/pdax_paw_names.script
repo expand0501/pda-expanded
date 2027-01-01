@@ -1,0 +1,96 @@
+-- Waypoint and Map Pins: the name a waypoint target gets ("Placed Waypoint: <name>" and the settings window).
+-- Taken from Catspaw's utils_catspaw_text.bestname (https://github.com/CatspawMods/Anomaly-Addon-Archive), credit: Catspaw.
+
+local gts = game.translate_string
+
+-- kinds whose encyclopedia entry has another name
+local mutant_entries = {
+    dog         = "blind_dog",
+    bird        = "crow",
+    giant       = "pseudogiant",
+    SM_KARLIK   = "karlik",
+    SM_LURKER   = "lurker",
+    SM_POLTER_G = "poltergeist",
+    SM_PYRO_G   = "pyrogeist",
+    SM_PSEUDO_G = "pseudogeist",
+    SM_PSYSUCKER = "psysucker",
+}
+
+local function translated(key)
+    local text = gts(key)
+    if text ~= key then return text end
+end
+
+local function by_naming_pattern(s)
+    return translated(s) or translated("st_" .. s) or translated(s .. "_name") or translated("st_" .. s .. "_name")
+end
+
+local function localized(obj, name, section)
+    local inv_name = ini_sys:r_string_ex(section, "inv_name")
+    if inv_name then return gts(inv_name) end
+    return by_naming_pattern(name) or by_naming_pattern(section)
+end
+
+local function stash_name(id, name)
+    local obj = level.object_by_id(id)
+    local section = obj and obj:section()
+    local text = se_load_var(id, nil, "stash_hint_text")
+    if not text or text == "" or text == " " or text == "none" or text == section or text == name then
+        if section then
+            text = localized(obj, name, section)
+        else
+            text = by_naming_pattern(name)
+        end
+    end
+    if text and text ~= name then return text end
+
+    local prefix = ""
+    if name:find("smart_terrain") and name:find("_box") then
+        local smart = translated("st_" .. name:sub(1, -5) .. "_name")
+        if smart then
+            local parts = str_explode(smart, "%. ")
+            prefix = (parts[2] or parts[1]) .. ": "
+        end
+    end
+    return prefix .. (translated("st_paw_unknown") or "Unknown") .. " " .. (translated("st_paw_stash") or "stash")
+end
+
+function get(id)
+    if not (id and id > 0 and id < 65535) then return end
+    local se_obj = alife_object(id)
+    if not se_obj then return "unknown" end
+    local name = se_obj:name() or "unknown"
+    local cls = se_obj:clsid()
+
+    if cls == clsid.script_restr then
+        local _, _, hint = txr_routes.get_route_info(name)
+        return gts(hint or name)
+    elseif cls == clsid.smart_terrain then
+        return (gts("st_" .. name .. "_name"):gsub("%.", " -"))
+    elseif cls == clsid.online_offline_group_s then
+        local text = gts(se_obj.player_id) .. " squad"
+        if tasks_placeable_waypoints.debuglogs then text = text .. ": " .. name end
+        return text
+    elseif IsInvbox(nil, cls) then
+        return stash_name(id, name)
+    elseif IsStalker(nil, cls) or cls == clsid.script_trader then
+        return se_obj:character_name()
+    end
+
+    local obj = level.object_by_id(id)
+    local section = obj and obj:section()
+    if not section then return "unknown" end
+    if IsMonster(nil, cls) then
+        local kind
+        if section:find("rotan", 1, true) then
+            kind = "rat"
+        elseif section:find("psy_dog", 1, true) then
+            kind = "psydog"
+        else
+            kind = ini_sys:r_string_ex(section, "kind") or ini_sys:r_string_ex(section, "species")
+            kind = mutant_entries[kind] or kind
+        end
+        return kind and gts("encyclopedia_mutants_" .. kind)
+    end
+    return localized(obj, name, section) or name
+end
