@@ -1,0 +1,11 @@
+-- PDA Expanded 3.8.0-test4 by Expand: no negative playtime on the statistic screen
+-- A save stores the current game time but not the start date, which the game reads from alife.ltx at every load. A save
+-- dated before that start date would show e.g. "-1467512 sec". The true playtime is lost, so a dash stands there.
+
+function on_game_start()
+	local original = pda.get_time_elapsed
+	pda.get_time_elapsed = function(...)
+		if game.get_game_time():diffSec(level.get_start_time()) < 0 then return "-" end
+		return original(...)
+	end
+end

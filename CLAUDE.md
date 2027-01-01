@@ -27,6 +27,7 @@ Numbers are not the page order. Everything without an **MCM** entry is **fixed**
 | 00 lower key | a key lowers a raised 3D PDA; not the aim key (used in the map), not Esc or the PDA key (crash). "Lower key" | `hpio/lower_pda_key` (R), `lower_pda_key_alone` (on) |
 | 00 battery icon | `modxml_pdax_header`: grey outline, green-yellow-red bar, 5 units right, on every PDA model (Expand, 2026-12-31). Picture: `tools/make_battery.py` | |
 | 00 battery | `pdax_battery`: usable charge (0 % = `power_critical`) on hovering the icon, checked every 100 ms while the PDA is open; one alarm per fall to the threshold, flat included (175- Battery Warning only watches the detector slot, never the PDA) (Expand, 2026-12-31) | `hpio/low_battery_percent` (15, 0 = off) |
+| 00 statistic time | `pdax_stat_time` wraps `pda.get_time_elapsed`: "-" when negative (a save dated before the `alife.ltx` start date; the start date is not saved, so the playtime is lost) | |
 | 00 messages | item notifications (`pdax_news_items`), Autolooter's "remote looting disabled" hidden; results of taking apart hidden, tool warnings stay | `hpio/hide_disassembly_messages` (on) |
 | 00 faction networks | faction messages follow the PDA. "Faction networks" | `pdax_messages/messages_follow_pda`, `network_expiry_warning` (on) |
 | 00 others | track keys change the radio station; UDE stutter fix ("UDE"); no sun glare through the PDA ("Sun glare behind the PDA") | `hpio/sun_glare_fix` (on) |
