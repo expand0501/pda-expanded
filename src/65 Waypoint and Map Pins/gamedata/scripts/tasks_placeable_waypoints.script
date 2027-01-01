@@ -7,7 +7,7 @@
     and one of ten icons (the player enables them in MCM; the last icon used is the next default).
     LCtrl + right-click sets or moves the waypoint, LAlt + right-click adds or edits a pin.
 -- ===================================================================--]]
-script_version          = "3.8.0-test2"
+script_version          = "3.8.0-test3"
 release_date            = 20261216
 --[[======================================================================
     Original by Catspaw: "You may alter any part of this mod and do whatever
@@ -38,7 +38,7 @@ end
 -- the colour tags our waypoint window texts use
 local text_colors = { clr_wht = "%c[255,220,220,220]", clr_yel = "%c[255,255,255,0]" }
 local function parse_colors(s)
-    return (s:gsub("%$(clr_%a+)", text_colors))
+    return (s:gsub("%$(clr_%a%a%a)", text_colors))
 end
 local function load_mcm(key, default)
     local value = ui_mcm and ui_mcm.get("pdax/pawsys/"..key)

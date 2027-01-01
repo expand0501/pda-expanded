@@ -9,6 +9,8 @@
 - Living Devices patch: the PDA lights are where they belong also on PDA models whose light bone is turned, such as Fatal Error's and Reworked Devices' (they were a quarter turn off).
 - Battery icon: on every PDA model the bar now goes from green over yellow to red as the battery runs down, inside a grey outline (before, its colour depended on the PDA). The icon stands a little further right.
 - Taskboard: the key bound to the task board works with Fatal Error again. Fatal Error switched it off at every game start.
+- Waypoint on empty ground: it is named "Pinned Map Location", or after your pin there, instead of an internal name.
+- Waypoint and Map Pins: less code (two helper libraries and unused parts removed); nothing else changes in play.
 
 ## 3.7.0
 

@@ -53,7 +53,7 @@
 		<text>Удалите все ваши маркеры - отменить невозможно</text>
 	</string>
 	<string id ="st_paw_pin_default_name">
-		<text>Местоположение маркеров на карте</text>
+		<text>Отмеченное место</text>
 	</string>
 	<string id ="st_paw_pin_quick_name">
 		<text>Быстрый маркер</text>

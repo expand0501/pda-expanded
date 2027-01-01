@@ -62,7 +62,11 @@ function get(id)
     local name = se_obj:name() or "unknown"
     local cls = se_obj:clsid()
 
-    if cls == clsid.script_restr then
+    if cls == clsid.script_zone then -- our marker on empty ground: the engine name says nothing
+        local pin = tasks_placeable_waypoints.pins[id]
+        if pin and pin.name and pin.name ~= "" then return pin.name end
+        return gts("st_paw_pin_default_name")
+    elseif cls == clsid.script_restr then
         local _, _, hint = txr_routes.get_route_info(name)
         return gts(hint or name)
     elseif cls == clsid.smart_terrain then

@@ -147,4 +147,10 @@ T.test("a pin made or changed while pins are hidden stays hidden, and shows with
 	end
 end)
 
+T.test("waypoint window: colour tags are read also when a word follows without a space", function()
+	local paw, shown = load(), nil
+	paw.UIWPSettings.ShowHint({ hint_wnd = { Update = function(_, s) shown = s end } }, "$clr_whtResets all, $clr_yelWolf")
+	T.eq(shown, "%c[255,220,220,220]Resets all, %c[255,255,255,0]Wolf")
+end)
+
 return T.run()
