@@ -2,6 +2,14 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 3.8.0-test8: Interactive 3D PDA Enhanced 2.2 (2027-01-02)
+
+Suite `pdaxi3d`, profile `Claude Test`, Quark, save `claude_test`, live link, Fatal Error 1.8 installed (run 20270102-014316, open-game launch).
+`typing` PASS: with the app's keyboard lock the lower-PDA key does nothing, without it the PDA lowers, another tab releases the lock; tab bar with nine tabs fits (screenshot).
+Not checked: typing real letters, the stash search window.
+Found, not ours: Fatal Error's `ui_pda_all_npcs_tab` replaces the app's `setup_tracking_stalker_task` and both tracking task functors (seen at runtime).
+Inference, not played: the app's stalker tracking task can't see its target and fails.
+
 ## 3.7.0-test7: picture in the stash location message (2026-12-31)
 
 Suite `pdaxnew`, scenario `carry_msg`, profile `Claude Test`, Quark, save `claude_test`, live link (run 20261231-051130): three stash quests described in an open talk window,
