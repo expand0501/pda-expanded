@@ -2,6 +2,7 @@
 
 ## 3.8.0-test6
 
+- Taskboard: without Better Tasklist the board has a "Cancel task" section at the bottom of the categories. Click a task and confirm; it is cancelled as in Better Tasklist.
 - Contacts: other mods can add their own conversations with NPCs, with replies to choose, conditions and actions, also for people far away. An unfinished conversation goes on where it stopped, after loading a save too. Guide for modders: `docs/pda-dialogues.md`.
 - Contacts: the last conversation with a person can be read again.
 - PDA battery: point at the icon to see the usable charge in percent. One alarm when it falls to 15 % (MCM, General; 0 = off).

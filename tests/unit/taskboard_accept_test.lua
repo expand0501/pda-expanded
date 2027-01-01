@@ -117,7 +117,7 @@ local function make(opt)
 	local quiet = function() return T.permissive("w") end
 	W.tab = setmetatable({ backend = S.pda_taskboard, current_category = "all_tasks", refresh_token = 0, task_items = {},
 		task_list = { RemoveAll = function() end, AddExistingItem = function() end, GetSelectedItem = function() return W.pick end },
-		category_list = { RemoveAll = function() end, AddExistingItem = function() end, GetSelectedItem = function() return W.pick_category end } }, S.pda_taskboard_tab)
+		cancel_list = { RemoveAll = function() end, AddExistingItem = function() end }, category_list = { RemoveAll = function() end, AddExistingItem = function() end, GetSelectedItem = function() return W.pick_category end } }, S.pda_taskboard_tab)
 	S.category_list_element.__init = function(o, c, n) o.category_name, o.count = c, n end
 	Tab.HoveredTaskItem = function() return W.pick end
 	Tab.InfoIconHovered, Tab.UpdateDebugPanel, Tab.HideDetailsPopup, Tab.ShowRefreshOverlay, Tab.HideRefreshOverlay = function() return false end, function() end, function() end, function() end, function() end

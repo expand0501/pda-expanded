@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test6 by Expand: MCM entry and settings
+-- PDA Expanded 3.8.0-test7 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -218,9 +218,16 @@ local function part_page(name)
 	end
 end
 
+-- Task Rules also come with Better Taskboard alone, where nothing on this page does anything
+local function tasklist_page()
+	if getFS():exist("$game_scripts$", "modxml_pda_map_tasks.script") or pdax_contacts_mcm then
+		return part_page("pda_map_tasks_mcm")()
+	end
+end
+
 -- in menu order
 local PAGES = {
-	general_page, map_page, part_page("catsy_paw_mcm"), messages_page, pictures_page, part_page("pda_map_tasks_mcm"),
+	general_page, map_page, part_page("catsy_paw_mcm"), messages_page, pictures_page, tasklist_page,
 	part_page("atue_mcm"),
 	part_page("pdax_contacts_mcm"), part_page("pda_taskboard_mcm"), part_page("socpda_mcm"),
 	function() return zzz_xpr_pda_relations and relations_page() end,

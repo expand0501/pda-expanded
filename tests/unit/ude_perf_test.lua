@@ -207,7 +207,7 @@ local function gossip(reputation, before_turn, extra, texts, player)
 		game = { get_game_time = function() return 0 end, translate_string = function(s)
 			return texts and texts(s) or string.find(s, "_conv_1_[1-4]$") and "text " .. s or s
 		end },
-		urr_names = texts and T.load_script("../../../../ude-revised/src/gamedata/scripts/urr_names", {}) or nil,
+		urr_names = texts and T.load_script("../../../../ude-revised/src/00 Main/gamedata/scripts/urr_names", {}) or nil,
 		item_device = { is_pda_charged = function() return not state.empty end },
 		get_actor_true_community = function() return "stalker" end,
 		pdax_networks = { is_muted = function() return false end },

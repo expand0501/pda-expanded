@@ -16,6 +16,10 @@
 
 	<category_list x="0" y="44" width="154" height="570" item_height="58" can_select="1" always_show_scroll="0"/>
 
+	<!-- Without Better Tasklist: the "Cancel task" row stays at the bottom, the categories end above it. -->
+	<category_list_short x="0" y="44" width="154" height="508" item_height="58" can_select="1" always_show_scroll="0"/>
+	<cancel_list x="0" y="554" width="154" height="58" item_height="58" can_select="1" always_show_scroll="0"/>
+
 	<debug_panel x="6" y="408" width="300" height="200" stretch="1">
 		<texture a="190">ui\ui_console</texture>
 	</debug_panel>
@@ -105,6 +109,27 @@
 		<text align="r" vert_align="c" font="letterica18" r="130" g="130" b="130">0</text>
 	</category_card_count>
 
+	<!-- The "Cancel task" row: a divider, then a lower card with a dim red frame and text. -->
+	<category_card_line_cancel x="10" y="2" width="134" height="2" stretch="1">
+		<texture>ui_inGame2_pda_line_horizontal</texture>
+	</category_card_line_cancel>
+
+	<category_card_bg_cancel x="4" y="9" width="146" height="48" stretch="1">
+		<texture r="235" g="110" b="110">ui_inGame2_pda_buttons_background</texture>
+	</category_card_bg_cancel>
+
+	<category_card_icon_cancel x="10" y="17" width="32" height="32" stretch="1">
+		<texture r="216" g="144" b="144">ui\ui_noise</texture>
+	</category_card_icon_cancel>
+
+	<category_card_name_cancel x="50" y="9" width="88" height="48">
+		<text align="l" vert_align="c" font="letterica18" r="216" g="144" b="144">category</text>
+	</category_card_name_cancel>
+
+	<category_card_count_cancel x="116" y="9" width="24" height="48">
+		<text align="r" vert_align="c" font="letterica18" r="216" g="144" b="144">0</text>
+	</category_card_count_cancel>
+
 	<!-- TASK ROW TEMPLATE: old top layout, full description moved to hover popup. -->
 	<task_card x="0" y="0" width="578" height="106"/>
 
@@ -161,6 +186,30 @@
 	<details_popup x="214" y="92" width="430" height="286" stretch="1">
 		<texture>ui_inGame2_pda_taskboard_popup_background</texture>
 	</details_popup>
+
+	<!-- Question before a task is cancelled, over the task list. -->
+	<cancel_confirm x="245" y="230" width="430" height="114" stretch="1">
+		<texture>ui_inGame2_pda_taskboard_popup_background</texture>
+	</cancel_confirm>
+
+	<!-- inside cancel_confirm -->
+	<cancel_confirm_text x="12" y="12" width="406" height="54" complex_mode="1">
+		<text align="c" vert_align="c" font="letterica18" r="190" g="190" b="190">text</text>
+	</cancel_confirm_text>
+	<cancel_confirm_yes x="75" y="76" width="130" height="24" stretch="1">
+		<texture_e>ui_inGame2_pda_smallbutton_e</texture_e>
+		<texture_h>ui_inGame2_pda_smallbutton_t</texture_h>
+		<texture_t>ui_inGame2_pda_smallbutton_t</texture_t>
+		<texture_d>ui_inGame2_pda_smallbutton_e</texture_d>
+		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_cancel_yes</text>
+	</cancel_confirm_yes>
+	<cancel_confirm_no x="225" y="76" width="130" height="24" stretch="1">
+		<texture_e>ui_inGame2_pda_smallbutton_e</texture_e>
+		<texture_h>ui_inGame2_pda_smallbutton_t</texture_h>
+		<texture_t>ui_inGame2_pda_smallbutton_t</texture_t>
+		<texture_d>ui_inGame2_pda_smallbutton_e</texture_d>
+		<text align="c" vert_align="c" font="letterica16">st_pdax_tb_cancel_no</text>
+	</cancel_confirm_no>
 
 	<details_popup_title x="12" y="10" width="406" height="22" complex_mode="0">
 		<text align="l" vert_align="t" font="letterica18" r="190" g="190" b="190">title</text>

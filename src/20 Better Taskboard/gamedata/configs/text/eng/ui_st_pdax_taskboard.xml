@@ -30,4 +30,19 @@
 	<string id="st_pdax_tb_sort_distance">
 		<text>Distance</text>
 	</string>
+	<string id="st_pdax_tb_cancel">
+		<text>Cancel task</text>
+	</string>
+	<string id="st_pdax_tb_cancel_confirm">
+		<text>Cancel the task "%s"?</text>
+	</string>
+	<string id="st_pdax_tb_cancel_yes">
+		<text>Cancel task</text>
+	</string>
+	<string id="st_pdax_tb_cancel_no">
+		<text>Back</text>
+	</string>
+	<string id="st_pdax_tb_cancel_failed">
+		<text>This task can no longer be cancelled</text>
+	</string>
 </string_table>

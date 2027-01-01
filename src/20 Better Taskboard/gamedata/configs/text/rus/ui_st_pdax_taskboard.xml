@@ -30,4 +30,19 @@
 	<string id="st_pdax_tb_sort_distance">
 		<text>Расстояние</text>
 	</string>
+	<string id="st_pdax_tb_cancel">
+		<text>Отменить задание</text>
+	</string>
+	<string id="st_pdax_tb_cancel_confirm">
+		<text>Отменить задание «%s»?</text>
+	</string>
+	<string id="st_pdax_tb_cancel_yes">
+		<text>Отменить</text>
+	</string>
+	<string id="st_pdax_tb_cancel_no">
+		<text>Назад</text>
+	</string>
+	<string id="st_pdax_tb_cancel_failed">
+		<text>Это задание уже нельзя отменить</text>
+	</string>
 </string_table>

@@ -1,0 +1,65 @@
+-- PDA Expanded 3.8.0-test7 by Expand: Better Taskboard, the "Cancel task" category
+-- Only without Better Tasklist, which has its own Cancel button. Rules and consequences are those of cancelling in
+-- person (pdax_tasks, part 12).
+-- luacheck: globals pdax_task_state
+
+local HIDE_MS = 5000 -- the engine fails a cancelled task on a later update
+local cancelled = {} -- task id -> time_global() of the cancel
+
+local function tr(id)
+	return game.translate_string(id)
+end
+
+function available()
+	return pdax_tasks ~= nil and not getFS():exist("$game_scripts$", "modxml_pda_map_tasks.script")
+end
+
+-- Tasks the category shows, as pdax_tasks.collect_tasks gives them
+function list()
+	local result = {}
+	if not available() then return result end
+	for _, task in ipairs(pdax_tasks.collect_tasks()) do
+		local t = cancelled[task.id]
+		if not (t and time_global() - t < HIDE_MS) and pdax_tasks.can_cancel(task) then
+			result[#result + 1] = task
+		end
+	end
+	return result
+end
+
+-- A card of the board for a taken task
+function card(task)
+	local obj, game_task = task.obj, task.game_task
+	local title = obj.current_title and tr(obj.current_title) or game_task:get_title() or task.id
+	local icon = obj.get_icon_name and obj:get_icon_name() or game_task:get_icon_name() or obj.icon
+	if icon == "ui_pda2_mtask_overlay" then icon = "ui_iconsTotal_storyline" end
+
+	local giver = pdax_task_state.get_person(pdax_task_giver.get_giver_id(task.id, obj.task_giver_id))
+	local npc = giver and level.object_by_id(giver.id)
+	local community = giver and (npc and npc:character_community() or giver:community())
+	local npc_icon = giver and (npc and npc:character_icon() or giver:character_icon())
+
+	local body
+	local target = not pdax_task_state.is_secret(task.id) and obj.current_target and alife_object(obj.current_target)
+	if target and target.m_game_vertex_id ~= 65535 then -- 65535: no place, the engine does not check it
+		body = tr("st_location") .. " " .. tr(alife():level_name(pdax_tasks.get_level_id(target)))
+	end
+
+	return {
+		task_id = task.id,
+		title = title,
+		body = body,
+		icon = (icon and icon ~= "") and icon or "ui\\ui_noise",
+		description = obj.current_descr and tr(obj.current_descr) or "",
+		npc_name = giver and (npc and npc:character_name() or giver:character_name()) or "",
+		npc_community_name = community and tr(community) or "",
+		npc_icon = (npc_icon and npc_icon ~= "") and npc_icon or "ui\\ui_noise",
+		is_blocked = false,
+	}
+end
+
+function cancel(id)
+	if not pdax_tasks.cancel(id) then return false end
+	cancelled[id] = time_global()
+	return true
+end

@@ -107,9 +107,9 @@ PAGES = [
     (('Better Taskboard', 'Better Taskboard: доска заданий'), {}, [
         credits('Better Taskboard', 'Better Taskboard', '1xaxa, iTheon, lizzardman') + (ANY, [
             o('taskboard', REC, 'shot_taskboard.jpg', ('Better Taskboard', 'Better Taskboard (доска заданий)'), t(('PDA Taskboard Redesign', 'Taskboard Redesign Fixes'),
-                'A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.',
-                'Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.'),
-              '20 Better Taskboard', '05 Black and white targets')])]),
+                'A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Without Better Tasklist the board also has a "Cancel task" section. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.',
+                'Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Без Better Tasklist на доске есть также раздел «Отменить задание». Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.'),
+              '20 Better Taskboard', '12 Task Rules', '05 Black and white targets')])]),
     (('Expanded PDA Statistic', 'Expanded PDA Statistic: статистика'), {}, [credits('Expanded PDA Statistic', 'Expanded PDA Statistic', 'qqq') + (ANY, [
         o('statistic', REC, 'shot_stat_main.jpg', ('Expanded PDA Statistic', 'Expanded PDA Statistic (статистика)'), t(('SoC style PDA statistic window',),
             'A new Statistics tab like in Shadow of Chernobyl: kills by mutant, faction and rank, deaths, money and more. The Encyclopedia marks articles you have read. The data saved by SoC style PDA statistic window is kept.' + LATER[0],

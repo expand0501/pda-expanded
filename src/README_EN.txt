@@ -1,4 +1,4 @@
-PDA Expanded 3.8.0-test6 by Expand
+PDA Expanded 3.8.0-test7 by Expand
 For S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 or newer.
 
 One mod for the PDA. Pick the parts in the installer; Map Zoom, Map Labels, Map Icons, exact quest item
@@ -10,8 +10,8 @@ pictures, the NPC portraits fix, picture frames and the kill target crosshair ar
   that take items (option in MCM), are still turned in in person: the NPC asks you to come. Not in Warfare.
 - Active Task Info: marks finished tasks and puts them first, says whom to return to, and shows the target, collected items and the
   expected reward. Green map marker, message and counter for finished tasks. Every piece has a switch in MCM.
-- Better Taskboard: redesigned taskboard with task cards, portraits and frames. Tasks are cancelled in Better Tasklist,
-  Better Contacts or in person.
+- Better Taskboard: redesigned taskboard with task cards, portraits and frames. Without Better Tasklist it also has a
+  "Cancel task" section.
 - Expanded PDA Statistic: statistics like in Shadow of Chernobyl, deaths, read marks in the Encyclopedia.
 - PDA Relations Redesign: a clearer Relations tab with faction patches, symbols or numbers.
 - PDA Notes: your own notes (Home key, Esc closes). The window has an opacity slider.

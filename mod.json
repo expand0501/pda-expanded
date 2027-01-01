@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "3.8.0-test6",
+  "version": "3.8.0-test7",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -32,6 +32,7 @@
     "src/08 NPC portraits fix/gamedata/configs/plugins/dux_npc_portraits.ltx",
     "src/08 NPC portraits fix/gamedata/scripts/dux_npc_portraits.script",
     "src/12 Task Rules/gamedata/scripts/better_tasklist_reward.script",
+    "src/20 Better Taskboard/gamedata/scripts/pdax_taskboard_cancel.script",
     "src/35 PDA Relations Redesign/gamedata/scripts/zzz_xpr_pda_relations.script",
     "src/65 Waypoint and Map Pins/gamedata/scripts/tasks_placeable_waypoints.script",
     "src/103 FE 1.8 Engine Fix/gamedata/scripts/zzz_expand_fe_engine_fix.script",

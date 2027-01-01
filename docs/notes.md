@@ -616,7 +616,7 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - Active Task Info (13; Expand, 2026-12-26; "Active Task UI Enhancements" in the installer since 3.4.2): **MCM** `atue/` (ten switches); installer option, works with or without 10 and 11. `pdax_task_state` (00) is the only rule for the state of a task: `docs/notes.md`, "Active Task Info".
 - Reward hook (`news_manager.relocate_money`, `xr_effects.pmap_compensate_*`: keep those names): `docs/notes.md`, "Kept from CLAUDE.md".
 - 20 (3.3.1): **MCM** `pda_taskboard/taskboard_tab` (on; Expand, 2026-12-27; shown only with part 80): `modxml_pdax_taskboard_tab` makes the hidden button visible, `mac_mcm` (80) drops the icon. A card without details shows the task's `descr`.
-- 20: no "Cancel tasks" section (Expand), also without 10 and 11; its backend is gone since 3.0.1. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
+- 20: "Cancel task" row only without 10 (`pdax_taskboard_cancel`, Expand, 2027-01-01): own one-item list pinned at the bottom; in-person rules plus the Tasklist's `on_fail` penalty (`pdax_tasks.cancel`, part 12, installed with 20; its MCM page hidden without 10/11). The old safe-cancel backend stays gone. The test save's `device_pda_0` shows an error tab instead of the board. `tcd_cancel_details` only sizes the "i" pop-up; its name overrides a leftover old mod.
 - 60: the engine reads `max_zoom` only from game.ltx at start, so the script rewrites our DLTX file
   `mod_game_pdax_map_zoom.ltx`; no runtime change of engine configs.
 - 35: replaces `ui_pda_relations_tab.get_ui`, so `pdax_pda`'s caption removal
