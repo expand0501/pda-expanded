@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test9 by Expand: no panel behind the tab buttons
+-- PDA Expanded 3.8.0-test10 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -205,8 +205,6 @@ local function color_battery(xml_obj)
 	xml_obj:setText(xml_obj:query("progress > texture", bar)[1], "ui_pdax_battery_bar")
 end
 
-local BARS = { ["pda"] = true, ["pda_zero"] = true, ["pda_one"] = true, ["pda_two"] = true }	-- Fatal Error has one per PDA model
-
 local function space_messages(xml_obj)
 	xml_obj:setElementAttr(xml_obj:query("logs_list")[1], { vert_interval = ROW_GAP })
 	for _, name in ipairs({ "date_static", "caption_static", "text_static", "image" }) do
@@ -216,10 +214,78 @@ local function space_messages(xml_obj)
 	xml_obj:insertFromXMLString(ROW_LINE, xml_obj:query("logs_item")[1])
 end
 
+-- One more tab button after the map tab, for the scripts that bring one back (Taskboard, Fatal Error's Launcher).
+-- `hidden`: a button of the same id that takes no room, replaced by the new one
+local BARS = { ["pda"] = true, ["pda_zero"] = true, ["pda_one"] = true, ["pda_two"] = true }	-- Fatal Error has one per PDA model
+
+function is_bar_file(xml_file_name)
+	local bar = xml_file_name:lower():match("^ui\\([%a_]-)_?1?6?%.xml$")
+	return BARS[bar] == true
+end
+
+local MORE_ROOM = 14 -- free space between the last button and the battery
+
+local BUTTON = '<button x="%s" y="%s" width="%s" height="%s" id="%s" frame_mode="0">'
+	.. '<text align="c" vert_align="c" x="0" y="0" font="letterica16">%s</text>'
+	.. '<texture>%s</texture>'
+	.. '<text_color><t r="255" g="255" b="255"/><d r="255" g="255" b="255"/><e r="200" g="200" b="200"/><h r="170" g="170" b="170"/></text_color>'
+	.. '</button>'
+
+-- Visible buttons of the bar from left to right, nil when it isn't one evenly spaced row that starts with the map tab
+local function read_row(xml_obj, buttons)
+	local row = {}
+	for _, el in ipairs(buttons) do
+		local a = xml_obj:getElementAttr(el) or {}
+		local x, y, w, h = tonumber(a.x), tonumber(a.y), tonumber(a.width), tonumber(a.height)
+		if x and y and w and h and w > 0 and x < 1000 then
+			row[#row + 1] = { el = el, id = a.id, x = x, y = y, w = w, h = h }
+		end
+	end
+	if #row < 2 then return nil end
+	table.sort(row, function(a, b) return a.x < b.x end)
+	local step = row[2].x - row[1].x
+	for i, b in ipairs(row) do
+		if b.y ~= row[1].y or b.w ~= row[1].w or math.abs(b.x - row[1].x - step * (i - 1)) > 1 then return nil end
+	end
+	return row[1].id == "eptTasks" and row or nil, step
+end
+
+function add_tab_button(xml_obj, id, caption, hidden)
+	local tab = xml_obj:query("tab")[1]
+	if not tab then return end
+	local buttons = xml_obj:query("tab > button")
+	local row, step = read_row(xml_obj, buttons)
+	if not row then
+		printf("%s the PDA's tab bar has another layout, no button added for %s", TAG, caption)
+		return
+	end
+
+	-- The bar keeps its length (almost: nine captions need every bit of room) and the buttons their overlap
+	local first = row[1]
+	local overlap = first.w - step
+	local more = #row > 7 and MORE_ROOM or 0
+	local new_step = math.floor((step * #row + more) / (#row + 1))
+	for i, b in ipairs(row) do
+		xml_obj:setElementAttr(b.el, { x = first.x + new_step * (i == 1 and 0 or i), width = new_step + overlap })
+	end
+	if hidden then xml_obj:removeElement(hidden) end
+	-- a button outside its parent gets no clicks
+	local width, used = tonumber((xml_obj:getElementAttr(tab) or {}).width), first.x + new_step * (#row + 1) + overlap
+	if width and width < used then xml_obj:setElementAttr(tab, { width = used }) end
+	-- Fatal Error has a button texture per PDA model: the one of the map tab
+	local texture = xml_obj:query("texture", first.el)[1]
+	texture = texture and xml_obj:getText(texture) or "ui_inGame2_pda_button"
+	local at
+	for i, el in ipairs(tab.kids) do
+		if el == first.el then at = i + 1 end
+	end
+	xml_obj:insertFromXMLString(BUTTON:format(first.x + new_step, first.y, new_step + overlap, first.h, id, caption, texture), tab, at)
+	fit_ends(xml_obj)
+end
+
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
-		local bar = xml_file_name:lower():match("^ui\\([%a_]-)_?1?6?%.xml$")
-		if bar and BARS[bar] then
+		if is_bar_file(xml_file_name) then
 			local ok, err = pcall(even_case, xml_obj)
 			if not ok then
 				printf("! %s %s: the frame of the case was not changed: %s", TAG, xml_file_name, tostring(err))

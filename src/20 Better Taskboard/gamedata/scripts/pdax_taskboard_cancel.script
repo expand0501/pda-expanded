@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test9 by Expand: Better Taskboard, the "Cancel task" category
+-- PDA Expanded 3.8.0-test10 by Expand: Better Taskboard, the "Cancel task" category
 -- Only without Better Tasklist, which has its own Cancel button. Rules and consequences are those of cancelling in
 -- person (pdax_tasks, part 12).
 -- luacheck: globals pdax_task_state

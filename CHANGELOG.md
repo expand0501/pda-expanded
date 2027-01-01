@@ -2,6 +2,7 @@
 
 ## 3.8.0-test8
 
+- Interactive 3D PDA with Fatal Error: the Launcher tab button is back, next to the map tab. Before, only the launcher key opened it.
 - The HD maps moved to a separate mod, HD Zone Maps. Install it to keep them: updating PDA Expanded removes them.
 - Interactive 3D PDA: while you type in its text fields, or have its window for finding a stalker's PDA open, the lower-PDA key and the task board key do nothing.
 - Taskboard: without Better Tasklist the board has a "Cancel task" section at the bottom of the categories. Click a task and confirm; it is cancelled as in Better Tasklist.

@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test9 by Expand: frames in the PDA message history, on the map's task pop-up and on pictures in dialogs
+-- PDA Expanded 3.8.0-test10 by Expand: frames in the PDA message history, on the map's task pop-up and on pictures in dialogs
 -- The history (Messages tab, logs_item node of pda_logs*.xml), the pop-up of a task on the map (map_hint_item node of
 -- pda_tasks*.xml) and the dialog window (msg_icon nodes of talk*.xml) are
 -- built by the engine, out of reach of scripts. The engine creates the auto_static children of the picture node
