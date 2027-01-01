@@ -6,7 +6,7 @@ The overhaul's own changelog is `CHANGELOG.md`.
 
 Suite `pdaxi3d`, profile `Claude Test`, Quark, save `claude_test`, live link, Fatal Error 1.8 installed (run 20270102-014316, open-game launch).
 `typing` PASS: with the app's keyboard lock the lower-PDA key does nothing, without it the PDA lowers, another tab releases the lock; tab bar with nine tabs fits (screenshot).
-Not checked: typing real letters, the stash search window.
+Not checked: typing real letters, the window for finding a stalker's PDA.
 Found, not ours: Fatal Error's `ui_pda_all_npcs_tab` replaces the app's `setup_tracking_stalker_task` and both tracking task functors (seen at runtime).
 No effect expected in play: no script of the app gives `tracking_stalker_task` (searched its scripts and configs), so it looks like an unused leftover.
 

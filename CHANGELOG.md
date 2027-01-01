@@ -2,7 +2,7 @@
 
 ## 3.8.0-test8
 
-- Interactive 3D PDA: while you type in its text fields, or have its stash search window open, the lower-PDA key and the task board key do nothing.
+- Interactive 3D PDA: while you type in its text fields, or have its window for finding a stalker's PDA open, the lower-PDA key and the task board key do nothing.
 - Taskboard: without Better Tasklist the board has a "Cancel task" section at the bottom of the categories. Click a task and confirm; it is cancelled as in Better Tasklist.
 - Contacts: other mods can add their own conversations with NPCs, with replies to choose, conditions and actions, also for people far away. An unfinished conversation goes on where it stopped, after loading a save too. Guide for modders: `docs/pda-dialogues.md`.
 - Contacts: the last conversation with a person can be read again.
