@@ -64,8 +64,6 @@ THANKS = [(('Better Tasklist',) * 2, 'ONLYTILT', ('PDA My Tasks2 by ONLYTILT.', 
                                                                    'PDA Taskboard Redesign от 1xaxa, PDA Taskboard от iTheon и lizzardman.')),
           (('Expanded PDA Statistic',) * 2, 'qqq', ('Co-author: qqq.', 'Соавтор: qqq.')),
           (('Waypoints', 'Путевые точки'), 'Catspaw', ('Personal Adjustable Waypoint by Catspaw.', 'Personal Adjustable Waypoint от Catspaw.')),
-          (('HD Map',) * 2, 'Invertlook, DeadEnvoy', ('HD Map and IL BetterMaps Grey by Invertlook, Global Map Rework by DeadEnvoy.',
-                                                     'HD Map и IL BetterMaps Grey от Invertlook, Global Map Rework от DeadEnvoy.')),
           (('PDA Screen Shader',) * 2, 'pedrowav, Ascii1457', ('PDA Screen Shader by pedrowav, Screen Space Shaders by Ascii1457.',
                                                               'PDA Screen Shader от pedrowav, Screen Space Shaders от Ascii1457.')),
           (('Cursor', 'Курсор'), 'Kanon Team, Lord-Infernis, Mad55', ('The animated cursor by Kanon Team, Lord-Infernis and Mad55.',
@@ -76,16 +74,6 @@ CREDITS_PAGE = (('Credits', 'Авторы'), {}, [('Thank you to the authors!', 
     o('credits_%d' % i, REQ, 'credits_{l}.jpg', tuple('%s: %s' % (n, who) for n in names),
       (text[0] + '\n\nThere is nothing to choose here: press Install.', text[1] + '\n\nЗдесь ничего не нужно выбирать: нажмите «Install».'))
     for i, (names, who, text) in enumerate(THANKS)])])
-
-# HD Map: 70 has every map in half size; the levels where that is less than GAMMA's own map come in full size with Enhanced
-MAP_NEW = ('Redrawn maps of all levels and the whole Zone, with new colours and clouds. ', 'Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. ')
-MAP_DX = (' Needs DirectX 10/11.', ' Нужен DirectX 10/11.')
-FULL_SIZE = [('72 HD Map Sharp Levels/gamedata/textures/map/map_%s.dds' % level, 1)
-             for level in ('escape', 'jupiter', 'k02_trucks_cemetery', 'marsh', 'pripyat', 'zaton')]
-MAP_ONLY = (' Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.',
-            ' Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.')
-def map_text(en, ru):
-    return t(None, MAP_NEW[0] + en + MAP_DX[0] + MAP_ONLY[0], MAP_NEW[1] + ru + MAP_DX[1] + MAP_ONLY[1])
 
 # page: (en, ru), condition flags, [(group en, group ru, type, [options])]
 PAGES = [
@@ -135,23 +123,6 @@ PAGES = [
             'A lighter version of the mod "Personal Adjustable Waypoint". I kept only the waypoint and the pins on the map and left out the features of the original that I find excessive, to my own taste: HUD markers, hotkeys, cartography mode, map ping, the autotag reticle, pin colours, locks and the big icon sets. Right-click the PDA map to set, move or cancel a waypoint, or to add a pin with an optional name (shown above it), an optional description (shown when the mouse is over it) and one of ten icons; edit or remove pins the same way. Fair Fast Travel cannot travel to new pins. Works with Interaction Dot Marks; only its faction badges on bodies (an option, off by default) have no pictures without 330.',
             'Облегчённая версия мода «Personal Adjustable Waypoint». Я оставил только путевую точку и метки на карте, а всё, что в оригинале на мой вкус лишнее, убрал: метки на экране, горячие клавиши, режим картографии, «пинг» карты, прицел автометок, цвета меток, замки и большие наборы значков. Правой кнопкой по карте КПК ставится, переносится и отменяется путевая точка, а также добавляется метка с необязательным названием (над меткой), необязательным описанием (при наведении мыши) и одним из десяти значков; метки меняются и удаляются так же. Fair Fast Travel не может перемещаться к новым меткам. Работает вместе с Interaction Dot Marks; только его нашивки группировок на телах (опция, по умолчанию выключена) без 330 остаются без картинок.'),
           '65 Waypoint and Map Pins')])]),
-    (('HD Map', 'HD Map: карта высокого качества'), {}, [
-        credits('HD Map', 'HD Map', 'Invertlook, DeadEnvoy') + (ONE, [
-            o('map_light', OPT, 'map_optimized_{l}.jpg', ('Optimized Map (135 MB VRAM)', 'Optimized Map (135 МБ видеопамяти)'), map_text(
-                "Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton.",
-                'Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон.'),
-              '70 HD Map', ('74 HD Map Optimized', 1)),
-            o('map', REC, 'map_enhanced_{l}.jpg', ('Enhanced Map (245 MB VRAM)', 'Enhanced Map (245 МБ видеопамяти)'), map_text(
-                "Every level is at least as detailed as in GAMMA's maps, which use 181 MB.",
-                'Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ.'),
-              '70 HD Map', *FULL_SIZE),
-            o('map_sharp', OPT, 'map_hd_{l}.jpg', ('HD Map (510 MB VRAM)', 'HD Map (510 МБ видеопамяти)'), map_text(
-                "Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB.",
-                'Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ.'),
-              '70 HD Map', ('72 HD Map Sharp Levels', 1)),
-            o('keepmap', OPT, None, ('Keep my current maps', 'Оставить мои карты'), (
-                "PDA Expanded does not touch the maps at all. GAMMA's own maps use 181 MB of video memory.",
-                'PDA Expanded совсем не трогает карты. Собственные карты GAMMA занимают 181 МБ видеопамяти.'))])]),
     (('HD PDA pictures', 'HD картинки КПК'), {}, [
         ('HD PDA pictures', 'HD картинки КПК', ANY, [
             o('hd', REC, 'hd.jpg', ('HD icons and task pictures', 'HD иконки и картинки заданий'), t(('HD PDA Icons Overhaul',),
@@ -168,9 +139,6 @@ PAGES = [
     *CURSOR_PAGES,
     (('Patches for other mods', 'Патчи для других модов'), {}, [
         ('Tick only what you have installed', 'Отметьте только то, что у вас установлено', ANY, [
-            o('map_redux', OPT, 'meadow_{l}.jpg', ('Redux × Meadow HD Map', 'Redux × Meadow HD Map'), (
-                'Needs one of the new maps (Optimized, Enhanced or HD). The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.',
-                'Нужна одна из новых карт (Optimized, Enhanced или HD). HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.')),
             o('living', OPT, 'shot_living_after.jpg', ('Living Devices patch', 'Патч для Living Devices'), (
             'Requires the mod Living Devices v1.6 or v1.7 by Erandis, with either choice of its installer. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.',
             'Нужен мод Living Devices v1.6 или v1.7 от Erandis, с любым вариантом его установщика. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.'), '100 FE Living Devices Patch')]),
@@ -314,9 +282,6 @@ for lang in ('en', 'ru'):
         pattern(lang, ['fe'] + list(keys), [(f, 0) for f in folders])
     for keys, folder in CURSORS.items():
         pattern(lang, list(keys), [(folder, 0)])
-    for key in ('map_light', 'map'):
-        pattern(lang, [key, 'map_redux'], [('71 HD Map Redux X Meadow', 2)])
-    pattern(lang, ['map_sharp', 'map_redux'], [('73 HD Map Sharp Redux X Meadow', 2)])
     pattern(lang, ['fe', 'screen'], [('89 FE PDA Screen Shader', 0)])    # Fatal Error's PDAs have their own screen shaders
 w(1, '</patterns></conditionalFileInstalls>')
 w(0, '</config>')
@@ -329,7 +294,7 @@ write('ModuleConfig.xml', '\n'.join(out))
 write('info.xml', '''<?xml version="1.0" encoding="UTF-8"?>
 <fomod>
   <Name>%s</Name>
-  <Author>Expand, with work by ONLYTILT, simonwdev, 1xaxa, qqq, Catspaw, Invertlook, pedrowav and others</Author>
+  <Author>Expand, with work by ONLYTILT, simonwdev, 1xaxa, qqq, Catspaw, pedrowav and others</Author>
   <Version>%s</Version>
 </fomod>''' % (NAME, VERSION))
 left = {d for d in os.listdir(os.path.join(ROOT, 'src')) if os.path.isdir(os.path.join(ROOT, 'src', d, 'gamedata'))} - used

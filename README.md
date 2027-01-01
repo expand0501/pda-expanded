@@ -15,7 +15,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - **PDA Notes**: your own notes on the Home key; opacity MCM configurable.
 - **Expanded Notification Sounds**: sound and volume of every PDA notification, MCM configurable.
 - **Waypoint and Map Pins**: set them by right-clicking the PDA map (a cut-down Personal Adjustable Waypoint).
-- **Map**: closer zoom (limit MCM configurable) and HD maps of all levels and the whole Zone (upscaled, with clouds; optional extra map for Redux × Meadow, choose it only with that mod) (DirectX 10/11; three qualities with about 135, 245 or 510 MB of video memory). The HD maps have mip levels: the game option `texture_lod` of 2 or more loads them at half size or less. **The HD maps fit only the default GAMMA map and the new Meadow map of Redux X Meadow; other levels or maps added to your modpack are not supported.**
+- **Map**: closer zoom (limit MCM configurable). HD maps of the Zone are a separate mod, [HD Zone Maps](https://github.com/expand0501/hd-zone-maps) (part of this one up to 3.7.0).
 - **Map Icons**: clearer markers for traders, technicians, medics and other important places, in several styles, separately for the map and the compass (MCM configurable).
 - **Messages on the HUD**: name, faction, patch and location of the sender, also for most mods that send only a name.
 - **HD pictures**: icons, task and quest item pictures, portraits, frames; *Item received / lost* notifications show the item's icon.
@@ -37,9 +37,9 @@ All settings are in MCM under one entry, **PDA Expanded**, with pages by topic: 
 |---|---|---|
 | ![Statistic](src/fomod/images/shot_stat_main.jpg) | ![Relations](src/fomod/images/shot_relations_a.jpg) | ![Notes](src/fomod/images/shot_notes_window.jpg) |
 
-| Map Zoom | HD Map | Exact quest item pictures |
-|---|---|---|
-| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![HD Map](src/fomod/images/map_enhanced_en.jpg) | ![Quest items](docs/images/quest_items.jpg) |
+| Map Zoom | Exact quest item pictures |
+|---|---|
+| ![Map Zoom](docs/images/shot_map_zoom.jpg) | ![Quest items](docs/images/quest_items.jpg) |
 
 ## Install / remove
 
@@ -73,7 +73,6 @@ By Expand, built on the work of:
 | Better Taskboard | **1xaxa** (PDA Taskboard Redesign), **iTheon** and **lizzardman** (PDA Taskboard) |
 | Expanded PDA Statistic | **qqq** (co-author) |
 | Waypoint and pins | **Catspaw** (Personal Adjustable Waypoint) |
-| HD Map | **Invertlook** (HD Map, IL BetterMaps Grey), **DeadEnvoy** (Global Map Rework) |
 | PDA Screen Shader | **pedrowav** (PDA Screen Shader), **Ascii1457** (Screen Space Shaders) |
 | Mouse cursor | **Kanon Team**, **Lord-Infernis**, **Mad55** |
 | Patches | **Ncenka** (Fatal Error), **Kos** (GRIP tier badges), **Erandis** (Living Devices) |
@@ -100,7 +99,7 @@ By Expand, built on the work of:
 - **PDA Notes**: свои заметки на клавише Home; прозрачность настраивается в MCM.
 - **Expanded Notification Sounds**: звук и громкость каждого уведомления КПК, настраивается в MCM.
 - **Путевая точка и метки**: ставятся правым кликом по карте (из Personal Adjustable Waypoint).
-- **Карта**: более сильное приближение (предел настраивается в MCM) и HD карты всех уровней и всей Зоны (увеличенное разрешение, с облаками; дополнительная карта для Redux × Meadow, выбирайте её только с этим модом) (DirectX 10/11; три варианта качества: около 135, 245 или 510 МБ видеопамяти).
+- **Карта**: более сильное приближение (предел настраивается в MCM). HD карты Зоны — отдельный мод [HD Zone Maps](https://github.com/expand0501/hd-zone-maps) (до 3.7.0 входили в этот).
 - **Map Icons**: понятные значки торговцев, техников, медиков и других важных мест, в нескольких стилях, отдельно для карты и компаса (настраивается в MCM).
 - **Сообщения на экране**: имя, группировка, нашивка и место отправителя, в том числе для большинства модов, которые передают только имя.
 - **HD картинки**: иконки, картинки заданий и предметов, портреты, рамки; уведомления «Получен / потерян предмет» показывают иконку предмета.

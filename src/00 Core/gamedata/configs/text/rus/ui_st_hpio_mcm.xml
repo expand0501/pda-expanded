@@ -183,12 +183,6 @@
 	<string id="ui_mcm_pdax_credits_waypoints">
 		<text>Catspaw (Personal Adjustable Waypoint)</text>
 	</string>
-	<string id="ui_mcm_pdax_credits_map_title">
-		<text>HD Map</text>
-	</string>
-	<string id="ui_mcm_pdax_credits_map">
-		<text>Invertlook (HD Map, IL BetterMaps Grey), DeadEnvoy (Global Map Rework)</text>
-	</string>
 	<string id="ui_mcm_pdax_credits_screen_title">
 		<text>PDA Screen Shader</text>
 	</string>

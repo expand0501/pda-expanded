@@ -60,7 +60,6 @@ Automatic: suite `pdax33` (`tools/autotest/suites/pdax33.md` of the workspace), 
 - [ ] MCM, Map: icons on the compass (D.O.G.M.A) pale and white after loading a save: symbols without a square, the compass's opacity applies.
 - [ ] MCM, Relations: "Open with numbers" and "Update companions automatically" tick the checkboxes at the next opening; the three colour sets change symbols, numbers, legend and lists.
 - [ ] HUD message from a person: patch, then name, then faction. Trader and Zombied too.
-- [ ] Installer: HD Map with each of the four choices (and with Redux x Meadow): maps show, Cordon is sharp with Enhanced and HD. Cursor sizes: Small, Medium, Large, picture not scaled.
 - [ ] Living Devices: the PDA glow works as before.
 
 ## 3.0.8
@@ -89,7 +88,6 @@ Automatic: suite `pdax33` (`tools/autotest/suites/pdax33.md` of the workspace), 
 
 ## 3.0.2
 
-- [ ] HD Map on: open the global map and a few level maps, zoom to 6 and to the limit (15): sharp enough, no wrong colours or empty maps.
 - [ ] Living Devices patch: Echo, Bear and Veles away from artefacts: the globe fades without a jump in colour or a changed screen.
 
 ## 3.0.1

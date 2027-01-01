@@ -1,4 +1,4 @@
-PDA Expanded 3.8.0-test8 by Expand
+PDA Expanded 3.8.0-test9 by Expand
 Для S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. 0.9.5.1 и новее.
 
 Один мод для КПК. Нужные части выбираются в установщике; Map Zoom, Map Labels, Map Icons, картинки нужных
@@ -26,11 +26,7 @@ PDA Expanded 3.8.0-test8 by Expand
 - Map Icons: понятные значки торговцев, барменов, техников, медиков, проводников, квестовых персонажей, лидеров, мест сна и ящиков на карте КПК и мини-карте, у каждой роли свой цвет. В MCM: цветные, бледные, белые или из игры, отдельно для карты и компаса.
 - Курсор мыши (по желанию): перерисованный курсор с радиационным знаком от Kanon Team, белая или бронзовая стрелка,
   шесть цветов знака, три размера. Меняет курсор во всей игре; ставьте PDA Expanded ниже других модов на курсор.
-- HD Map: улучшенные карты всех уровней и всей Зоны (увеличенного разрешения, с облаками; 135, 245 или 510 МБ видеопамяти на выбор) или карты не меняются. Дополнительный
-  флажок на странице «Патчи для других модов», Redux x Meadow HD Map заменяет карту Поляны для мода Redux X Meadow (только вместе с HD Map; выбирайте
-  его, только если используете этот мод). Нужен DirectX 10/11.
-  HD карты подходят только к стандартной карте G.A.M.M.A. и новой карте Поляны из Redux X Meadow: другие локации
-  и карты, добавленные в вашу сборку, не поддерживаются.
+- HD карты Зоны теперь отдельный мод, HD Zone Maps (до 3.7.0 входили в PDA Expanded).
 - PDA Screen Shader: видимые пиксели, цветная кайма, лёгкое мерцание, свечение и стекло с отражением солнца и неба на экране 3D КПК, настройки в MCM.
   Работает и на КПК из Fatal Error. Нужны DirectX 10/11 и Screen Space Shaders 23 или новее (есть в GAMMA).
 - HD картинки КПК: иконки, картинки заданий и предметов, крупные портреты в сообщениях, исправление портретов NPC.
@@ -49,7 +45,7 @@ MO2: установите архив и поставьте PDA Expanded ниже модов на доску заданий, Fata
 Отключите моды, которые он заменяет: HD PDA Icons Overhaul, PDA My Tasks и патчи к нему, Active Task UI Enhancements, PDA Taskboard Redesign,
 Taskboard Redesign Fixes, SoC style PDA statistic window, PDA Notes, PDA Notification Sounds,
 330- Personal Adjustable Waypoint (только если вы выбрали Simplified Personal Adjustable Waypoints), Waypoint and Map Pins,
-PDA Relations Redesign, Advanced map scale in the PDA, IL BetterMaps Grey, Meadow Grey PDA Map, PDA Screen Shader,
+PDA Relations Redesign, Advanced map scale in the PDA, PDA Screen Shader,
 PDA Map Location Labels and Faction Icons, Fatal Error Patches and Improvements, Fatal Error 1.8 Engine Fix.
 На странице Fatal Error отвечайте «Да», только если он у вас установлен: без него игра не заработает.
 
@@ -70,7 +66,6 @@ simonwdev (Active Task UI Enhancements): Active Task Info.
 1xaxa (PDA Taskboard Redesign), iTheon и lizzardman (PDA Taskboard): Better Taskboard.
 qqq (соавтор SoC style PDA statistic window): Expanded PDA Statistic.
 Catspaw (Personal Adjustable Waypoint: скрипты, тексты и графика путевой точки и меток).
-Invertlook (HD Map, IL BetterMaps Grey), DeadEnvoy (Global Map Rework: местность на HD картах).
 pedrowav (PDA Screen Shader), Ascii1457 (Screen Space Shaders).
 Kanon Team, Lord-Infernis и Mad55 (курсор мыши).
 Ncenka (Fatal Error), Kos (значки тира из GRIP), Erandis (Living Devices).

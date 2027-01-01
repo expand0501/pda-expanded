@@ -185,18 +185,10 @@ leftover standalone mod is overridden.
   adds the notification frame as `auto_static` children of the picture node (DXML; MCM `pda_frames`, applies after a load).
 
 
-## HD Map polish
-
-less grain and sharpness at 30% strength; worn roads, concrete and
-  overgrowth stay. `tools/hdmap/mix_hd_sets.py 0.3 <new package>` mixes the old maps (HD-Map 0.2.4) with the full polish (HD-Map 0.3.0,
-  `build_hd_sets.py`, rejected at 100%), mip levels included. Another strength: example first (`example_strength.py`). Check:
-  `check_mix.py`. Keep both packages in `reports/`. `check_hd_sets.py` and `compare_light.py` fit the 0.2.4 builder (git) only.
-
 ## Installer pages
 
 - One feature per page (Expand, 2026-12-26, 3.0.6; a compact five-page layout was rejected as too crowded). Order: Language, Better Tasklist,
-  Better Contacts, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes, Expanded Notification Sounds, Waypoints (65), HD Map
-  (one of three), HD PDA pictures, PDA Screen Shader, Mouse cursor (two pages, the second only with a new cursor: no scroll bar in MO2; 3.0.7), Patches for other mods (Redux × Meadow, Living Devices, Fatal Error yes/no), two
+  Better Contacts, Better Taskboard, Expanded PDA Statistic, PDA Relations Redesign, PDA Notes, Expanded Notification Sounds, Waypoints (65), HD PDA pictures, PDA Screen Shader, Mouse cursor (two pages, the second only with a new cursor: no scroll bar in MO2; 3.0.7), Patches for other mods (Redux × Meadow, Living Devices, Fatal Error yes/no), two
   Fatal Error pages, Credits (last).
 - Text of an option: mods to disable first, on a line of their own (`t`, `off`). Group name: feature, then "- credits: <authors>" without the names
   of their mods (`credits`). Same authors in MCM (`hpio_mcm`, end of the page General, and the green `credits` line of a part's page), the readmes, README.md
@@ -426,21 +418,8 @@ creates `script_zone` objects for its extra labels and forgets them after a load
 - Not touched: `ogse_sunshafts_final.ps` (sun shafts of the sky around the PDA; Atmospherics and Lunar Permanence ship it).
 - Compiled offline with the game's headers, with and without Screen Space Shaders + Atmospherics, MSAA on and off. Not run in game.
 
-## HD Map choices
+## Smaller textures
 
-- Four choices since 3.1.0 (Expand, 2026-12-26). **Optimized** (133 MB): 70 + `74 HD Map Optimized`, the global map as BC1 (`light_global_map.py`, after `ground_detail.py`). **Enhanced** (243 MB, recommended):
-  70 + six full-size levels from 72 as single files (`FULL_SIZE` in `make_fomod.py`): the levels where half size is less than GAMMA's own map. **HD** (509 MB): 70 + 72. **Keep**. GAMMA's own maps: 181 MB. Redux X Meadow: 71 with the first two, 73 with HD.
-
-- HD Map (Expand, 2026-12-19): only the sharp maps with clouds ship (`70 HD Map`; package HD-Map 0.3.1, copied by
-  `tools/hdmap/import_maps.py <package>`, never edit by hand). Page "HD Map": checkbox "HD Map"; off = we don't touch the maps.
-  Next page "Redux × Meadow HD Map" (only with HD Map on): adds `71 HD Map Redux X Meadow` over 70; always selectable (Expand, 2026-12-20; no file check: it was greyed out for other builds of the mod "Redux X Meadow", which is not base GAMMA and not
-  the stock Meadow map). Dropped: other resolutions, no clouds, "None".
-- Half size since 3.0.2 (Expand, 2026-12-26): levels up to 2048 px, the global map 4096x8192. The engine loads all level maps and the global map
-  together and keeps them (its texture list: 573 MB with the full maps). `import_maps.py` drops the largest mip level (`tools/dds_small.py`, no
-  recompression). Seen at 1920x1080: no difference at zoom 2, slightly softer at 6, clearly softer at 15 (`example_half.py`). The full-size
-  package is `reports/HD-Map-0.3.1` (also in git, 3.0.1).
-- Ground between levels (3.0.4; Expand, 2026-12-26): the global map comes from a 4096x8192 picture, its 8192x16384 version was only enlarged. `ground_detail.py` adds the grain of
-  our level maps, piece by piece where the coarse shape fits (brightness only, strength **fixed** .8), not on water and clouds, less on concrete. 70: 4096x8192 BC7 (43 MB); 72: 8192x16384 BC1 (85 MB).
 - Detector glow (part 100): the four dimmed textures of Living Devices ship at 1024 px, made by `tools/dds_small.py` (85 MB less to 5 MB).
 
 ## Pocket PC screen (102, 3.0.3)
@@ -583,9 +562,6 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
   round up to 50 (`better_tasklist_reward.script`). No money = no message, no rounding. Money paid later by a timer is separate.
 - **MCM** `hpio/<key>` in this file: since 3.1.0 the option can be on another page (`PAGE_OF` in `hpio_mcm`); scripts call `hpio_mcm.get("<key>")`.
 - Map zoom: **MCM** `hpio/map_zoom_on` (on), `hpio/map_zoom` 6-30 (15).
-- HD Map: **fixed** choice of one set, sharp maps with clouds (`70 HD Map`), and `71 HD Map Redux X Meadow` over it, always selectable; both come from
-  `tools/hdmap/import_maps.py`, never edit by hand. Half size since 3.0.2 (155 MB of video memory in place of 595); full-size levels are an option since 3.0.3 (72, 73; about 510 MB) (Expand). Since 3.1.0 four choices: Optimized (70 + 74), Enhanced (70 + six files of 72), HD (70 + 72), keep. The global map has added ground texture since 3.0.4: run `tools/hdmap/ground_detail.py` after `import_maps.py`. Off = we don't touch the maps. Reasons: `docs/notes.md`, "HD Map choices".
-- HD Map polish (Expand, 2026-12-19): 30% strength, mixed by `tools/hdmap/mix_hd_sets.py`; steps and checks: `docs/notes.md`, "HD Map polish". Keep both packages in `reports/`.
 - A key lowers a raised 3D PDA (Expand, 2026-12-16): **MCM** `hpio/lower_pda_key` (R). Not the aim key (right click is used in the map)
   and not Esc or the PDA key (2.1.2, crash). Why R: `docs/notes.md`, "Lower key".
 - MCM: one entry `pdax` (2.1.3). Option paths in this file are written without that prefix. `hpio_mcm` collects the parts' `mcm_page()`,

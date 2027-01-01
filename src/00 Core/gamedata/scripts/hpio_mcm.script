@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test8 by Expand: MCM entry and settings
+-- PDA Expanded 3.8.0-test9 by Expand: MCM entry and settings
 -- Installed with every choice. One MCM entry, "pdax", holds the pages of every installed part. A part's *_mcm.script
 -- builds its page in mcm_page() (or options for one of ours in mcm_options()) and has no on_mcm_load of its own.
 
@@ -106,7 +106,7 @@ end
 
 -- Authors of the mods the parts are based on. The same colour marks the credit line of a part's own page (id "credits").
 local CREDITS_CLR = { 255, 118, 200, 106 }
-local CREDITS = { "tasklist", "task_info", "taskboard", "statistic", "waypoints", "map", "screen", "cursor", "fatal_error", "living_devices" }
+local CREDITS = { "tasklist", "task_info", "taskboard", "statistic", "waypoints", "screen", "cursor", "fatal_error", "living_devices" }
 
 local function general_page()
 	local page, add = new_page("hpio")

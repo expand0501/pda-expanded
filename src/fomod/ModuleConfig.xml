@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.8.0-test8 by Expand</moduleName>
+  <moduleName>PDA Expanded 3.8.0-test9 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -107,7 +107,7 @@ Shows what each of your tasks needs next: finished tasks are marked and stand fi
           <plugin name="Better Taskboard">
             <description>Disable: PDA Taskboard Redesign; Taskboard Redesign Fixes.
 
-A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Tasks are cancelled in Better Tasklist, Better Contacts or in person. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.</description>
+A redesigned PDA taskboard: task cards with portraits, pictures and reward estimates, and a choice of bounty targets and stashes. Without Better Tasklist the board also has a "Cancel task" section. Fixes are included: long text stays inside its box, fetch tasks name the right item. Pictures of kill targets are black and white.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="en_taskboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -206,40 +206,6 @@ A lighter version of the mod "Personal Adjustable Waypoint". I kept only the way
             <image path="fomod\images\shot_waypoints.jpg" />
             <conditionFlags><flag name="en_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="HD Map">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="HD Map - credits: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Optimized Map (135 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Less video memory than GAMMA's maps (181 MB). Softer than GAMMA's on six big levels when you zoom in: Cordon, Jupiter, Truck Cemetery, Great Swamps, Pripyat Outskirts, Zaton. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
-            <image path="fomod\images\map_optimized_en.jpg" />
-            <conditionFlags><flag name="en_map_light">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Enhanced Map (245 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Every level is at least as detailed as in GAMMA's maps, which use 181 MB. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
-            <image path="fomod\images\map_enhanced_en.jpg" />
-            <conditionFlags><flag name="en_map">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="HD Map (510 MB VRAM)">
-            <description>Redrawn maps of all levels and the whole Zone, with new colours and clouds. Twice the resolution of GAMMA's maps on most levels and on the map of the Zone. It is upscaled: sharper when you zoom in a lot (about 8 and more), but with no new objects. For graphics cards with more than 8 GB. Needs DirectX 10/11. Fits only the default G.A.M.M.A. map (the Redux × Meadow map has its own option): other levels or maps added to your modpack are not supported.</description>
-            <image path="fomod\images\map_hd_en.jpg" />
-            <conditionFlags><flag name="en_map_sharp">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Keep my current maps">
-            <description>PDA Expanded does not touch the maps at all. GAMMA's own maps use 181 MB of video memory.</description>
-            <conditionFlags><flag name="en_keepmap">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -439,12 +405,6 @@ The screen of the 3D PDA looks like a real one: visible pixels, color fringing t
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="Tick only what you have installed" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Redux × Meadow HD Map">
-            <description>Needs one of the new maps (Optimized, Enhanced or HD). The HD map of the Meadow (Pole) level for the mod "S.T.A.L.K.E.R. Anomaly Redux X Meadow", in place of the HD map of the Meadow in GAMMA. Choose it only if you use that mod; it is not part of base GAMMA, and this is not the stock GAMMA Meadow map.</description>
-            <image path="fomod\images\meadow_en.jpg" />
-            <conditionFlags><flag name="en_map_redux">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
           <plugin name="Living Devices patch">
             <description>Requires the mod Living Devices v1.6 or v1.7 by Erandis, with either choice of its installer. The patch only corrects the glow of that mod: the PDA screen no longer lights what is behind it, and broken or switched-off devices do not glow. Without Living Devices it does nothing useful. Keep PDA Expanded below Living Devices in MO2.</description>
             <image path="fomod\images\shot_living_after.jpg" />
@@ -617,20 +577,12 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="en_credits_4">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
-          <plugin name="HD Map: Invertlook, DeadEnvoy">
-            <description>HD Map and IL BetterMaps Grey by Invertlook, Global Map Rework by DeadEnvoy.
-
-There is nothing to choose here: press Install.</description>
-            <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_5">on</flag></conditionFlags>
-            <typeDescriptor><type name="Required" /></typeDescriptor>
-          </plugin>
           <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
             <description>PDA Screen Shader by pedrowav, Screen Space Shaders by Ascii1457.
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_6">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_5">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Cursor: Kanon Team, Lord-Infernis, Mad55">
@@ -638,7 +590,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_7">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_6">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Fatal Error patches: Ncenka, Kos">
@@ -646,7 +598,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_8">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_7">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Living Devices patch: Erandis">
@@ -654,7 +606,7 @@ There is nothing to choose here: press Install.</description>
 
 There is nothing to choose here: press Install.</description>
             <image path="fomod\images\credits_en.jpg" />
-            <conditionFlags><flag name="en_credits_9">on</flag></conditionFlags>
+            <conditionFlags><flag name="en_credits_8">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -726,7 +678,7 @@ There is nothing to choose here: press Install.</description>
           <plugin name="Better Taskboard (доска заданий)">
             <description>Отключите: PDA Taskboard Redesign; Taskboard Redesign Fixes.
 
-Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Задания отменяются в Better Tasklist, Better Contacts или лично. Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.</description>
+Переделанная доска заданий КПК: карточки с портретами, картинками и примерной наградой, выбор цели охоты и тайника. Без Better Tasklist на доске есть также раздел «Отменить задание». Исправления включены: длинный текст не вылезает за рамку, в заданиях «принеси предмет» указан верный предмет. Картинки целей в заказах на убийство чёрно-белые.</description>
             <image path="fomod\images\shot_taskboard.jpg" />
             <conditionFlags><flag name="ru_taskboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
@@ -825,40 +777,6 @@ There is nothing to choose here: press Install.</description>
             <image path="fomod\images\shot_waypoints.jpg" />
             <conditionFlags><flag name="ru_pins">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-        </plugins></group>
-      </optionalFileGroups>
-    </installStep>
-    <installStep name="HD Map: карта высокого качества">
-      <visible>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-        </dependencies>
-      </visible>
-      <optionalFileGroups order="Explicit">
-        <group name="HD Map - авторы: Invertlook, DeadEnvoy" type="SelectExactlyOne"><plugins order="Explicit">
-          <plugin name="Optimized Map (135 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Меньше видеопамяти, чем у карт GAMMA (181 МБ). На шести больших локациях при приближении мягче, чем у GAMMA: Кордон, Окрестности «Юпитера», Кладбище техники, Болота, Окраины Припяти, Затон. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
-            <image path="fomod\images\map_optimized_ru.jpg" />
-            <conditionFlags><flag name="ru_map_light">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Enhanced Map (245 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Каждая локация не менее детальная, чем на картах GAMMA, которые занимают 181 МБ. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
-            <image path="fomod\images\map_enhanced_ru.jpg" />
-            <conditionFlags><flag name="ru_map">on</flag></conditionFlags>
-            <typeDescriptor><type name="Recommended" /></typeDescriptor>
-          </plugin>
-          <plugin name="HD Map (510 МБ видеопамяти)">
-            <description>Перерисованные карты всех локаций и всей Зоны, с новыми цветами и облаками. Вдвое большее разрешение, чем у карт GAMMA, на большинстве локаций и на карте Зоны. Карты увеличены программой: при сильном приближении (примерно от 8) они чётче, но новых объектов на них нет. Для видеокарт с памятью больше 8 ГБ. Нужен DirectX 10/11. Подходит только к стандартной карте G.A.M.M.A. (для карты Поляны из Redux × Meadow есть отдельный вариант): другие локации и карты, добавленные в сборку, не поддерживаются.</description>
-            <image path="fomod\images\map_hd_ru.jpg" />
-            <conditionFlags><flag name="ru_map_sharp">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
-          <plugin name="Оставить мои карты">
-            <description>PDA Expanded совсем не трогает карты. Собственные карты GAMMA занимают 181 МБ видеопамяти.</description>
-            <conditionFlags><flag name="ru_keepmap">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
           </plugin>
         </plugins></group>
       </optionalFileGroups>
@@ -1058,12 +976,6 @@ There is nothing to choose here: press Install.</description>
       </visible>
       <optionalFileGroups order="Explicit">
         <group name="Отметьте только то, что у вас установлено" type="SelectAny"><plugins order="Explicit">
-          <plugin name="Redux × Meadow HD Map">
-            <description>Нужна одна из новых карт (Optimized, Enhanced или HD). HD карта локации «Поляна» для мода «S.T.A.L.K.E.R. Anomaly Redux X Meadow» вместо HD карты Поляны из GAMMA. Выбирайте её, только если используете этот мод; он не входит в базовую GAMMA, и это не стандартная карта Поляны из GAMMA.</description>
-            <image path="fomod\images\meadow_ru.jpg" />
-            <conditionFlags><flag name="ru_map_redux">on</flag></conditionFlags>
-            <typeDescriptor><type name="Optional" /></typeDescriptor>
-          </plugin>
           <plugin name="Патч для Living Devices">
             <description>Нужен мод Living Devices v1.6 или v1.7 от Erandis, с любым вариантом его установщика. Патч лишь исправляет свечение из этого мода: экран КПК не освещает то, что за ним, а сломанные и выключенные приборы не светятся. Без Living Devices он ничего полезного не делает. В MO2 поставьте PDA Expanded ниже Living Devices.</description>
             <image path="fomod\images\shot_living_after.jpg" />
@@ -1236,20 +1148,12 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="ru_credits_4">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
-          <plugin name="HD Map: Invertlook, DeadEnvoy">
-            <description>HD Map и IL BetterMaps Grey от Invertlook, Global Map Rework от DeadEnvoy.
-
-Здесь ничего не нужно выбирать: нажмите «Install».</description>
-            <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_5">on</flag></conditionFlags>
-            <typeDescriptor><type name="Required" /></typeDescriptor>
-          </plugin>
           <plugin name="PDA Screen Shader: pedrowav, Ascii1457">
             <description>PDA Screen Shader от pedrowav, Screen Space Shaders от Ascii1457.
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_6">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_5">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Курсор: Kanon Team, Lord-Infernis, Mad55">
@@ -1257,7 +1161,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_7">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_6">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Патчи Fatal Error: Ncenka, Kos">
@@ -1265,7 +1169,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_8">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_7">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
           <plugin name="Патч Living Devices: Erandis">
@@ -1273,7 +1177,7 @@ There is nothing to choose here: press Install.</description>
 
 Здесь ничего не нужно выбирать: нажмите «Install».</description>
             <image path="fomod\images\credits_ru.jpg" />
-            <conditionFlags><flag name="ru_credits_9">on</flag></conditionFlags>
+            <conditionFlags><flag name="ru_credits_8">on</flag></conditionFlags>
             <typeDescriptor><type name="Required" /></typeDescriptor>
           </plugin>
         </plugins></group>
@@ -1317,6 +1221,7 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="20 Better Taskboard\gamedata" destination="gamedata" priority="0" />
+          <folder source="12 Task Rules\gamedata" destination="gamedata" priority="0" />
           <folder source="05 Black and white targets\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
@@ -1363,41 +1268,6 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map_light" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <folder source="74 HD Map Optimized\gamedata" destination="gamedata" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_escape.dds" destination="gamedata\textures\map\map_escape.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_jupiter.dds" destination="gamedata\textures\map\map_jupiter.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_k02_trucks_cemetery.dds" destination="gamedata\textures\map\map_k02_trucks_cemetery.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_marsh.dds" destination="gamedata\textures\map\map_marsh.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_pripyat.dds" destination="gamedata\textures\map\map_pripyat.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_zaton.dds" destination="gamedata\textures\map\map_zaton.dds" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map_sharp" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <folder source="72 HD Map Sharp Levels\gamedata" destination="gamedata" priority="1" />
         </files>
       </pattern>
       <pattern>
@@ -2001,36 +1871,6 @@ There is nothing to choose here: press Install.</description>
       <pattern>
         <dependencies operator="And">
           <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map_light" value="on" />
-          <flagDependency flag="en_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map" value="on" />
-          <flagDependency flag="en_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
-          <flagDependency flag="en_map_sharp" value="on" />
-          <flagDependency flag="en_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="2" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="en" />
           <flagDependency flag="en_fe" value="on" />
           <flagDependency flag="en_screen" value="on" />
         </dependencies>
@@ -2074,6 +1914,7 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="20 Better Taskboard\gamedata" destination="gamedata" priority="0" />
+          <folder source="12 Task Rules\gamedata" destination="gamedata" priority="0" />
           <folder source="05 Black and white targets\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
@@ -2120,41 +1961,6 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="65 Waypoint and Map Pins\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map_light" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <folder source="74 HD Map Optimized\gamedata" destination="gamedata" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_escape.dds" destination="gamedata\textures\map\map_escape.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_jupiter.dds" destination="gamedata\textures\map\map_jupiter.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_k02_trucks_cemetery.dds" destination="gamedata\textures\map\map_k02_trucks_cemetery.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_marsh.dds" destination="gamedata\textures\map\map_marsh.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_pripyat.dds" destination="gamedata\textures\map\map_pripyat.dds" priority="1" />
-          <file source="72 HD Map Sharp Levels\gamedata\textures\map\map_zaton.dds" destination="gamedata\textures\map\map_zaton.dds" priority="1" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map_sharp" value="on" />
-        </dependencies>
-        <files>
-          <folder source="70 HD Map\gamedata" destination="gamedata" priority="0" />
-          <folder source="72 HD Map Sharp Levels\gamedata" destination="gamedata" priority="1" />
         </files>
       </pattern>
       <pattern>
@@ -2753,36 +2559,6 @@ There is nothing to choose here: press Install.</description>
         </dependencies>
         <files>
           <folder source="63 Cursor bronze_white_40\gamedata" destination="gamedata" priority="0" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map_light" value="on" />
-          <flagDependency flag="ru_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map" value="on" />
-          <flagDependency flag="ru_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="71 HD Map Redux X Meadow\gamedata" destination="gamedata" priority="2" />
-        </files>
-      </pattern>
-      <pattern>
-        <dependencies operator="And">
-          <flagDependency flag="lang" value="ru" />
-          <flagDependency flag="ru_map_sharp" value="on" />
-          <flagDependency flag="ru_map_redux" value="on" />
-        </dependencies>
-        <files>
-          <folder source="73 HD Map Sharp Redux X Meadow\gamedata" destination="gamedata" priority="2" />
         </files>
       </pattern>
       <pattern>

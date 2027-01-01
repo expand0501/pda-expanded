@@ -89,35 +89,6 @@ def language():
         save(im, 'lang_' + code)
 
 
-def ground(m, x=.34, y=.48, s=.14):
-    return m.crop((int(m.width * x), int(m.height * y), int(m.width * (x + s)), int(m.height * (y + s)))).convert('RGB')
-
-
-def map_crop(path, x, y, s, w, h):
-    """part of a map (parts of its width and height), enlarged as the game does it, over the dark ground of the map window"""
-    m = Image.open(path)
-    cw = m.width * s
-    b = m.convert('RGBA').crop((int(m.width * x), int(m.height * y), int(m.width * x + cw), int(m.height * y + cw * h / w)))
-    base = Image.new('RGBA', b.size, (20, 20, 20, 255))
-    base.alpha_composite(b)
-    return base.convert('RGB').resize((w, h), Image.BILINEAR)
-
-
-def maps(l, r):
-    """each choice of HD Map below GAMMA's map: Cordon and Garbage at the same place, zoomed in"""
-    gamma = GAMMA + '/358- Global Map Rework - DeadEnvoy/gamedata/textures/map/'
-    half, full = (SRC + '/' + f + '/gamedata/textures/map/' for f in ('70 HD Map', '72 HD Map Sharp Levels'))
-    for key, name, cordon, garbage in (('optimized', 'Optimized Map', half, half), ('enhanced', 'Enhanced Map', full, half), ('hd', 'HD Map', full, full)):
-        im = Image.new('RGB', (1000, 615), BG)
-        d = ImageDraw.Draw(im)
-        for row, (label, folders, colour) in enumerate(((r("GAMMA's map", 'Карта GAMMA'), (gamma, gamma), (190, 196, 196)), (name, (cordon, garbage), GREEN))):
-            d.text((6, row * 308 + 1), label, colour, font(34, True))
-            for c, (level, title, x, y, s) in enumerate((('map_escape', r('Cordon', 'Кордон'), .135, .655, .15), ('map_garbage', r('Garbage', 'Свалка'), .45, .42, .11))):
-                d.text((c * 505 + 489, row * 308 + 38), title, (190, 196, 196), font(34), anchor='rs')
-                im.paste(map_crop(folders[c] + level + '.dds', x, y, s, 495, 262), (c * 505, row * 308 + 45))
-        save(im, 'map_%s_%s' % (key, l))
-
-
 def cursor_sizes(l, r):
     """The three sizes as big as on the screen: the picture is as wide as MO2 shows it (325x200), so it is not scaled. The game
     draws the 40x40 corner of the texture 40 units high on a screen of 768 units."""
@@ -138,16 +109,6 @@ def cursor_sizes(l, r):
         for y, label in ((56, '1080p'), (146, '1440p')):
             d.text((6, y), label, (225, 228, 225), font(14, True), anchor='lm')
         im.save(os.path.join(OUT, 'cursorsize_%d_%s.png' % (chosen, l)))
-
-
-def meadow(l, r):
-    def mid(folder):
-        m = dds(SRC + '/' + folder + '/gamedata/textures/map/map_y04_pole.dds')
-        base = Image.new('RGBA', m.size, (20, 20, 20, 255))
-        base.alpha_composite(m)
-        return ground(base, .48, .2, .24)
-    pair(r('Meadow (Pole) level', 'Локация «Поляна»'), mid('70 HD Map'), mid('71 HD Map Redux X Meadow'),
-         r('Default GAMMA', 'Обычная GAMMA'), 'Redux X Meadow', 'meadow_' + l)
 
 
 def npcfix(l, r):
@@ -230,7 +191,6 @@ def credits(l, r):
             ('Active Task Info', 'simonwdev', 'Active Task UI Enhancements'), ('Better Taskboard', '1xaxa', 'PDA Taskboard Redesign'),
             ('', 'iTheon, lizzardman', 'PDA Taskboard'), ('Expanded PDA Statistic', 'qqq', r('co-author', 'соавтор')),
             (r('Waypoints and pins', 'Метки на карте'), 'Catspaw', 'Personal Adjustable Waypoint'),
-            ('HD Map', 'Invertlook', 'HD Map, IL BetterMaps Grey'), ('', 'DeadEnvoy', 'Global Map Rework'),
             ('PDA Screen Shader', 'pedrowav', 'PDA Screen Shader'), ('', 'Ascii1457', 'Screen Space Shaders'),
             (r('Mouse cursor', 'Курсор мыши'), 'Kanon Team, Lord-Infernis, Mad55', r('animated cursor', 'анимированный курсор')),
             (r('Fatal Error patches', 'Патчи Fatal Error'), 'Ncenka', 'Fatal Error'), ('', 'Kos', r('GRIP tier badges', 'значки тира из GRIP')),
@@ -253,6 +213,6 @@ if __name__ == '__main__':
         language()
     for lang in ('en', 'ru'):
         tr = (lambda en, ru: ru) if lang == 'ru' else (lambda en, ru: en)
-        for draw in (maps, cursor_sizes, meadow, npcfix, portraits, choice, milspec, tiers, resolution, credits):
+        for draw in (cursor_sizes, npcfix, portraits, choice, milspec, tiers, resolution, credits):
             if len(sys.argv) < 2 or draw.__name__ in sys.argv[1:]:   # names of pictures to draw, all by default
                 draw(lang, tr)

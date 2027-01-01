@@ -13,12 +13,10 @@ SRC, LIVE = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'live')
 OUT, MANIFEST = os.path.join(LIVE, 'gamedata'), os.path.join(LIVE, 'manifest.json')
 
 CURSOR = '63 Cursor bronze_gold_32'
-LEFT_OUT = ('74 ',                                  # the lighter global map: Expand's install has the HD Map (72)
-            '81 ', '82 ', '84 ', '87 ',             # Fatal Error icons: Expand has 1x1 with tier, HD (83, 86)
+LEFT_OUT = ('81 ', '82 ', '84 ', '87 ',             # Fatal Error icons: Expand has 1x1 with tier, HD (83, 86)
             '92 ', '93 ', '94 ', '95 ', '96 ', '97 ')
 # (later part, earlier part) that may have another version of the same file; the later one wins
-REPLACES = {('09', '00'), ('09', '01'), ('09', '02'), ('71', '70'),
-            ('72', '70'), ('72', '71'), ('73', '72')}    # scanlines over the pictures; Redux X Meadow over HD Map; the sharp maps over both
+REPLACES = {('09', '00'), ('09', '01'), ('09', '02')}    # scanlines over the pictures
 
 
 def parts():

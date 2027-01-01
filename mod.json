@@ -1,6 +1,6 @@
 {
   "name": "PDA Expanded",
-  "version": "3.8.0-test8",
+  "version": "3.8.0-test9",
   "zip": "PDA_Expanded_by_Expand_{version}",
   "versionFiles": [
     "src/README_EN.txt",
@@ -74,5 +74,5 @@
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader.script",
     "src/61 PDA Screen Shader/gamedata/scripts/pda_screen_shader_mcm.script"
   ],
-  "indexNote": "merges HD PDA Icons Overhaul, Active Task UI Enhancements, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Meadow Grey PDA Map, Taskboard Redesign Fixes, Kanon Cursor Redrawn"
+  "indexNote": "merges HD PDA Icons Overhaul, Active Task UI Enhancements, Fatal Error Patches, SoC style PDA, PDA Notes, PDA Notification Sounds, PDA Relations Redesign, Waypoint and Map Pins, Taskboard Redesign Fixes, Kanon Cursor Redrawn"
 }

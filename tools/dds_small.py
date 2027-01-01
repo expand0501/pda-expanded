@@ -1,8 +1,7 @@
 """Smaller DDS textures without recompression: the largest mip levels are dropped, the rest stays byte for byte.
 
 python -B tools/dds_small.py <Living Devices mod folder>
-writes the dimmed glow textures of Living Devices at 1024 px (4096 there) into src/100 FE Living Devices Patch.
-tools/hdmap/import_maps.py uses smaller() for the maps."""
+writes the dimmed glow textures of Living Devices at 1024 px (4096 there) into src/100 FE Living Devices Patch."""
 import os, struct, sys
 
 BLOCK = {b'DXT1': 8, b'DXT5': 16, 98: 16, 99: 16}    # 98, 99 = BC7

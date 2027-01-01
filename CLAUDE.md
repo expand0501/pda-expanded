@@ -10,7 +10,7 @@ Before changing scripts read `docs/rules.md` and `docs/game-facts.md`. Before ch
 
 - **Always installed, no option:** 00, 02, 03, 04, 06, 07, 08, 60, 62, 64 (MCM switches), 05 with 20, launcher icon fixes (99; 90 and 98 with Fatal Error: Yes). 65 is an option.
 - 10 and 11 are separate options, both on, each works alone. Installer page order, conditions, credits: "Installer pages".
-- All authors gave permission for the merged parts, Catspaw (65), DeadEnvoy (map ground, 70-71) and pedrowav (61, credit them) included.
+- All authors gave permission for the merged parts, Catspaw (65), pedrowav (61, credit them) included.
 - Merged mods keep their script names and save keys: saves stay, and a leftover old mod is overridden instead of hooking twice. Only visible names changed.
 - **MCM:** one entry `pdax`; paths in this file leave that prefix out. Scripts call `hpio_mcm.get("<key>")`, because an `hpio/` option can stand on another page
   (`PAGE_OF`). A page lists only installed parts. Living Devices keeps its own page. One log switch: `hpio/verbose_log` (off) for 10, 12, 20, 30, 50; 65 has its own.
@@ -48,7 +48,6 @@ Numbers are not the page order. Everything without an **MCM** entry is **fixed**
 | 63 Cursor (36 folders) | textures only, whole game, chosen in the installer (default: unchanged). "Mouse cursor" | |
 | 64 Map Icons | "Important objects" markers, compass mods too. "Map Icons" | `map_icons_style` (`coloured`), `map_icons_size` (100), `compass_icons_style` |
 | 65 Waypoint and Map Pins | Catspaw's names kept. No `utils_catspaw_*` files since 2027-01-01 (names: `pdax_paw_names`). "Waypoint and Map Pins" | `pawsys/` |
-| 70-74 HD Map | one set of four: Optimized (70 + 74), Enhanced (70 + six files of 72), HD (70 + 72), keep; 71 (73 full size) Redux X Meadow over it. Never edit by hand: `tools/hdmap/import_maps.py`, then `ground_detail.py`. Polish 30 %, keep both packages in `reports/`. "HD Map choices", "HD Map polish" | |
 | 80 Fatal Error access | `mac_mcm.script` = full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2 (texts: `st_pdax_fe_launcher.xml`); limits turning in tasks on the h1930; pins on every PDA but the h1930 | two options on General |
 | 81-99 Fatal Error | tiers, model names, icons, non-HD versions | |
 | 100, 101, 102, 103 | Living Devices patch; taskboard on GETAC, Advantech, Kulon (option, on); Pocket PC screen ("Pocket PC screen"); engine fix for Fatal Error 1.8 (option; same file name as mod `fatal-error-quark-fix`) | |
@@ -62,12 +61,13 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 - **Live link:** one MO2 mod `PDA Expanded (Claude live)` -> `live/gamedata` (git-ignored), Expand's installed options merged by `tools/live.py`. Run it after
   every change in `src/` and after a bump, with the game closed. New parts join by themselves; alternatives go in its `LEFT_OUT`.
 - Offline tests: `tests/unit` (`lua-test.ps1`). Manual checks: `tests.md`.
-- Generators of the merged mods (`tools/notes/`, `relations/`, `waypoints/`, `hdmap/`, `fatal-error/`): not run since the merge; `fatal-error/` writes to `reports/` in the old layout, copy into 80-99 by hand.
+- Generators of the merged mods (`tools/notes/`, `relations/`, `waypoints/`, `fatal-error/`): not run since the merge; `fatal-error/` writes to `reports/` in the old layout, copy into 80-99 by hand.
 
 ## Dependencies and conflicts
 
 - 03, 05, 06 need 20. 08 does nothing without `29- Dux's Innemurable Characters Kit` (**MCM** `hpio/npc_portraits`). 80-99, 101, 102 need Fatal Error 1.7.9.6 or 1.8.
 - Replaces the mods listed in the readmes. Load below the taskboard mods, Fatal Error, Living Devices and Redux X Meadow.
+- HD maps (parts 70-74 up to 3.7.0) are our separate mod `hd-zone-maps` (Expand, 2027-01-02): never add maps here.
 
 ## Related installed mods
 
