@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0-test1 by Expand: conversations other mods add to the Contacts tab
+-- PDA Expanded 4.0.0 by Expand: conversations other mods add to the Contacts tab
 -- pdax_chat.register("my_mod_name", { person, title, start, phrases, ... }); the guide for modders is docs/pda-dialogues.md.
 -- A conversation is a graph of phrases like the game's XML dialogues. The game's own dialogues are not used: they need the NPC next to the player.
 

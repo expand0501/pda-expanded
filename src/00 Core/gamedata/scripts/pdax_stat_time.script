@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0-test1 by Expand: "Unknown" instead of a negative playtime on the statistic screen
+-- PDA Expanded 4.0.0 by Expand: "Unknown" instead of a negative playtime on the statistic screen
 -- A save stores the current game time but not the start date, which the game reads from alife.ltx at every load. A save
 -- dated before that start date would show e.g. "-1467512 sec". The true playtime is lost, so "Unknown" stands there.
 

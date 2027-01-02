@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0-test1 by Expand: message filter and PDA hacking in the PDA's Messages tab
+-- PDA Expanded 4.0.0 by Expand: message filter and PDA hacking in the PDA's Messages tab
 -- Two buttons in the row of the tab's own filters. Each opens a panel in place of the messages, a second click closes it;
 -- the tab always opens on the messages. The data comes from pdax_networks and is read when a panel opens.
 -- The tab is an engine window, so pda.set_active_subdialog is wrapped (the engine asks it for a tab's window and offers no

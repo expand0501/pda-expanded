@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0-test1 by Expand: PDA Notes, settings
+-- PDA Expanded 4.0.0 by Expand: PDA Notes, settings
 
 defaults = {
 	enabled = true,
