@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0-test1
+## 4.0.0
 
 - Interactive 3D PDA with Fatal Error: the Launcher tab button is back, next to the map tab. Before, only the launcher key opened it. It takes the place of the Network button: Network opens from the launcher, where it has a globe as its icon.
 - Interactive 3D PDA with Fatal Error: Network works only on the PDAs Fatal Error meant it for: Dell Axim X51v, Juniper Archer and MilDEF DB6M. Before, it opened on all eight.

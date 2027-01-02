@@ -23,7 +23,7 @@ All my PDA mods in one, for S.T.A.L.K.E.R. Anomaly **G.A.M.M.A.** Pick the parts
 - No disassembly messages: hides the result messages of taking items apart (MCM, on by default).
 - PDA Screen Shader: visible pixels, color fringing, light flicker, glow, vignette and reflecting glass on the screen of the 3D PDA, Fatal Error PDAs included (DirectX 10/11).
 - Mouse cursor (optional): the Kanon Team radiation cursor redrawn, white or bronze arrow, six sign colors, three sizes. It changes the cursor in the whole game.
-- Patches for Fatal Error 1.7.9.6 and 1.8 (with an optional engine fix for 1.8) and Living Devices v1.6.
+- Patches for Fatal Error 1.7.9.6 and 1.8 (with an optional engine fix for 1.8) and Living Devices 1.6 and 1.7.
 
 All settings are in MCM under one entry, **PDA Expanded**, with pages by topic: General, Map, Waypoints, Messages, Pictures and one for every other installed part.
 
