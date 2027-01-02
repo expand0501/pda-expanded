@@ -1,6 +1,6 @@
 --[[
 ==============================================
--- PDA Expanded 4.0.0 by Expand: Better Tasklist (based on PDA My Tasks2)
+-- PDA Expanded 4.0.1-test1 by Expand: Better Tasklist (based on PDA My Tasks2)
 --
 -- The PDA map tab (eptTasks) gets two sub tabs, "Tasks" and "Map", switched by a button in place
 -- of the native "Missions list" button.
@@ -1167,6 +1167,8 @@ local map_bar_mark = string.format("pda_tasks|pmap|%d", math.random(1, 100000000
 -- of the old toggle button calls into it: "attempt to call a nil value" (Quark detaches them).
 -- So they are detached while this session is still alive, when the actor is destroyed.
 -- A 2D PDA can still be open then, on any tab: the owner is remembered instead of asking for the active dialog.
+-- They leave the window also when the PDA closes: exes newer than the baseline delete it when the PDA layout changes
+-- (Fatal Error, SetPdaXml), and a call on the deleted window crashes the game.
 local function detach_map_bar()
 	if not map_owner then
 		return
@@ -1182,6 +1184,9 @@ end
 local function attach_map_bar()
 	-- While pda.set_active_subdialog runs for eptTasks the active dialog is already the native window
 	local pda_menu = ActorMenu.get_pda_menu()
+	-- A closed PDA can be asked for its map (Fatal Error's error screens): nothing goes on a window no close will clear,
+	-- the opening asks again
+	if pda_menu and not pda_menu:IsShown() then return end
 	local task_wnd = pda_menu and pda_menu:GetActiveDialog()
 	if not task_wnd then
 		log_error("attach_map_bar: native map window not available")
@@ -1194,7 +1199,7 @@ local function attach_map_bar()
 	end
 	if task_wnd:WindowName() ~= map_bar_mark then
 		log("attach_map_bar: attaching to %s", task_wnd:WindowName())
-		detach_map_bar()		-- Fatal Error can have the PDA built again; the engine keeps the old window
+		map_owner = nil		-- never touch an earlier window: the engine may have deleted it
 		task_wnd:AttachChild(map_active)
 		task_wnd:AttachChild(map_toggle)
 		task_wnd:SetWindowName(map_bar_mark)
@@ -1203,11 +1208,15 @@ local function attach_map_bar()
 	map_active:Sync()
 end
 
-local function on_actor_destroy()
+local function detach_safely()
 	local ok, err = xpcall(detach_map_bar, debug.traceback)
 	if not ok then
 		log_error("detach_map_bar failed\n%s", err)
 	end
+end
+
+local function on_info(_, info)
+	if info == "ui_pda_hide" then detach_safely() end
 end
 
 -- The language was changed while playing: the engine has rebuilt its PDA, our windows still hold the old texts. They are
@@ -1379,7 +1388,8 @@ end
 function on_game_start()
 	RegisterScriptCallback("on_game_load", create_overrides)
 	RegisterScriptCallback("actor_on_first_update", install_tab_hook)
-	RegisterScriptCallback("actor_on_net_destroy", on_actor_destroy)
+	RegisterScriptCallback("actor_on_net_destroy", detach_safely)
+	RegisterScriptCallback("actor_on_info_callback", on_info)
 	RegisterScriptCallback("on_localization_change", on_localization_change)
 	RegisterScriptCallback("on_screen_resolution_changed", function() map_owner = nil end)		-- deleted by the engine
 	RegisterScriptCallback("map_spot_menu_add_property", on_spot_menu_add)

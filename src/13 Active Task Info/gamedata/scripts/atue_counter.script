@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
+-- PDA Expanded 4.0.1-test1 by Expand: Active Task Info, based on Active Task UI Enhancements 0.4.0 by simonwdev
 -- "3 ACTIVE / 2 UNCONFIRMED / 1 COMPLETE" on the task tab of the PDA (UNCONFIRMED: only with contracts of Immersive Tasks). The text is a child of the PDA window, a HUD window would be behind the PDA.
 
 local INTERVAL = 100		-- ms between two looks whether the task tab is open
@@ -9,7 +9,7 @@ local LIST_RIGHT = 772						-- with Better Tasklist: right end of its line with 
 local LIST_WIDTH = 360
 local RETRY = 5000
 
-local text, menu, menu_xml, shown, last_line, list
+local text, menu, shown, last_line, list
 local other_window = false		-- the task tab shows another mod's window, such as Fatal Error's "no signal"
 local next_look, next_count = 0, 0
 local width = 0
@@ -26,7 +26,6 @@ end
 local function attach()
 	menu = ActorMenu.get_pda_menu()
 	if not menu then return false end
-	menu_xml = menu:GetPdaXml()
 	local xml = CScriptXmlInit()
 	xml:ParseFile("atue_counter.xml")
 	text = xml:InitTextWnd("atue_counter_text:text", menu)
@@ -59,12 +58,7 @@ local function on_update()
 	if now < next_look then return end
 	next_look = now + INTERVAL
 	local wanted = atue_journal.option("enabled") and atue_journal.option("counter")
-	-- Fatal Error gives a PDA model its own layout: the engine builds the window again and our text is below the new background
-	if text and menu:GetPdaXml() ~= menu_xml then
-		text:Show(false)
-		forget()
-	end
-	if not text and not (wanted and attach()) then return end
+	if not text and not (wanted and ActorMenu.get_pda_menu():IsShown() and attach()) then return end
 
 	local open = wanted and not other_window and menu:IsShown() and menu:GetActiveSection() == "eptTasks" or false
 	if open and (not shown or now >= next_count) then
@@ -84,6 +78,14 @@ local function on_update()
 		shown = open
 		text:Show(open)
 	end
+end
+
+-- Removed as the PDA closes: Fatal Error gives a PDA model its own layout, and exes newer than the baseline delete
+-- everything on the window when they build it again (the baseline keeps our old text below the new background)
+local function on_info(_, info)
+	if info ~= "ui_pda_hide" or not text then return end
+	menu:DetachChild(text)		-- deletes it (made by CScriptXmlInit)
+	forget()
 end
 
 -- Registered before Better Tasklist's hook of the same function, so its own list isn't "another window" here
@@ -109,6 +111,7 @@ end
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update", hook_tab)
 	RegisterScriptCallback("actor_on_update", on_update)
+	RegisterScriptCallback("actor_on_info_callback", on_info)
 	RegisterScriptCallback("actor_on_net_destroy", on_destroy)
 	-- the engine has built its windows again, a call to the old ones would crash
 	RegisterScriptCallback("on_screen_resolution_changed", forget)

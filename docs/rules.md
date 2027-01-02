@@ -19,7 +19,8 @@ Rule | kept by, or where it applies | source. Numbers: `docs/reviews/2026-12-27-
 
 ## PDA windows and messages
 - Whoever changes the PDA page also moves the tab control | `pdax_pda.open_tab`: 11, 20 (key), 40, 80; 10 and `pdax_tasks` call `SetActiveTab` themselves | 10
-- A window attached to the PDA is attached again after the engine rebuilt the PDA | 10 `attach_map_bar`, `atue_counter` (compares `GetPdaXml`) | 11
+- A window attached to the PDA is attached again after the engine rebuilt the PDA | 10 `attach_map_bar`, `atue_counter` | 11
+- Nothing of ours stays on, or is remembered in, an engine PDA window after the PDA closes (`ui_pda_hide`): newer exes delete it at a layout change | 10 `detach_map_bar`, `pdax_battery`, `atue_counter`, `ui_pdax_networks` | user crash, 4.0.1
 - Windows attached to an engine window are detached when the Lua session ends | `ui_pdax_networks`, 10 `detach_map_bar` | design
 - A message outside a conversation goes through `give_game_news` | 13 `send_message` | 3
 - Only results of taking something apart are hidden | `pdax_disassembly_messages` | 9

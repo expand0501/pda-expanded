@@ -10,7 +10,6 @@ local LABEL_W, LABEL_UP = 60, 15		-- PDA units
 local next_step, next_warn = 0, 0
 local shown = false
 local area, label		-- on the PDA window while it is open
-local built			-- the layout file they were added over
 local warned			-- id of the PDA whose warning was given
 
 -- 0..100, and the PDA
@@ -29,10 +28,10 @@ local function remove_label(menu)
 	end
 end
 
--- New at every opening and layout change: another PDA model builds the window again, on top of what was attached before
+-- New at every opening. Removed as the PDA closes: another PDA model builds the window again, and exes newer than the
+-- baseline delete what was on it (the baseline keeps it below the new contents)
 local function add_label(menu)
 	remove_label(menu)
-	built = menu:GetPdaXml()
 	local bar = modxml_pdax_header.battery
 	if not bar then return end
 	local xml = CScriptXmlInit()
@@ -52,7 +51,7 @@ local function hover()
 		shown = false
 		return
 	end
-	if not shown or built ~= menu:GetPdaXml() then
+	if not shown then
 		shown = true
 		add_label(menu)
 	end
@@ -87,6 +86,12 @@ local function update()
 	end
 end
 
+local function on_info(_, info)
+	if info ~= "ui_pda_hide" then return end
+	remove_label(ActorMenu.get_pda_menu())
+	shown = false
+end
+
 -- The engine builds the game's windows anew: ours are deleted with them
 local function forget_label()
 	area, label, shown = nil, nil, false
@@ -102,6 +107,7 @@ end
 
 function on_game_start()
 	RegisterScriptCallback("actor_on_update", update)
+	RegisterScriptCallback("actor_on_info_callback", on_info)
 	RegisterScriptCallback("on_screen_resolution_changed", forget_label)
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)

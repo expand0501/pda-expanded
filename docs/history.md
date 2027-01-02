@@ -2,6 +2,10 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 4.0.1-test1: Fatal Error layout switch crash (2027-01-02)
+
+Live link session (profile Claude Test, Quark, save `claude_test`): after closing the PDA with its key, the map bar, battery label and task counter were all detached and forgotten; after reopening all were back; no pdax errors in the log. The crash itself needs newer modded exes than Quark has, so it is covered by offline tests only. The save `claude_test_pda` no longer loads (spawn mismatch).
+
 ## 4.0.0-test1: PDA Rebalance, Network limit, Launcher button (2027-01-02)
 
 Runs 20270102-064948 (open game) and 20270102-065308 (suite `pdaxi3d`, profile Claude Test, Quark, live link, save `claude_test`): `rebalance` 67 checks and `launcher` 5 checks passed. Shown: final config values of all eight PDAs, the Juniper can turn in tasks and the Kulon can't, an h1930 refuses Network, the Launcher button opens the launcher, the globe icon, Network opens on the Juniper. Not played: real running times, the h1930 description on screen, repairs and upgrades of the P37B, an install without part 101.

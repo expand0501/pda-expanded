@@ -79,7 +79,7 @@ T.test("one warning per fall, again after a recharge, also when flat, none with 
 	T.eq(w.alarms, 3)
 end)
 
-T.test("a rebuilt PDA window is not asked to detach the old label, another layout gets a new one", function()
+T.test("a rebuilt PDA window is not asked to detach the old label", function()
 	local w = setup()
 	w.open = true
 	w.step()
@@ -87,10 +87,18 @@ T.test("a rebuilt PDA window is not asked to detach the old label, another layou
 	w.callbacks.on_screen_resolution_changed()
 	w.step()
 	T.eq(w.attached, 2)
-	local old = w.label
-	w.xml = "pda_one.xml"	-- Fatal Error builds the window again, on top of the label
+end)
+
+T.test("the PDA closes before an engine that deletes its children rebuilds it: no old label is touched", function()
+	local w = setup()
+	w.open = true
 	w.step()
-	T.ok(w.label ~= old)
+	w.open = false
+	if w.callbacks.actor_on_info_callback then w.callbacks.actor_on_info_callback(nil, "ui_pda_hide") end
+	T.eq(w.attached, 0)
+	w.attached, w.xml = 0, "pda_one.xml"	-- the engine deleted the window's children
+	w.open = true
+	w.step()
 	T.eq(w.attached, 2)
 end)
 

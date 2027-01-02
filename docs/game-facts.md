@@ -23,7 +23,8 @@ UDE = `dynamic_news_manager.script` of UDE, 425 = GAMMA's `dynamic_news_manager_
 ## PDA and windows
 - `SetActiveSubdialog` doesn't move the tab control; a click on the tab it holds as active is ignored | X `ui/UIPdaWnd.cpp:308-321`, `ui/UITabControl.cpp` `SendMessage`
 - `ResetTab` is open to Lua only in the newest engine | `xray-monolith/src/xrGame/ui/UITabControl_script.cpp:26`
-- `SetPdaXml` builds the contents again in the same window; older children end up below | X `ui/UIPdaWnd.cpp:161-172`
+- `SetPdaXml` builds the contents again in the same window; older children end up below (baseline) | X `ui/UIPdaWnd.cpp:161-172`
+- Newer exes (xray-monolith "SetPdaXml changes", 2026-12-10): `SetPdaXml` deletes the map, ranking and logs windows and every auto-delete child (`delete_data`, `DetachAll`); a kept pointer crashes `DetachChild` | upstream `ui/UIPdaWnd.cpp` `SetPdaXml`, branch `all-in-one-vs2022-wpo`, read 2027-01-02; user crash report
 - FE calls `SetPdaXml` only when the interface of the PDA model differs | FE `fe_utils.script:125-140`
 - FE sets apps, layout and error screens on its PDA keys, slot changes and after loading | FE `fatal_error_mcm.script:589-684, 925-929`
 - The engine sets its own window as active before it calls `pda.set_active_subdialog`; a returned window replaces it | X `ui/UIPdaWnd.cpp:323-343`

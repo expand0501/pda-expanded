@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.1
+
+- Fixed a crash with Fatal Error on newer modded exes (newer than the ones GAMMA 0.9.5.1 ships): switching to a PDA model with another layout and opening the PDA ended the game.
+
 ## 4.0.0
 
 - Interactive 3D PDA with Fatal Error: the Launcher tab button is back, next to the map tab. Before, only the launcher key opened it. It takes the place of the Network button: Network opens from the launcher, where it has a globe as its icon.

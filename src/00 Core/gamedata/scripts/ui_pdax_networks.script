@@ -1,4 +1,4 @@
--- PDA Expanded 4.0.0 by Expand: message filter and PDA hacking in the PDA's Messages tab
+-- PDA Expanded 4.0.1-test1 by Expand: message filter and PDA hacking in the PDA's Messages tab
 -- Two buttons in the row of the tab's own filters. Each opens a panel in place of the messages, a second click closes it;
 -- the tab always opens on the messages. The data comes from pdax_networks and is read when a panel opens.
 -- The tab is an engine window, so pda.set_active_subdialog is wrapped (the engine asks it for a tab's window and offers no
@@ -257,7 +257,7 @@ end
 
 local function attach()
 	-- while the hook runs the active dialog is already the engine's window
-	local owner = pda_menu():GetActiveDialog()
+	local owner = pda_menu():IsShown() and pda_menu():GetActiveDialog()		-- a closed PDA: its opening asks again
 	if not owner or owner:WindowName() == MARK then return end
 	load_xml()
 	local wnd = pdax_networks_strip()
