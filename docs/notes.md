@@ -579,7 +579,7 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 
 00 Core (always; `hpio_mcm`: MCM entry, General page; `pdax_pda`: lower key, Relations button, `faction_rule`), 01-09 pictures, 10 Better Tasklist, 11 Better Contacts, 12 Task Rules (shared by 10 and 11, installed with either), 13 Active Task Info, 20 Better Taskboard,
 30 Expanded PDA Statistic, 35 PDA Relations Redesign, 40 PDA Notes, 50 Expanded Notification Sounds, 60 Map Zoom, 61 PDA Screen Shader, 62 Map Labels, 63 Cursor (36 folders), 64 Map Icons, 65 Waypoint and Map Pins, 70 HD Map, 71 HD Map Redux X Meadow, 72 and 73 their full-size maps, 74 lighter global map, 80-99 Fatal Error,
-100 Living Devices patch, 101 taskboard on GETAC, Advantech, Kulon (installer option, on), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). 103 engine fix for Fatal Error 1.8 (from the mod `fatal-error-quark-fix`, same file name; installer option; Expand, 2026-12-27). Numbers are not the page order.
+100 Living Devices patch, 101 "PDA Rebalance" (installer option, on; until 3.8.0-test10 only the taskboard on GETAC, Advantech, Kulon), 102 corrected screen of Fatal Error's Pocket PC (`tools/fatal-error/pocket_pc_screen.py`, with "Fatal Error: Yes"). 103 engine fix for Fatal Error 1.8 (from the mod `fatal-error-quark-fix`, same file name; installer option; Expand, 2026-12-27). Numbers are not the page order.
 
 - Installer: `tools/installer/make_fomod.py` writes `src/fomod/*.xml` (edit its table, never the XML) and must run again
   after a version change; `tools/installer/pictures.py` draws the pictures.
@@ -605,7 +605,7 @@ Moved in from the standalone Kanon Cursor Redrawn 0.3.0 (Expand, 2026-12-24). No
 - 65: **MCM** `pawsys/` (Catspaw's names; one `icon_<key>` switch per pin icon); pin = optional name + description + one of ten icons; details: `docs/notes.md`, "Waypoint and Map Pins".
 - Immersive Tasks (ours, optional; Expand, 2026-12-20; released in 2.8.0, not run in game): its covered tasks can be turned in from the PDA at any time
   (`pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`); details: `docs/notes.md`, "Remote report of Immersive Tasks".
-- 80 also wraps `pdax_tasks.can_turn_in` (h1930 only, `can_report`; cancel has no limit; reason `pda_tier`; Expand, 2026-12-24).
+- 80 also wraps `pdax_tasks.can_turn_in` (h1930, and the Kulon with 101; `can_report`; cancel has no limit; reason `pda_tier`; Expand, 2026-12-24).
 - 80: waypoints and pins (65, or Catspaw's original) on every Fatal Error PDA but the h1930: ltx `cartography`, h1945 switched on (Expand, 2026-12-25), **fixed**.
 - 80 is installed only with "Fatal Error: Yes": its `mac_mcm.script` is a full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2
   (its MCM texts are copied in `st_pdax_fe_launcher.xml`; its two options stand on our page General).
@@ -652,3 +652,34 @@ Part 100 is one set of scripts for Living Devices 1.6, 1.7 with "Atmospherics: N
 - PDA lights: `set_position` is in the frame of the attachment copy's light bone, and that pose is not the PDA's on every model (Reworked Devices: a quarter turn). Always convert;
   on the PDA itself build the world point from the attachment's `get_transform()`, not the PDA's (3.8.0-test2; a direct offset put the lights at the wrong place).
 - Tests: `tests/unit/detector_glow_test.lua`, `tests/unit/pda_glow_test.lua` (interference, with and without Fatal Error), suite `ldglow`.
+## PDA Rebalance
+
+Part 101, decided by Expand 2027-01-02, **fixed**. Everything together, 101 installed; *italic* = set by 101, **bold** = always set by 80, the rest is Fatal Error's own.
+
+| | h1930 | h1945 | Axim | Juniper | MilDEF | GETAC | P37B | Kulon |
+|---|---|---|---|---|---|---|---|---|
+| Section `device_pda_` | 0 | 1 | 2 | 3 | 4 | getac | milspec | new |
+| Tier | 1 | 2 | 3 | 4 | 5 | 1 | 5 | 6 |
+| Price, thousands | 12.5 | 25 | 50 | 100 | 200 | 30 | *250* | 100 |
+| Contacts | no | yes | yes | yes | yes | yes | yes | *no* |
+| Relations, Ranking | no | yes | yes | yes | yes | yes | yes | yes |
+| Taskboard | no | yes | yes | yes | yes | no | *yes* | no |
+| Almanac, RF Tuner | **no** | yes | yes | yes | yes | **no** | yes | yes |
+| Network | **no** | **no** | yes | yes | yes | **no** | **no** | **no** |
+| Turning in tasks from the PDA | **no** | yes | yes | yes | yes | yes | yes | *no* |
+| Auto-complete | no | no | yes | yes | yes | no | *yes* | no |
+| Database | no | no | no | no | no | yes | yes | yes |
+| Your position | no | yes | yes | yes | yes | yes | yes | yes |
+| Companions on the map | no | no | no | yes | yes | yes | yes | yes |
+| Contact beep | no | no | no | yes | yes | yes | yes | *no* |
+| Map pins | no | **yes** | yes | yes | yes | yes | yes | yes |
+| Squads shown | none | none | own faction | non-hostile | non-hostile | all | all | enemies |
+| Battery | AAA | AA | C | D | *F* | built in | F | C |
+| Running time, h1945 = 1 | *2* | 1 | 1.7 | 2.4 | *2.4* | 1.1 | 2.4 | 13.8 |
+| Glitch factor | 2 | 1.8 | 1.6 | 1.4 | 1.2 | *1.8* | 1.2 | 1 |
+| Can break | yes | yes | yes | yes | no | yes | yes | no |
+| Upgrade branches | 4 | 4 | 4 | 4 | 3 | none | *4* | 3 |
+
+- Turning in on the Kulon: 101 sets `pdax_no_turn_in` on its section, `can_report()` in 80 reads it. Without 101 it can turn in.
+- Kulon inherits from the P37B: whatever the P37B gains is switched off there by name.
+- Network has one way in, the tab id `eptInteractive`; `pda.__pdax_fe_tier = true` before `actor_on_first_update` keeps Interactive 3D PDA's wrapper out. If a later version drops that mark, Network opens everywhere again.

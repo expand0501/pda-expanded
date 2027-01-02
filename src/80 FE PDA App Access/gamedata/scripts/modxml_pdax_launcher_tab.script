@@ -1,16 +1,18 @@
 -- PDA Expanded 3.8.0-test10 by Expand: Fatal Error's Launcher tab button in Interactive 3D PDA's tab bar
 -- Interactive 3D PDA has its own copies of the layout files, which win over Fatal Error's and have no Launcher button: only the
--- launcher key opened it. The button is added after the map tab to a bar that has Interactive's Network button and no Launcher.
+-- launcher key opened it. On a bar that has
+-- Interactive's Network button and no Launcher, the Launcher comes after the map tab and the Network button goes: the
+-- launcher has a Network app that opens the same screen.
 
 local function add_button(xml_obj)
-	local network = false
+	local network
 	for _, el in ipairs(xml_obj:query("tab > button")) do
 		local a = xml_obj:getElementAttr(el) or {}
 		if a.id == "eptLauncher" then return end
-		if a.id == "eptInteractive" and (tonumber(a.width) or 0) > 0 then network = true end
+		if a.id == "eptInteractive" and (tonumber(a.width) or 0) > 0 then network = el end
 	end
 	if network then
-		modxml_pdax_header.add_tab_button(xml_obj, "eptLauncher", "pda_btn_launcher")
+		modxml_pdax_header.add_tab_button(xml_obj, "eptLauncher", "pda_btn_launcher", nil, network)
 	end
 end
 

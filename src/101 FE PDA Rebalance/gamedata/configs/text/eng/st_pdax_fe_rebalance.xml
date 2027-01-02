@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_pdax_fe_h1930_descr">
+		<text>A very old PDA with the most basic functions, which has already gone out of fashion among many stalkers. It still handles daily information sharing and shows the time, but it cannot show your position on the map. Its main advantage is its low energy consumption.\n \n
+		%c[ui_gray_3]PROPERTIES:\n
+		%c[d_blue] • %c[ui_gray_2] technological item\n
+		%c[d_blue] • %c[ui_gray_2] very low electric power consumption\n
+		</text>
+	</string>
+</string_table>

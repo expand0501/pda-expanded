@@ -95,17 +95,18 @@ T.test("the button has the texture of the map tab, GAMMA's when that has none", 
 	T.ok(read(tab).xml:find("<texture>ui_inGame3_pda_button</texture>", 1, true))
 end)
 
-T.test("Interactive 3D PDA's bar gets Fatal Error's Launcher button after the map tab, ten in one row", function()
+T.test("Interactive 3D PDA's bar gets Fatal Error's Launcher button after the map tab, in place of Network", function()
 	local LAUNCHER = "../../80 FE PDA App Access/gamedata/scripts/modxml_pdax_launcher_tab"
 	local tab = bar({ "eptTasks", "eptTaskboard", "eptRanking", "eptRelations", "eptContacts", "eptEncyclopedia", "eptRadio", "eptLogs", "eptInteractive" }, 58, 69)
 	tab.width = "550"
 	local added, logs = read(tab, [[ui\pda_zero_16.xml]], false, LAUNCHER)
 	T.eq(#logs, 0)
 	T.eq(added.at, 3)
-	T.ok(added.xml:find('x="53" y="0" width="64" height="27" id="eptLauncher"', 1, true))
+	T.ok(added.xml:find('x="58" y="0" width="69" height="27" id="eptLauncher"', 1, true))
 	T.ok(added.xml:find(">pda_btn_launcher</text>", 1, true))
-	T.eq(tab.kids[4].x, 106)
-	T.eq(tab.kids[18].x, 477)
+	T.eq(tab.kids[4].x, 116)
+	T.eq(tab.kids[16].x, 464)
+	T.eq(tab.kids[18].width, 0)
 	-- Fatal Error's own bar has the button, GAMMA's has no Network button
 	T.eq((read(bar({ "eptTasks", "eptLauncher", "eptInteractive" }, 68, 79), nil, false, LAUNCHER)), nil)
 	T.eq((read(bar(GAME, 78, 89), nil, false, LAUNCHER)), nil)

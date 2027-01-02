@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/installer/make_fomod.py: change the table there -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>PDA Expanded 3.8.0-test10 by Expand</moduleName>
+  <moduleName>PDA Expanded 4.0.0-test1 by Expand</moduleName>
   <moduleImage path="fomod\images\lang_en.jpg" />
   <requiredInstallFiles>
     <folder source="00 Core\gamedata" destination="gamedata" priority="0" />
@@ -422,7 +422,7 @@ The screen of the 3D PDA looks like a real one: visible pixels, color fringing t
           <plugin name="Yes, install the patches">
             <description>Disable: Fatal Error Patches and Improvements.
 
-Only with Fatal Error 1.7.9.6 or 1.8: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.</description>
+Only with Fatal Error 1.7.9.6 or 1.8: without it the game will not work. Adds PDA limits (tasks can be turned in from every PDA except the HP iPAQ h1930; the RF receiver app and Artefact Almanac need an HP iPAQ h1945 or a higher tier; Network of Interactive 3D PDA works on the Dell Axim X51v, Juniper Archer and MilDEF DB6M, as Fatal Error intends) and a "Back to Launcher" button in the RF receiver app, gives the launcher icons one style, and corrects the screen of the "Pocket PC" PDA, where everything looked too tall. The patches connect Fatal Error with Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA and HD Inventory Icons Framework; none of them is required.</description>
             <image path="fomod\images\tiers_limit_en.jpg" />
             <conditionFlags><flag name="en_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -509,9 +509,8 @@ Only with Fatal Error 1.7.9.6 or 1.8: without it the game will not work. Adds PD
             <conditionFlags><flag name="en_milspec">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Task board on GETAC, Advantech and Kulon">
-            <description>Fatal Error blocks the task board on the GETAC PS535E, Advantech P37B and MT-55 Kulon. With this option it works on them too. The HP iPAQ h1930 stays without it.</description>
-            <image path="fomod\images\shot_taskboard.jpg" />
+          <plugin name="PDA Rebalance">
+            <description>Gives five Fatal Error PDAs a clearer role. HP iPAQ h1930: runs twice as long. GETAC PS535E: less screen glitching. MilDEF DB6M: takes the bigger F battery. Advantech P37B: gets the task board, automatic task completion and the protective upgrades, costs 250,000 instead of 200,000. MT-55 Kulon: receives but never sends, so no Contacts, no beep when a stalker is near, and tasks can only be turned in to the giver in person. The other PDAs stay as Fatal Error made them.</description>
             <conditionFlags><flag name="en_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -993,7 +992,7 @@ There is nothing to choose here: press Install.</description>
           <plugin name="Да, установить патчи">
             <description>Отключите: Fatal Error Patches and Improvements.
 
-Только вместе с Fatal Error 1.7.9.6 или 1.8: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.</description>
+Только вместе с Fatal Error 1.7.9.6 или 1.8: без него игра не заработает. Добавляет ограничения для КПК (сдавать задания можно с любого КПК, кроме HP iPAQ h1930; для радиоприёмника и Artefact Almanac нужен HP iPAQ h1945 или КПК более высокого тира; «Сеть» из Interactive 3D PDA работает на Dell Axim X51v, Juniper Archer и MilDEF DB6M, как задумано в Fatal Error) и кнопку «Назад в меню» в радиоприёмнике, приводит иконки меню приложений к одному виду и исправляет экран КПК «Pocket PC», на котором всё выглядело вытянутым по высоте. Патчи связывают Fatal Error с Better Tasklist (PDA My Tasks2), Artefact Almanac, 413 Milspec PDA и HD Inventory Icons Framework; ни один из них не обязателен.</description>
             <image path="fomod\images\tiers_limit_ru.jpg" />
             <conditionFlags><flag name="ru_fe">on</flag></conditionFlags>
             <typeDescriptor><type name="Optional" /></typeDescriptor>
@@ -1080,9 +1079,8 @@ There is nothing to choose here: press Install.</description>
             <conditionFlags><flag name="ru_milspec">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
-          <plugin name="Доска заданий на GETAC, Advantech и «Кулоне»">
-            <description>Fatal Error отключает доску заданий на GETAC PS535E, Advantech P37B и МТ-55 «Кулон». С этой опцией она работает и на них. На HP iPAQ h1930 доски по-прежнему нет.</description>
-            <image path="fomod\images\shot_taskboard.jpg" />
+          <plugin name="Ребаланс КПК">
+            <description>Даёт пяти КПК из Fatal Error более ясную роль. HP iPAQ h1930: работает вдвое дольше. GETAC PS535E: меньше помех на экране. MilDEF DB6M: питается от более ёмкой батареи F. Advantech P37B: получает доску заданий, автоматическое завершение заданий и защитные улучшения, стоит 250 000 вместо 200 000. МТ-55 «Кулон»: принимает, но ничего не передаёт, поэтому нет контактов и сигнала о сталкерах рядом, а задания сдаются только заказчику лично. Остальные КПК такие, какими их сделал Fatal Error.</description>
             <conditionFlags><flag name="ru_feboard">on</flag></conditionFlags>
             <typeDescriptor><type name="Recommended" /></typeDescriptor>
           </plugin>
@@ -1345,7 +1343,7 @@ There is nothing to choose here: press Install.</description>
           <flagDependency flag="en_feboard" value="on" />
         </dependencies>
         <files>
-          <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+          <folder source="101 FE PDA Rebalance\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>
@@ -2038,7 +2036,7 @@ There is nothing to choose here: press Install.</description>
           <flagDependency flag="ru_feboard" value="on" />
         </dependencies>
         <files>
-          <folder source="101 FE Taskboard Access\gamedata" destination="gamedata" priority="0" />
+          <folder source="101 FE PDA Rebalance\gamedata" destination="gamedata" priority="0" />
         </files>
       </pattern>
       <pattern>

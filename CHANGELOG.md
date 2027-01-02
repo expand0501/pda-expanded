@@ -1,8 +1,10 @@
 # Changelog
 
-## 3.8.0-test8
+## 4.0.0-test1
 
-- Interactive 3D PDA with Fatal Error: the Launcher tab button is back, next to the map tab. Before, only the launcher key opened it.
+- Interactive 3D PDA with Fatal Error: the Launcher tab button is back, next to the map tab. Before, only the launcher key opened it. It takes the place of the Network button: Network opens from the launcher, where it has a globe as its icon.
+- Interactive 3D PDA with Fatal Error: Network works only on the PDAs Fatal Error meant it for: Dell Axim X51v, Juniper Archer and MilDEF DB6M. Before, it opened on all eight.
+- New installer option "PDA Rebalance" for Fatal Error, in place of "Task board on GETAC, Advantech and Kulon". HP iPAQ h1930: runs twice as long, its description no longer promises your position on the map. GETAC: less screen glitching. MilDEF: F battery. Advantech P37B: task board, automatic task completion, protective upgrades, costs 250,000. Kulon: no Contacts, no beep for stalkers nearby, no turning in tasks from the PDA. The GETAC and Kulon no longer have the task board.
 - The HD maps moved to a separate mod, HD Zone Maps. Install it to keep them: updating PDA Expanded removes them.
 - Interactive 3D PDA: while you type in its text fields, or have its window for finding a stalker's PDA open, the lower-PDA key and the task board key do nothing.
 - Taskboard: without Better Tasklist the board has a "Cancel task" section at the bottom of the categories. Click a task and confirm; it is cancelled as in Better Tasklist.

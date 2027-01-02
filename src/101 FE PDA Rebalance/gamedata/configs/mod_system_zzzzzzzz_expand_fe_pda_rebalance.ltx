@@ -1,0 +1,30 @@
+; PDA Rebalance (Expand, 2027-01-02): other features and hardware for five of Fatal Error's PDAs.
+; The HP iPAQ h1945, Dell Axim and Juniper Archer stay as they are. Battery use of the h1930: items\settings\mod_devices_zzzzzzzz_expand_fe_pda_rebalance.ltx.
+; glitch_factor never below 1: Fatal Error's screen upgrade takes 0.90 off it.
+
+; HP iPAQ h1930: the text no longer promises the player's position
+![device_pda_0]
+description = st_pdax_fe_h1930_descr
+
+; GETAC PS535E
+![device_pda_getac]
+glitch_factor = 1.8
+
+; MilDEF DB6M
+![device_pda_4]
+battery = batteries_f
+
+; Advantech P37B: the only PDA with upgrades that can break and had no protective ones
+![device_pda_milspec]
+cost = 250000
+tab_taskboard = true
+autocomplete = true
+upgrades = up_gr_firstab_pda, up_gr_seconab_pda, up_gr_thirdab_pda, up_gr_fourtab_pda
+
+; MT-55 Kulon: receives everything, sends nothing, so no turning in tasks either (read by part 80). It inherits from the Advantech, so what that one gained is switched off by name.
+![device_pda_new]
+tab_taskboard = false
+autocomplete = false
+tab_contacts = false
+can_beep = false
+pdax_no_turn_in = true

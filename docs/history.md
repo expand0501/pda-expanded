@@ -2,6 +2,11 @@
 
 The overhaul's own changelog is `CHANGELOG.md`.
 
+## 4.0.0-test1: PDA Rebalance, Network limit, Launcher button (2027-01-02)
+
+Runs 20270102-064948 (open game) and 20270102-065308 (suite `pdaxi3d`, profile Claude Test, Quark, live link, save `claude_test`): `rebalance` 67 checks and `launcher` 5 checks passed. Shown: final config values of all eight PDAs, the Juniper can turn in tasks and the Kulon can't, an h1930 refuses Network, the Launcher button opens the launcher, the globe icon, Network opens on the Juniper. Not played: real running times, the h1930 description on screen, repairs and upgrades of the P37B, an install without part 101.
+Screenshots taken with `shots.ps1` show Interactive 3D PDA's flat frame over the 3D PDA in about half of the pictures, in every tab; the same in the run before this change (20270102-024953). Cause unknown, perhaps the capture.
+
 ## 3.8.0-test8: Interactive 3D PDA Enhanced 2.2 (2027-01-02)
 
 Suite `pdaxi3d`, profile `Claude Test`, Quark, save `claude_test`, live link, Fatal Error 1.8 installed (run 20270102-014316, open-game launch).

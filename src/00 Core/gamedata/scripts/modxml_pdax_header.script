@@ -1,4 +1,4 @@
--- PDA Expanded 3.8.0-test10 by Expand: no panel behind the tab buttons
+-- PDA Expanded 4.0.0-test1 by Expand: no panel behind the tab buttons
 -- The game's PDA tabs draw an opaque panel over the top of the screen (y 41..131), under the tab buttons. The launcher and
 -- Contacts have none. The engine creates these nodes and asserts when one is missing, so they are moved out of the screen;
 -- a panel that also holds content (Ranking, Relations) begins below the buttons instead. Other mods' copies of the files
@@ -216,6 +216,7 @@ end
 
 -- One more tab button after the map tab, for the scripts that bring one back (Taskboard, Fatal Error's Launcher).
 -- `hidden`: a button of the same id that takes no room, replaced by the new one
+-- `drop`: a button that gives its room to the new one, so the bar keeps its spacing; it stays in the file without a size
 local BARS = { ["pda"] = true, ["pda_zero"] = true, ["pda_one"] = true, ["pda_two"] = true }	-- Fatal Error has one per PDA model
 
 function is_bar_file(xml_file_name)
@@ -250,10 +251,13 @@ local function read_row(xml_obj, buttons)
 	return row[1].id == "eptTasks" and row or nil, step
 end
 
-function add_tab_button(xml_obj, id, caption, hidden)
+function add_tab_button(xml_obj, id, caption, hidden, drop)
 	local tab = xml_obj:query("tab")[1]
 	if not tab then return end
-	local buttons = xml_obj:query("tab > button")
+	local buttons = {}
+	for _, el in ipairs(xml_obj:query("tab > button")) do
+		if el ~= drop then buttons[#buttons + 1] = el end
+	end
 	local row, step = read_row(xml_obj, buttons)
 	if not row then
 		printf("%s the PDA's tab bar has another layout, no button added for %s", TAG, caption)
@@ -264,11 +268,12 @@ function add_tab_button(xml_obj, id, caption, hidden)
 	local first = row[1]
 	local overlap = first.w - step
 	local more = #row > 7 and MORE_ROOM or 0
-	local new_step = math.floor((step * #row + more) / (#row + 1))
+	local new_step = drop and step or math.floor((step * #row + more) / (#row + 1))
 	for i, b in ipairs(row) do
 		xml_obj:setElementAttr(b.el, { x = first.x + new_step * (i == 1 and 0 or i), width = new_step + overlap })
 	end
 	if hidden then xml_obj:removeElement(hidden) end
+	if drop then xml_obj:setElementAttr(drop, { x = 1000, width = 0, height = 0 }) end
 	-- a button outside its parent gets no clicks
 	local width, used = tonumber((xml_obj:getElementAttr(tab) or {}).width), first.x + new_step * (#row + 1) + overlap
 	if width and width < used then xml_obj:setElementAttr(tab, { width = used }) end

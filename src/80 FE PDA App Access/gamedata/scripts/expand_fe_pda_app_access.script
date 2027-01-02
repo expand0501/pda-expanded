@@ -25,10 +25,14 @@ function supported_pda()
 end
 
 -- Turning in tasks from the PDA, and advances in Contacts: every PDA except Fatal Error's basic one, the HP iPAQ h1930
--- (Expand, 2026-12-24). Cancelling has no limit.
+-- (Expand, 2026-12-24), and those marked `pdax_no_turn_in` (the Kulon with PDA Rebalance, part 101; Expand, 2027-01-02). Cancelling has no limit.
 function can_report()
 	local equipped = db.actor and db.actor:item_in_slot(8)
-	return equipped ~= nil and equipped:section() ~= "device_pda_0"
+	if not equipped then
+		return false
+	end
+	local section = equipped:section()
+	return section ~= "device_pda_0" and not ini_sys:r_bool_ex(section, "pdax_no_turn_in")
 end
 
 local function patch_almanac()
@@ -81,7 +85,14 @@ local function patch_rf_receiver()
 	rf_patched = true
 end
 
+-- Network opens only on PDAs with Fatal Error's `tab_interactive`. Interactive 3D PDA Enhanced lays a wrapper over Fatal Error's
+-- check at actor_on_first_update, unless this mark of its own says that it is there already. Without that mod it means nothing.
+local function keep_network_limit()
+	pda.__pdax_fe_tier = true
+end
+
 function on_game_start()
+	RegisterScriptCallback("on_game_load", keep_network_limit)
 	RegisterScriptCallback("on_game_load", patch_almanac)
 	RegisterScriptCallback("on_game_load", patch_rf_receiver)
 end

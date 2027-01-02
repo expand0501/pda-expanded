@@ -48,9 +48,9 @@ Numbers are not the page order. Everything without an **MCM** entry is **fixed**
 | 63 Cursor (36 folders) | textures only, whole game, chosen in the installer (default: unchanged). "Mouse cursor" | |
 | 64 Map Icons | "Important objects" markers, compass mods too. "Map Icons" | `map_icons_style` (`coloured`), `map_icons_size` (100), `compass_icons_style` |
 | 65 Waypoint and Map Pins | Catspaw's names kept. No `utils_catspaw_*` files since 2027-01-01 (names: `pdax_paw_names`). "Waypoint and Map Pins" | `pawsys/` |
-| 80 Fatal Error access | `mac_mcm.script` = full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2 (texts: `st_pdax_fe_launcher.xml`); limits turning in tasks on the h1930; pins on every PDA but the h1930 | two options on General |
+| 80 Fatal Error access | `mac_mcm.script` = full copy of Fatal Error 1.7.9.6's launcher, compared with 1.8 hotfix 2 (texts: `st_pdax_fe_launcher.xml`); no turning in tasks on the h1930 (with 101 also the Kulon); pins on every PDA but the h1930; Network (Interactive 3D PDA) only where Fatal Error's own `tab_interactive` allows it: Axim, Juniper, MilDEF (Expand, 2027-01-02) | two options on General |
 | 81-99 Fatal Error | tiers, model names, icons, non-HD versions | |
-| 100, 101, 102, 103 | Living Devices patch; taskboard on GETAC, Advantech, Kulon (option, on); Pocket PC screen ("Pocket PC screen"); engine fix for Fatal Error 1.8 (option; same file name as mod `fatal-error-quark-fix`) | |
+| 100, 101, 102, 103 | Living Devices patch; 101 "PDA Rebalance" (option, on; the table: `docs/notes.md`, "PDA Rebalance"); Pocket PC screen ("Pocket PC screen"); engine fix for Fatal Error 1.8 (option; same file name as mod `fatal-error-quark-fix`) | |
 
 Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any time; `pdax_tasks.can_turn_in`, `turn_in` ask `imt_core`. "Remote report of Immersive Tasks".
 
@@ -78,7 +78,7 @@ Immersive Tasks (ours, optional): its tasks can be turned in from the PDA at any
 - AlphaLion's Reworked Stash Quest and Map Markers (base GAMMA): sets the same marker textures as 64, which runs after it.
 - active-task-ui-enhancements-v0.3.0: replaced by 13 (same file names).
 - D.O.G.M.A, Tactical Compass (explorerbee): 13 adds its marker to `zzzz_dogma_gui_compass_02_defs` and `tc_defs` `.spot_categories`.
-- Interactive 3D PDA Enhanced 2.2 (optional): our keys wait while its app takes the keyboard (`pdax_pda.is_typing`); its typing runs on `on_before_key_press`, never wrap that away. Its `pda*_16.xml` drop Fatal Error's Launcher button; 80 adds it back (`modxml_pdax_launcher_tab`, buttons laid by 00 `add_tab_button`, shared with 20).
+- Interactive 3D PDA Enhanced 2.2 (optional): our keys wait while its app takes the keyboard (`pdax_pda.is_typing`); its typing runs on `on_before_key_press`, never wrap that away. Its `pda*_16.xml` drop Fatal Error's Launcher button; 80 adds it back in place of the Network button, which the launcher has as an app (Expand, 2027-01-02) (`modxml_pdax_launcher_tab`, buttons laid by 00 `add_tab_button`, shared with 20).
 - Screen Space Shaders (base GAMMA: 190, update 23): `pda_overlay.ps/.vs` replaced by 61, which needs its includes.
 - fatal-error-18-hotfix2 (1.7.9.6 the same): `pda_overlay_0..5.ps/.s` replaced by 89, `mac_mcm.script`, `pda_16.xml`, its `pda.set_active_subdialog` hook.
 - 293 iTheon, 478 lizzardman, 463 Tasks QoL Pack: base GAMMA taskboard files replaced or patched by 20.
